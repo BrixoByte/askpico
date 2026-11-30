@@ -11,6 +11,7 @@ let mockSelectedValues: SelectedValues = { endpoint: '', model: '', modelSpec: '
 
 jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
+  useAuthContext: () => ({ user: { role: 'ADMIN' } }),
 }));
 
 jest.mock('~/components/Chat/Menus/Endpoints/ModelSelectorContext', () => ({
