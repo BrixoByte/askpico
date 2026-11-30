@@ -1,0 +1,53 @@
+version: 1.3.19
+cache: true
+
+endpoints:
+  custom:
+    - name: 'OpenRouter'
+      # 'user_provided' = key UI me paste hogi, .env me hardcode nahi
+      apiKey: '${OPENROUTER_KEY}'
+      baseURL: 'https://openrouter.ai/api/v1'
+      models:
+        # Cheapest chat models on OpenRouter
+        default:
+          - 'openai/gpt-5-nano'
+          - 'qwen/qwen3.7-flash'
+          - 'tencent/hy4-flash'
+          - '~z-ai/glm-flash-latest'
+          - 'z-ai/glm-5.3-flash'
+          - 'google/gemma-3-4b-it'
+        fetch: true
+      titleConvo: true
+      titleModel: 'meta-llama/llama-3.3-70b-instruct'
+      # OpenRouter models use a variety of stop tokens
+      dropParams: ['stop']
+      modelDisplayLabel: 'OpenRouter'
+
+    # Image-generation models via OpenRouter (e.g. nano-banana / gpt-image).
+    # Separate endpoint because `modalities` must be sent on every request —
+    # it breaks normal text models if mixed into the text endpoint.
+    - name: 'OpenRouter Images'
+      apiKey: '${OPENROUTER_KEY}'
+      baseURL: 'https://openrouter.ai/api/v1'
+      models:
+        # Cheapest image-output models on OpenRouter (by per-image/token price)
+        default:
+          - 'google/gemini-2.5-flash-image'
+          - 'google/gemini-3.1-flash-lite-image'
+          - 'google/gemini-3.1-flash-image'
+          - 'openai/gpt-5-image-mini'
+        fetch: false
+      addParams:
+        modalities: ['image', 'text']
+      dropParams: ['stop', 'user', 'frequency_penalty', 'presence_penalty']
+      titleConvo: false
+      modelDisplayLabel: 'OpenRouter Image'
+
+interface:
+  agents: false
+  parameters: false
+  prompts:
+    use: true
+    create: true
+    share: false
+    public: false
