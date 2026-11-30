@@ -501,6 +501,7 @@ export const registry: SettingEntry[] = [
     tab: CHAT,
     section: 'conversations',
     labelKey: 'com_nav_modular_chat',
+    show: () => false,
     Component: toggleControl({
       stateAtom: store.modularChat,
       localizationKey: 'com_nav_modular_chat',
@@ -650,7 +651,6 @@ export const registry: SettingEntry[] = [
     tab: SPEECH,
     section: 'tts',
     labelKey: 'com_nav_enable_cloud_browser_voice',
-    show: (ctx) => ctx.engineTTS === TTSEndpoints.browser,
     Component: CloudBrowserVoicesSwitch,
   },
   {
@@ -712,6 +712,7 @@ export const registry: SettingEntry[] = [
     tab: DATA,
     section: 'data',
     labelKey: 'com_ui_settings_label_shared_links',
+    show: () => false,
     Component: SharedLinks,
   },
   {
@@ -865,7 +866,7 @@ export const registry: SettingEntry[] = [
     tab: ACCOUNT,
     section: 'billing',
     labelKey: 'com_ui_settings_label_credits',
-    show: (ctx) => ctx.balanceEnabled,
+    show: () => false,
     Component: TokenCredits,
   },
   {
@@ -873,7 +874,7 @@ export const registry: SettingEntry[] = [
     tab: ACCOUNT,
     section: 'billing',
     labelKey: 'com_ui_settings_label_auto_refill',
-    show: (ctx) => ctx.balanceEnabled,
+    show: () => false,
     Component: AutoRefill,
   },
   // Account · Danger zone

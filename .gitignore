@@ -32,6 +32,9 @@ client/src/localization/languages/*_missing_keys.json
 # Turborepo
 .turbo
 
+# Wrangler local cache
+.wrangler/
+
 # Compiled Dirs (http://nodejs.org/api/addons.html)
 build/
 dist/
