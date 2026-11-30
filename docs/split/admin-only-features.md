@@ -90,7 +90,7 @@ Current state: `api/server/routes/config.js` (line 165-168) returns `sharedLinks
 
 ## Domain layout and admin panel (confirmed 2026-11-28)
 
-- Layout: frontend `chat.askpico.app`, API `api.askpico.app`, admin panel `admin.askpico.app`.
+- Layout: frontend `go.askpico.app`, API `api.askpico.app`, admin panel `admin.askpico.app`.
 - Admin panel link and redirect: `ADMIN_PANEL_URL` (`.env.example`, lines 69-74) is documented as the admin panel base URL for admin OAuth and SSO redirects. Set it to `https://admin.askpico.app`.
 - Admin panel browser calls to the API: UNVERIFIED. If the admin panel calls `api.askpico.app` from the browser, `admin.askpico.app` must be in `CORS_ORIGINS` with credentials, under the same rules as the chat origin (`IMPLEMENTATION_PLAN.md`, Phase 4).
 - Admin panel session: its own `SESSION_SECRET` (`f:\Developer\Temp\admin-panel\server.ts`, lines 12-25), separate from the backend `JWT_SECRET`.

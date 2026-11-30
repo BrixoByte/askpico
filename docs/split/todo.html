@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AskPico Split: Quick Beta to Beta Launch</title>
+<style>
+  :root {
+    --fg: #111827; --muted: #6b7280; --line: #e5e7eb; --soft: #f9fafb;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f5f6f8; color: var(--fg); line-height: 1.55; font-size: 15px; }
+  header { position: sticky; top: 0; z-index: 5; background: #ffffff; padding: 22px 40px 14px; border-bottom: 1px solid var(--line); box-shadow: 0 1px 3px rgba(0, 0, 0, .04); }
+  h1 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
+  h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0; }
+  main { padding: 24px 40px 64px; max-width: 920px; margin: 0 auto; }
+  .progress { margin: 16px 0 6px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .progress > div { height: 100%; width: 0%; background: var(--fg); transition: width .2s; }
+  .progress-text { font-size: 12px; color: var(--muted); }
+  .toolbar { margin-top: 10px; }
+  button { background: none; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+  button:hover { color: var(--fg); border-color: #d1d5db; }
+  .phase { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px 8px; margin: 0 0 18px; box-shadow: 0 1px 2px rgba(0, 0, 0, .04); }
+  .phase-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 9px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); margin-left: 8px; vertical-align: 1px; }
+  ul.tasks { list-style: none; padding: 0; margin: 0; }
+  ul.tasks li { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; margin: 0 -10px; border-radius: 6px; border-bottom: none; cursor: pointer; transition: background .15s; }
+  ul.tasks li:hover { background: var(--soft); }
+  ul.tasks li:last-child { border-bottom: none; }
+  ul.tasks input { margin-top: 4px; width: 15px; height: 15px; accent-color: var(--fg); cursor: pointer; }
+  ul.tasks label { cursor: pointer; flex: 1; }
+  ul.tasks .id { font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: var(--muted); margin-right: 6px; }
+  ul.tasks .note { display: block; font-size: 12px; color: var(--muted); }
+  ul.tasks li.done label { text-decoration: line-through; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .callout, .ok-box { background: var(--soft); border: 1px solid var(--line); color: var(--fg); border-radius: 6px; padding: 12px 14px; font-size: 13px; margin: 16px 0; }
+  details { border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; margin: 16px 0; font-size: 13px; }
+  details summary { cursor: pointer; color: var(--fg); font-weight: 500; }
+  details ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); }
+  code { background: var(--soft); border: 1px solid var(--line); padding: 0 4px; border-radius: 4px; font-size: 12px; }
+  .later { opacity: .7; }
+  ul.tasks label { user-select: none; }
+  dialog { border: 1px solid var(--line); border-radius: 8px; padding: 20px 24px; width: min(520px, 92vw); color: var(--fg); background: #ffffff; }
+  dialog::backdrop { background: rgba(17, 24, 39, .25); }
+  .d-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  dialog h2 { font-size: 15px; margin: 0 0 14px; line-height: 1.4; }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; margin: 0 0 16px; font-size: 13px; }
+  dt { color: var(--muted); }
+  dd { margin: 0; }
+  .d-check { font-size: 13px; display: flex; gap: 8px; align-items: center; cursor: pointer; }
+  body { background: #f4f5fb; font-size: 14px; }
+  .app { display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; min-height: 100vh; }
+  .side { background: #ffffff; border-right: 1px solid var(--line); padding: 24px 16px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+  .brand { font-weight: 700; font-size: 16px; color: #4f46e5; margin: 0 0 20px 8px; }
+  .side nav a { display: block; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 13px; margin-bottom: 2px; }
+  .side nav a:hover { background: #eef2ff; color: #4f46e5; }
+  .wrap { min-width: 0; }
+  header.top { position: sticky; top: 0; z-index: 5; background: #f4f5fb; border-bottom: none; box-shadow: none; padding: 24px 32px 4px; }
+  header.top h1 { font-size: 22px; }
+  #search { width: 100%; margin: 14px 0 8px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; background: #ffffff; }
+  main { max-width: none; padding: 8px 32px 64px; }
+  .phase { border: none; box-shadow: none; background: transparent; padding: 0; margin: 0 0 22px; }
+  .phase-head { padding: 0 2px 8px; }
+  .phase-head h2 { font-size: 15px; }
+  ul.tasks li { background: #ffffff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 8px; align-items: center; }
+  ul.tasks li:hover { background: #ffffff; border-color: #c7d2fe; }
+  ul.tasks li.done { opacity: .6; }
+  ul.tasks input { accent-color: #4f46e5; }
+  .tag { background: #eef2ff; color: #4f46e5; border: none; }
+  .filters { background: #ffffff; border-left: 1px solid var(--line); padding: 24px 14px; position: sticky; top: 0; height: 100vh; }
+  .filters button { display: flex; justify-content: space-between; align-items: center; width: 100%; border: none; padding: 9px 12px; border-radius: 8px; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+  .filters button.on { background: #eef2ff; color: #4f46e5; font-weight: 600; }
+  .filters span { background: #e0e7ff; color: #4338ca; border-radius: 999px; padding: 0 8px; font-size: 11px; }
+  @media (max-width: 960px) { .app { grid-template-columns: 1fr; } .side, .filters { display: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand">AskPico Split</div><nav id="nav"></nav></aside>
+<div class="wrap">
+<header class="top">
+  <h1>Quick Beta to Beta Launch</h1>
+  <input id="search" type="search" placeholder="Search tasks...">
+  <p class="sub">Working branch: <code>beta-quick</code> (default). Publish target: <code>beta-launch</code>. Full testing: <code>beta-test</code>. Source: <code>docs/split/features.md</code>, <code>docs/split/roadmap-timeline.md</code>.</p>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="progress-text"><span id="count">0 / 0</span> tasks done (saved in this browser). Double-click a task for details.</div>
+  <div class="toolbar"><button id="reset">Reset checkboxes</button></div>
+</header>
+
+<main>
+
+<div class="callout">
+  <b>Reality check:</b> 7 days x 14 hours = about 98 hours for a <b>reduced quick beta</b> (beta-scope only, Beta ON items from <code>features.md</code>). The full v1 estimate in <code>roadmap-timeline.md</code> is 78 days. The 7-day plan is possible only if Group B features stay hidden and the auth and streaming decisions in Day 1 are made on time. Cut scope, not testing, if a day slips.
+</div>
+
+<details>
+  <summary>AI working rules (full text: <code>docs/split/safety-rules.md</code>)</summary>
+  <ul>
+    <li>Tick a box here in the same change that finishes the task and passes its gate.</li>
+    <li>No deletion. Turn things off with a flag. No destructive git commands.</li>
+    <li>Commits and pushes need owner approval. Otherwise leave changes uncommitted.</li>
+    <li>Never read <code>.env</code>. Do not touch <code>admin-panel</code> or <code>main</code>.</li>
+    <li>Default behaviour does not change until the owner flips a flag.</li>
+  </ul>
+</details>
+
+<h2>Quick Beta: 7-day plan</h2>
+<p class="sub">Each day is about 14 hours. Estimates are in hours where useful. Complexity: Minor (under 1 hour), Normal (1 to 3 hours), Complex (3+ hours or unknown).</p>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Baseline: verify beta-quick before any change</h2><p class="sub">Record results in <code>docs/split/baseline.md</code>. Stop on failure.</p></div><span class="sub">about 2 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="b-1" checked><label for="b-1"><span class="id">B-01</span>Install: <code>npm ci</code> (exit 0, about 550 s)<span class="tag normal">Normal</span><span class="note">Pass. npm flagged 7 unapproved install scripts, including <code>mongodb-memory-server</code>.</span></label></li>
+    <li><input type="checkbox" id="b-2" checked><label for="b-2"><span class="id">B-02</span>Build: <code>npm run build:packages</code> and <code>npm run build:client</code><span class="tag minor">Minor</span><span class="note">Pass.</span></label></li>
+    <li><input type="checkbox" id="b-3" checked><label for="b-3"><span class="id">B-03</span>Lint: <code>npm run lint</code><span class="tag minor">Minor</span><span class="note">Exit 0 with one shadcn lint warning (<code>tool-status-text</code>).</span></label></li>
+    <li><input type="checkbox" id="b-4" checked><label for="b-4"><span class="id">B-04</span>API tests: <code>npm run test:api</code><span class="tag normal">Normal</span><span class="note">Pass on Windows with <code>MONGOMS_SYSTEM_BINARY</code> set. 318 suites: 316 passed, 2 skipped. 7448 tests: 7430 passed, 18 skipped, 0 failed.</span></label></li>
+    <li><input type="checkbox" id="b-5" checked><label for="b-5"><span class="id">B-05</span>Backend start on local MongoDB<span class="tag normal">Normal</span><span class="note">Pass. <code>/health</code> 200. Schedules engine not started (non-fatal).</span></label></li>
+    <li><input type="checkbox" id="b-6" checked><label for="b-6"><span class="id">B-06</span>Email login works<span class="tag normal">Normal</span><span class="note">Pass. Register and login return a token.</span></label></li>
+    <li><input type="checkbox" id="b-7" checked><label for="b-7"><span class="id">B-07</span>One streamed chat completes<span class="tag normal">Normal</span><span class="note">Pass with a local stub provider (no real key). Custom endpoint on 127.0.0.1 streamed <code>stub stream ok done</code> into the saved agent message.</span></label></li>
+    <li><input type="checkbox" id="b-8" checked><label for="b-8"><span class="id">B-08</span>Admin route loads<span class="tag minor">Minor</span><span class="note">Pass. <code>/api/admin/config</code> 200 for ADMIN, 403 for non-ADMIN.</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 1: Scope lock and decisions</h2><p class="sub">Goal: nothing is coded until scope and auth approach are fixed.</p></div><span class="sub">about 6 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d1-1" checked><label for="d1-1"><span class="id">D1-01</span>Confirm Beta ON list from <code>features.md</code> Beta column (107 ON, 93 OFF)<span class="tag minor">Minor</span><span class="note">Owner confirmed (2026-11-29): 107 ON, 93 OFF.</span></label></li>
+    <li><input type="checkbox" id="d1-2" checked><label for="d1-2"><span class="id">D1-02</span>Confirm branch flow: <code>beta-test</code> is default, tested work merges into <code>beta-quick</code><span class="tag minor">Minor</span><span class="note">Owner confirmed (2026-11-29): after success testing on <code>beta-test</code>, merge into <code>beta-quick</code>. Local and origin branches exist.</span></label></li>
+    <li><input type="checkbox" id="d1-3" checked><label for="d1-3"><span class="id">D1-03</span>Decide auth transport: cookies on same site vs bearer token across <code>go.</code> and <code>api.</code><span class="tag complex">Complex</span><span class="note">Owner decided (2026-11-29): hybrid. API calls and streaming use <code>Authorization: Bearer</code> over <code>fetch</code>. Refresh and session cookies are httpOnly, <code>Domain=.askpico.app</code>, Secure, same-site, with <code>credentials: 'include'</code> on the refresh call. Blocks Day 3.</span></label></li>
+    <li><input type="checkbox" id="d1-4" checked><label for="d1-4"><span class="id">D1-04</span>Decide SSE streaming path: direct cross-domain vs same-site proxy<span class="tag complex">Complex</span><span class="note">Owner decided (2026-11-29): direct. The browser on <code>go.askpico.app</code> streams from <code>api.askpico.app</code> with CORS (explicit origin and credentials, no wildcard). No proxy. Highest risk item in the plan.</span></label></li>
+    <li><input type="checkbox" id="d1-5" checked><label for="d1-5"><span class="id">D1-05</span>Confirm domains: <code>go.askpico.app</code> (frontend), <code>api.askpico.app</code>, <code>admin.askpico.app</code><span class="tag minor">Minor</span><span class="note">Owner correction: frontend is <code>go.askpico.app</code>. The earlier <code>chat</code> subdomain is retired.</span></label></li>
+    <li><input type="checkbox" id="d1-6" checked><label for="d1-6"><span class="id">D1-06</span>Freeze the Beta OFF list in writing (Group B, agents, search, STT/TTS, channels, social login)<span class="tag minor">Minor</span><span class="note">Owner decided (2026-11-29): go with recommendation. Beta is core and essential features only. Rule: an OFF item moves to ON only if its <code>features.md</code> Beta must column is Y and its group is Core. Checked against the file: no OFF row has Beta must = Y, so the 93 OFF rows stay OFF.</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 2: Backend standalone (<code>api.askpico.app</code>)</h2><p class="sub">Backend must start and serve API without the client build.</p></div><span class="sub">about 12 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d2-1"><label for="d2-1"><span class="id">D2-01</span>Remove <code>client/dist</code> copy from the <code>api-build</code> stage in <code>Dockerfile.multi</code><span class="tag normal">Normal</span><span class="note">Owner decision OPS-09: <code>api-build</code> stays in production with <code>client/dist</code>. Done as an additive <code>api-only</code> stage (shared <code>api-base</code>, no client dist). Run with <code>SERVE_FRONTEND=false</code>. Not verified: Docker is not installed here, so <code>docker build --target api-only -f Dockerfile.multi .</code> still needs a run.</span></label></li>
+    <li><input type="checkbox" id="d2-2" checked><label for="d2-2"><span class="id">D2-02</span>Split env config for API-only deploy (separate from client build args in <code>.env.example</code>)<span class="tag normal">Normal</span><span class="note"><code>.env.example</code> documents <code>SERVE_FRONTEND</code>, <code>CORS_ORIGINS</code> and <code>COOKIE_DOMAIN</code>. All default to unset, so existing deployments are unchanged.</span></label></li>
+    <li><input type="checkbox" id="d2-3" checked><label for="d2-3"><span class="id">D2-03</span>CORS allowlist: <code>go.askpico.app</code> and <code>admin.askpico.app</code> only<span class="tag normal">Normal</span><span class="note">Set in <code>api/server/index.js</code> CORS block. Must send <code>Access-Control-Allow-Credentials: true</code> with an explicit origin (no <code>*</code>).</span><span class="note">Verified locally with <code>CORS_ORIGINS</code> set: <code>go.askpico.app</code> gets the exact origin with credentials; <code>evil.example</code> gets no allow-origin. Unit tests in <code>packages/api/src/app/cors.spec.ts</code>.</span></label></li>
+    <li><input type="checkbox" id="d2-4" checked><label for="d2-4"><span class="id">D2-04</span>Guard or remove SPA static serving on the API<span class="tag normal">Normal</span><span class="note">Gated by <code>SERVE_FRONTEND</code>. With <code>false</code>, <code>/</code>, <code>/index.html</code> and SPA routes return 404 locally; API routes still work.</span></label></li>
+    <li><input type="checkbox" id="d2-5" checked><label for="d2-5"><span class="id">D2-05</span>Separate auth secrets (JWT/session) and check cookie domain settings<span class="tag normal">Normal</span><span class="note">Cookie domain done: <code>COOKIE_DOMAIN</code> sets the parent domain on auth cookies and matching clears (unit tests pass). Verified locally with separate random <code>CREDS_KEY</code>, <code>CREDS_IV</code>, <code>JWT_SECRET</code> and <code>JWT_REFRESH_SECRET</code> passed as process env: login and authenticated calls work, and the temporary-credentials warning does not appear. Real deploy values must still be set in the deployment.</span></label></li>
+    <li><input type="checkbox" id="d2-6"><label for="d2-6"><span class="id">D2-06</span>Upload volume mount for files and images<span class="tag minor">Minor</span><span class="note">Compose mounts already exist: <code>./uploads:/app/uploads</code> in <code>docker-compose.yml</code> and <code>deploy-compose.yml</code>. <code>paths.uploads</code> resolves to <code>/app/uploads</code> in the container. Not done: a Railway persistent volume at <code>/app/uploads</code> must be created in the Railway service. Nothing in this repo can do that.</span></label></li>
+    <li><input type="checkbox" id="d2-7" checked><label for="d2-7"><span class="id">D2-07</span>Health endpoints check: <code>/health</code>, <code>/livez</code>, <code>/readyz</code><span class="tag minor">Minor</span><span class="note">Pass locally with <code>SERVE_FRONTEND=false</code>: all three return 200.</span></label></li>
+    <li><input type="checkbox" id="d2-8" checked><label for="d2-8"><span class="id">D2-08</span>Run API locally with no client build and confirm login and one chat request work<span class="tag normal">Normal</span><span class="note">Passed locally with <code>SERVE_FRONTEND=false</code>, local <code>askpico_d2</code> Mongo, and a temporary stub provider via <code>CONFIG_PATH</code>: login 200; <code>/api/user</code>, <code>/api/endpoints</code>, <code>/api/convos</code> 200; streamed chat via <code>/api/agents/chat/stub</code> emitted deltas <code>stub</code>, <code>stream</code>, <code>ok</code> and saved <code>stub stream ok</code>. No-build run: <code>client/dist</code> was temporarily renamed and restored. With it absent, the API passed <code>/readyz</code>, login, <code>/api/user</code>, and a streamed chat (3 deltas and final <code>stub stream ok</code>).</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 3: Frontend standalone (<code>go.askpico.app</code>)</h2><p class="sub">Client builds and talks to the API domain.</p></div><span class="sub">about 12 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d3-1" checked><label for="d3-1"><span class="id">D3-01</span>Add API base URL env (e.g. <code>VITE_API_URL</code>) and replace same-origin assumptions<span class="tag normal">Normal</span><span class="note">Runtime <code>API_ORIGIN</code> (not build-time). Server injects <code>&lt;meta name="librechat-api-origin"&gt;</code>; <code>api-endpoints.ts</code> reads it and falls back to the page base href. Fixed the direct TTS fetch in <code>StreamAudio.tsx</code>. Verified: served shell contains the meta tag; <code>packages/api</code> and <code>packages/data-provider</code> build, and <code>client</code> typecheck pass.</span></label></li>
+    <li><input type="checkbox" id="d3-2"><label for="d3-2"><span class="id">D3-02</span>Auth flow against API domain using the approach from D1-03<span class="tag complex">Complex</span><span class="note">Code done: bearer for API calls (existing); <code>login</code>, <code>logout</code> and the refresh call send <code>withCredentials: true</code> so the httpOnly cookies cross origins. The server already allows credentialed CORS for the configured origins. Client and data-provider typecheck pass. Local pass: cross-origin login on <code>localhost:3090</code> to <code>localhost:3080</code> returned 200 with credentialed CORS and refresh cookies, and <code>/api/user</code> returned 200 with bearer. Not verified: a real cross-origin login on <code>go.askpico.app</code> to <code>api.askpico.app</code>, which needs the deploy.</span></label></li>
+    <li><input type="checkbox" id="d3-3"><label for="d3-3"><span class="id">D3-03</span>Streaming connection using the approach from D1-04<span class="tag complex">Complex</span><span class="note">Code done: the SSE transport (<code>packages/chat</code> <code>core/transport/generation.ts</code> and <code>resumable/subscription.ts</code>) builds its URL from <code>apiBaseUrl()</code>, so it targets the API origin. It authenticates with the bearer token. Local pass: a cross-origin SSE stream from the API produced 3 deltas and the final <code>stub stream ok</code>, and the browser chat streamed. Not verified: a live cross-origin stream on production domains, which needs the deploy.</span></label></li>
+    <li><input type="checkbox" id="d3-4"><label for="d3-4"><span class="id">D3-04</span>Model selector limited to Quick, Smart, Deep (Group A1 tier names)<span class="tag normal">Normal</span><span class="note">Blocked: needs owner decision on O-05. Tier routing (MOD-02) and quota code are not in the repo, and a frontend-only label change would still expose real model names.</span></label></li>
+    <li><input type="checkbox" id="d3-5" checked><label for="d3-5"><span class="id">D3-05</span>Hide Beta OFF UI entries in <code>client/src/components/Nav/Settings/registry.tsx</code><span class="tag normal">Normal</span><span class="note">Done: modular chat, the whole Speech STT and TTS set, shared links, token credits and auto-refill now have <code>show: () =&gt; false</code>. Entries are kept, not deleted. Playback rate and cache TTS keep their engine-gated predicate, which <code>registry.spec.ts</code> asserts. Client typecheck pass. Registry spec 44/44 pass. Not verified in the browser yet.</span></label></li>
+    <li><input type="checkbox" id="d3-6"><label for="d3-6"><span class="id">D3-06</span>Security headers and CSP for the new domain<span class="tag normal">Normal</span><span class="note">No code change needed for the API origin: the CSP <code>connect-src</code> already allows <code>'self' https: wss:</code>, and <code>form-action</code> allows <code>https:</code>. Note: <code>connect-src https:</code> is broad; tighten later if needed. Local pass: with <code>CSP_ENABLED=true</code> and <code>CSP_CONNECT_SRC_EXTRA=http://localhost:3080</code>, the frontend shell sends the policy and the browser loads the app. Verify the served headers on <code>go.askpico.app</code> after deploy.</span></label></li>
+    <li><input type="checkbox" id="d3-7" checked><label for="d3-7"><span class="id">D3-07</span>Static build test: login, send message, stop, regenerate, edit<span class="tag normal">Normal</span><span class="note">Local two-origin test (frontend <code>localhost:3090</code>, API <code>localhost:3080</code>, stub provider). Pass in browser: login, send (<code>stub stream ok</code>), stop mid-stream, regenerate and edit both produced responses. Not verified: the same flow on <code>go.askpico.app</code> after deploy.</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 4: Feature gating and admin link</h2><p class="sub">Beta OFF features are off on the backend too, not only hidden in UI.</p></div><span class="sub">about 12 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d4-1"><label for="d4-1"><span class="id">D4-01</span>Gate Beta OFF modules by config flag with default OFF (agents, MCP, web search, STT/TTS, channels, image gen, social login, LDAP/SAML, vector memory)<span class="tag complex">Complex</span><span class="note">Start with the list from D1-06.</span></label></li>
+    <li><input type="checkbox" id="d4-2" checked><label for="d4-2"><span class="id">D4-02</span>Enforce ADMIN role on all <code>/api/admin/*</code> routes<span class="tag normal">Normal</span><span class="note">Local runtime check on <code>localhost:3080</code>: no token gives 401, a <code>USER</code> role token gives 403, and an <code>ADMIN</code> token gives 200 on users, roles, groups, grants, config, audit-log and langfuse routes. Every admin router runs <code>requireCapability(ACCESS_ADMIN)</code>. Admin auth routes are login and OAuth entry points, so they stay public by design.</span></label></li>
+    <li><input type="checkbox" id="d4-3" checked><label for="d4-3"><span class="id">D4-03</span>Confirm audit log is written on admin config change (ADM-09)<span class="tag normal">Normal</span><span class="note">Local runtime check: <code>POST /api/admin/config/reload</code> returned 200 and wrote a <code>config.reloaded</code> entry to <code>/api/admin/audit-log</code> with actor, target, hash chain and request context. Unit tests in <code>packages/api/src/admin/config.handler.spec.ts</code> pass (16 audit-related) for field, priority and changes writes.</span></label></li>
+    <li><input type="checkbox" id="d4-4" checked><label for="d4-4"><span class="id">D4-04</span>Admin panel link shown only when admin panel URL is set (ADM-01)<span class="tag minor">Minor</span><span class="note">Local runtime check with <code>ADMIN_PANEL_URL</code> unset: <code>/api/config</code> omits <code>adminPanelURL</code> for admin and user. With it set: admin gets <code>adminPanelURL</code>, a plain user does not. Client <code>AdminPanel.tsx</code> returns null when empty. Not yet checked visually in the browser.</span></label></li>
+    <li><input type="checkbox" id="d4-5"><label for="d4-5"><span class="id">D4-05</span>Point admin panel (<code>f:\Developer\Temp\admin-panel</code>) at <code>api.askpico.app</code><span class="tag normal">Normal</span><span class="note">Separate repo. Own session.</span></label></li>
+    <li><input type="checkbox" id="d4-6"><label for="d4-6"><span class="id">D4-06</span>Daily quota status shown without numbers (BIL-04)<span class="tag normal">Normal</span><span class="note">Deferred until owner decision O-05. No quota code in the repo yet, so there is nothing to verify.</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 5: Deploy</h2><p class="sub">Three services live on Railway with DNS.</p></div><span class="sub">about 12 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d5-1"><label for="d5-1"><span class="id">D5-01</span>MongoDB instance (Atlas or Railway) and connection string<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="d5-2"><label for="d5-2"><span class="id">D5-02</span>Railway service: API (from <code>Dockerfile.multi</code> api target)<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d5-3"><label for="d5-3"><span class="id">D5-03</span>Railway service: frontend static build<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d5-4"><label for="d5-4"><span class="id">D5-04</span>Railway service: admin panel<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d5-5" checked><label for="d5-5"><span class="id">D5-05</span>Secrets per service, nothing committed (check <code>.env</code> is not tracked)<span class="tag minor">Minor</span><span class="note">Local check: <code>git ls-files</code> lists only <code>.env.example</code>, <code>api/test/.env.test.example</code> and <code>search/.env.example</code>. <code>.gitignore</code> ignores <code>.env*</code>. Railway per-service secrets are still to set at deploy (see <code>d2-deploy-verify</code>).</span></label></li>
+    <li><input type="checkbox" id="d5-6"><label for="d5-6"><span class="id">D5-06</span>Cloudflare DNS for the three domains and proxy rules<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="d5-7"><label for="d5-7"><span class="id">D5-07</span>Upload volume attached and writable on the API service<span class="tag normal">Normal</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 6: Testing</h2><p class="sub">Quick beta testing scope. Full test plan comes later in <code>beta-test</code>.</p></div><span class="sub">about 14 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d6-1"><label for="d6-1"><span class="id">D6-01</span>Auth: register (if on), login, logout, session expiry<span class="tag normal">Normal</span><span class="note">Partial local pass: login 200 with token, <code>/api/user</code> 200 with bearer, logout 200, no-token <code>/api/user</code> 401. Register is off locally ("Registration is not allowed"). Session expiry not tested. Also, the first 5 wrong-password logins returned 404, which is not explained yet and needs a check before this is checked.</span></label></li>
+    <li><input type="checkbox" id="d6-2" checked><label for="d6-2"><span class="id">D6-02</span>Chat: send, streaming, stop, regenerate, edit and resubmit<span class="tag complex">Complex</span><span class="note">Local browser pass on the two-origin stub setup: send (<code>stub stream ok</code>), stop mid-stream, regenerate and edit each produced a response. Same flow on production domains is in <code>d2-deploy-verify</code> section 7.</span></label></li>
+    <li><input type="checkbox" id="d6-3"><label for="d6-3"><span class="id">D6-03</span>Files: upload and view an image<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d6-4"><label for="d6-4"><span class="id">D6-04</span>Admin: login as ADMIN, change one config override, see audit entry<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d6-5"><label for="d6-5"><span class="id">D6-05</span>Quota: daily status shows, tier caps apply<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d6-6"><label for="d6-6"><span class="id">D6-06</span>Cross-domain end-to-end: CORS, cookies or token, SSE on production domains<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="d6-7" checked><label for="d6-7"><span class="id">D6-07</span>Rate limit on login and register (AUTH-17)<span class="tag minor">Minor</span><span class="note">Local pass: after 5 login attempts, the limiter returns 429 with "Too many login attempts, please try again after 5 minutes." Register limit not separately tested.</span></label></li>
+    <li><input type="checkbox" id="d6-8"><label for="d6-8"><span class="id">D6-08</span>Security pass: CORS, CSP, secrets not exposed, Beta OFF routes return 404 or disabled<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d6-9"><label for="d6-9"><span class="id">D6-09</span>Load smoke: about 10 concurrent chats on one replica<span class="tag minor">Minor</span></label></li>
+  </ul>
+</section>
+
+<section class="phase">
+  <div class="phase-head"><div><h2>Day 7: Launch</h2><p class="sub">Backup, publish, go or no-go.</p></div><span class="sub">about 10 h</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="d7-1"><label for="d7-1"><span class="id">D7-01</span>Backup: Mongo dump and upload volume copy, test one restore (OPS-09)<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="d7-2"><label for="d7-2"><span class="id">D7-02</span>Health and metrics check on all three services (OPS-01, OPS-02)<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="d7-3"><label for="d7-3"><span class="id">D7-03</span>Beta user onboarding note (what works, what is off, how to report bugs)<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="d7-4"><label for="d7-4"><span class="id">D7-04</span>Final smoke run on production domains<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="d7-5"><label for="d7-5"><span class="id">D7-05</span>Go or no-go decision recorded in this file<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="d7-6"><label for="d7-6"><span class="id">D7-06</span>Publish: merge tested <code>beta-quick</code> into <code>beta-launch</code> and tag the release<span class="tag minor">Minor</span></label></li>
+  </ul>
+</section>
+
+<h2>After Quick Beta: full beta and expansion</h2>
+<p class="sub">These phases are not scheduled in 7 days. Durations come from <code>roadmap-timeline.md</code>.</p>
+
+<section class="phase later">
+  <div class="phase-head"><div><h2>Phase A: Beta-Test (full testing)</h2><p class="sub">Branch <code>beta-test</code>. Unit, integration, E2E, security, load.</p></div><span class="sub">about 17 days (WS-6)</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="a-1"><label for="a-1"><span class="id">A-01</span>Unit tests for feature gates and admin auth<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="a-2"><label for="a-2"><span class="id">A-02</span>Integration: auth, chat streaming, admin config, quota<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="a-3"><label for="a-3"><span class="id">A-03</span>E2E across frontend, backend, admin<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="a-4"><label for="a-4"><span class="id">A-04</span>Run <code>npm run static-checks</code> and <code>npx tsc --noEmit</code> per changed workspace<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="a-5"><label for="a-5"><span class="id">A-05</span>Run <code>npm run lighthouse</code> for startup and message loading changes (per AGENTS.md)<span class="tag normal">Normal</span></label></li>
+  </ul>
+</section>
+
+<section class="phase later">
+  <div class="phase-head"><div><h2>Phase B: Split Front &amp; Back (full split)</h2><p class="sub">Branch <code>split-front-back</code>. Full split, not only beta scope.</p></div><span class="sub">about 14 + 13 days (WS-1, WS-2)</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="pb-1"><label for="pb-1"><span class="id">B-01</span>Move the validated <code>beta-quick</code> split into <code>split-front-back</code><span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="pb-2"><label for="pb-2"><span class="id">B-02</span>Confirm every Group B module is OFF in staging<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="pb-3"><label for="pb-3"><span class="id">B-03</span>Complete Beta-Test sign-off before any publish<span class="tag minor">Minor</span></label></li>
+  </ul>
+</section>
+
+<section class="phase later">
+  <div class="phase-head"><div><h2>Phase C: Beta Launch hardening</h2><p class="sub">Branch <code>beta-launch</code>. Only tested builds.</p></div><span class="sub">about 8 days (WS-5)</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="c-1"><label for="c-1"><span class="id">C-01</span>Mongo Atlas or Railway Mongo production setup<span class="tag minor">Minor</span></label></li>
+    <li><input type="checkbox" id="c-2"><label for="c-2"><span class="id">C-02</span>Monitoring and alerting basics<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="c-3"><label for="c-3"><span class="id">C-03</span>Backup schedule (automatic) and restore test<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="c-4"><label for="c-4"><span class="id">C-04</span>Go or no-go gate against roadmap Gate 6<span class="tag minor">Minor</span></label></li>
+  </ul>
+</section>
+
+<section class="phase later">
+  <div class="phase-head"><div><h2>Phase D: Expansion</h2><p class="sub">Branches <code>backend-expand</code> and <code>frontend-expand</code>. Start after Phase B and Phase A pass.</p></div><span class="sub">v2 about 55 days</span></div>
+  <ul class="tasks">
+    <li><input type="checkbox" id="e-1"><label for="e-1"><span class="id">E-01</span>Re-enable Group B modules one at a time (agents, MCP, web search, STT/TTS, channels)<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="e-2"><label for="e-2"><span class="id">E-02</span>Shared links and projects (CHAT-34, CHAT-36)<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="e-3"><label for="e-3"><span class="id">E-03</span>Google social login (AUTH-05 partial)<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="e-4"><label for="e-4"><span class="id">E-04</span>Message search with Meilisearch (SRCH-01)<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="e-5"><label for="e-5"><span class="id">E-05</span>RAG and vector memory (SRCH-03, MEM-03)<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="e-6"><label for="e-6"><span class="id">E-06</span>Image generation (FILE-11)<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="e-7"><label for="e-7"><span class="id">E-07</span>Code interpreter (AGT-08)<span class="tag complex">Complex</span></label></li>
+    <li><input type="checkbox" id="e-8"><label for="e-8"><span class="id">E-08</span>Observability: Langfuse or OpenTelemetry (INT-06, INT-07)<span class="tag normal">Normal</span></label></li>
+  </ul>
+</section>
+
+<h2>Open risks</h2>
+<table>
+  <thead><tr><th>Risk</th><th>Effect</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Streaming breaks across domains (D1-04)</td><td>+5 days</td><td>Decide on Day 1. Test on Day 3, not Day 6.</td></tr>
+    <tr><td>Cookie vs CORS credentials (D1-03)</td><td>+3 days</td><td>Decide on Day 1.</td></tr>
+    <tr><td>Admin panel is a separate repo (D4-05)</td><td>+5 days</td><td>Start its API change early. Keep it out of Day 4 if it blocks.</td></tr>
+    <tr><td>Quota code not verified (O-05 in <code>features.md</code>)</td><td>Unknown</td><td>Verify the tier and quota code before D4-06.</td></tr>
+    <tr><td>Email provider not verified (O-11)</td><td>AUTH-12 and AUTH-13 may fail</td><td>Check mailer config. Turn off email flows for quick beta if not ready.</td></tr>
+  </tbody>
+</table>
+
+<div class="ok-box">
+  <b>Cut order if a day slips:</b> (1) Load smoke D6-09, (2) Beta onboarding note D7-03, (3) Monitoring D7-02. Do not cut the security pass (D6-08), the backup (D7-01), or the cross-domain test (D6-06).
+</div>
+
+</main>
+</div>
+<aside class="filters">
+  <button type="button" data-f="all" class="on">All <span id="c-all"></span></button>
+  <button type="button" data-f="open">Open <span id="c-open"></span></button>
+  <button type="button" data-f="done">Done <span id="c-done"></span></button>
+</aside>
+</div>
+
+<dialog id="detail">
+  <div class="d-head"><span id="d-id" class="id"></span><button id="d-close" type="button">Close</button></div>
+  <h2 id="d-title"></h2>
+  <dl>
+    <dt>Phase</dt><dd id="d-phase"></dd>
+    <dt>Complexity</dt><dd id="d-tag"></dd>
+    <dt>Note</dt><dd id="d-note"></dd>
+  </dl>
+  <label class="d-check"><input type="checkbox" id="d-done"> Done</label>
+</dialog>
+
+<script>
+(function () {
+  var KEY = 'askpico-split-todo-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('ul.tasks input[type=checkbox]'));
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+  boxes.forEach(function (b) { if (b.defaultChecked) saved[b.id] = true; });
+
+  function render() {
+    var done = 0;
+    boxes.forEach(function (b) {
+      b.checked = !!saved[b.id];
+      b.parentElement.classList.toggle('done', b.checked);
+      if (b.checked) done++;
+    });
+    var total = boxes.length;
+    document.getElementById('count').textContent = done + ' / ' + total;
+    document.getElementById('bar').style.width = total ? (done / total * 100) + '%' : '0%';
+  }
+
+  boxes.forEach(function (b) {
+    b.addEventListener('change', function () {
+      saved[b.id] = b.checked;
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      render();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function () {
+    if (!confirm('Clear all checkboxes in this browser?')) return;
+    saved = {};
+    localStorage.removeItem(KEY);
+    render();
+  });
+
+  var dlg = document.getElementById('detail');
+  function txt(el) { return el ? el.textContent.trim() : ''; }
+  function openDetail(li) {
+    var input = li.querySelector('input');
+    var clone = li.querySelector('label').cloneNode(true);
+    var id = txt(clone.querySelector('.id'));
+    var tag = txt(clone.querySelector('.tag'));
+    var note = txt(clone.querySelector('.note'));
+    Array.prototype.forEach.call(clone.querySelectorAll('.id, .tag, .note'), function (n) { n.remove(); });
+    var phase = li.closest('section.phase');
+    document.getElementById('d-id').textContent = id;
+    document.getElementById('d-title').textContent = txt(clone);
+    document.getElementById('d-phase').textContent = phase ? txt(phase.querySelector('h2')) : '-';
+    document.getElementById('d-tag').textContent = tag || '-';
+    document.getElementById('d-note').textContent = note || '-';
+    var done = document.getElementById('d-done');
+    done.checked = input.checked;
+    done.onchange = function () { input.checked = done.checked; input.dispatchEvent(new Event('change')); };
+    dlg.showModal();
+  }
+  boxes.forEach(function (b) {
+    b.parentElement.addEventListener('dblclick', function (e) {
+      if (e.target.tagName !== 'INPUT') openDetail(b.parentElement);
+    });
+  });
+  document.getElementById('d-close').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  var nav = document.getElementById('nav');
+  document.querySelectorAll('section.phase').forEach(function (s, i) {
+    s.id = 'sec-' + i;
+    var a = document.createElement('a');
+    a.href = '#sec-' + i;
+    a.textContent = txt(s.querySelector('h2'));
+    nav.appendChild(a);
+  });
+  var items = Array.prototype.slice.call(document.querySelectorAll('ul.tasks li'));
+  var filter = 'all', query = '';
+  function applyFilter() {
+    items.forEach(function (li) {
+      var checked = li.querySelector('input').checked;
+      var okFilter = filter === 'all' || (filter === 'open' && !checked) || (filter === 'done' && checked);
+      var okQuery = li.textContent.toLowerCase().indexOf(query) !== -1;
+      li.style.display = okFilter && okQuery ? '' : 'none';
+    });
+    document.querySelectorAll('section.phase').forEach(function (s) {
+      var any = Array.prototype.some.call(s.querySelectorAll('li'), function (li) { return li.style.display !== 'none'; });
+      s.style.display = any ? '' : 'none';
+    });
+    document.getElementById('c-all').textContent = items.length;
+    document.getElementById('c-open').textContent = items.filter(function (li) { return !li.querySelector('input').checked; }).length;
+    document.getElementById('c-done').textContent = items.filter(function (li) { return li.querySelector('input').checked; }).length;
+  }
+  document.querySelectorAll('.filters button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      filter = b.getAttribute('data-f');
+      document.querySelectorAll('.filters button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      applyFilter();
+    });
+  });
+  document.getElementById('search').addEventListener('input', function (e) {
+    query = e.target.value.trim().toLowerCase();
+    applyFilter();
+  });
+  boxes.forEach(function (b) { b.addEventListener('change', applyFilter); });
+
+  render();
+  applyFilter();
+})();
+</script>
+</body>
+</html>
