@@ -608,11 +608,11 @@ export function getUserBalance(): Promise<t.TBalanceResponse> {
 }
 
 export const login = (payload: t.TLoginUser): Promise<t.TLoginResponse> => {
-  return request.post(endpoints.login(), payload);
+  return request.post(endpoints.login(), payload, { withCredentials: true });
 };
 
 export const logout = (): Promise<m.TLogoutResponse> => {
-  return request.post(endpoints.logout());
+  return request.post(endpoints.logout(), undefined, { withCredentials: true });
 };
 
 export const register = (payload: t.TRegisterUser) => {

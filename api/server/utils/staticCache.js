@@ -34,7 +34,7 @@ function staticCache(staticPath, options = {}) {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
       return;
     }
-    if (filePath && filePath.includes('/dist/images/')) {
+    if (filePath && /[\\/]dist[\\/]images[\\/]/.test(filePath)) {
       return;
     }
     const fileName = filePath ? path.basename(filePath) : '';
