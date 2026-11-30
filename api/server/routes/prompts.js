@@ -13,6 +13,7 @@ const {
 const {
   canAccessPromptGroupResource,
   canAccessPromptViaGroup,
+  requireCreatorOrAdmin,
   promptUsageLimiter,
   promptResolveLimiter,
   requireJwtAuth,
@@ -117,6 +118,9 @@ router.delete(
     requiredPermission: PermissionBits.DELETE,
     resourceIdParam: 'promptId',
   }),
+  requireCreatorOrAdmin({
+    getOwnerId: async (info) => (await db.getPromptGroup({ _id: info?._id }))?.author,
+  }),
   configMiddleware,
   handlers.deletePrompt,
 );
@@ -124,6 +128,7 @@ router.delete(
   '/groups/:groupId',
   checkPromptCreate,
   canAccessPromptGroupResource({ requiredPermission: PermissionBits.DELETE }),
+  requireCreatorOrAdmin({ getOwnerId: (info) => info?.author }),
   configMiddleware,
   handlers.deletePromptGroup,
 );
