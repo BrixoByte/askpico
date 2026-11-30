@@ -1,7 +1,13 @@
-# BYOK scope plan (agent tools only)
+# Risky features: analysis and hardening before public release
 
-Status: planning document. This file does not change code.
-Replaces: `docs/byok-remove.md`.
+Status: planning document. Covers features that stay off or admin-only in beta until they are analyzed, fixed and tested. First entry: BYOK (per-user keys). Replaces `docs/byok-scope.md` and `docs/byok-remove.md`.
+
+## Current beta state (2026-11-30)
+
+- **User-facing BYOK is off.** Regular users cannot add or view per-user keys.
+- **Admin-only key routes.** `api/server/routes/keys.js` applies `requireAdmin` (from `@librechat/api`) to `PUT /api/keys`, `DELETE /api/keys/:name`, `DELETE /api/keys` and `GET /api/keys`. Admins keep the feature. Non-admins get `403` with `ADMIN_REQUIRED`. Covered by `api/server/routes/__tests__/keys.spec.js`.
+- **Not deployed yet.** This change exists in the local working tree only. It is not committed or pushed to `beta-quick`.
+- **Temporary.** A role check is a stopgap. Before any user access, replace it with a permission bit or capability (see "Before enabling for users" below).
 
 ## Decision
 
@@ -12,6 +18,21 @@ Replaces: `docs/byok-remove.md`.
   - **Published by the company:** MCP servers, actions and tools that the admin launches for all users. Server-side keys (env or admin config).
   - **Created by the user:** the user adds their own MCP server, action or tool and supplies its key. Stored per user, encrypted, and removable by the user.
 - **Native tools** (Subagents, Handoffs, Run Code, Web Search, Artifacts, File Search, Ask User) are not BYOK. They use server configuration only (for example, Web Search needs a configured search provider in `.env`).
+
+## Before enabling user keys (security requirements)
+
+Do not open `/api/keys` to regular users until every item below is done and tested.
+
+1. **Permission, not role.** Replace `requireAdmin` with a dedicated permission or capability, so access is set per role in config and not hard-coded to `ADMIN`.
+2. **Encryption at rest with a plan.** Decide the key source (D-3), document rotation, and confirm restart does not make stored keys unreadable.
+3. **SSRF protection for user-created endpoints.** A user-added MCP server or action URL must not reach internal hosts (localhost, private ranges, Railway/Mongo internal addresses, metadata IPs). Validate the URL on save and on each call.
+4. **No key leakage.** Keys never returned after save, never written to logs, error messages, audit entries, or telemetry. Check `logViolation` and error paths.
+5. **Agent-only reads.** A per-user key is read only from the agent tool setup path (see enforcement rules below). A prompt-injected agent must not be able to echo a key into chat output or tool arguments sent to third parties.
+6. **Rate limits and cost caps.** Per-user limits on tool calls and saves, plus a per-call timeout (Phase 4.7).
+7. **Audit trail.** Log key create, update and delete events with actor and tool name, never the key value.
+8. **Same-origin and CSRF.** Key routes use `requireSameOrigin` or equivalent.
+9. **Deletion.** Deleting a tool removes its key. Account erasure removes all of that user's tool keys (Phase 5.3).
+10. **Tests.** Negative tests for non-permitted users, SSRF targets, key redaction in responses, and LLM chat not reading tool keys.
 
 ## Why
 
@@ -127,11 +148,13 @@ Exit: no LLM key screen is reachable; tool key screens follow the rules above.
 - Phase 3: set the agents config field back to visible.
 - Phases 2, 4 to 6: revert the PR for that phase.
 - Phase 5: restore from the D-4 backup if the migration causes issues.
+- Beta admin-only gate: revert the `requireAdmin` change in `api/server/routes/keys.js` (only if the feature must return to unrestricted behavior).
 
 ## Risks
 
 - Server cost from published tools: set limits per tool (Phase 4.7).
 - Per-user keys in the DB are secrets: encryption and deletion are required before launch.
+- User-created endpoints can target internal hosts (SSRF) if the URL is not validated.
 - Tool keys shown in screenshots during testing: rotate any real key used in a test.
 - Some grep matches are generic names, not BYOK. Verify before removing.
 
@@ -140,3 +163,4 @@ Exit: no LLM key screen is reachable; tool key screens follow the rules above.
 - Which native tools need any setting beyond `.env`?
 - Who can publish company tools, and is that an admin-only action?
 - Should user tool limits be per user, per plan or global?
+- Which permission bit or capability should gate user key access (Before enabling, item 1)?
