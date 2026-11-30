@@ -1,5 +1,12 @@
 import { useRef, useMemo, useEffect, useCallback } from 'react';
-import { QueryKeys, dataService, EModelEndpoint, PermissionBits } from 'librechat-data-provider';
+import {
+  QueryKeys,
+  dataService,
+  EModelEndpoint,
+  PermissionBits,
+  PermissionTypes,
+  Permissions,
+} from 'librechat-data-provider';
 import {
   useQuery,
   useInfiniteQuery,
@@ -18,6 +25,7 @@ import type {
 import type t from 'librechat-data-provider';
 import { retryTransientQuery } from '../retry';
 import { isEphemeralAgent } from '~/common';
+import useHasAccess from '~/hooks/Roles/useHasAccess';
 
 /**
  * AGENTS
@@ -140,6 +148,10 @@ export const useListAgentsInfiniteQuery = (
     () => dataService.getAIEndpoints(),
     { enabled: false },
   );
+  const canUseAgents = useHasAccess({
+    permissionType: PermissionTypes.AGENTS,
+    permission: Permissions.USE,
+  });
   return useInfiniteQuery<t.AgentListResponse>({
     staleTime: 1000 * 5,
     refetchOnWindowFocus: true,
@@ -158,7 +170,8 @@ export const useListAgentsInfiniteQuery = (
       });
     },
     getNextPageParam: (lastPage) => lastPage?.after || undefined,
-    enabled: !!endpointsConfig?.[EModelEndpoint.agents] && (config?.enabled ?? true),
+    enabled:
+      !!endpointsConfig?.[EModelEndpoint.agents] && canUseAgents && (config?.enabled ?? true),
   });
 };
 
