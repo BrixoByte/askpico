@@ -10,6 +10,7 @@ jest.mock('~/models', () => ({
 jest.mock('~/server/middleware/requireJwtAuth', () => (req, res, next) => next());
 
 let mockCredentialsConfig;
+let mockUserRole;
 
 jest.mock('~/server/middleware', () => ({
   requireJwtAuth: (req, res, next) => next(),
@@ -30,7 +31,7 @@ describe('Keys Routes', () => {
     app.use(express.json());
 
     app.use((req, res, next) => {
-      req.user = { id: 'test-user-123' };
+      req.user = { id: 'test-user-123', role: mockUserRole };
       next();
     });
 
@@ -40,6 +41,7 @@ describe('Keys Routes', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     mockCredentialsConfig = undefined;
+    mockUserRole = 'ADMIN';
   });
 
   describe('PUT /', () => {
@@ -172,6 +174,43 @@ describe('Keys Routes', () => {
       expect(response.status).toBe(400);
       expect(response.body).toEqual({ error: 'Specify either all=true to delete.' });
       expect(deleteUserKey).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('non-admin access', () => {
+    beforeEach(() => {
+      mockUserRole = 'USER';
+    });
+
+    it('rejects PUT / with 403 and does not store the key', async () => {
+      const response = await request(app)
+        .put('/api/keys')
+        .send({ name: 'openAI', value: 'sk-test' });
+
+      expect(response.status).toBe(403);
+      expect(response.body.error_code).toBe('ADMIN_REQUIRED');
+      expect(updateUserKey).not.toHaveBeenCalled();
+    });
+
+    it('rejects DELETE /:name with 403 and does not delete the key', async () => {
+      const response = await request(app).delete('/api/keys/openAI');
+
+      expect(response.status).toBe(403);
+      expect(deleteUserKey).not.toHaveBeenCalled();
+    });
+
+    it('rejects DELETE / with 403 and does not delete all keys', async () => {
+      const response = await request(app).delete('/api/keys?all=true');
+
+      expect(response.status).toBe(403);
+      expect(deleteUserKey).not.toHaveBeenCalled();
+    });
+
+    it('rejects GET / with 403 and does not read key expiry', async () => {
+      const response = await request(app).get('/api/keys?name=openAI');
+
+      expect(response.status).toBe(403);
+      expect(getUserKeyExpiry).not.toHaveBeenCalled();
     });
   });
 

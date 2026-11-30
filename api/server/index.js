@@ -80,6 +80,7 @@ const {
   reportEndpointOverrides,
   createCorsOptions,
   injectApiOrigin,
+  rootStatusHandler,
 } = require('@librechat/api');
 const { connectDb, indexSync } = require('~/db');
 const {
@@ -141,6 +142,7 @@ const host = HOST || 'localhost';
 const trusted_proxy = Number(TRUST_PROXY) || 1; /* trust first proxy by default */
 
 const app = express();
+app.disable('x-powered-by');
 app.locals.codeApiUploadRegistry = createCodeApiUploadRegistry();
 let serverReady = false;
 /** @type {import('@librechat/api').ScheduleEngineState} */
@@ -356,9 +358,8 @@ const startServer = async () => {
         indexHTML = indexHTML.replace(/base href="\/"/, `base href="${baseHref}"`);
       }
     }
-indexHTML = injectApiOrigin(indexHTML, process.env.API_ORIGIN);
+    indexHTML = injectApiOrigin(indexHTML, process.env.API_ORIGIN);
 
-    
     /* The composer lays out against whether a footer bar sits beneath it, and
        `/api/config` answers that only after it has painted. One shell serves every
        request, before there is a caller whose overrides could be resolved, so the
@@ -405,6 +406,9 @@ indexHTML = injectApiOrigin(indexHTML, process.env.API_ORIGIN);
 
   app.get('/health', (_req, res) => res.status(200).send('OK'));
   app.get('/livez', (_req, res) => res.status(200).send('OK'));
+  if (!serveFrontend) {
+    app.get('/', rootStatusHandler);
+  }
   app.get(
     '/readyz',
     createReadinessHandler(() => serverReady, {

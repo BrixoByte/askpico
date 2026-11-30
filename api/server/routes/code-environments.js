@@ -7,6 +7,7 @@ const {
   codeEnvironmentPairingLimiter,
   codeEnvironmentStatusIpLimiter,
   codeEnvironmentStatusLimiter,
+  requireAdmin,
 } = require('@librechat/api');
 const { SystemCapabilities, createBrowserSetupBackend } = require('@librechat/data-schemas');
 const { requireCapability } = require('~/server/middleware/roles/capabilities');
@@ -48,6 +49,7 @@ router.use(
   }),
 );
 router.use(requireJwtAuth);
+router.use(requireAdmin);
 router.get('/', (req, res, next) => getHandlers().list(req, res, next));
 router.post('/pairings', codeEnvironmentPairingLimiter, (req, res, next) =>
   getHandlers().pair(req, res, next),

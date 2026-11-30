@@ -19,6 +19,7 @@ export * from './readiness';
 export * from './origin';
 export * from './cors';
 export * from './apiOrigin';
+export * from './rootStatus';
 export * from './agents';
 export { applyLoadedConfig, recordLoadedConfig } from './runtime';
 export { resolveBuildInfo } from './build';
