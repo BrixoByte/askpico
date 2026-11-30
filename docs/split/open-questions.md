@@ -6,20 +6,25 @@ Fill in the "Decided by" column (name and date). One line per question. Source s
 
 | # | Decision | Source | Decided by |
 | --- | --- | --- | --- |
-| C1 | Frontend `chat.askpico.app`, API `api.askpico.app`, admin `admin.askpico.app` | `IMPLEMENTATION_PLAN.md`, Confirmed decisions 1 | Owner (brief) |
+| C1 | Frontend `go.askpico.app` (corrected from `chat.askpico.app` by owner, 2026-11-29), API `api.askpico.app`, admin `admin.askpico.app` | `IMPLEMENTATION_PLAN.md`, Confirmed decisions 1 | Owner (brief) |
 | C2 | Railway default domains (`*.up.railway.app`) are not used | `IMPLEMENTATION_PLAN.md`, Confirmed decisions 1 | Owner (brief) |
 | C3 | MongoDB only; no Supabase | `supabase-references.md`, Decision 1 | Owner (brief) |
 | C4 | Admin-controlled features are enforced server-side | `admin-only-features.md`, Decision 2 | Owner (brief) |
 | C5 | Frontend base URL is runtime (`<base href>`), not build-time | `IMPLEMENTATION_PLAN.md`, Confirmed decisions 4 | Owner (brief) |
 | C6 | Admin panel is at `f:\Developer\Temp\admin-panel` and deployed at `admin.askpico.app` | `IMPLEMENTATION_PLAN.md`, Confirmed decisions 5 | Owner (brief) |
+| C7 | Beta ON 107 / OFF 93 recommendation confirmed | `features.md` summary; Day 1 D1-01 | Owner (2026-11-29) |
+| C8 | Auth transport: hybrid. Bearer for API calls and streaming; httpOnly refresh and session cookies on `Domain=.askpico.app`, with credentialed CORS for the refresh call. The earlier same-origin proxy recommendation was rejected for SSE | Day 1 D1-03 | Owner (2026-11-29) |
+| C9 | SSE streaming path: direct. Browser on `go.askpico.app` streams from `api.askpico.app` with CORS (explicit origin and credentials). No proxy | Day 1 D1-04 | Owner (2026-11-29) |
+| C11 | Branch flow: `beta-test` is default; after success testing on `beta-test`, merge into `beta-quick`. Confirmed by owner | Day 1 D1-02 | Owner (2026-11-29) |
+| C10 | Beta OFF list frozen per recommendation: beta is core and essential only. An OFF item moves to ON only if Beta must = Y and group is Core. No OFF row currently meets this, so 93 stay OFF | Day 1 D1-06 | Owner (2026-11-29) |
 
 ## Open
 
 | # | Question | Why it matters | Decided by |
 | --- | --- | --- | --- |
-| 1 | Cross-origin design: cookies with `Domain=.askpico.app` plus credentialed CORS, or a same-origin proxy at `chat.askpico.app/api` to `api.askpico.app`? | Decides Phase 4 (R2, R3). The proxy avoids cross-site cookies entirely. | Owner (chat, 2026-11-28) |
-| 2 | Runtime API origin: a runtime config file read by `api-endpoints.ts` (code change), or the proxy in question 1? | Decides Phase 3.5 and 4.4. | Owner (chat, 2026-11-28) |
-| 3 | Staging origins for `CORS_ORIGINS`, in addition to `chat.askpico.app` and `admin.askpico.app`? | Phase 4 gate. | Owner (chat, 2026-11-28) |
+| 1 | Cross-origin design: cookies with `Domain=.askpico.app` plus credentialed CORS, or a same-origin proxy at `go.askpico.app/api` to `api.askpico.app`? | Decides Phase 4 (R2, R3). The proxy avoids cross-site cookies entirely. | Owner (chat, 2026-11-28) |
+| 2 | Runtime API origin: a runtime config file read by `api-endpoints.ts` (code change), or the proxy in question 1? | Decides Phase 3.5 and 4.4. | Owner (2026-11-29): runtime `API_ORIGIN` injected into the served shell as a `librechat-api-origin` meta tag; `api-endpoints.ts` reads it and falls back to the page base href. |
+| 3 | Staging origins for `CORS_ORIGINS`, in addition to `go.askpico.app` and `admin.askpico.app`? | Phase 4 gate. | Owner (chat, 2026-11-28) |
 | 4 | Does the admin panel call `api.askpico.app` from the browser? If yes, it needs CORS with credentials. | Phase 4 and `admin-only-features.md`. | Owner (chat, 2026-11-28) |
 | 5 | How to read the admin panel source: add `f:\Developer\Temp\admin-panel` to the workspace, or open it in a second session? | Needed to resolve UNVERIFIED admin coupling (B31, R11). | Owner (chat, 2026-11-28); action pending: read admin panel in a second session |
 | 6 | Persistent storage for uploads and images: Railway volume (`UPLOADS_DIR`, `IMAGE_OUTPUT_DIR`) or object storage (which provider)? | Phase 6.6 and R4. | Owner (chat, 2026-11-28) |
@@ -42,7 +47,7 @@ Fill in the "Decided by" column (name and date). One line per question. Source s
 | 23 | `scripts/mongo-memory.mjs` (untracked): keep it local and uncommitted, remove it, or keep it as a dev helper in the repo? (Recommended: keep it out of the split branch.) | Git hygiene for the split branch. | Owner (chat, 2026-11-28) |
 | 24 | Create the restore tag `split-baseline` at `4700c44` now? (State change; needs your approval.) | Rollback plan. Shallow clone: only `4700c44` is reachable. | Owner (chat, 2026-11-28) |
 | 25 | Which auth provider and social providers stay enabled? | Phase 1 contract and R18. | Owner (chat, 2026-11-28). Answer: email login on (`ALLOW_EMAIL_LOGIN=true`), Google off (`ALLOW_SOCIAL_LOGIN=false`). Guest login: OPEN (no guest flag in `.env.example`; UNVERIFIED). |
-| 26 | Production values for `DOMAIN_SERVER` and `DOMAIN_CLIENT` (email and reset links), and `ADMIN_PANEL_URL`? (Proposed: `https://api.askpico.app`, `https://chat.askpico.app`, `https://admin.askpico.app`.) | `AuthService.js` lines 65-68, 288-290, 550; `.env.example` lines 69-74. | Owner (chat, 2026-11-28) |
+| 26 | Production values for `DOMAIN_SERVER` and `DOMAIN_CLIENT` (email and reset links), and `ADMIN_PANEL_URL`? (Proposed: `https://api.askpico.app`, `https://go.askpico.app`, `https://admin.askpico.app`.) | `AuthService.js` lines 65-68, 288-290, 550; `.env.example` lines 69-74. | Owner (chat, 2026-11-28) |
 | 27 | Should `COOKIE_DOMAIN` and `CORS_ORIGINS` live in `librechat.yaml` (`configSchema`) or only in env? | Phase 4.1 and 4.2 design. | Owner (chat, 2026-11-28) |
 | 28 | Staging database: separate Atlas cluster, or the same cluster with a different database name? | Phase 6 and R8. | Owner (chat, 2026-11-28) |
 | 29 | Admin DB access: does `admin-panel` use `mongoose` directly, or only the backend API? | B31, R11. | Pending: read in a separate, read-only session outside this workspace |

@@ -4,6 +4,7 @@ import {
   AgentCapabilities,
   Permissions,
   PermissionTypes,
+  SystemRoles,
   isTwoFactorPolicyProvider,
 } from 'librechat-data-provider';
 import type { SettingsContextValue } from './types';
@@ -75,7 +76,8 @@ export function useSettingsContext(): SettingsContextValue {
   const hasPromptsBool = hasPrompts === true;
   const engineSTT = useRecoilValue<string>(store.engineSTT);
   const engineTTS = useRecoilValue<string>(store.engineTTS);
-  const hasUserProvidedEndpoints = useProviderKeys().length > 0;
+  const providerKeys = useProviderKeys();
+  const hasUserProvidedEndpoints = user?.role === SystemRoles.ADMIN && providerKeys.length > 0;
   const hasStatefulCodeSessions =
     agentsConfig?.capabilities.includes(AgentCapabilities.stateful_code_sessions) ?? false;
 
