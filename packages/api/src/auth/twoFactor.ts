@@ -6,6 +6,7 @@ import type { TwoFactorEnrollmentGuard, TwoFactorEnrollmentUpdate } from '@libre
 import type { NextFunction, Request, Response } from 'express';
 import type { UserDocumentId } from '~/auth/verification';
 import { isEnabled, math } from '~/utils';
+import { clearAuthCookie } from '~/oauth/csrf';
 
 const TWO_FACTOR_SETUP_TOKEN_EXPIRY_SECONDS = 10 * 60;
 const TWO_FACTOR_SETUP_ACKNOWLEDGEMENT_TOKEN_EXPIRY = '5m';
@@ -301,9 +302,9 @@ export function clearSessionCookies(
   userId: string,
   deps: Pick<MintedSessionWithdrawal, 'clearCloudFrontCookies'>,
 ): void {
-  res.clearCookie('refreshToken');
-  res.clearCookie('token_provider');
-  res.clearCookie(SESSION_HINT_COOKIE);
+  clearAuthCookie(res, 'refreshToken');
+  clearAuthCookie(res, 'token_provider');
+  clearAuthCookie(res, SESSION_HINT_COOKIE);
   deps.clearCloudFrontCookies(res, {
     userId,
     tenantId: user.tenantId ?? user.orgId,

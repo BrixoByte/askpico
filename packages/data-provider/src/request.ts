@@ -88,7 +88,10 @@ type AuthRecoveryWindow = Window & {
 
 /** A hung refresh gates every API call through the deduped recovery promise, so it must reject. */
 const refreshToken = (retry?: boolean): Promise<t.TRefreshTokenResponse | undefined> =>
-  _post(endpoints.refreshToken(retry), undefined, { timeout: getClientLimit('refreshMs') });
+  _post(endpoints.refreshToken(retry), undefined, {
+    timeout: getClientLimit('refreshMs'),
+    withCredentials: true,
+  });
 
 const SHARE_PAGE_PATH_REGEX = /^\/share\/[^/]+\/?$/;
 const SHARED_MESSAGES_PATH_REGEX = /^\/api\/share\/[^/]+$/;

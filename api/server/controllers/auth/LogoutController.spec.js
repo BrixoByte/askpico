@@ -10,6 +10,7 @@ const mockRevokeOpenIDRefreshTokenChain = jest.fn();
 
 jest.mock('cookie');
 jest.mock('@librechat/api', () => ({
+  clearAuthCookie: (res, name) => res.clearCookie(name),
   clearSessionHintCookie: (res) => res.clearCookie('session_hint'),
   isEnabled: (...args) => mockIsEnabled(...args),
   math: (_value, fallback) => fallback,
