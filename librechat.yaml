@@ -45,6 +45,8 @@ endpoints:
 
 interface:
   parameters: false
+  presets: false
+  multiConvo: false
   prompts:
     use: true
     create: true
