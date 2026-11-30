@@ -44,7 +44,6 @@ endpoints:
       modelDisplayLabel: 'OpenRouter Image'
 
 interface:
-  agents: false
   parameters: false
   prompts:
     use: true
