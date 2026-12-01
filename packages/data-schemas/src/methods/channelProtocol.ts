@@ -5,7 +5,7 @@ import type {
   ChannelRunSnapshot,
   ChannelDeliveryPlan,
   ChannelDeliveryReceipt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChannelRunRecord } from '~/models/channelRun';
 
 export interface ChannelLaneScope {

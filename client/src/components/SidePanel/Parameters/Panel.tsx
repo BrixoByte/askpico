@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import keyBy from 'lodash/keyBy';
+import { Button } from '@pico/client';
 import { RotateCcw } from 'lucide-react';
-import { Button } from '@librechat/client';
 import {
   excludedKeys,
   paramSettings,
@@ -12,8 +12,8 @@ import {
   applyModelAwareDefaults,
   normalizeEndpointName,
   resolveDropParamsUIKeys,
-} from 'librechat-data-provider';
-import type { TPreset } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TPreset } from 'pico-data-provider';
 import { useGetEndpointsQuery, useGetStartupConfig } from '~/data-provider';
 import { useModelReasoning } from '~/hooks/Endpoint/useModelReasoning';
 import { useChatContext, useLiveAnnouncer } from '~/Providers';

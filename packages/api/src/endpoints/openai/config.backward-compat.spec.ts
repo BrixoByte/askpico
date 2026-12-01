@@ -1,9 +1,4 @@
-import {
-  Verbosity,
-  EModelEndpoint,
-  ReasoningEffort,
-  ReasoningSummary,
-} from 'librechat-data-provider';
+import { Verbosity, EModelEndpoint, ReasoningEffort, ReasoningSummary } from 'pico-data-provider';
 import { getOpenAIConfig } from './config';
 
 describe('getOpenAIConfig - Backward Compatibility', () => {

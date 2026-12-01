@@ -1,8 +1,8 @@
 import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Tools } from 'librechat-data-provider';
-import { Button, useLocalize, useRemScale } from '@librechat/client';
+import { Tools } from 'pico-data-provider';
+import { Button, useLocalize, useRemScale } from '@pico/client';
 import { Loader2, AlertCircle, Download, ChevronDown, Files as FilesIcon } from 'lucide-react';
-import type { TAttachment, TFile, TAttachmentMetadata } from 'librechat-data-provider';
+import type { TAttachment, TFile, TAttachmentMetadata } from 'pico-data-provider';
 import type { ReactNode, MemoExoticComponent } from 'react';
 import type { AttachmentArtifact } from '../../react/files';
 import {

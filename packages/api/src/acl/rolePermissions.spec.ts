@@ -6,15 +6,15 @@ import {
   PermissionBits,
   PrincipalModel,
   PrincipalType,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   RoleBits,
   createModels,
   createMethods,
   tenantStorage,
   permissionBitSupersets,
-} from '@librechat/data-schemas';
-import type { IAclEntry } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { IAclEntry } from '@pico/data-schemas';
 import type { Model } from 'mongoose';
 import { AccessControlService } from './accessControlService';
 

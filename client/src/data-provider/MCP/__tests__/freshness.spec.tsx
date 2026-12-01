@@ -1,20 +1,19 @@
 import React from 'react';
 import { act, renderHook } from '@testing-library/react';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import {
   QueryClient,
   QueryClientProvider,
   focusManager,
   onlineManager,
 } from '@tanstack/react-query';
-import type { MCPServersResponse, MCPConnectionStatusResponse } from 'librechat-data-provider';
+import type { MCPServersResponse, MCPConnectionStatusResponse } from 'pico-data-provider';
 import { useMCPConnectionStatusQuery } from '../../Tools/queries';
 import { useMCPRefresh } from '~/hooks/MCP/useMCPRefresh';
 import { useMCPToolsQuery } from '../queries';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

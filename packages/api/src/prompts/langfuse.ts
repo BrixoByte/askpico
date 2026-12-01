@@ -1,4 +1,4 @@
-import type { LangfusePromptSelection } from 'librechat-data-provider';
+import type { LangfusePromptSelection } from 'pico-data-provider';
 import type { LangfuseSourceGroup, LangfuseSourceResolution } from '../langfuse/promptSync';
 import type { LangfuseTextPromptSelector } from '../langfuse/prompts';
 import type { PromptSourceAdapter } from './types';

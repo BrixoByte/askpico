@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
-import { StepEvents } from 'librechat-data-provider';
-import type { SubagentContentFrame } from 'librechat-data-provider';
+import { StepEvents } from 'pico-data-provider';
+import type { SubagentContentFrame } from 'pico-data-provider';
 import type { FinalEvent, ServerSentEvent, StreamSubscription } from '~/types';
 import type { ChildGenerationManager } from '~/agents/subagentGeneration';
 import type { RedisTestClient } from './helpers/redis';

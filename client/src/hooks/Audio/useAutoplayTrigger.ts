@@ -1,8 +1,8 @@
 import { useAtomValue } from 'jotai';
 import { useRecoilValue } from 'recoil';
-import { useIsSubmitting } from '@librechat/chat/react';
-import { getSpeechText } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { useIsSubmitting } from '@pico/chat/react';
+import { getSpeechText } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { useLatestMessage } from '~/hooks/Messages/useLatestMessage';
 import { activeRunFamily } from '~/hooks/SSE/atoms';
 import store from '~/store';

@@ -1,5 +1,5 @@
-import { ErrorTypes } from 'librechat-data-provider';
-import { SkillsScope } from 'librechat-data-provider';
+import { ErrorTypes } from 'pico-data-provider';
+import { SkillsScope } from 'pico-data-provider';
 import type { CodeExecutionContext } from './execution';
 import {
   guardUnavailableSubagent,

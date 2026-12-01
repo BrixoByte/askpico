@@ -1,5 +1,5 @@
-import { channelStorageConfigSchema } from 'librechat-data-provider';
-import type { ChannelStorageConfig } from 'librechat-data-provider';
+import { channelStorageConfigSchema } from 'pico-data-provider';
+import type { ChannelStorageConfig } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type { SlackWorkspaceRecord } from '~/models/slackWorkspace';
 import type { AgentChannelRecord } from '~/models/channel';

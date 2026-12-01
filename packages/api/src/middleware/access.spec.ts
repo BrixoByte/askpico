@@ -1,11 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
-import {
-  Permissions,
-  PermissionTypes,
-  EModelEndpoint,
-  EndpointURLs,
-} from 'librechat-data-provider';
-import type { IRole, IUser } from '@librechat/data-schemas';
+import { Permissions, PermissionTypes, EModelEndpoint, EndpointURLs } from 'pico-data-provider';
+import type { IRole, IUser } from '@pico/data-schemas';
 import {
   checkAccess,
   checkAccessWithRequestCache,
@@ -14,7 +9,7 @@ import {
 } from './access';
 
 // Mock logger
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     error: jest.fn(),

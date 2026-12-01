@@ -1,12 +1,12 @@
-import type { ScheduledMCPResourceBinding } from 'librechat-data-provider';
+import type { ScheduledMCPResourceBinding } from 'pico-data-provider';
 import type { ParsedServerConfig } from '~/mcp/types';
 import { encryptConfigSecrets, resolveRuntimeConfigSecrets } from '~/admin/secrets';
 import { getScheduledMCPConfigurationRevision } from './configuration';
 
 /** Encryption reads `CREDS_KEY` when data-schemas loads, before any spec code runs. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const binding: ScheduledMCPResourceBinding = {

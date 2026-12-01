@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useId, useState } from 'react';
 import { Plus } from 'lucide-react';
-import { Button, FilterInput, OGDialogTrigger, TooltipAnchor } from '@librechat/client';
-import type { ConversationTagsResponse, TConversationTag } from 'librechat-data-provider';
+import { Button, FilterInput, OGDialogTrigger, TooltipAnchor } from '@pico/client';
+import type { ConversationTagsResponse, TConversationTag } from 'pico-data-provider';
 import { BookmarkContext, useBookmarkContext } from '~/Providers/BookmarkContext';
 import { BookmarkEditDialog } from '~/components/Bookmarks';
 import { PanelContent, PanelHeader } from '~/components/ui';

@@ -1,5 +1,5 @@
-import { hasActivePiiPatterns } from 'librechat-data-provider';
-import type { FileFilterField, FiltersConfig } from 'librechat-data-provider';
+import { hasActivePiiPatterns } from 'pico-data-provider';
+import type { FileFilterField, FiltersConfig } from 'pico-data-provider';
 import type { FileContentInput } from '../../protection/adapters/submissions';
 import {
   UninspectableFileError,

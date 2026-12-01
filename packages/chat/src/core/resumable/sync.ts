@@ -5,7 +5,7 @@ import {
   ApprovalEvents,
   ActivityLabelEvents,
   ReasoningLabelEvents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agents,
   ChatSyncFrame,
@@ -16,7 +16,7 @@ import type {
   TSteerUpdatedEvent,
   TActivityLabelEvent,
   TReasoningLabelEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { StreamContext } from './terminal';
 import type { StepEvent } from '../reducer';
 import { getStepEventId, isOAuthStepEvent } from './events';

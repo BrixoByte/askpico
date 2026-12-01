@@ -3,7 +3,7 @@ import {
   CODE_APPROVAL_MODES,
   CODE_ENVIRONMENT_MODES,
   CODE_WORKSPACE_CHECKOUT_MODES,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 // @ts-ignore
 export const conversationPreset: {

@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { logger, runAsSystem, tenantStorage } = require('@librechat/data-schemas');
+const { logger, runAsSystem, tenantStorage } = require('@pico/data-schemas');
 const {
   getNewS3URL,
   needsRefresh,
@@ -24,8 +24,8 @@ const {
   clearSessionHintCookie,
   compareSecret,
   sanitizeUserForResponse,
-} = require('@librechat/api');
-const { Tools, Constants, FileSources } = require('librechat-data-provider');
+} = require('@pico/api');
+const { Tools, Constants, FileSources } = require('pico-data-provider');
 const { updateUserPluginAuth, deleteUserPluginAuth } = require('~/server/services/PluginService');
 const { verifyOTPOrBackupCode } = require('~/server/services/twoFactorService');
 const { verifyEmail, resendVerificationEmail } = require('~/server/services/AuthService');

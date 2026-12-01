@@ -4,7 +4,7 @@ const {
   validateAssistantId,
   createContentFilter,
   extractAssistantContent,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { configMiddleware } = require('~/server/middleware');
 const v1 = require('~/server/controllers/assistants/v1');
 const v2 = require('~/server/controllers/assistants/v2');

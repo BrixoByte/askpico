@@ -2,7 +2,7 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { act, renderHook } from '@testing-library/react';
 import { createStore, Provider as JotaiProvider } from 'jotai';
-import { Constants, ReasoningEffort } from 'librechat-data-provider';
+import { Constants, ReasoningEffort } from 'pico-data-provider';
 import {
   pendingQuotesByConvoId,
   pendingManualSkillsByConvoId,
@@ -13,8 +13,8 @@ import {
   optionSettingsFamily,
   showStopButtonByIndex,
   submissionStartFamily,
-} from '@librechat/chat/react';
-import type { TPreset } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TPreset } from 'pico-data-provider';
 import type { ExtendedFile } from '~/common';
 import { filesDialogTriggerAtom, showFilesDialogAtom } from '~/store/filesDialog';
 import useClearStates from '../useClearStates';

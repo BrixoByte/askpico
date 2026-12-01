@@ -1,6 +1,6 @@
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
-import type { BatchFile, TFile } from 'librechat-data-provider';
+import type { BatchFile, TFile } from 'pico-data-provider';
 import { useDeleteFilesMutation } from '~/data-provider';
 import useFileDeletion from './useFileDeletion';
 import { failedFileIdsFrom } from '~/utils';

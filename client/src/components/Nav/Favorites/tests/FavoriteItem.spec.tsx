@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { Agent, TModelSpec } from 'librechat-data-provider';
+import type { Agent, TModelSpec } from 'pico-data-provider';
 import type { FavoriteModel } from '~/store/favorites';
 import FavoriteItem from '../FavoriteItem';
 

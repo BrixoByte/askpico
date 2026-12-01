@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Chip } from '@librechat/client';
+import { Chip } from '@pico/client';
 import { CircleCheck } from 'lucide-react';
 import { useSearchParams } from 'react-router-dom';
 import { announceOAuthSettled } from '~/data-provider';

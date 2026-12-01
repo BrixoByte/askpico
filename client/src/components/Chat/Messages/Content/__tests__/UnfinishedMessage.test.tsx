@@ -1,7 +1,7 @@
 import React from 'react';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { UnfinishedMessage } from '../MessageContent';
 
 jest.mock('~/hooks', () => ({
@@ -9,8 +9,8 @@ jest.mock('~/hooks', () => ({
 }));
 
 /** `Container` reads message context for sequential-agent layout; not under test. */
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
   ToolCallLimitNotice: () => <div data-testid="tool-call-limit-notice" />,
 }));

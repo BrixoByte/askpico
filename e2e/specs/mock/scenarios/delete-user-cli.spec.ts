@@ -8,7 +8,7 @@ import {
   CacheKeys,
   AUTH_USER_DOC_BY_ID_PREFIX,
   AUTH_USER_DOC_EVICTED_PREFIX,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { spawn } from 'node:child_process';
 import { randomInt, randomUUID } from 'node:crypto';
 import type { APIRequestContext } from '@playwright/test';

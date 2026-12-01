@@ -8,12 +8,12 @@ import {
   shadcnComponents,
   artifactUIComponents,
   getDocumentFileExtension,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SandpackProviderProps,
   SandpackPredefinedTemplate,
 } from '@codesandbox/sandpack-react';
-import type { TStartupConfig, TAttachment, TFile } from 'librechat-data-provider';
+import type { TStartupConfig, TAttachment, TFile } from 'pico-data-provider';
 import type { PhrasingContent } from 'mdast';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { Artifact } from '~/common';

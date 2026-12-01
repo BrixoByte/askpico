@@ -1,8 +1,8 @@
 import { useState, useRef } from 'react';
 import { useRecoilValue } from 'recoil';
 import { Upload, Share2 } from 'lucide-react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
-import { useGetSharedLinkQuery } from 'librechat-data-provider/react-query';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
+import { useGetSharedLinkQuery } from 'pico-data-provider/react-query';
 import type { ReactNode } from 'react';
 import type * as t from '~/common';
 import ExportModal from '~/components/Nav/ExportConversation/ExportModal';

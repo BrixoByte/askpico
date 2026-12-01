@@ -172,7 +172,7 @@ function requestSignal(
   if (timeout == null) {
     return signal ? { signal } : {};
   }
-  /** Same wording as `outboundTimeoutMessage` in `@librechat/api`, which recognizes it. */
+  /** Same wording as `outboundTimeoutMessage` in `@pico/api`, which recognizes it. */
   const message = `Exceeded timeouts.actionsMs (${timeout} ms); raise it in librechat.yaml if this upstream is legitimately slow`;
   const deadline = AbortSignal.timeout(timeout);
   return {

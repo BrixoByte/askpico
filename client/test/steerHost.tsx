@@ -1,5 +1,5 @@
 import React from 'react';
-import { SteerHostProvider } from '@librechat/chat/react';
+import { SteerHostProvider } from '@pico/chat/react';
 import { appSteerHost } from '~/Providers/SteerHostContext';
 
 /** Mounts the app's steer host the way `routes/Root.tsx` does, for specs that render the steer

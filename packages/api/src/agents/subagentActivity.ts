@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createHash, randomUUID } from 'node:crypto';
-import { subagentActivityConfigSchema } from 'librechat-data-provider';
+import { subagentActivityConfigSchema } from 'pico-data-provider';
 import type {
   TSubagentActivityConfig,
   SubagentContentAvailableFrame,
   SubagentContentWatermark,
-} from 'librechat-data-provider';
-import type { ConversationMethods, MessageMethods } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { ConversationMethods, MessageMethods } from '@pico/data-schemas';
 import type { SubagentUpdateEvent } from '@librechat/agents';
 import type { Response } from 'express';
 import type { IEventTransport } from '~/stream/interfaces/IJobStore';

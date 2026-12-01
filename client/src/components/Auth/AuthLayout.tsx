@@ -1,5 +1,5 @@
-import { ThemeSelector } from '@librechat/client';
-import { TStartupConfig } from 'librechat-data-provider';
+import { ThemeSelector } from '@pico/client';
+import { TStartupConfig } from 'pico-data-provider';
 import { ErrorMessage } from '~/components/Auth/ErrorMessage';
 import { hasPublishedPolicies } from '~/utils/policies';
 import { TranslationKeys, useLocalize } from '~/hooks';

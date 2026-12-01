@@ -1,5 +1,5 @@
-import { FileContext, FileSources, ImageDetail } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { FileContext, FileSources, ImageDetail } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { RunFileEncodingAgent, RunFileMessageEncoderDeps } from './encode';
 import type { ServerRequest } from '~/types';
 import { AgentAttachmentLimitError, AgentAttachmentPolicyError } from '../attachments';

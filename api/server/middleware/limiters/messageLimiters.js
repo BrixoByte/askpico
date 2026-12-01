@@ -1,6 +1,6 @@
 const rateLimit = require('express-rate-limit');
-const { ViolationTypes } = require('librechat-data-provider');
-const { limiterCache, removePorts, getRateLimitReset } = require('@librechat/api');
+const { ViolationTypes } = require('pico-data-provider');
+const { limiterCache, removePorts, getRateLimitReset } = require('@pico/api');
 const denyRequest = require('~/server/middleware/denyRequest');
 const { logViolation } = require('~/cache');
 

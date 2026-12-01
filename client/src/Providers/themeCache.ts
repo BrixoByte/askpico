@@ -1,13 +1,13 @@
-import { resolveTheme, describeResolvedTheme } from '@librechat/client';
+import { resolveTheme, describeResolvedTheme } from '@pico/client';
 import {
   themeOwnerKey,
   parseSessionHint,
   SESSION_HINT_COOKIE,
   themeRoleFingerprint,
   DEPLOYMENT_THEME_BOOT_ID,
-} from 'librechat-data-provider';
-import type { TInterfaceConfig, TUser, DeploymentThemeBoot } from 'librechat-data-provider';
-import type { ResolvedThemeStyle, ThemeDefinition } from '@librechat/client';
+} from 'pico-data-provider';
+import type { TInterfaceConfig, TUser, DeploymentThemeBoot } from 'pico-data-provider';
+import type { ResolvedThemeStyle, ThemeDefinition } from '@pico/client';
 
 type DeploymentThemeValue = TInterfaceConfig['theme'];
 

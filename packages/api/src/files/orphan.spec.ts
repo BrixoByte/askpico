@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import type { StoredUploadRef } from './orphan';
 import {
   createOwnedBlobFileDeleter,

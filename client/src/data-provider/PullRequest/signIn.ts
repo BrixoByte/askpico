@@ -1,5 +1,5 @@
-import { QueryKeys, dataService } from 'librechat-data-provider';
-import type { TPullRequestConnection } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
+import type { TPullRequestConnection } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 import { syncPullRequestConnection } from './connection';
 
@@ -9,8 +9,10 @@ export const PULL_REQUEST_CONNECT_POLL_MS = 2000;
 export const PULL_REQUEST_CONNECT_POLL_MAX_MS = 30_000;
 /** How long a settled sign-in keeps retrying its status read after the flow expired. */
 export const PULL_REQUEST_SETTLED_GRACE_MS = 2 * 60_000;
-/** Same-origin pages that end an OAuth sign-in announce it here. */
-export const OAUTH_SETTLED_CHANNEL = 'librechat:oauth-settled';
+/** Same-origin pages that end an OAuth sign-in announce it here. Both names are
+ * announced and watched so a tab on an older build still settles the sign-in. */
+export const OAUTH_SETTLED_CHANNEL = 'pico:oauth-settled';
+export const LEGACY_OAUTH_SETTLED_CHANNEL = 'librechat:oauth-settled';
 
 type Watch = { stop: () => void };
 
@@ -42,25 +44,32 @@ export function watchOAuthSettlements(
     onSettled(value);
   };
   const onStorage = (event: StorageEvent) => {
-    if (event.key !== OAUTH_SETTLED_CHANNEL || !event.newValue) return;
+    if (
+      (event.key !== OAUTH_SETTLED_CHANNEL && event.key !== LEGACY_OAUTH_SETTLED_CHANNEL) ||
+      !event.newValue
+    )
+      return;
     try {
       receive(JSON.parse(event.newValue));
     } catch {
       /* Other tabs can write malformed values; they cannot settle a flow. */
     }
   };
-  let channel: BroadcastChannel | undefined;
+  const channels: BroadcastChannel[] = [];
   try {
     if (typeof BroadcastChannel !== 'undefined') {
-      channel = new BroadcastChannel(OAUTH_SETTLED_CHANNEL);
-      channel.addEventListener('message', ({ data }: MessageEvent<unknown>) => receive(data));
+      for (const name of [OAUTH_SETTLED_CHANNEL, LEGACY_OAUTH_SETTLED_CHANNEL]) {
+        const channel = new BroadcastChannel(name);
+        channel.addEventListener('message', ({ data }: MessageEvent<unknown>) => receive(data));
+        channels.push(channel);
+      }
     }
   } catch {
     /* Browser policy can disable this transport while storage events still work. */
   }
   window.addEventListener('storage', onStorage);
   return () => {
-    channel?.close();
+    channels.forEach((channel) => channel.close());
     window.removeEventListener('storage', onStorage);
   };
 }
@@ -83,20 +92,25 @@ export function pullRequestSignInSession(): number {
  */
 export function announceOAuthSettled(settlement: OAuthSettlement): void {
   const notice = { ...settlement, announcement: `${Date.now()}:${announcement++}` };
-  let channel: BroadcastChannel | undefined;
+  const channels: BroadcastChannel[] = [];
   try {
     if (typeof BroadcastChannel !== 'undefined') {
-      channel = new BroadcastChannel(OAUTH_SETTLED_CHANNEL);
-      channel.postMessage(notice);
+      for (const name of [OAUTH_SETTLED_CHANNEL, LEGACY_OAUTH_SETTLED_CHANNEL]) {
+        const channel = new BroadcastChannel(name);
+        channel.postMessage(notice);
+        channels.push(channel);
+      }
     }
   } catch {
     /* The same-origin storage event is an independent fallback. */
   } finally {
-    channel?.close();
+    channels.forEach((channel) => channel.close());
   }
   try {
-    localStorage.setItem(OAUTH_SETTLED_CHANNEL, JSON.stringify(notice));
-    localStorage.removeItem(OAUTH_SETTLED_CHANNEL);
+    for (const name of [OAUTH_SETTLED_CHANNEL, LEGACY_OAUTH_SETTLED_CHANNEL]) {
+      localStorage.setItem(name, JSON.stringify(notice));
+      localStorage.removeItem(name);
+    }
   } catch {
     /* Notifications grant no access; callers retain their existing recovery/timeout paths. */
   }

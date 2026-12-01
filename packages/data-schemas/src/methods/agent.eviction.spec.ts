@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { CacheKeys, AUTH_USER_DOC_BY_ID_PREFIX } from 'librechat-data-provider';
+import { CacheKeys, AUTH_USER_DOC_BY_ID_PREFIX } from 'pico-data-provider';
 import type { CacheStore, IUser } from '~/types';
 import { buildAuthUserDocEvictionFenceKey } from '~/utils/eviction';
 import { createModels } from '~/models';

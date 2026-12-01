@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import { TokenExchangeMethodEnum } from 'librechat-data-provider';
-import type { Agent, MCPOptions } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import { TokenExchangeMethodEnum } from 'pico-data-provider';
+import type { Agent, MCPOptions } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import {
   createSafeUser,
   createSafeAgent,

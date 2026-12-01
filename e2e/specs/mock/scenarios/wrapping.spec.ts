@@ -1,6 +1,6 @@
 import { once } from 'node:events';
 import { createServer } from 'node:http';
-import type { TStartupConfig, TConversationTag } from 'librechat-data-provider';
+import type { TStartupConfig, TConversationTag } from 'pico-data-provider';
 import type { Locator, Page } from '@playwright/test';
 import { expect, test } from '../fixtures';
 import { uniqueName } from '../helpers';

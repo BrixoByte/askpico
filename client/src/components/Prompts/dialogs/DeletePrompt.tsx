@@ -7,7 +7,7 @@ import {
   TooltipAnchor,
   OGDialogTemplate,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import { getPromptMutationErrorKey } from '~/utils';
 import { useDeletePrompt } from '~/data-provider';
 import { useLocalize } from '~/hooks';

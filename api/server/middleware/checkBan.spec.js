@@ -1,11 +1,11 @@
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { ErrorTypes, ViolationTypes } = require('librechat-data-provider');
+const { ErrorTypes, ViolationTypes } = require('pico-data-provider');
 
 /** Violation logs are file-backed in production; keep the real namespaced Keyv, swap only the store. */
 jest.mock('~/cache/getLogStores', () => {
   const { Keyv } = jest.requireActual('keyv');
-  const { ViolationTypes } = jest.requireActual('librechat-data-provider');
+  const { ViolationTypes } = jest.requireActual('pico-data-provider');
   const getLogStores = jest.requireActual('~/cache/getLogStores');
   const violationLogs = new Map();
   return (type) => {

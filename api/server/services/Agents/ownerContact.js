@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { attachAgentOwnerContacts } = require('@librechat/api');
+const { logger } = require('@pico/data-schemas');
+const { attachAgentOwnerContacts } = require('@pico/api');
 const db = require('~/models');
 
 const attachOwnerContacts = (agents) =>

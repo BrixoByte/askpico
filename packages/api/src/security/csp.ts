@@ -1,5 +1,5 @@
 import { randomBytes } from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { parseEnvSwitch } from './env';
 import { isEnabled } from '../utils';
 

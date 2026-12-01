@@ -1,5 +1,5 @@
 /** Note: No hard-coded values should be used in this file. */
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import {
   createTxMethods,
   tokenValues,
@@ -3333,7 +3333,7 @@ describe('vendor-prefixed pricing keys', () => {
 });
 
 // Cross-package sync validation tests (tokens.ts ↔ tx.ts) moved to
-// packages/api tests since they require maxTokensMap from @librechat/api.
+// packages/api tests since they require maxTokensMap from @pico/api.
 
 describe('Grok 4.7 pricing', () => {
   it.each(['grok-4.7', 'x-ai/grok-4.7', 'xai/grok-4.7', 'grok-4-7'])(

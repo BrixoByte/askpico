@@ -14,15 +14,15 @@ const express = require('express');
 const request = require('supertest');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { MCPServersRegistry } = require('@librechat/api');
-const { createModels, createMethods } = require('@librechat/data-schemas');
+const { MCPServersRegistry } = require('@pico/api');
+const { createModels, createMethods } = require('@pico/data-schemas');
 const {
   Constants,
   SystemRoles,
   ResourceType,
   PrincipalType,
   AccessRoleIds,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 describe('POST /agents/:id/revert - MCP server authorization', () => {
   let app;

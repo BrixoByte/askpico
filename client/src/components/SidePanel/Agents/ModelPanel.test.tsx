@@ -4,8 +4,8 @@
 import React from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 import { fireEvent, render, waitFor } from '@testing-library/react';
-import { Providers, EModelEndpoint, agentParamSettings } from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
+import { Providers, EModelEndpoint, agentParamSettings } from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import type { UseFormReturn } from 'react-hook-form';
 import type { AgentForm } from '~/common';
 import ModelPanel from './ModelPanel';
@@ -14,7 +14,7 @@ const mockWebSearchAllowed = jest.fn(() => true);
 
 const mockStartupConfig = jest.fn<Partial<TStartupConfig>, []>(() => ({}));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Alert: ({ children, role = 'alert' }: React.HTMLAttributes<HTMLDivElement>) => (
     <div role={role}>{children}</div>
   ),

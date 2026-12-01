@@ -1,12 +1,12 @@
 import { isDeepStrictEqual } from 'node:util';
-import { sameResponseTerminalReceipt } from '@librechat/data-schemas';
+import { sameResponseTerminalReceipt } from '@pico/data-schemas';
 import type {
   ResponseStorage,
   StoredResponseRecord,
   ResponseTerminalReceipt,
   ResponseMutationResult,
   ResponseCleanupIdentity,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { GenerationJobManagerClass } from '~/stream/GenerationJobManager';
 import { projectCanonicalResponseTurn } from './turnProjection';
 import { responseTenantId } from './scope';

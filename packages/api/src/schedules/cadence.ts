@@ -1,15 +1,11 @@
 import { Cron } from 'croner';
-import {
-  cadenceToCron,
-  cadenceIntervalMinutes,
-  isValidCronExpression,
-} from 'librechat-data-provider';
-import type { TScheduleCadence } from 'librechat-data-provider';
+import { cadenceToCron, cadenceIntervalMinutes, isValidCronExpression } from 'pico-data-provider';
+import type { TScheduleCadence } from 'pico-data-provider';
 
 export const SCHEDULE_JITTER_WINDOW_MS = 120_000;
 
 /**
- * Cadence compilation and the interval floor live in `librechat-data-provider` so
+ * Cadence compilation and the interval floor live in `pico-data-provider` so
  * the dialog validates against the exact rules this engine enforces. Re-exported
  * here to keep the engine's imports pointed at one schedules module.
  */

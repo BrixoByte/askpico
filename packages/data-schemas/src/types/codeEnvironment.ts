@@ -1,4 +1,4 @@
-import type { CodeEnvironmentUserSettings } from 'librechat-data-provider';
+import type { CodeEnvironmentUserSettings } from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 
 export type CodeEnvironment = {

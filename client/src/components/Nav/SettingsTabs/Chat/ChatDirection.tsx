@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Dropdown } from '@librechat/client';
+import { Dropdown } from '@pico/client';
 import type { ChatDirection as TChatDirection } from '~/store/chatDirection';
 import { chatDirectionAtom } from '~/store/chatDirection';
 import { useLocalize } from '~/hooks';

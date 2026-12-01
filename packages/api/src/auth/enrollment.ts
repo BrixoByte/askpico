@@ -1,9 +1,9 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   CREDENTIAL_RETIREMENT_INCOMPLETE_CODE,
   TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE,
-} from 'librechat-data-provider';
-import type { TwoFactorEnrollmentUpdate } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TwoFactorEnrollmentUpdate } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { TwoFactorEnrollmentDependencies, StoredTwoFactorAccount } from './twoFactor';
 import type { UserDocumentId } from '~/auth/verification';

@@ -1,4 +1,4 @@
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { ContentFieldMap, ContentSource, JsonPointer, TextContentFragment } from '../types';
 
 export const CONTENT_TRAVERSAL_MAX_DEPTH = 24;

@@ -1,4 +1,4 @@
-const { CLIENT_MESSAGE_SELECT } = require('@librechat/data-schemas');
+const { CLIENT_MESSAGE_SELECT } = require('@pico/data-schemas');
 const express = require('express');
 const request = require('supertest');
 
@@ -20,7 +20,7 @@ jest.mock('@librechat/agents', () => ({
   sleep: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   prepareToolCallPreviews: jest.fn(() => (messages) => Promise.resolve(messages)),
   createToolCallPartHandler: jest.fn(() => (_req, res) => res.status(404).end()),
   createSubagentAttachmentCallsHandler: jest.fn(() => (_req, res) => res.status(404).end()),
@@ -32,8 +32,7 @@ jest.mock('@librechat/api', () => ({
   extractFeedbackContent: jest.fn(() => []),
   extractStoredMessageContent: jest.fn(() => []),
   contentFilterBlockResponse: jest.fn(),
-  createMessageRequestMiddleware:
-    jest.requireActual('@librechat/api').createMessageRequestMiddleware,
+  createMessageRequestMiddleware: jest.requireActual('@pico/api').createMessageRequestMiddleware,
   unescapeLaTeX: jest.fn((x) => x),
   countTokens: jest.fn().mockResolvedValue(10),
   sendFeedbackScore: jest.fn().mockResolvedValue(undefined),
@@ -52,8 +51,8 @@ jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));
 
 jest.mock('~/server/services/Endpoints/agents/subagentThreadStore', () => ({}));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -62,8 +61,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
 jest.mock('~/models', () => ({

@@ -1,5 +1,5 @@
-import { EModelEndpoint, getResponseSender } from 'librechat-data-provider';
-import type { TModelSpec, TEndpointOption, TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint, getResponseSender } from 'pico-data-provider';
+import type { TModelSpec, TEndpointOption, TEndpointsConfig } from 'pico-data-provider';
 import { resolveSender } from '../turns/sender';
 
 const modelSpecs = [{ name: 'fast-qwen', label: 'Fast Qwen' }] as TModelSpec[];

@@ -1,8 +1,8 @@
 import * as fs from 'fs';
 import yauzl from 'yauzl';
-import { megabyte, excelMimeTypes, FileSources } from 'librechat-data-provider';
-import type { SpreadsheetParsing } from 'librechat-data-provider';
+import { megabyte, excelMimeTypes, FileSources } from 'pico-data-provider';
 import type { TextItem } from 'pdfjs-dist/types/src/display/api';
+import type { SpreadsheetParsing } from 'pico-data-provider';
 import type { MistralOCRUploadResult, ServerRequest } from '~/types';
 import { spreadsheetToText } from './spreadsheet';
 import { assertSafeZipSize } from './zipSafety';

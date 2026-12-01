@@ -1,4 +1,4 @@
-import type { MessageMethods } from '@librechat/data-schemas';
+import type { MessageMethods } from '@pico/data-schemas';
 import type { ShareContentPreflight } from '../../shared-links/protection';
 import { getPrivateTextInspectionTokens } from './submission';
 

@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
+import { channelConfigSchema } from 'pico-data-provider';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { channelConfigSchema } from 'librechat-data-provider';
 import {
   createModels,
   createMethods,
@@ -8,8 +8,8 @@ import {
   createResponseStorage,
   runAsSystem,
   tenantStorage,
-} from '@librechat/data-schemas';
-import type { ChannelRunRecord } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ChannelRunRecord } from '@pico/data-schemas';
 import type { ChannelCleanupDependencies } from './cleanup';
 import { createResponseRetirement } from '~/agents/responses/retirement';
 import { createChannelResponseRetirement } from './responses';

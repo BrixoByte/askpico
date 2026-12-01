@@ -2,7 +2,7 @@ import {
   channelConfigSchema,
   channelGatewayWirePolicySchema,
   sharedSlackGatewayPolicySchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { runSharedWorkers } from './worker';
 import { WorkspaceClient } from './client';
 import { loadBootstrap } from '../config';

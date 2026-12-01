@@ -1,5 +1,5 @@
 const express = require('express');
-const { logger, SystemCapabilities } = require('@librechat/data-schemas');
+const { logger, SystemCapabilities } = require('@pico/data-schemas');
 const {
   SystemRoles,
   roleDefaults,
@@ -12,8 +12,8 @@ const {
   peoplePickerPermissionsSchema,
   remoteAgentsPermissionsSchema,
   skillPermissionsSchema,
-} = require('librechat-data-provider');
-const { createRolePermissionsUpdateHandler } = require('@librechat/api');
+} = require('pico-data-provider');
+const { createRolePermissionsUpdateHandler } = require('@pico/api');
 const { hasCapability, requireCapability } = require('~/server/middleware/roles/capabilities');
 const { updateRoleByName, getRoleByName, recordAuditEntry } = require('~/models');
 const { requireJwtAuth } = require('~/server/middleware');

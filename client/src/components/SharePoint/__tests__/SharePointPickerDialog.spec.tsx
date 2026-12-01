@@ -1,5 +1,5 @@
 import { render } from '@testing-library/react';
-import { OGDialog, OGDialogContent, OGDialogTitle } from '@librechat/client';
+import { OGDialog, OGDialogContent, OGDialogTitle } from '@pico/client';
 import SharePointPickerDialog from '../SharePointPickerDialog';
 
 /**

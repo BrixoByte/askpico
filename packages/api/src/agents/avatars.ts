@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { DEFAULT_AVATAR_REFRESH_COVERAGE_LIMIT, FileSources } from 'librechat-data-provider';
-import type { Agent, AgentAvatar } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { DEFAULT_AVATAR_REFRESH_COVERAGE_LIMIT, FileSources } from 'pico-data-provider';
+import type { Agent, AgentAvatar } from 'pico-data-provider';
 
 const MAX_AVATAR_REFRESH_AGENTS: number = 1000;
 const AVATAR_REFRESH_BATCH_SIZE: number = 20;

@@ -1,15 +1,15 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   isCodeWorkspaceSelections,
   isLinkedWorktreeRoutingAllowed,
   canonicalizeCodeWorkspaceSelections,
   isCodeWorkspaceCheckoutAvailable,
-} from 'librechat-data-provider';
-import type { CodeWorkspaceSelection } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeWorkspaceSelection } from 'pico-data-provider';
 import type { CodeEnvironmentConfig, CodeExecutionContext } from '~/agents/execution';
 import type { createAppConfigService } from '~/app/service';
 import type { CodeBridgeWorkerStatus } from './bridge';
-export type { CodeWorkspaceSelectionErrorReason } from 'librechat-data-provider';
+export type { CodeWorkspaceSelectionErrorReason } from 'pico-data-provider';
 export { CodeWorkspaceSelectionError } from './errors';
 import { CodeWorkspaceSelectionError } from './errors';
 import {

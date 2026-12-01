@@ -1,18 +1,18 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { ToastProvider } from '@librechat/client';
+import { ToastProvider } from '@pico/client';
 import userEvent from '@testing-library/user-event';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { request, dataService, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { request, dataService, QueryKeys } from 'librechat-data-provider';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import type { ResponseReviewView } from 'librechat-data-provider';
+import type { ResponseReviewView } from 'pico-data-provider';
 import ResponseReviewRoute from '../ResponseReviewRoute';
 import { useAuthContext } from '~/hooks';
 import store from '~/store';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

@@ -12,7 +12,7 @@ import { getE2EUser } from '../../../setup/user';
 import { messagesView } from '../helpers';
 
 /**
- * The thread rows the message list renders from `@librechat/chat`: the sibling switch of a
+ * The thread rows the message list renders from `@pico/chat`: the sibling switch of a
  * branched reply, the subagent activity group anchored after the reply to the request that
  * launched it, and the group stepping aside while that request is edited. The sibling switch runs
  * through both renderers.

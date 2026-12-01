@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Tools,
   Constants,
@@ -8,13 +8,9 @@ import {
   COMMAND_RESULT_TRAILER,
   hasToolCallPreview,
   toolCallPreviewsConfigSchema,
-} from 'librechat-data-provider';
-import type {
-  Agents,
-  ToolCallPreviewMarkers,
-  TToolCallPreviewsConfig,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { Agents, ToolCallPreviewMarkers, TToolCallPreviewsConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { AppConfigUserLike, GetAppConfigOptions } from '~/app/service';
 import { getAppConfigOptionsFromUser } from '~/app/service';
 

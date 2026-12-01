@@ -1,10 +1,10 @@
 import { useState, useId } from 'react';
 import * as Ariakit from '@ariakit/react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
-import { DropdownPopup, TooltipAnchor, Button } from '@librechat/client';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
+import { DropdownPopup, TooltipAnchor, Button } from '@pico/client';
 import { BookmarkFilledIcon, BookmarkIcon } from '@radix-ui/react-icons';
 import { Ellipsis, PlusCircle, HatGlasses, Check, ChartNoAxesGantt } from 'lucide-react';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import type { TraceControl } from '~/components/Chat/Trace';
 import type * as t from '~/common';
 import useTemporaryChat from '~/hooks/Conversations/useTemporaryChat';

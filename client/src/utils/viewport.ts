@@ -1,1 +1,1 @@
-export { isRectVisible } from '@librechat/chat';
+export { isRectVisible } from '@pico/chat';

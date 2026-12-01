@@ -1,8 +1,8 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
 import { useRecoilState } from 'recoil';
+import { Dropdown, FilterInput } from '@pico/client';
+import { SystemCategories } from 'pico-data-provider';
 import { ListFilter, User, Share2 } from 'lucide-react';
-import { Dropdown, FilterInput } from '@librechat/client';
-import { SystemCategories } from 'librechat-data-provider';
 import type { Option } from '~/common';
 import { useLocalize, useCategories, useDebounce } from '~/hooks';
 import CreatePromptButton from '../buttons/CreatePromptButton';

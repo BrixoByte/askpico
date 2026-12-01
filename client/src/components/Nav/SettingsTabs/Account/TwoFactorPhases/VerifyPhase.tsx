@@ -1,13 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
-import {
-  Button,
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSeparator,
-  InputOTPSlot,
-} from '@librechat/client';
+import { Button, InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 const fadeAnimation = {

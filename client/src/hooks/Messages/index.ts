@@ -5,14 +5,14 @@ export {
   useMessageProcess,
   useContentMetadata,
   useMemoizedChatContext,
-} from '@librechat/chat/react';
-export type { ContentMetadataResult } from '@librechat/chat/react';
+} from '@pico/chat/react';
+export type { ContentMetadataResult } from '@pico/chat/react';
 export {
   useAttachments,
   useMessageActions,
   useMessageHelpers,
   useSearchResultsByTurn,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 export { default as useSubmitMessage } from './useSubmitMessage';
 export { default as useMessagesRetention } from './useMessagesRetention';
 export { useLatestMessage, useLatestMessageId } from './useLatestMessage';

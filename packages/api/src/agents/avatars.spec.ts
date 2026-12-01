@@ -1,6 +1,6 @@
-import { DEFAULT_AVATAR_REFRESH_COVERAGE_LIMIT, FileSources } from 'librechat-data-provider';
+import { DEFAULT_AVATAR_REFRESH_COVERAGE_LIMIT, FileSources } from 'pico-data-provider';
 const defaultCoverageLimit = DEFAULT_AVATAR_REFRESH_COVERAGE_LIMIT;
-import type { Agent, AgentAvatar, AgentModelParameters } from 'librechat-data-provider';
+import type { Agent, AgentAvatar, AgentModelParameters } from 'pico-data-provider';
 import type {
   AvatarRefreshCacheEntry,
   AvatarRefreshCache,
@@ -17,7 +17,7 @@ import {
   selectAvatarRefreshAgents,
 } from './avatars';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -25,7 +25,7 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 
 describe('selectAvatarRefreshAgents', () => {
   const agent = (id: string): Agent =>

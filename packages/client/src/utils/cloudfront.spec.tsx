@@ -3,7 +3,7 @@ import { fireEvent, waitFor } from '@testing-library/react';
 const mockApiBaseUrl = jest.fn(() => '');
 const mockGetTokenHeader = jest.fn(() => 'Bearer test-token');
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   apiBaseUrl: () => mockApiBaseUrl(),
   getClientLimit: () => 15000,
 }));

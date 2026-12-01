@@ -12,7 +12,7 @@ import {
   isProcessMCPServerConfig,
   isProcessMCPServerField,
   EModelEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   logger,
   getAtPath,
@@ -76,7 +76,7 @@ import {
   isKeyedConfigPath,
   isConfigEntryArrayItemPath,
   renameConfigEntriesTombstones,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AppConfig,
   ConfigDraft,
@@ -117,8 +117,8 @@ import type {
   ConfigLocation,
   ConfigEntryRename,
   YamlHeldPath,
-} from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { CapabilityUser } from '~/middleware/capabilities';
 import type { ConfigReloadReport } from '~/app/invalidation';
@@ -185,14 +185,13 @@ import { expandCustomEndpoint } from '~/app/params';
 const UNSAFE_SEGMENTS = /(?:^|\.)(__[\w]*|constructor|prototype)(?:\.|$)/;
 const MAX_PATCH_ENTRIES = 100;
 /** The audit target of a reload: the file every instance loads again. */
-const CONFIG_FILE_TARGET = 'librechat.yaml';
+const CONFIG_FILE_TARGET = 'pico.yaml';
 const RELOAD_AUDIT_TARGET = { type: 'config', id: CONFIG_FILE_TARGET, name: CONFIG_FILE_TARGET };
 const BASE_ONLY_OVERRIDE_SECTIONS = new Set<string>(BASE_ONLY_CONFIG_SECTIONS);
 const BASE_PRINCIPAL_OVERRIDE_SECTIONS = new Set<string>(BASE_PRINCIPAL_CONFIG_SECTIONS);
-const PROCESS_MCP_CONFIG_ERROR =
-  'Process-backed MCP servers can only be configured in librechat.yaml';
+const PROCESS_MCP_CONFIG_ERROR = 'Process-backed MCP servers can only be configured in pico.yaml';
 const LANGFUSE_HEADERS_CONFIG_ERROR =
-  'Langfuse request headers can only be configured in librechat.yaml';
+  'Langfuse request headers can only be configured in pico.yaml';
 
 /**
  * Langfuse export headers carry proxy/gateway credentials, but they are a map
@@ -661,12 +660,12 @@ function getFieldSkipReason(fieldPath: string): AdminConfigSkipReason | null {
 }
 
 const SKIP_DESCRIPTIONS: Readonly<Record<AdminConfigSkipReason, string>> = {
-  base_only_section: 'base-only config field %s - configure it in librechat.yaml instead',
-  base_only_path: 'base-only config path %s - configure it in librechat.yaml instead',
-  deployment_only_path: 'deployment-only config path %s - configure it in librechat.yaml instead',
+  base_only_section: 'base-only config field %s - configure it in pico.yaml instead',
+  base_only_path: 'base-only config path %s - configure it in pico.yaml instead',
+  deployment_only_path: 'deployment-only config path %s - configure it in pico.yaml instead',
   dedicated_section: 'dedicated tenant-wide config field %s in the generic config API',
   interface_permission: 'interface permission field %s — use role permissions instead',
-  process_mcp_server: 'override of process-backed MCP server %s - configure it in librechat.yaml',
+  process_mcp_server: 'override of process-backed MCP server %s - configure it in pico.yaml',
   derived_path:
     'derived config path %s - the server derives it from the field it resolves, write that instead',
 };
@@ -745,7 +744,7 @@ function stripHeldPaths(
 }
 
 const PROCESS_MCP_SERVER_OVERRIDE_ERROR =
-  'An MCP server librechat.yaml runs as a local process can only be configured in librechat.yaml';
+  'An MCP server pico.yaml runs as a local process can only be configured in pico.yaml';
 
 /** The MCP servers librechat.yaml (`base`) runs as local processes, by name. */
 function getProcessServerNames(base: Partial<TCustomConfig>): Set<string> {
@@ -1390,7 +1389,7 @@ function getReloadFailure(
     return {
       status: 422,
       body: {
-        error: 'librechat.yaml failed to load; the last good config is still served',
+        error: 'pico.yaml failed to load; the last good config is still served',
         code: 'CONFIG_RELOAD_INVALID',
         issues: loadFailure.issues.map(({ path, segments, code }) => ({ path, segments, code })),
       },
@@ -4484,8 +4483,7 @@ export function createAdminConfigHandlers(deps: AdminConfigDeps): {
             isYamlEntry(baseYaml, change, change.to ?? ''))
         ) {
           return res.status(400).json({
-            error:
-              'An entry librechat.yaml defines cannot be renamed, and no entry can take its name',
+            error: 'An entry pico.yaml defines cannot be renamed, and no entry can take its name',
             code: 'CONFIG_ENTRY_INVALID',
             reason: 'inherited_entry',
             opIndex: change.index,
@@ -4964,7 +4962,7 @@ export function createAdminConfigHandlers(deps: AdminConfigDeps): {
           res,
           403,
           'FORBIDDEN',
-          'Only an admin without a tenant can reload librechat.yaml',
+          'Only an admin without a tenant can reload pico.yaml',
         );
       }
 

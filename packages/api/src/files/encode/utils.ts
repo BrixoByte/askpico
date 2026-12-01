@@ -1,14 +1,14 @@
 import getStream from 'get-stream';
+import { logger } from '@pico/data-schemas';
 import { addAbortSignal } from 'node:stream';
 import { Providers } from '@librechat/agents';
-import { logger } from '@librechat/data-schemas';
 import {
   FileSources,
   mergeFileConfig,
   isExplicitMimeConfig,
   getEndpointFileConfig,
-} from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ServerRequest, StrategyFunctions, ProcessedFile } from '~/types';
 import type { outboundRequestBudget } from '~/utils/timeouts';
 import type { StoredFileRef } from '~/storage/path';

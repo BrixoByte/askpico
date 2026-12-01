@@ -1,7 +1,7 @@
 import { memo } from 'react';
-import { ComposerTray } from '@librechat/chat/components';
-import type { ComposerTrayProps } from '@librechat/chat/components';
-import type { TConversation } from 'librechat-data-provider';
+import { ComposerTray } from '@pico/chat/components';
+import type { ComposerTrayProps } from '@pico/chat/components';
+import type { TConversation } from 'pico-data-provider';
 import { useFileHandlingNoChatContext } from '~/hooks';
 
 interface TrayProps extends Omit<ComposerTrayProps, 'abortUpload'> {

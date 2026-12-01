@@ -2,7 +2,7 @@ const axios = require('axios');
 const fs = require('fs').promises;
 const FormData = require('form-data');
 const { Readable } = require('stream');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   inspectContent,
   extractFileContent,
@@ -16,12 +16,12 @@ const {
   contentFilterBlockResponse,
   contentFilterUninspectableResponse,
   getBlockedUninspectableFileField,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   STTProviders,
   extractEnvVariable,
   listConfiguredSpeechProviders,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { getAppConfig } = require('~/server/services/Config');
 
 /**
@@ -164,7 +164,7 @@ class STTService {
     const sttSchema = appConfig?.speech?.stt;
     if (!sttSchema) {
       throw new Error(
-        'No STT schema is set. Did you configure STT in the custom config (librechat.yaml)?',
+        'No STT schema is set. Did you configure STT in the custom config (pico.yaml)?',
       );
     }
 

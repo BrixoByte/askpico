@@ -1,6 +1,6 @@
 import { createContext, Suspense, useContext } from 'react';
 import { QueryClientProvider, useQueryClient } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   OwnerQueryContext,

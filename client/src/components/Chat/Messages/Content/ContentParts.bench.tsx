@@ -1,8 +1,8 @@
 import React, { Profiler } from 'react';
 import { act, render } from '@testing-library/react';
-import { ContentTypes, Tools } from 'librechat-data-provider';
+import { ContentTypes, Tools } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import ContentParts from './ContentParts';
 import { AppStores } from 'test/harness';
 

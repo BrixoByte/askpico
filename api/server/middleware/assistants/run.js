@@ -1,4 +1,4 @@
-const { GenerationJobManager, withAssistantRun } = require('@librechat/api');
+const { GenerationJobManager, withAssistantRun } = require('@pico/api');
 const db = require('~/models');
 
 /**

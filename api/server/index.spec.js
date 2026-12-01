@@ -46,7 +46,7 @@ jest.mock('~/server/services/Schedules', () => ({
 }));
 
 jest.mock(
-  '@librechat/api/telemetry',
+  '@pico/api/telemetry',
   () => ({
     initializeTelemetry: jest.fn(() => ({
       enabled: false,

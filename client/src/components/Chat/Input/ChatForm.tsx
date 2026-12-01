@@ -3,35 +3,35 @@ import { useRecoilValue } from 'recoil';
 import { useWatch } from 'react-hook-form';
 import { useAtom, useAtomValue } from 'jotai';
 import { useNavigate } from 'react-router-dom';
-import { isInlineablePastedText } from '@librechat/chat';
+import { isInlineablePastedText } from '@pico/chat';
 import { useDirection } from '@radix-ui/react-direction';
 import {
   submitFromComposer,
   composerClearance,
   ComposerField,
   ComposerFrame,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import {
   PastedTextDialog,
   QuoteButton,
   composerHintId,
   ComposerHints as Hints,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import {
   useSteering,
   useComposerItems,
   showStopButtonByIndex,
   useComposerRestoreHost,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   Constants,
   Permissions,
   PermissionTypes,
   isAgentsEndpoint,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
-import type { TChatProject, TMessage, TConversation } from 'librechat-data-provider';
-import type { QueuedMessageContext } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { TChatProject, TMessage, TConversation } from 'pico-data-provider';
+import type { QueuedMessageContext } from '@pico/chat';
 import type { SetterOrUpdater } from 'recoil';
 import type { ExtendedFile, FileSetter, ConvoGenerator, TAskFunction } from '~/common';
 import {

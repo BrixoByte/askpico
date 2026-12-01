@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { Minus, Plus } from 'lucide-react';
-import { Button, clampUiScale } from '@librechat/client';
+import { Button, clampUiScale } from '@pico/client';
 import { uiScaleAtom } from '~/store/uiScale';
 import { useLocalize } from '~/hooks';
 

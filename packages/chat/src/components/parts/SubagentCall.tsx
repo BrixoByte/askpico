@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
 import { useSetAtom } from 'jotai';
-import { Button, cn } from '@librechat/client';
+import { Button, cn } from '@pico/client';
+import { ContentTypes } from 'pico-data-provider';
 import { ChevronRight, Users } from 'lucide-react';
-import { ContentTypes } from 'librechat-data-provider';
-import type { PartMetadata, TAttachment, TMessageContentParts } from 'librechat-data-provider';
+import type { PartMetadata, TAttachment, TMessageContentParts } from 'pico-data-provider';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import type { Agent } from 'librechat-data-provider';
+import type { Agent } from 'pico-data-provider';
 import type { MessagePartMessage, MessagePartsHost, ToolCallChrome } from '../../react/host';
 import type { SubagentContentPreview } from '../../react/subagents/state';
 import {

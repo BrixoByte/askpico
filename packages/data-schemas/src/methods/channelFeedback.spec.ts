@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import type { ChannelReplyMapping } from 'librechat-data-provider';
+import type { ChannelReplyMapping } from 'pico-data-provider';
 import type { ChannelFeedbackLedger, ChannelFeedbackEventRecord } from '~/models/channelFeedback';
 import type { ChannelRunRecord } from '~/models/channelRun';
 import {

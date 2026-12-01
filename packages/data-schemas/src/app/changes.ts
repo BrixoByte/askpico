@@ -1,4 +1,4 @@
-import type { TCustomConfig } from 'librechat-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { ConfigEntryStep, ConfigPathSegments } from './paths';
 import type { ConfigOverrideState } from './mutations';
 import {

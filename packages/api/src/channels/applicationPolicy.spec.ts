@@ -1,5 +1,5 @@
-import { tenantStorage } from '@librechat/data-schemas';
-import type { AppConfig, IUser, AgentChannelRecord } from '@librechat/data-schemas';
+import { tenantStorage } from '@pico/data-schemas';
+import type { AppConfig, IUser, AgentChannelRecord } from '@pico/data-schemas';
 import type { Request } from 'express';
 import { createChannelApplicationPolicy } from './applicationPolicy';
 

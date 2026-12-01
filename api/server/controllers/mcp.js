@@ -2,12 +2,12 @@
  * MCP Tools Controller
  * Handles MCP-specific tool endpoints, decoupled from regular LibreChat tools
  *
- * @import { MCPServerRegistry } from '@librechat/api'
- * @import { MCPServerDocument } from 'librechat-data-provider'
+ * @import { MCPServerRegistry } from '@pico/api'
+ * @import { MCPServerDocument } from 'pico-data-provider'
  */
 const { randomUUID } = require('crypto');
 const mongoose = require('mongoose');
-const { logger, getTenantId, SystemCapabilities } = require('@librechat/data-schemas');
+const { logger, getTenantId, SystemCapabilities } = require('@pico/data-schemas');
 const {
   checkAccess,
   isUserSourced,
@@ -25,7 +25,7 @@ const {
   getMCPErrorResponse,
   prepareMCPServerOAuthDeletion,
   cleanupDeletedMCPServerOAuthUsers,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Constants,
   Permissions,
@@ -35,7 +35,7 @@ const {
   MCP_USER_INPUT_FIELDS,
   MCPServerUserInputSchema,
   resolveMCPAppsPolicy,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   resolveConfigServers,
   resolveMcpConfigNames,

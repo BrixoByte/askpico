@@ -4,7 +4,7 @@ import remarkMath from 'remark-math';
 import { Copy, Check } from 'lucide';
 import supersub from 'remark-supersub';
 import ReactMarkdown from 'react-markdown';
-import { Button, MorphIcon, TooltipAnchor, useToastContext } from '@librechat/client';
+import { Button, MorphIcon, TooltipAnchor, useToastContext } from '@pico/client';
 import {
   PROMPT_HIGHLIGHT,
   toRehypePlugins,

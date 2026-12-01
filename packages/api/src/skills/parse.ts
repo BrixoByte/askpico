@@ -1,5 +1,5 @@
 import yaml from 'js-yaml';
-import { normalizeSkillFrontmatterKeys } from '@librechat/data-schemas';
+import { normalizeSkillFrontmatterKeys } from '@pico/data-schemas';
 
 export type ParsedSkillMarkdown = {
   name: string;

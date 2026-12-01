@@ -1,14 +1,14 @@
 import React from 'react';
 import { renderHook, waitFor } from '@testing-library/react';
-import { AuthType, AgentCapabilities } from 'librechat-data-provider';
+import { AuthType, AgentCapabilities } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { VerifyToolAuthResponse } from 'librechat-data-provider';
+import type { VerifyToolAuthResponse } from 'pico-data-provider';
 import { useBuiltinAuthMap } from '../hooks';
 
 const mockVerify = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -18,11 +18,11 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useUpdateUserPluginsMutation: () => ({ mutate: jest.fn() }),
 }));
 
-jest.mock('@librechat/client', () => ({ useToastContext: () => ({ showToast: jest.fn() }) }));
+jest.mock('@pico/client', () => ({ useToastContext: () => ({ showToast: jest.fn() }) }));
 jest.mock('~/hooks', () => ({
   useLocalize: () => (k: string) => k,
   useHasAccess: () => true,

@@ -1,5 +1,5 @@
 import './helpers/setupCredsEnv';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { setImmediate as realSetImmediate } from 'timers';
 import {
   DEFAULT_MCP_APPS_POLICY,
@@ -7,7 +7,7 @@ import {
   DEFAULT_MCP_APP_ADMISSION_REQUESTS_PER_MINUTE,
   DEFAULT_MCP_APP_MAX_ACTIVE_VIEWS,
   DEFAULT_MCP_APP_ACTION_PREVIEW_CHARS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type * as t from '~/mcp/types';
 import {
   MCPServersRegistry,
@@ -121,7 +121,7 @@ describe('MCPServersRegistry', () => {
     });
 
     it('should partition read-through entries by tenant', async () => {
-      const { tenantStorage } = await import('@librechat/data-schemas');
+      const { tenantStorage } = await import('@pico/data-schemas');
       const dbGetAll = jest.spyOn(registry['dbConfigsRepo'], 'getAll');
       dbGetAll.mockResolvedValueOnce({ tenant_a_server: testParsedConfig });
       dbGetAll.mockResolvedValueOnce({ tenant_b_server: testParsedConfig });

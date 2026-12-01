@@ -1,12 +1,12 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import { dataService, PrincipalType } from 'librechat-data-provider';
+import { dataService, PrincipalType } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import BotManagers from './BotManagers';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

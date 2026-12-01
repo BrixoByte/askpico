@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
-import { ErrorTypes, SystemRoles } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ErrorTypes, SystemRoles } from 'pico-data-provider';
 import type {
   AppConfig,
   UserRecord,
   NewUserData,
   BalanceConfig,
   CreateUserIfAbsentResult,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { EMAIL_DOMAIN_NOT_ALLOWED, isEmailDomainAllowed } from './domain';
 import { resolveAppConfigForUser } from '~/app/resolve';
 
@@ -35,7 +35,7 @@ export type FindBalanceByUser = (userId: string) => Promise<object | null>;
 /** Resolves an app config (the strategies' `getAppConfig`). */
 export type GetAppConfig = Parameters<typeof resolveAppConfigForUser>[0];
 
-/** Reads the balance settings an app config applies (`@librechat/api` `getBalanceConfig`). */
+/** Reads the balance settings an app config applies (`@pico/api` `getBalanceConfig`). */
 export type GetBalanceConfig = (appConfig: AppConfig) => BalanceConfig | null | undefined;
 
 export type FirstLoginResult =

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { PermissionBits, isAgentsEndpoint, isEphemeralAgentId } from 'librechat-data-provider';
-import type { AgentListResponse, TStartupConfig } from 'librechat-data-provider';
+import { PermissionBits, isAgentsEndpoint, isEphemeralAgentId } from 'pico-data-provider';
+import type { AgentListResponse, TStartupConfig } from 'pico-data-provider';
 import { useListAgentsQuery } from '~/data-provider/Agents/queries';
 import { useCatalogReady } from '~/hooks/useCatalogWarmup';
 

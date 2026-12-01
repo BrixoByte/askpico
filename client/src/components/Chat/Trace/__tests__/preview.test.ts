@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage, TTraceRecord } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage, TTraceRecord } from 'pico-data-provider';
 import { buildPreviews, buildPreviewIndex, buildMessagePreview } from '../preview';
 import { buildTraceModel } from '../model';
 

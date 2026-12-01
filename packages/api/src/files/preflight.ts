@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import type { FileConfig, FiltersConfig } from 'librechat-data-provider';
+import type { FileConfig, FiltersConfig } from 'pico-data-provider';
 import {
   canInspectUploadExtractedTextAfterProcessing,
   ContentFilterInputTooLargeError,

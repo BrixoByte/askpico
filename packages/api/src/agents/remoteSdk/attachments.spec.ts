@@ -1,7 +1,7 @@
 import { promises as fs } from 'node:fs';
 import { Readable, PassThrough } from 'node:stream';
-import { agentsEndpointSchema, FileSources } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { agentsEndpointSchema, FileSources } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { SdkFileSession } from './attachments';
 import type { ServerRequest } from '~/types';
 import { resolveStoredS3Key } from '~/storage/s3/crud';

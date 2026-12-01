@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { IconButton, useLocalize, TooltipAnchor } from '@librechat/client';
+import { IconButton, useLocalize, TooltipAnchor } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 
 type StopButtonProps = {

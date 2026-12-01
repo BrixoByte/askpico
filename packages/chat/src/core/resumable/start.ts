@@ -1,4 +1,4 @@
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { GenerationProtocolVersion } from '../protocol';
 import { GENERATION_PROTOCOL_VERSION, supportsGenerationProtocolV2 } from '../protocol';
 

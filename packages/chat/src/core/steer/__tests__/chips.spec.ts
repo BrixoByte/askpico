@@ -1,4 +1,4 @@
-import type { TPendingSteer } from 'librechat-data-provider';
+import type { TPendingSteer } from 'pico-data-provider';
 import type { PendingSteer, QueuedMessage } from '../types';
 import {
   seedPendingSteers,

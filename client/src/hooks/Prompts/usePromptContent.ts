@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import type { TPromptGroup, TResolvedPromptResponse } from 'librechat-data-provider';
+import type { TPromptGroup, TResolvedPromptResponse } from 'pico-data-provider';
 import { useResolvePromptGroup, useResolvePromptGroupFn } from '~/data-provider';
 import { isExternalPromptGroup } from '~/utils';
 

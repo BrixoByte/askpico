@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { FileContext, CHANNEL_ARTIFACT_FILES_HARD_MAX } from 'librechat-data-provider';
+import { FileContext, CHANNEL_ARTIFACT_FILES_HARD_MAX } from 'pico-data-provider';
 import type {
   ResponseArtifactFile,
   ResponseArtifactQuery,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { InfoIcon } from 'lucide-react';
-import { CopyButton, LangIcon } from '@librechat/chat/components';
+import { CopyButton, LangIcon } from '@pico/chat/components';
 import type { CodeBarProps } from '~/common';
 import useDownloadCode from '~/components/Messages/Content/useDownloadCode';
 import DownloadButton from '~/components/Messages/Content/DownloadButton';

@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import jwksRsa from 'jwks-rsa';
 import { fetch as undiciFetch } from 'undici';
-import { isRemoteOidcUrlAllowed } from 'librechat-data-provider';
+import { isRemoteOidcUrlAllowed } from 'pico-data-provider';
 import type { Algorithm, JwtPayload, VerifyOptions } from 'jsonwebtoken';
 import type { RequestInit } from 'undici';
 import { getEnvProxyDispatcher, getHttpsProxyAgent } from '~/utils/proxy';

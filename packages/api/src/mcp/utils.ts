@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Constants,
   MCPOptionsSchema,
@@ -6,8 +6,8 @@ import {
   normalizeServerName,
   normalizeMCPToolKey,
   buildServerNameAliases,
-} from 'librechat-data-provider';
-import type { AgentToolOptions, MCPOptions } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { AgentToolOptions, MCPOptions } from 'pico-data-provider';
 import type { ParsedServerConfig } from '~/mcp/types';
 import type { RequestBody } from '~/types';
 import { capturePersistedToolOptions, retainToolOptionsLimits } from '~/agents/options';
@@ -976,4 +976,4 @@ export {
   buildServerNameAliases,
   stripServerNamePrefix,
   stripServerNamePrefixes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';

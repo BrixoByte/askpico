@@ -1,10 +1,10 @@
 /**
  * @jest-environment jsdom
  */
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { act, render, screen } from '@testing-library/react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { MessagesHost } from '../../../react/messages/host';
 import type { ChatContract } from '../../../react/chat/contract';
@@ -17,8 +17,8 @@ import { MessagePartsHostProvider } from '../../../react/host';
 import { ChatContext } from '../../../react/chat/context';
 import PendingTurn from '../PendingTurn';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

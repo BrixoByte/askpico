@@ -1,9 +1,9 @@
 import { useRef, useMemo, useCallback } from 'react';
 import { useRecoilValue } from 'recoil';
 import { useQueries, replaceEqualDeep } from '@tanstack/react-query';
-import { QueryKeys, dataService, EModelEndpoint } from 'librechat-data-provider';
+import { QueryKeys, dataService, EModelEndpoint } from 'pico-data-provider';
 import type { UseQueryOptions, UseQueryResult } from '@tanstack/react-query';
-import type { TModelsConfig } from 'librechat-data-provider';
+import type { TModelsConfig } from 'pico-data-provider';
 import { useGetEndpointsQuery, useGetStartupConfig } from './queries';
 import { useCatalogReady } from '~/hooks/useCatalogWarmup';
 import { mapEndpoints } from '~/utils/endpoints';

@@ -1,13 +1,13 @@
 const path = require('path');
 const { v4 } = require('uuid');
-const { countTokens, announceReply, isAnnounceableReply } = require('@librechat/api');
-const { escapeRegExp } = require('@librechat/data-schemas');
+const { countTokens, announceReply, isAnnounceableReply } = require('@pico/api');
+const { escapeRegExp } = require('@pico/data-schemas');
 const {
   Constants,
   ContentTypes,
   AnnotationTypes,
   defaultOrderQuery,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   saveConvo,
   getMessages,
@@ -60,7 +60,7 @@ async function initThread({ openai, body, thread_id: _thread_id }) {
  * @param {string} [params.instructions] - Optional: from preset for `instructions` field.
  * Overrides the instructions of the assistant.
  * @param {string} [params.promptPrefix] - Optional: from preset for `additional_instructions` field.
- * @param {import('librechat-data-provider').TFile[]} [params.files] - Optional. List of Attached File Objects.
+ * @param {import('pico-data-provider').TFile[]} [params.files] - Optional. List of Attached File Objects.
  * @param {string[]} [params.file_ids] - Optional. List of File IDs attached to the userMessage.
  * @return {Promise<Run>} A promise that resolves to the created run object.
  */
@@ -138,7 +138,7 @@ async function saveUserMessage(req, params) {
  * @param {string} [params.instructions] - Optional: from preset for `instructions` field.
  * @param {string} [params.spec] - Optional: Model spec identifier.
  * @param {string} [params.iconURL]
- * @param {import('librechat-data-provider').TAttachment[]} [params.attachments]
+ * @param {import('pico-data-provider').TAttachment[]} [params.attachments]
  * Overrides the instructions of the assistant.
  * @param {string} [params.promptPrefix] - Optional: from preset for `additional_instructions` field.
  * @return {Promise<{message: Object|null, conversation: Object|null}>} The persisted assistant

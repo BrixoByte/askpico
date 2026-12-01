@@ -1,4 +1,4 @@
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import type { MouseEvent } from 'react';
 import { DRAWER_Z_INDEX, MOBILE_SCRIM_ID, TRANSITION_MS, EASING } from '../constants';
 import { useLocalize } from '~/hooks';

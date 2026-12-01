@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { EventEmitter } from 'events';
 import { GridFSBucket } from 'mongodb';
-import { buildIndexWithRetry, logger } from '@librechat/data-schemas';
+import { buildIndexWithRetry, logger } from '@pico/data-schemas';
 import type { Db, ReadPreference, Collection } from 'mongodb';
 
 interface KeyvMongoOptions {

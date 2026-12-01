@@ -4,7 +4,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 
 const mockUseGetCustomConfigSpeechQuery = jest.fn();
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetCustomConfigSpeechQuery: () => mockUseGetCustomConfigSpeechQuery(),
 }));
 

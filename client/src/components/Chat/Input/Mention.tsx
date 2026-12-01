@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
+import { MentionPopover } from '@pico/chat/components';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { MentionPopover } from '@librechat/chat/components';
 import type { RecoilState } from 'recoil';
 import type { ConvoGenerator } from '~/common';
 import useSelectMention, { mentionEndpoint } from '~/hooks/Input/useSelectMention';

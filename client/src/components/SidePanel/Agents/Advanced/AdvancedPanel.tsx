@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { Button, TooltipAnchor, labelVariants, useToastContext } from '@librechat/client';
+import { Button, TooltipAnchor, labelVariants, useToastContext } from '@pico/client';
 import type { AgentForm } from '~/common';
 import BackButton from '~/components/SidePanel/BackButton';
 import { useAgentPanelContext } from '~/Providers';

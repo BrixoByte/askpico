@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { RecoilRoot, useSetRecoilState } from 'recoil';
-import { useTheme, clickHouseTheme } from '@librechat/client';
+import { useTheme, clickHouseTheme } from '@pico/client';
 import { act, render, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -10,9 +10,9 @@ import {
   formatSessionHint,
   SESSION_HINT_COOKIE,
   DEPLOYMENT_THEME_BOOT_ID,
-} from 'librechat-data-provider';
-import type { TStartupConfig, TUser } from 'librechat-data-provider';
-import type { ThemeDefinition } from '@librechat/client';
+} from 'pico-data-provider';
+import type { TStartupConfig, TUser } from 'pico-data-provider';
+import type { ThemeDefinition } from '@pico/client';
 import {
   setThemeOwner,
   buildThemeCache,
@@ -26,9 +26,8 @@ import store from '~/store';
 
 const mockGetThemeFromEnv = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

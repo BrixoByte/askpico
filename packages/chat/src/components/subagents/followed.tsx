@@ -1,7 +1,7 @@
 import { useRef, useMemo, useCallback } from 'react';
-import { cn, useLocalize } from '@librechat/client';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TConversation, TMessageContentParts } from 'librechat-data-provider';
+import { cn, useLocalize } from '@pico/client';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TConversation, TMessageContentParts } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { ChildActivity } from '../../react/subagents/adapters';
 import type { TMessageAuthor } from '../../react/messages/author';

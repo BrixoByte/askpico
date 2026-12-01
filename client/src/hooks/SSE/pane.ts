@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
 import { v4 } from 'uuid';
 import { useStore, useSetAtom } from 'jotai';
-import { Constants } from 'librechat-data-provider';
-import { isStoppedRun, resolveDetachedRunEnd, clearMatchingDrainAfterAbort } from '@librechat/chat';
+import { Constants } from 'pico-data-provider';
+import { isStoppedRun, resolveDetachedRunEnd, clearMatchingDrainAfterAbort } from '@pico/chat';
 import {
   abortScrollFamily,
   showStopButtonByIndex,
@@ -15,9 +15,9 @@ import {
   drainAfterAbortByIndex,
   stopRequestedByConvoId,
   pendingApprovalActionFamily,
-} from '@librechat/chat/react';
-import type { ResumableRun, ResumablePane, ResumableQueue, RunEnd } from '@librechat/chat';
-import type { EventHandlerParams } from '@librechat/chat/react';
+} from '@pico/chat/react';
+import type { ResumableRun, ResumablePane, ResumableQueue, RunEnd } from '@pico/chat';
+import type { EventHandlerParams } from '@pico/chat/react';
 import { clearComposerDrafts, resolveRunEndTarget } from '~/utils';
 import { activeRunFamily } from './atoms';
 

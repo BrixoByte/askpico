@@ -1,5 +1,5 @@
-import { buildTree } from 'librechat-data-provider';
-import type { TMessage, TPayload, ChatEvent } from 'librechat-data-provider';
+import { buildTree } from 'pico-data-provider';
+import type { TMessage, TPayload, ChatEvent } from 'pico-data-provider';
 import type { ChatStream, ChatSendResult, ChatTransport } from '../types';
 import type { ChatState } from '../chat';
 import { Chat } from '../chat';

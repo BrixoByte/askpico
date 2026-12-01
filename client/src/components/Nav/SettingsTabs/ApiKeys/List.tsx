@@ -1,6 +1,6 @@
 import { Plus, KeyRound } from 'lucide-react';
-import { Button, Spinner } from '@librechat/client';
-import { useGetAgentApiKeysQuery } from 'librechat-data-provider/react-query';
+import { Button, Spinner } from '@pico/client';
+import { useGetAgentApiKeysQuery } from 'pico-data-provider/react-query';
 import { useLocalize } from '~/hooks';
 import Item from './Item';
 

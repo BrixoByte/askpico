@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'pico-data-provider';
 import type {
   ChannelDeliveryPlan,
   ChannelDeliveryReceipt,
   ChannelRunView,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChannelBundle, Lease, Logger, ResponseGrant, ResponsePreparation } from './types';
 import { ChannelWorker, progressText } from './worker';
 import { ChannelClient } from './client';

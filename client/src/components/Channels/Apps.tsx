@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { dataService, MutationKeys, QueryKeys } from 'librechat-data-provider';
+import { dataService, MutationKeys, QueryKeys } from 'pico-data-provider';
 import { ChevronRight, ExternalLink, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -17,12 +17,8 @@ import {
   OGDialog,
   OGDialogTemplate,
   Spinner,
-} from '@librechat/client';
-import type {
-  ConfigureSlackApp,
-  SlackAppRegistration,
-  SlackWorkspace,
-} from 'librechat-data-provider';
+} from '@pico/client';
+import type { ConfigureSlackApp, SlackAppRegistration, SlackWorkspace } from 'pico-data-provider';
 import type { ReactNode, ChangeEvent } from 'react';
 import { channelErrorLabel } from '~/utils/channelErrors';
 import { useAuthContext, useLocalize } from '~/hooks';

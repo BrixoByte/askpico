@@ -1,12 +1,12 @@
-import { useTurns } from '@librechat/chat/react';
-import type { ChatTurnsParams } from '@librechat/chat/react';
+import { useTurns } from '@pico/chat/react';
+import type { ChatTurnsParams } from '@pico/chat/react';
 import useTurnServices from './services';
 
 export {
   getRegenerateTargetResponseMessage,
   getRegenerateSubmissionMessages,
   getPreliminaryRegenerateResponseMessageId,
-} from '@librechat/chat';
+} from '@pico/chat';
 
 /** The package's `useTurns` over the app's services: what `useChatHelpers` runs for a pane. */
 export default function useChatFunctions({

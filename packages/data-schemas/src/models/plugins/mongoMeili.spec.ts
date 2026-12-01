@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import type { Filter, Document as MongoDocument } from 'mongodb';
 import type { SchemaWithMeiliMethods } from '~/models/plugins/mongoMeili';

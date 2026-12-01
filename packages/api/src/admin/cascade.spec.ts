@@ -1,5 +1,5 @@
-import { PrincipalType } from 'librechat-data-provider';
-import type { ConfigRecord } from '@librechat/data-schemas';
+import { PrincipalType } from 'pico-data-provider';
+import type { ConfigRecord } from '@pico/data-schemas';
 import { cascadeStep, runCascade, invalidatingConfigStore } from './cascade';
 
 describe('runCascade', () => {

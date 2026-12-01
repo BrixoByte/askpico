@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, useMemo, memo, useRef } from 'react';
 import { useAtomValue } from 'jotai';
 import { useRecoilValue } from 'recoil';
 import type { InfiniteQueryObserverResult } from '@tanstack/react-query';
-import type { ConversationListResponse } from 'librechat-data-provider';
+import type { ConversationListResponse } from 'pico-data-provider';
 import type { List } from 'react-virtualized';
 import {
   useProjectsInfiniteQuery,

@@ -1,7 +1,7 @@
 import React from 'react';
 import { useRecoilValue } from 'recoil';
+import { EModelEndpoint } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   registerComposerDraft,

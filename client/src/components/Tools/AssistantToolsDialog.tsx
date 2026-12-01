@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { Search } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import { isAgentsEndpoint } from 'librechat-data-provider';
-import { useUpdateUserPluginsMutation } from 'librechat-data-provider/react-query';
+import { isAgentsEndpoint } from 'pico-data-provider';
+import { useUpdateUserPluginsMutation } from 'pico-data-provider/react-query';
 import {
   Alert,
   Input,
@@ -10,13 +10,8 @@ import {
   OGDialogTitle,
   OGDialogContent,
   OGDialogDescription,
-} from '@librechat/client';
-import type {
-  AssistantsEndpoint,
-  EModelEndpoint,
-  TPluginAction,
-  TError,
-} from 'librechat-data-provider';
+} from '@pico/client';
+import type { AssistantsEndpoint, EModelEndpoint, TPluginAction, TError } from 'pico-data-provider';
 import type { ToolDialogProps } from '~/common/types';
 import { PluginPagination, PluginAuthForm } from '~/components/Plugins/Store';
 import { useLocalize, usePluginDialogHelpers } from '~/hooks';

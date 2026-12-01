@@ -1,13 +1,9 @@
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   getSafeErrorMetadata,
   preflightCodeOutputBatch: runCodeOutputBatchPreflight,
-} = require('@librechat/api');
-const {
-  EModelEndpoint,
-  mergeFileConfig,
-  getEndpointFileConfig,
-} = require('librechat-data-provider');
+} = require('@pico/api');
+const { EModelEndpoint, mergeFileConfig, getEndpointFileConfig } = require('pico-data-provider');
 const { prepareCodeOutputForInspection } = require('./process');
 
 const preflightCodeOutputBatch = async ({ req, artifact, codeExecutionContext }) => {

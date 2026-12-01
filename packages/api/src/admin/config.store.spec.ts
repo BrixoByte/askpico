@@ -7,7 +7,7 @@ process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 process.env.CREDS_IV = process.env.CREDS_IV ?? '0123456789abcdef0123456789abcdef';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Methods = ReturnType<DataSchemas['createMethods']>;
 type AdminConfigHandlers = ReturnType<typeof import('./config').createAdminConfigHandlers>;
 type AdminConfigDeps = Parameters<typeof import('./config').createAdminConfigHandlers>[0];
@@ -99,7 +99,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
 
 beforeAll(async () => {
   const [dataSchemas, handlersModule, server] = await Promise.all([
-    import('@librechat/data-schemas'),
+    import('@pico/data-schemas'),
     import('./config'),
     MongoMemoryServer.create(),
   ]);

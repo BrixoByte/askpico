@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalType, SystemRoles } from 'librechat-data-provider';
+import { PrincipalType, SystemRoles } from 'pico-data-provider';
 import { tenantStorage, runAsSystem } from '~/config/tenantContext';
 import { createPrincipalMethods } from './principal';
 import { createModels } from '~/models';

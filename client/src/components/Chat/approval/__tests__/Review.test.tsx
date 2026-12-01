@@ -2,11 +2,8 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import { fireEvent, render, screen } from '@testing-library/react';
-import {
-  activeGenerationCreatedAtByConvoId,
-  pendingApprovalActionFamily,
-} from '@librechat/chat/react';
-import type { Agents } from 'librechat-data-provider';
+import { activeGenerationCreatedAtByConvoId, pendingApprovalActionFamily } from '@pico/chat/react';
+import type { Agents } from 'pico-data-provider';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';
 import ApprovalProvider from '~/components/Chat/Messages/Content/ApprovalContext';
 import { ChatContext } from '~/Providers/ChatContext';
@@ -14,7 +11,7 @@ import { PendingToolApprovalPanel } from '../Review';
 
 const mockApprovalMutate = jest.fn();
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: jest
     .requireActual('react')
     .forwardRef(

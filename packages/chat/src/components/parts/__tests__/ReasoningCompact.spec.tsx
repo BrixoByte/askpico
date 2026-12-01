@@ -10,8 +10,8 @@ import { MessagePartsHostProvider } from '../../../react/host';
 import { ReasoningCompact } from '../Reasoning';
 import { ROW_GLYPH_SLOT } from '../rows';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

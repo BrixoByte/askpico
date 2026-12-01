@@ -3,7 +3,7 @@
  */
 import { act, render, renderHook, screen } from '@testing-library/react';
 import { Provider, createStore, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   clearSubmissions,

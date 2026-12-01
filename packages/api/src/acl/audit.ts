@@ -1,5 +1,5 @@
-import { PrincipalType, ResourceType } from 'librechat-data-provider';
-import type { RecordAuditEntryInput } from '@librechat/data-schemas';
+import { PrincipalType, ResourceType } from 'pico-data-provider';
+import type { RecordAuditEntryInput } from '@pico/data-schemas';
 import type { RecordAuditEntry } from '~/admin/audit';
 import type { PermissionChange } from './types';
 import type { ServerRequest } from '~/types';

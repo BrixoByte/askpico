@@ -1,7 +1,7 @@
 import { Readable } from 'node:stream';
+import { logger } from '@pico/data-schemas';
 import { Providers } from '@librechat/agents';
-import { logger } from '@librechat/data-schemas';
-import { audioMimeTypes } from 'librechat-data-provider';
+import { audioMimeTypes } from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 import {
   AttachmentObjectNotFoundError,

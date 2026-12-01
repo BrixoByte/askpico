@@ -1,6 +1,6 @@
 import { useRef, useMemo, useState, useEffect, useCallback } from 'react';
-import { useToastContext } from '@librechat/client';
-import { isFocusedChatPane } from '@librechat/chat';
+import { useToastContext } from '@pico/client';
+import { isFocusedChatPane } from '@pico/chat';
 import type { TAskFunction } from '~/common';
 import useGetAudioSettings from './useGetAudioSettings';
 import { useChatFormContext } from '~/Providers';

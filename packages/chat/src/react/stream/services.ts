@@ -7,7 +7,7 @@ import type {
   PartMetadata,
   TConversation,
   EventSubmission,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AnnounceOptions, ConvoTitleState } from '../../core';
 import type { ChatContract } from '../chat/contract';
 import type { TurnLogger } from '../chat/host';

@@ -1,4 +1,4 @@
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { CodeApprovalModeInputs } from './approval';
 import type { CodeWorkspaceInputs } from './workspace';
 import type { BuildTurnInput } from '../turns';

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useNavigate, useLocation } from 'react-router-dom';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import {
   DEFAULT_APP_TITLE,
   setDocumentTitle,

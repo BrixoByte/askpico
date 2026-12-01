@@ -1,12 +1,12 @@
 import React from 'react';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { useForm, FormProvider } from 'react-hook-form';
 import { renderHook, act } from '@testing-library/react';
 import { useRemoveMCPTool } from '../useRemoveMCPTool';
 
 const mockShowToast = jest.fn();
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

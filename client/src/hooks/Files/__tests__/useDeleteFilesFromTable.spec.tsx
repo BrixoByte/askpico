@@ -1,5 +1,5 @@
+import { QueryKeys } from 'pico-data-provider';
 import { renderHook } from '@testing-library/react';
-import { QueryKeys } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type {
   BatchFile,
@@ -7,7 +7,7 @@ import type {
   DeleteFilesResponse,
   DeleteMutationOptions,
   TFile,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 
 const mockUseDeleteFilesMutation = jest.fn();

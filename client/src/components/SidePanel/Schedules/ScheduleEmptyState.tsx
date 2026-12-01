@@ -1,4 +1,4 @@
-import { Button, EmptyState } from '@librechat/client';
+import { Button, EmptyState } from '@pico/client';
 import { CalendarClock, TriangleAlert } from 'lucide-react';
 import { useLocalize } from '~/hooks';
 

@@ -7,8 +7,8 @@ import type {
   LangfusePromptSelection,
   TPromptRevisionChoicesResponse,
   TMakePromptProductionResponse,
-} from 'librechat-data-provider';
-import type { PromptGroupSource } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { PromptGroupSource } from '@pico/data-schemas';
 import type { StoredBaseConfig } from '../langfuse/promptSync';
 import type { ProtectionFinding } from '../protection/types';
 

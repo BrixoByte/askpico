@@ -5,15 +5,15 @@ import {
   foldConfigMergeKey,
   resolveConfigLayers,
   mergeConfigOverridesWithSource,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AppConfig,
   ConfigMergeResult,
   ConfigOverrideLayer,
   AdminConfigLayerIgnored,
   ConfigLayersResolution,
-} from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { EnvReferencePolicy } from './allowlist';
 import type { SecretRebinding } from './rebinding';
 import {

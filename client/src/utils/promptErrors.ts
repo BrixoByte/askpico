@@ -3,7 +3,7 @@ import type {
   TLangfusePromptErrorBody,
   TLangfusePromptErrorCode,
   TPromptResolveErrorCode,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 import type { TranslationKeys } from '~/hooks';
 import { getResponseErrorCode, getResponseStatus } from './errors';

@@ -2,18 +2,17 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ContentTypes, QueryKeys, dataService } from 'pico-data-provider';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
-import { ContentTypes, QueryKeys, dataService } from 'librechat-data-provider';
-import { activeSubagentPanel, ParentSubagentsProvider } from '@librechat/chat/react';
-import type { ParentSubagentSummary, BackgroundTaskIndex, TMessage } from 'librechat-data-provider';
+import { activeSubagentPanel, ParentSubagentsProvider } from '@pico/chat/react';
+import type { ParentSubagentSummary, BackgroundTaskIndex, TMessage } from 'pico-data-provider';
 import type { JotaiStore } from 'test/harness';
 import { SubagentIndexHostProvider } from 'test/streamHost';
 import { ChatSurfaceHarness } from 'test/harness';
 import BackgroundTasksButton from '../Button';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

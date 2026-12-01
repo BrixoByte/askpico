@@ -1,5 +1,5 @@
-import type { TReasoningOverride } from 'librechat-data-provider';
-import type { CodeApprovalMode } from 'librechat-data-provider';
+import type { TReasoningOverride } from 'pico-data-provider';
+import type { CodeApprovalMode } from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 
 export type AgentQueuedTurnStatus =

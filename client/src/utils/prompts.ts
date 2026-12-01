@@ -1,5 +1,5 @@
-import { specialVariables } from 'librechat-data-provider';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { specialVariables } from 'pico-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { getResponseErrorCode } from './errors';
 

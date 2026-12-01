@@ -5,7 +5,7 @@ import {
   normalizeServerName,
   SCHEDULE_APPROVAL_REASON,
   Constants as ProviderConstants,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { HookCallback } from '@librechat/agents';
 import type { ScheduleMCPExecution } from './execution';
 import { ASK_USER_QUESTION_TOOL_NAME } from '~/agents/hitl/askUserQuestionTool';

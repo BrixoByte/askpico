@@ -2,11 +2,7 @@ import { useState, useEffect } from 'react';
 import debounce from 'lodash/debounce';
 import { Maximize2 } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import {
-  validateAndParseOpenAPISpec,
-  openapiToFunction,
-  AuthTypeEnum,
-} from 'librechat-data-provider';
+import { validateAndParseOpenAPISpec, openapiToFunction, AuthTypeEnum } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -19,13 +15,8 @@ import {
   OGDialogContent,
   OGDialogDescription,
   useToastContext,
-} from '@librechat/client';
-import type {
-  Action,
-  FunctionTool,
-  ActionMetadata,
-  ValidationResult,
-} from 'librechat-data-provider';
+} from '@pico/client';
+import type { Action, FunctionTool, ActionMetadata, ValidationResult } from 'pico-data-provider';
 import type { ActionAuthForm } from '~/common';
 import type { Spec } from './ActionsTable';
 import { ActionsTable, ActionsTableSkeleton, columns } from './ActionsTable';

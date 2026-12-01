@@ -1,4 +1,4 @@
-import { getTenantId, runAsSystem, tenantStorage, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { getTenantId, runAsSystem, tenantStorage, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import { runResourceMigration } from './migration';
 
 it.each([undefined, null, '', 'tenant-a'])(

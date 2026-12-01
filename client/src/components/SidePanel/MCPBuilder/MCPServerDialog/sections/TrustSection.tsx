@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Checkbox, Label } from '@librechat/client';
+import { Checkbox, Label } from '@pico/client';
 import { useFormContext, Controller } from 'react-hook-form';
 import type { MCPServerFormData } from '../hooks/useMCPServerForm';
 import { createConfigHtmlSanitizer } from '~/utils/configHtml';

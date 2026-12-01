@@ -1,5 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
-import type { ToolCallPhase } from '@librechat/chat';
+import type { ToolCallPhase } from '@pico/chat';
 import CommandTime, { useCommandClock } from '../CommandTime';
 
 function Clock({ phase, durationMs }: { phase: ToolCallPhase; durationMs?: number }) {

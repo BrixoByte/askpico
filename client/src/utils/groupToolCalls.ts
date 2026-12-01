@@ -1,6 +1,6 @@
-import { Constants, ContentTypes, ToolCallTypes } from 'librechat-data-provider';
-import { getActivityLabelText, getBatchActivityLabelPart } from '@librechat/chat';
-import type { TMessageContentParts, Agents } from 'librechat-data-provider';
+import { Constants, ContentTypes, ToolCallTypes } from 'pico-data-provider';
+import { getActivityLabelText, getBatchActivityLabelPart } from '@pico/chat';
+import type { TMessageContentParts, Agents } from 'pico-data-provider';
 import type { PartWithIndex } from '~/components/Chat/Messages/Content/ParallelContent';
 
 export type GroupedPart =

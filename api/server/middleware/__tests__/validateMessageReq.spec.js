@@ -2,16 +2,15 @@ jest.mock('~/models', () => ({
   getConvoOwnership: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
-  createMessageRequestMiddleware:
-    jest.requireActual('@librechat/api').createMessageRequestMiddleware,
+jest.mock('@pico/api', () => ({
+  createMessageRequestMiddleware: jest.requireActual('@pico/api').createMessageRequestMiddleware,
   GenerationJobManager: {
     getJob: jest.fn(),
   },
   isPendingActionStale: jest.fn(() => false),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
   },
@@ -19,8 +18,8 @@ jest.mock('@librechat/data-schemas', () => ({
 
 const validateMessageReq = require('../validateMessageReq');
 const { getConvoOwnership } = require('~/models');
-const { GenerationJobManager } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { GenerationJobManager } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 
 function createResponse() {
   const res = {

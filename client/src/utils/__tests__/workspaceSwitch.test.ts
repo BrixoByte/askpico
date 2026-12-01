@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import buildDefaultConvo from '../buildDefaultConvo';
 import { getConvoSwitchLogic } from '../endpoints';
 

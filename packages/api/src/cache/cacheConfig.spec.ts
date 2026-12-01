@@ -1,4 +1,4 @@
-jest.mock('@librechat/data-schemas', () => ({ logger: { warn: jest.fn(), error: jest.fn() } }));
+jest.mock('@pico/data-schemas', () => ({ logger: { warn: jest.fn(), error: jest.fn() } }));
 jest.mock('~/utils', () => ({
   ...jest.requireActual('~/utils/math'),
   ...jest.requireActual('~/utils/common'),

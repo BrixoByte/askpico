@@ -1,7 +1,7 @@
-import { FileSources } from 'librechat-data-provider';
-import { getTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
-import type { TThemeDefinitionConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { FileSources } from 'pico-data-provider';
+import { getTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
+import type { TThemeDefinitionConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   resolveSharedLinkConfig,
   isFileSnapshotEnabled,

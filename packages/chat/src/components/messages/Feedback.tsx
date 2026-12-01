@@ -1,6 +1,6 @@
 import React, { memo, useState, useCallback, useMemo, useEffect } from 'react';
 import * as Ariakit from '@ariakit/react';
-import { getTagsForRating } from 'librechat-data-provider';
+import { getTagsForRating } from 'pico-data-provider';
 import {
   AlertCircle,
   PenTool,
@@ -21,8 +21,8 @@ import {
   ThumbUpIcon,
   ThumbDownIcon,
   useLocalize,
-} from '@librechat/client';
-import type { TFeedback, TFeedbackTag } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TFeedback, TFeedbackTag } from 'pico-data-provider';
 import type { NamedExoticComponent } from 'react';
 
 interface FeedbackProps {

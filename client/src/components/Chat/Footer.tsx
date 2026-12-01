@@ -1,7 +1,7 @@
 import React, { memo } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Constants, hasConfiguredFooter } from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
+import { Constants, hasConfiguredFooter } from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { useGetStartupConfig } from '~/data-provider';
 import { policyUrls } from '~/utils/policies';
 import { useLocalize } from '~/hooks';
@@ -32,7 +32,8 @@ type FooterStartupConfig = Pick<Partial<TStartupConfig>, 'customFooter'> & {
  * reads as no footer, which is the default deployment.
  */
 const shellHasConfiguredFooter =
-  typeof window !== 'undefined' && window.__LIBRECHAT_CONFIG__?.hasConfiguredFooter === true;
+  typeof window !== 'undefined' &&
+  (window.__PICO_CONFIG__ ?? window.__LIBRECHAT_CONFIG__)?.hasConfiguredFooter === true;
 
 /**
  * What a conversation has to render beneath its composer. The conversation
@@ -56,7 +57,9 @@ export function useConfiguredFooter(): boolean {
 /** The deployment's `interface.landingFooter`, as the server said when it served
  *  this document. A shell that carries no answer reads as the default: on. */
 const shellLandingFooter =
-  typeof window === 'undefined' ? true : (window.__LIBRECHAT_CONFIG__?.landingFooter ?? true);
+  typeof window === 'undefined'
+    ? true
+    : ((window.__PICO_CONFIG__ ?? window.__LIBRECHAT_CONFIG__)?.landingFooter ?? true);
 
 /** Whether the welcome screen carries the generic disclaimer and policy links, and
  *  where: `composer` directly under the composer, `true` at the bottom of the page.

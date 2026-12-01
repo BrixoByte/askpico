@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { ObjectId } from 'mongodb';
 import type { APIRequestContext, Locator, Page, Response, Route } from '@playwright/test';
-import { FileContext } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
 import { getE2EUser } from '../../../setup/user';
 import { expect, test, unroute } from '../fixtures';
 import { withMongo } from '../db';

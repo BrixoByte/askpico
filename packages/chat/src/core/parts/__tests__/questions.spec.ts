@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { Agents, TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { Agents, TMessage, TMessageContentParts } from 'pico-data-provider';
 import {
   getAskUserQuestionPart,
   removeAskUserQuestionPart,

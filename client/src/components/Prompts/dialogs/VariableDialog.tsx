@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { OGDialog, OGDialogTitle, OGDialogContent } from '@librechat/client';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { OGDialog, OGDialogTitle, OGDialogContent } from '@pico/client';
+import type { TPromptGroup } from 'pico-data-provider';
 import VariableForm from '../forms/VariableForm';
 import { detectVariables } from '~/utils';
 

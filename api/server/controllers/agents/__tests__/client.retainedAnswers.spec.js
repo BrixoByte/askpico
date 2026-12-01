@@ -17,12 +17,12 @@ jest.mock('@librechat/agents', () => ({
   formatAgentMessages: (...args) => mockFormatAgentMessages(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   checkAccess: jest.fn(),
   withRetainedAnswerTokenCounter: (...args) => mockRuntimeCounter(...args),
   prepareRetainedAnswers: (input) =>
-    jest.requireActual('@librechat/api').prepareRetainedAnswers({
+    jest.requireActual('@pico/api').prepareRetainedAnswers({
       ...input,
       countTokens: (text) => mockCountFormattedMessageTokens({ role: 'user', content: text }),
     }),
@@ -61,10 +61,10 @@ jest.mock('~/config', () => ({
   getMCPManager: jest.fn(() => ({ formatInstructionsForContext: mockFormatInstructions })),
 }));
 
-const { Constants, ContentTypes, EModelEndpoint } = require('librechat-data-provider');
+const { Constants, ContentTypes, EModelEndpoint } = require('pico-data-provider');
 const { getMessages } = require('~/models');
 const AgentClient = require('../client');
-const { applyRetainedAnswers, GenerationJobManager } = jest.requireActual('@librechat/api');
+const { applyRetainedAnswers, GenerationJobManager } = jest.requireActual('@pico/api');
 const { formatAgentMessages } = jest.requireActual('@librechat/agents');
 
 async function buildPrompt(client, rows, parent) {

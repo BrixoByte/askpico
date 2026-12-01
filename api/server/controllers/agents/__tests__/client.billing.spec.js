@@ -6,8 +6,8 @@ const {
   ContentTypes,
   EModelEndpoint,
   agentsEndpointSchema,
-} = require('librechat-data-provider');
-const { GenerationJobManager, createSdkFileHost } = require('@librechat/api');
+} = require('pico-data-provider');
+const { GenerationJobManager, createSdkFileHost } = require('@pico/api');
 const { promises: fs } = require('node:fs');
 const { Readable } = require('node:stream');
 const AgentClient = require('../client');

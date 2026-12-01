@@ -1,12 +1,7 @@
 import mongoose from 'mongoose';
-import { logger, createMethods } from '@librechat/data-schemas';
-import {
-  PrincipalType,
-  ResourceType,
-  AccessRoleIds,
-  PermissionBits,
-} from 'librechat-data-provider';
-import type { AllMethods } from '@librechat/data-schemas';
+import { logger, createMethods } from '@pico/data-schemas';
+import { PrincipalType, ResourceType, AccessRoleIds, PermissionBits } from 'pico-data-provider';
+import type { AllMethods } from '@pico/data-schemas';
 import type { Types } from 'mongoose';
 import { AccessControlService } from '~/acl/accessControlService';
 

@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { configureSlackAppSchema } from 'librechat-data-provider';
-import { getTenantId, tenantStorage, TransactionUnavailableError } from '@librechat/data-schemas';
-import type { SlackWorkspaceStorage } from '@librechat/data-schemas';
+import { configureSlackAppSchema } from 'pico-data-provider';
+import { getTenantId, tenantStorage, TransactionUnavailableError } from '@pico/data-schemas';
 import type { Request, Response, RequestHandler } from 'express';
+import type { SlackWorkspaceStorage } from '@pico/data-schemas';
 import type { SlackWorkspaceService, SlackWorkspacePrincipal } from './workspaces';
 import { setOAuthCsrfCookie, validateOAuthCsrf, validateOAuthSession } from '~/oauth/csrf';
 import { SLACK_WORKSPACE_CALLBACK_PATH, slackPublicURL } from './workspaces';

@@ -1,4 +1,4 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
     debug: jest.fn(),
@@ -10,8 +10,8 @@ jest.mock('@librechat/data-schemas', () => ({
   decryptV2: jest.fn(async (value) => value.replace(/^encrypted:/, '')),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   math: jest.fn((_value, fallback) => fallback),
   createRefreshTokenBridgeIdentity: ({ userId, tenantId, openidIssuer }) => ({
     userId: userId?.trim(),
@@ -28,8 +28,8 @@ jest.mock('~/models', () => ({
   findRefreshTokenBridge: jest.fn(),
 }));
 
-const { encryptV2, decryptV2 } = require('@librechat/data-schemas');
-const { math } = require('@librechat/api');
+const { encryptV2, decryptV2 } = require('@pico/data-schemas');
+const { math } = require('@pico/api');
 const db = require('~/models');
 const {
   createRefreshTokenBridgeFlightKey,

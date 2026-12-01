@@ -1,15 +1,10 @@
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import {
-  PrincipalType,
-  PrincipalModel,
-  ResourceType,
-  PermissionBits,
-} from 'librechat-data-provider';
+import { PrincipalType, PrincipalModel, ResourceType, PermissionBits } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Methods = ReturnType<DataSchemas['createMethods']>;
 type AdminRolesDeps = Parameters<typeof import('./roles').createAdminRolesHandlers>[0];
 
@@ -35,7 +30,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
 
 beforeAll(async () => {
   const [schemas, rolesModule, server] = await Promise.all([
-    import('@librechat/data-schemas'),
+    import('@pico/data-schemas'),
     import('./roles'),
     MongoMemoryServer.create(),
   ]);

@@ -2,8 +2,8 @@ import { useCallback, useDeferredValue, useEffect, useId, useMemo, useRef, useSt
 import * as Ariakit from '@ariakit/react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Ellipsis, Folder, FolderPlus, Pencil, Trash2 } from 'lucide-react';
-import { Button, Spinner, Skeleton, DropdownPopup, buttonVariants } from '@librechat/client';
-import type { TChatProject } from 'librechat-data-provider';
+import { Button, Spinner, Skeleton, DropdownPopup, buttonVariants } from '@pico/client';
+import type { TChatProject } from 'pico-data-provider';
 import type { ProjectSort } from './ProjectsSortMenu';
 import type { MenuItemProps } from '~/common';
 import { useProjectsInfiniteQuery } from '~/data-provider';

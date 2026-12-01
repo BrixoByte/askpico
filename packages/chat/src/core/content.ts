@@ -4,7 +4,7 @@ import {
   getEphemeralSender,
   appendAgentIdSuffix,
   encodeEphemeralAgentId,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
@@ -12,7 +12,7 @@ import type {
   TEndpointsConfig,
   TMessageContentParts,
   TEditedContent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /**
  * Drops the client-only `streamedIndex` stamps from a content array. An

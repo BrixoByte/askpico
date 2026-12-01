@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { DEFAULT_CODE_HIGHLIGHT_THROTTLE_MS } from 'librechat-data-provider';
+import { DEFAULT_CODE_HIGHLIGHT_THROTTLE_MS } from 'pico-data-provider';
 
-export { normalizeCodeHighlightThrottleMs } from 'librechat-data-provider';
+export { normalizeCodeHighlightThrottleMs } from 'pico-data-provider';
 
 /** Quiet period before re-highlighting streaming code. */
 export const HIGHLIGHT_THROTTLE_MS = DEFAULT_CODE_HIGHLIGHT_THROTTLE_MS;

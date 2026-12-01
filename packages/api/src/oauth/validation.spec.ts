@@ -1,4 +1,4 @@
-import { AuthTypeEnum } from 'librechat-data-provider';
+import { AuthTypeEnum } from 'pico-data-provider';
 
 import { validateActionOAuthEndpoint, validateActionOAuthMetadata } from './validation';
 

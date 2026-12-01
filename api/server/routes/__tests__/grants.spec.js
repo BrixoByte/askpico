@@ -2,8 +2,8 @@ const express = require('express');
 const request = require('supertest');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createModels, createMethods } = require('@librechat/data-schemas');
-const { PrincipalType, SystemRoles } = require('librechat-data-provider');
+const { createModels, createMethods } = require('@pico/data-schemas');
+const { PrincipalType, SystemRoles } = require('pico-data-provider');
 
 /**
  * Integration test for the admin grants routes.
@@ -52,7 +52,7 @@ afterEach(async () => {
 });
 
 function createApp(user) {
-  const { createAdminGrantsHandlers, getCachedPrincipals } = require('@librechat/api');
+  const { createAdminGrantsHandlers, getCachedPrincipals } = require('@pico/api');
 
   const handlers = createAdminGrantsHandlers({
     listGrants: db.listGrants,
@@ -169,7 +169,7 @@ describe('Admin Grants Routes — Integration', () => {
   });
 
   it('POST / returns 400 for a role only a tenant holds, as the roles API addresses it', async () => {
-    const { tenantStorage } = require('@librechat/data-schemas');
+    const { tenantStorage } = require('@pico/data-schemas');
     await tenantStorage.run({ tenantId: 'tenant-a' }, () =>
       db.createRoleByName({ name: 'tenant-only-role' }),
     );

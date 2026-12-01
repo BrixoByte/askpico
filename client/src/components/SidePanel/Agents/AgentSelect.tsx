@@ -1,14 +1,14 @@
 import { memo, useCallback, useEffect, useRef, useMemo } from 'react';
 import { atom, useAtom } from 'jotai';
 import { EarthIcon } from 'lucide-react';
-import { ControlCombobox } from '@librechat/client';
+import { ControlCombobox } from '@pico/client';
 import { useFormContext, Controller } from 'react-hook-form';
 import {
   AgentCapabilities,
   normalizeAgentSelectorLimit,
   defaultAgentFormValues,
-} from 'librechat-data-provider';
-import type { Agent, AgentCreateParams, StatefulCodeEnvironment } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, AgentCreateParams, StatefulCodeEnvironment } from 'pico-data-provider';
 import type { UseMutationResult, QueryObserverResult } from '@tanstack/react-query';
 import type { TAgentCapabilities, AgentForm } from '~/common';
 import { cn, createProviderOption, processAgentOption, getDefaultAgentFormValues } from '~/utils';

@@ -1,10 +1,14 @@
 import React from 'react';
-import { useSteering } from '@librechat/chat/react';
+import { useSteering } from '@pico/chat/react';
 import { RecoilRoot, type MutableSnapshot } from 'recoil';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, renderHook, waitFor } from '@testing-library/react';
-import { useQueueDrain, isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
-import { claimQueuedIntent, releaseQueuedIntent, applyPendingAction } from '@librechat/chat';
+import { useQueueDrain, isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
+import { claimQueuedIntent, releaseQueuedIntent, applyPendingAction } from '@pico/chat';
+import {
+  hasLiveRunPause,
+  hydrateFileDeliveryMetadata as mergeQueuedTurnFileMetadata,
+} from '@pico/chat';
 import {
   getDefaultStore,
   Provider as JotaiProvider,
@@ -13,17 +17,13 @@ import {
   useSetAtom,
 } from 'jotai';
 import {
-  hasLiveRunPause,
-  hydrateFileDeliveryMetadata as mergeQueuedTurnFileMetadata,
-} from '@librechat/chat';
-import {
   Constants,
   QueryKeys,
   ContentTypes,
   EModelEndpoint,
   LocalStorageKeys,
   ReasoningEffort,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   siblingKey,
   siblingIdxFamily,
@@ -31,7 +31,7 @@ import {
   pendingQuotesByConvoId,
   pendingManualSkillsByConvoId,
   pendingReasoningOverrideFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   pendingQueuedTurnEnqueueIdsByConvoId,
   settledQueuedTurnReceiptsByConvoId,
@@ -41,7 +41,7 @@ import {
   runEndByIndex,
   resetQueueFamilies,
   recoveryDispositionsFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   revealedQueuedTurnFamily,
   pendingSteerCancelClientIdsFamily,
@@ -51,9 +51,9 @@ import {
   appliedSteerIdsByConvoId,
   pendingSteersByConvoId,
   resetSteerFamilies,
-} from '@librechat/chat/react';
-import type { CodeApprovalMode, TConversation, TFile, TMessage } from 'librechat-data-provider';
-import type { QueuedMessage } from '@librechat/chat';
+} from '@pico/chat/react';
+import type { CodeApprovalMode, TConversation, TFile, TMessage } from 'pico-data-provider';
+import type { QueuedMessage } from '@pico/chat';
 import type { ExtendedFile } from '~/common';
 import { clearAllDrafts, getPendingDraftId, getNewConversationDraftId } from '~/utils';
 import useUpdateFiles from '~/hooks/Files/useUpdateFiles';
@@ -172,7 +172,7 @@ jest.mock('react-router-dom', () => ({
   useParams: () => mockRouteParams,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

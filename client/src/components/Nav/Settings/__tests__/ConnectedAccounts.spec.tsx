@@ -1,10 +1,10 @@
 import React from 'react';
 import '@testing-library/jest-dom';
+import { QueryKeys } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { QueryKeys } from 'librechat-data-provider';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TPullRequestConnection, TStartupConfig } from 'librechat-data-provider';
+import type { TPullRequestConnection, TStartupConfig } from 'pico-data-provider';
 import { usePullRequestConnectionStatus } from '~/data-provider/PullRequest/connection';
 import { stopPullRequestSignIns } from '~/data-provider/PullRequest/signIn';
 import { endPullRequestSession } from '~/data-provider/PullRequest/queries';
@@ -27,8 +27,8 @@ jest.mock('~/data-provider/Endpoints', () => ({
   useGetStartupConfig: () => ({ data: mockStartup.current }),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

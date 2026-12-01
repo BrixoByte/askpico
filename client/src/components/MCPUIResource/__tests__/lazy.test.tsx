@@ -1,7 +1,7 @@
 import { Component } from 'react';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { TAttachment, TStartupConfig, UIResource } from 'librechat-data-provider';
+import type { TAttachment, TStartupConfig, UIResource } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { MCPAppsPolicyProvider } from '~/Providers/MCPAppsPolicyContext';
 import { MCPAppViews } from '~/components/MCPUIResource';

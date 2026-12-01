@@ -1,9 +1,9 @@
-import { ContentTypes, StepEvents, StepTypes, SteerEvents } from 'librechat-data-provider';
+import { ContentTypes, StepEvents, StepTypes, SteerEvents } from 'pico-data-provider';
 import type {
   SubagentTaskContentSnapshot,
   SubagentTaskContentSuffix,
   SubagentContentEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { reduceRecoveredContent, recoverTaskContent, recoveredToolPart } from '../recovery';
 
 const snapshot = (

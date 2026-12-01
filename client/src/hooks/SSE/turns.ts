@@ -1,16 +1,12 @@
-import { selectConvoTitle } from '@librechat/chat';
-import { QueryKeys } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { selectConvoTitle } from '@pico/chat';
+import { QueryKeys } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
-import type { ConvoTitleState } from '@librechat/chat';
+import type { TConversation } from 'pico-data-provider';
+import type { ConvoTitleState } from '@pico/chat';
 import { findConvoInAllQueries, findManualConvoTitleInAllQueries } from '~/utils';
 
-export {
-  createErrorMessage,
-  resolveErrorTurn,
-  resolveSettledErrorReadState,
-} from '@librechat/chat';
-export type { ErrorTurn } from '@librechat/chat';
+export { createErrorMessage, resolveErrorTurn, resolveSettledErrorReadState } from '@pico/chat';
+export type { ErrorTurn } from '@pico/chat';
 
 export const getConvoTitle = ({
   queryClient,

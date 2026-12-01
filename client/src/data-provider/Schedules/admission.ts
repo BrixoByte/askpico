@@ -1,7 +1,7 @@
 import { fetchConvoSnapshot } from '~/utils/convos';
 /* Scheduled chats */
-import { QueryKeys, dataService } from 'librechat-data-provider';
-import type { TUser, TConversation } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
+import type { TUser, TConversation } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 import { extendActiveJobsGrace, queueTitleGeneration } from '~/data-provider/SSE/queries';
 import { upsertConvoInAllQueries, getResponseStatus } from '~/utils';

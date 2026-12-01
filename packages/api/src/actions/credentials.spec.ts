@@ -1,5 +1,5 @@
 jest.mock(
-  'librechat-data-provider',
+  'pico-data-provider',
   () => ({
     AuthTypeEnum: {
       ServiceHttp: 'service_http',
@@ -24,12 +24,8 @@ jest.mock(
   { virtual: true },
 );
 
-import {
-  AuthTypeEnum,
-  AuthorizationTypeEnum,
-  TokenExchangeMethodEnum,
-} from 'librechat-data-provider';
-import type { ActionMetadata } from 'librechat-data-provider';
+import { AuthTypeEnum, AuthorizationTypeEnum, TokenExchangeMethodEnum } from 'pico-data-provider';
+import type { ActionMetadata } from 'pico-data-provider';
 import { mergeActionMetadataForUpdate } from './credentials';
 
 const specFor = (serverUrl: string): string =>

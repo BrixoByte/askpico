@@ -1,7 +1,7 @@
 import { useContext, useId, useMemo, useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { ChevronRight } from 'lucide-react';
-import { useExpandCollapse } from '@librechat/chat/components';
+import { useExpandCollapse } from '@pico/chat/components';
 import {
   Constants,
   alternateName,
@@ -10,14 +10,14 @@ import {
   isEphemeralAgentId,
   stripAgentIdSuffix,
   parseEphemeralAgentId,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   AgentDisplay,
   TConfig,
   EModelEndpoint,
   TEndpointsConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranscriptAgentsMap } from '~/hooks/Agents/useTranscriptAgent';
 import type { ErrorSource } from './source';
 import { isUserProvidedEndpointConfig } from '~/components/Nav/SettingsTabs/ProviderKeys/utils';

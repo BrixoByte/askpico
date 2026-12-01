@@ -9,9 +9,9 @@ import {
   actionDelimiter,
   isActionTool,
   pruneSubagentReferences,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { FilterQuery, Model, PipelineStage, ProjectionType, Types } from 'mongoose';
-import type { AgentSortOption, AgentToolResources } from 'librechat-data-provider';
+import type { AgentSortOption, AgentToolResources } from 'pico-data-provider';
 import type { IAgent, IAclEntry, IMongoFile, IUser, ActionQuery, CacheStore } from '~/types';
 import { evictAuthUserDocsForUsers, isAuthUserDocCacheEnabled } from '~/utils/eviction';
 import { withCodeEnvironmentReferences } from './codeEnvironment';
@@ -544,7 +544,7 @@ function requiresSkillsDisable(scope: unknown): boolean {
 }
 
 /**
- * Mirrors `TOOL_RESOURCE_KEYS` in `@librechat/api` — the subset of
+ * Mirrors `TOOL_RESOURCE_KEYS` in `@pico/api` — the subset of
  * `EToolResources` that actually carries `file_ids` on an agent document.
  * `code_interpreter` is excluded (it belongs to the Assistants API, not
  * `AgentToolResources`) to avoid emitting dead MongoDB clauses.

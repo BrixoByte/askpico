@@ -1,5 +1,5 @@
-import { ContentTypes, stripOpaqueReasoning } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts, TextData } from 'librechat-data-provider';
+import { ContentTypes, stripOpaqueReasoning } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts, TextData } from 'pico-data-provider';
 import { splitMarkdownIntoBlocks } from './splitMarkdown';
 
 /** An editable part holds either a bare string or a `{ value, annotations }` object,

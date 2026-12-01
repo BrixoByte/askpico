@@ -1,4 +1,4 @@
-import type { TwoFactorEnrollmentUpdate } from '@librechat/data-schemas';
+import type { TwoFactorEnrollmentUpdate } from '@pico/data-schemas';
 
 export type PasswordResetUpdate = { password?: string; credentialsChangedAt?: Date | null } & Pick<
   TwoFactorEnrollmentUpdate,

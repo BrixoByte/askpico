@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { FileContext } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { FileContext } from 'pico-data-provider';
 import type { LeaseDeps, LeaseOptions } from '../admin/lease';
 import { getSafeErrorMetadata } from '../utils/errors';
 import { withLease } from '../admin/lease';

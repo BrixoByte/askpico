@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
-import { SESSION_HINT_COOKIE, themeOwnerKey, formatSessionHint } from 'librechat-data-provider';
+import { SESSION_HINT_COOKIE, themeOwnerKey, formatSessionHint } from 'pico-data-provider';
 import type { Request, Response, NextFunction } from 'express';
 import { getOAuthCallbackUrl } from './url';
 import { isEnabled } from '~/utils/common';

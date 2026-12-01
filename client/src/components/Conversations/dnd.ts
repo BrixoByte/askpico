@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { useToastContext } from '@librechat/client';
-import { QueryKeys } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import {
   useAssignConversationToProjectMutation,
   usePinConversationMutation,

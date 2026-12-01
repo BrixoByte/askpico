@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { createHash } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
 import type { PullRequestOAuthConfig } from './settings';
 import type { PullRequestOAuthStore } from './oauth';
 import {

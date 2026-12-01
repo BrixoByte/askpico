@@ -6,13 +6,13 @@ import {
   AgentCapabilities,
   INTERFACE_PERMISSION_FIELDS,
   DEPLOYMENT_ONLY_CONFIG_PATHS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TEndpoint,
   DeepPartial,
   TCustomConfig,
   TWebSearchConfigInput,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AppConfig, IConfig } from '~/types';
 import {
   resolveRawConfig,

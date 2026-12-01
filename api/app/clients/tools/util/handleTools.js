@@ -1,4 +1,4 @@
-const { logger, getTenantId } = require('@librechat/data-schemas');
+const { logger, getTenantId } = require('@pico/data-schemas');
 const { Calculator, createSearchTool, createCodeExecutionTool } = require('@librechat/agents');
 const {
   checkAccess,
@@ -33,7 +33,7 @@ const {
   resolveAgentCodeExecution,
   resolveMCPClientCapabilityProfile,
   setMissingCodeFilesContext,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   AuthType,
   Tools,
@@ -43,7 +43,7 @@ const {
   PermissionTypes,
   AgentCapabilities,
   resolveMCPAppsPolicy,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   manifestToolMap,
   // Basic Tools

@@ -1,4 +1,4 @@
-import type { DeleteSkillCleanupStep, DeleteSkillResult } from '@librechat/data-schemas';
+import type { DeleteSkillCleanupStep, DeleteSkillResult } from '@pico/data-schemas';
 
 const CLEANUP_STEPS: DeleteSkillCleanupStep[] = [
   'agent_allowlists',

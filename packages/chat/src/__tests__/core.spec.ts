@@ -4,7 +4,7 @@ const UI_MODULES: string[] = [
   'jotai',
   'recoil',
   '@tanstack/react-query',
-  '@librechat/client',
+  '@pico/client',
 ];
 
 beforeAll(() => {
@@ -19,7 +19,7 @@ beforeAll(() => {
   }
 });
 
-describe('@librechat/chat core entry', () => {
+describe('@pico/chat core entry', () => {
   it('runs without a DOM', () => {
     expect(typeof window).toBe('undefined');
     expect(typeof document).toBe('undefined');
@@ -36,7 +36,7 @@ describe('@librechat/chat core entry', () => {
 
   it('re-exports the data-provider message mapping unchanged', async () => {
     const core = await import('../index');
-    const provider = await import('librechat-data-provider');
+    const provider = await import('pico-data-provider');
     expect(core.toUIMessage).toBe(provider.toUIMessage);
     expect(core.fromUIMessage).toBe(provider.fromUIMessage);
   });

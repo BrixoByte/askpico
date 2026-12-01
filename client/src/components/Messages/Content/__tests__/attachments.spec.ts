@@ -1,5 +1,5 @@
-import { Constants, ErrorTypes, ContentTypes } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { Constants, ErrorTypes, ContentTypes } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import {
   isAttachmentError,
   mayBeAttachmentError,

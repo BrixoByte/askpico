@@ -4,8 +4,8 @@ import {
   HoverCardContent,
   HoverCardPortal,
   HoverCardTrigger,
-} from '@librechat/client';
-import type { AgentChannel } from 'librechat-data-provider';
+} from '@pico/client';
+import type { AgentChannel } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import ChannelStatus, { statusColors } from './ChannelStatus';
 import { useLocalize } from '~/hooks';

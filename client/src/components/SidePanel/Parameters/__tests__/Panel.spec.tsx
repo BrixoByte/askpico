@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QueryKeys, EModelEndpoint, tConvoUpdateSchema } from 'librechat-data-provider';
-import type { TConversation, TStartupConfig, TEndpointsConfig } from 'librechat-data-provider';
+import { QueryKeys, EModelEndpoint, tConvoUpdateSchema } from 'pico-data-provider';
+import type { TConversation, TStartupConfig, TEndpointsConfig } from 'pico-data-provider';
 import { render, screen, fireEvent, waitFor } from 'test/layout-test-utils';
 import { startupConfigKey } from '~/data-provider/Endpoints/queries';
 import AnnouncerContext from '~/Providers/AnnouncerContext';

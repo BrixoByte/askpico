@@ -2,8 +2,8 @@
  * @jest-environment jsdom
  */
 import { render, screen, within } from '@testing-library/react';
-import { ContentTypes, EModelEndpoint } from 'librechat-data-provider';
-import type { Agent, TConversation, TMessage } from 'librechat-data-provider';
+import { ContentTypes, EModelEndpoint } from 'pico-data-provider';
+import type { Agent, TConversation, TMessage } from 'pico-data-provider';
 import type { ContentPartsSlotProps, MessagePartsHost } from '../../../react/host';
 import type { ContentRowProps } from '../ContentRow';
 import { createMessagesHost } from '../../../__fixtures__/messagesHost';

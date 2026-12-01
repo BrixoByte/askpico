@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Alert, Button } from '@librechat/client';
+import { Alert, Button } from '@pico/client';
 import type { SkillItem } from '../../items/types';
 import SkillMarkdownRenderer from '~/components/Skills/display/SkillMarkdownRenderer';
 import { parseFrontmatter } from '~/components/Skills/utils';

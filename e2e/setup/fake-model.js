@@ -1,5 +1,5 @@
 /**
- * In-process fake LLM for credential-free e2e tests. Loaded by `@librechat/api`'s
+ * In-process fake LLM for credential-free e2e tests. Loaded by `@pico/api`'s
  * `createRun` via the `LIBRECHAT_TEST_RUN_HOOK` env var (set by the mock
  * Playwright config and the `--profile=mock` recorder), it swaps the run's model
  * for the agents package's own `FakeChatModel` through
@@ -4090,7 +4090,7 @@ function resolveResponses({ graph, messages, text, toolNames }) {
   return { responses: [MOCK_REPLY] };
 }
 
-/** @type {import('@librechat/api').TestRunHook} */
+/** @type {import('@pico/api').TestRunHook} */
 module.exports = function fakeModelHook(run, context) {
   const graph = run?.Graph;
   if (!graph || typeof graph.overrideTestModel !== 'function') {

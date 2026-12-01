@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { ConversationListParams, TConversationTag } from 'librechat-data-provider';
+import type { ConversationListParams, TConversationTag } from 'pico-data-provider';
 import { createStorageAtom } from '~/store/jotai-utils';
 
 /** Which slice of the user's chats the sidebar list is showing. */

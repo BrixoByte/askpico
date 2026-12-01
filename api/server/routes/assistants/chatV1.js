@@ -3,7 +3,7 @@ const {
   createMessageFilterPii,
   reportLocatorTraversalFailure,
   validateAssistantId,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const router = express.Router();
 const { handleAbort, validateModel, buildEndpointOption } = require('~/server/middleware');

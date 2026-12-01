@@ -1,6 +1,6 @@
 import { resolve } from 'node:path';
-import { parseSessionHint, formatSessionHint, SESSION_HINT_COOKIE } from 'librechat-data-provider';
-import type { SessionHint, ThemeDefinition } from 'librechat-data-provider';
+import { parseSessionHint, formatSessionHint, SESSION_HINT_COOKIE } from 'pico-data-provider';
+import type { SessionHint, ThemeDefinition } from 'pico-data-provider';
 import type { Page } from '@playwright/test';
 import {
   readBundledThemeBoot,

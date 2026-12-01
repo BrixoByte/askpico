@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { TAskFunction, TRegenerateFunction } from './types';
 
 /** Builds `regenerate`: replays the user message a response answers, with its skills, quotes and reasoning. */

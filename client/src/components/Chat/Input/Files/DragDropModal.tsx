@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useRecoilValue } from 'recoil';
-import { OGDialog, OGDialogTemplate } from '@librechat/client';
+import { OGDialog, OGDialogTemplate } from '@pico/client';
 import {
   FileSearch,
   ImageUpIcon,
@@ -14,7 +14,7 @@ import {
   EToolResources,
   EModelEndpoint,
   isDocumentSupportedProvider,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   useLocalize,
   useUploadOptions,

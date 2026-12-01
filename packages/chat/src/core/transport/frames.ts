@@ -4,7 +4,7 @@ import {
   ApprovalEvents,
   ActivityLabelEvents,
   ReasoningLabelEvents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChatFrame,
   ChatEvent,
@@ -14,7 +14,7 @@ import type {
   ChatFinalFrame,
   ChatContentFrame,
   ChatCreatedFrame,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** The keys the server discriminates frames by, in the order they are checked. */
 type FrameKeys = {

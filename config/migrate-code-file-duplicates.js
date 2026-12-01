@@ -1,6 +1,6 @@
 const path = require('path');
-const { FileContext } = require('librechat-data-provider');
-const { logger, runAsSystem } = require('@librechat/data-schemas');
+const { FileContext } = require('pico-data-provider');
+const { logger, runAsSystem } = require('@pico/data-schemas');
 
 require('module-alias')({ base: path.resolve(__dirname, '..', 'api') });
 const connect = require('./connect');

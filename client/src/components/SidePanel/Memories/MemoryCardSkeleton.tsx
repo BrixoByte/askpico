@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Mirrors MemoryCard: key + agent badge on the first row, value + date on the second */
 export default function MemoryCardSkeleton({ count = 6 }: { count?: number }) {

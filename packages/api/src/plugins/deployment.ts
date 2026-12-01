@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { logger } from '@librechat/data-schemas';
-import type { MCPOptions } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { MCPOptions } from 'pico-data-provider';
 import type { LoadedPlugin, PluginDiagnostic } from './types';
 import type { PluginHookCapabilities } from '~/agents/hooks';
 import type { DeploymentSkill } from '~/skills';

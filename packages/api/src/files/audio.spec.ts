@@ -8,7 +8,7 @@ jest.mock('fs', () => {
   return { ...actual, promises: { ...actual.promises, readFile: jest.fn() } };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn() },
 }));
 

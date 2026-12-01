@@ -1,4 +1,4 @@
-const { CacheKeys } = require('librechat-data-provider');
+const { CacheKeys } = require('pico-data-provider');
 const calculateSlot = require('cluster-key-slot');
 
 const mockRedisClient = {
@@ -14,8 +14,8 @@ const mockRedisReady = {
 };
 const mockWaitForRedis = jest.fn(() => mockRedisReady);
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   cacheConfig: { FORCED_IN_MEMORY_CACHE_NAMESPACES: [] },
   evalKeyvRedisScript: (...args) => mockKeyvRedisClient.eval(...args),
   mcpConfig: { USER_CONNECTION_IDLE_TIMEOUT: 15 * 60 * 1000 },
@@ -24,7 +24,7 @@ jest.mock('@librechat/api', () => ({
   waitForKeyvRedisClient: mockWaitForRedis,
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn() },
 }));
 
@@ -34,7 +34,7 @@ const getLogStores = require('~/cache/getLogStores');
 const mockCache = { get: jest.fn(), set: jest.fn(), delete: jest.fn() };
 getLogStores.mockReturnValue(mockCache);
 
-const { createMCPCatalogStore } = require('@librechat/api');
+const { createMCPCatalogStore } = require('@pico/api');
 const {
   getCachedTools,
   updateCachedGlobalTools,

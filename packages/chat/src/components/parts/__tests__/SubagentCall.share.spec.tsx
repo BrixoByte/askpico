@@ -2,11 +2,11 @@
  * @jest-environment jsdom
  */
 import React, { useState } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider as JotaiProvider, createStore, useAtomValue } from 'jotai';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ActiveSubagentPanel } from '../../../react/subagents/state';
 import type { ChatSurface } from '../../../react/subagents/context';

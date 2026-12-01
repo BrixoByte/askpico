@@ -1,5 +1,5 @@
 import React from 'react';
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { getTTSCacheKey, getCachedTTSAudio, setCachedTTSAudio } from '~/utils';
@@ -12,7 +12,7 @@ jest.mock('recoil', () => ({
 beforeEach(() => {
   mockCache = false;
 });
-jest.mock('@librechat/client', () => ({ useToastContext: () => ({ showToast: jest.fn() }) }));
+jest.mock('@pico/client', () => ({ useToastContext: () => ({ showToast: jest.fn() }) }));
 jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
   useAuthContext: () => ({ user: { id: 'user' } }),
@@ -34,7 +34,7 @@ jest.mock('~/utils', () => ({
 jest.mock('~/data-provider', () => ({
   useVoicesQuery: () => ({ data: [] }),
 }));
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   MutationKeys: { textToSpeech: 'textToSpeech' },
   getClientLimit: () => 60000,
   dataService: { streamTextToSpeech: jest.fn() },

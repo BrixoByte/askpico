@@ -1,12 +1,12 @@
 import mongoose from 'mongoose';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { createResponseStorage, tenantStorage, runAsSystem } from '@librechat/data-schemas';
+import { createResponseStorage, tenantStorage, runAsSystem } from '@pico/data-schemas';
 import type {
   ResponseStorage,
   StoredResponseRecord,
   ResponseOwner,
   ResponseTerminalReceipt,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { BackgroundResponseDependencies } from './background';
 import type { ResponsesRunEnvelope } from '../envelope';
 import type { Response } from './types';

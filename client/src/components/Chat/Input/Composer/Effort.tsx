@@ -3,4 +3,4 @@ export {
   leanFor,
   effortRank,
   resolveEffortLabel,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';

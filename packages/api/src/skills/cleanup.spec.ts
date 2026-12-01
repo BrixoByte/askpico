@@ -1,4 +1,4 @@
-import type { DeleteSkillResult } from '@librechat/data-schemas';
+import type { DeleteSkillResult } from '@pico/data-schemas';
 import { deleteSkillWithRetry, mergeDeleteSkillResults } from './cleanup';
 
 function incomplete(...failedCleanupSteps: DeleteSkillResult['failedCleanupSteps']) {

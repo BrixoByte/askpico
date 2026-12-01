@@ -11,7 +11,7 @@ import type {
   ChatFrame,
   TSubmission,
   ChatTransport,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { LegacyStreamServices } from '../services';
 import type { StreamHost } from '../host';
 import {
@@ -53,8 +53,8 @@ jest.mock('../events/handlers', () => ({
   }),
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   createPayload: () => ({ payload: { model: 'gpt-4o' }, server: '/api/agents/chat' }),
 }));
 

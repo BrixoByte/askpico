@@ -1,4 +1,4 @@
-import { StepEvents } from 'librechat-data-provider';
+import { StepEvents } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
@@ -10,7 +10,7 @@ import type {
   ChatFinalFrame,
   EventSubmission,
   ChatCreatedFrame,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ResumableUsage, ResumableSteers, ResumableEvents } from './resumable/host';
 import type { StepEvent, StepEffect, StepContext } from './reducer';
 import type { Placement, PlacementContext } from './parts/place';

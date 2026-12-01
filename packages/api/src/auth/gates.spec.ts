@@ -1,4 +1,4 @@
-import { getTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { getTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import type { NextFunction, Request, Response } from 'express';
 import { createRequiredTwoFactorGate } from './gates';
 

@@ -1,5 +1,5 @@
-const { createOpenIDRefreshFlightService } = require('@librechat/api');
-const { logger, encryptV2, decryptV2 } = require('@librechat/data-schemas');
+const { createOpenIDRefreshFlightService } = require('@pico/api');
+const { logger, encryptV2, decryptV2 } = require('@pico/data-schemas');
 const db = require('~/models');
 
 module.exports = createOpenIDRefreshFlightService({

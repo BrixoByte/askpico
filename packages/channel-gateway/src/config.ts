@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { isIP } from 'node:net';
-import { channelGatewayPolicySchema, tenantIdSchema } from 'librechat-data-provider';
-import type { ChannelGatewayPolicy } from 'librechat-data-provider';
+import { channelGatewayPolicySchema, tenantIdSchema } from 'pico-data-provider';
+import type { ChannelGatewayPolicy } from 'pico-data-provider';
 
 const identifier = z
   .string()

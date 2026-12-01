@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createModels, createMethods, logger } from '@librechat/data-schemas';
+import { createModels, createMethods, logger } from '@pico/data-schemas';
 import { AIMessage, HumanMessage } from '@librechat/agents/langchain/messages';
 import type {
   SubagentTaskStartRequest,
@@ -10,7 +10,7 @@ import type {
   SubagentTaskRuntime,
   SubagentUpdateEvent,
 } from '@librechat/agents';
-import type { AllMethods, IConversation, IMessage } from '@librechat/data-schemas';
+import type { AllMethods, IConversation, IMessage } from '@pico/data-schemas';
 import type { FinalEvent, ServerSentEvent } from '~/types';
 import { buildSubagentThreadTaskConfig, SubagentThreadTaskStore } from './subagentThreads';
 import { InMemoryEventTransport } from '~/stream/implementations/InMemoryEventTransport';

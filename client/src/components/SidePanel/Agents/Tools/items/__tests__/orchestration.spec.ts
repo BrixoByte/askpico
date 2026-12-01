@@ -1,4 +1,4 @@
-import type { AgentSubagentsConfig, GraphEdge } from 'librechat-data-provider';
+import type { AgentSubagentsConfig, GraphEdge } from 'pico-data-provider';
 import type { FormSelection } from '../selectors';
 import type { AgentItem } from '../types';
 import { isHandoffEdge, setSubagentsEnabled, removeHandoffs } from '../orchestration';

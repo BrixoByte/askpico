@@ -1,9 +1,9 @@
 import { inspect } from 'util';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { grantLeaseKey, withLease } from './lease';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

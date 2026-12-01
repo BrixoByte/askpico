@@ -4,7 +4,7 @@
 import '@testing-library/jest-dom/extend-expect';
 import { useState } from 'react';
 import userEvent from '@testing-library/user-event';
-import { Constants, Tools } from 'librechat-data-provider';
+import { Constants, Tools } from 'pico-data-provider';
 import { render, screen, within, fireEvent, waitFor } from '@testing-library/react';
 import type { TokenUsageView } from '../../../../core/usage';
 import { initEnglish } from '../../../../__fixtures__/i18n';

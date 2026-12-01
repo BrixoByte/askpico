@@ -14,10 +14,10 @@ import {
   useToastContext,
   OGDialogContent,
   VirtualizedDataTable,
-} from '@librechat/client';
-import type { ConversationListParams, TConversation } from 'librechat-data-provider';
+} from '@pico/client';
+import type { ConversationListParams, TConversation } from 'pico-data-provider';
 import type { SortingState, Updater } from '@tanstack/react-table';
-import type { TableColumn } from '@librechat/client';
+import type { TableColumn } from '@pico/client';
 import {
   useConversationsInfiniteQuery,
   useDeleteConversationMutation,

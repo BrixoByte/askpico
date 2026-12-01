@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { MessagesViewContextValue, MessagesOperations } from '~/Providers/MessagesViewContext';
 import { MessagesViewContext, MessagesOperationsContext } from '~/Providers/MessagesViewContext';
 

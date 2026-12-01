@@ -4,7 +4,7 @@ const mockLimiterCache = jest.fn((key) => `${key}-store`);
 const mockLogViolation = jest.fn();
 const mockGetMCPAppsPolicy = jest.fn(() => ({ maxAdmissionRequestsPerMinute: 240 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createMCPAppRateLimiter: (...args) => mockCreateMCPAppRateLimiter(...args),
   createMCPAppAdmissionRateLimiter: (...args) => mockCreateMCPAppAdmissionRateLimiter(...args),
   limiterCache: (...args) => mockLimiterCache(...args),

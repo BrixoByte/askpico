@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import axios from 'axios';
-import { useToastContext } from '@librechat/client';
-import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import { useLocalize } from '~/hooks';
 

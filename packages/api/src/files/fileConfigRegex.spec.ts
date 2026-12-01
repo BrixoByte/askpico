@@ -1,5 +1,5 @@
 import { RE2JS } from 're2js';
-import { convertStringsToRegex, setFileConfigRegexCompiler } from 'librechat-data-provider';
+import { convertStringsToRegex, setFileConfigRegexCompiler } from 'pico-data-provider';
 
 describe('file-config MIME patterns on a linear-time engine (ReDoS-safe)', () => {
   afterAll(() => {

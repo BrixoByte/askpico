@@ -7,11 +7,11 @@ const mockGetAzureContainerClient = jest.fn(async () => ({
 }));
 const mockGetSafeErrorMetadata = jest.fn(() => ({ type: 'Error', status: 403 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), debug: jest.fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   ...jest.requireActual('../../../../../packages/api/src/storage/ownedBlobDelete'),
   dispatchFileDeletion: jest.requireActual('../../../../../packages/api/src/files/dispatch')
     .dispatchFileDeletion,
@@ -24,9 +24,9 @@ jest.mock('@librechat/api', () => ({
   assertRemoteFileContentLength: jest.fn(),
 }));
 
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { getAzureFileStream, deleteFileFromAzure } = require('./crud');
-const { deleteRagFile } = require('@librechat/api');
+const { deleteRagFile } = require('@pico/api');
 
 describe('getAzureFileStream', () => {
   it('downloads private blobs through the authenticated Azure client', async () => {

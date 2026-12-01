@@ -8,7 +8,7 @@ import {
   MAX_AUDIT_EXPORT_ROWS,
   MAX_AUDIT_LOG_LIMIT,
   MAX_AUDIT_VERIFY_ROWS,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AdminAuditLogEntry,
   AuditAction,
@@ -19,8 +19,8 @@ import type {
   AuditLogPage,
   AuditOutcome,
   AuditSeverity,
-} from '@librechat/data-schemas';
-import type { AuditMetadata } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AuditMetadata } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 import type { RecordAuditEntry } from './audit';

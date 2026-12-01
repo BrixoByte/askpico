@@ -1,4 +1,4 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     warn: jest.fn(),
@@ -22,7 +22,7 @@ jest.mock('axios', () => ({
 
 import axios from 'axios';
 import { deleteRagFile, hasEntityEmbeddings, createVectorFileDeleter } from './rag';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { generateShortLivedToken } from '~/crypto/jwt';
 
 const mockedAxios = axios as jest.Mocked<typeof axios>;

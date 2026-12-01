@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
-import { cn, buttonVariants } from '@librechat/client';
+import { cn, buttonVariants } from '@pico/client';
 import { revealOnRowHoverClasses } from '../styles';
 
-const tokens = readFileSync(require.resolve('@librechat/client/theme.css'), 'utf8');
+const tokens = readFileSync(require.resolve('@pico/client/theme.css'), 'utf8');
 
 const FADE = 'no-touch:opacity-0';
 

@@ -2,19 +2,19 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Navigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, Check, Info, Minus, Search } from 'lucide-react';
-import { Button, Input, MultiSelect, Spinner, TooltipAnchor } from '@librechat/client';
+import { Button, Input, MultiSelect, Spinner, TooltipAnchor } from '@pico/client';
 import {
   INSIGHTS_MAX_RANGE_DAYS,
   INSIGHTS_SEARCH_MAX_LENGTH,
   INSIGHTS_SEARCH_MIN_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   InsightsRange,
   TInsightsChurnedUser,
   TInsightsConversation,
   TInsightsParams,
   TInsightsUser,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { clearAgentFilters, shouldRecoverAgentFilters } from './agentFilters';
 import { useGetStartupConfig, useInsightsQuery } from '~/data-provider';

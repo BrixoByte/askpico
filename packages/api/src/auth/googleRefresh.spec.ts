@@ -1,13 +1,13 @@
 import { Types } from 'mongoose';
 
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { GoogleAdminRefreshDeps, GoogleAdminRefreshOptions } from './googleRefresh';
 
 import { applyGoogleAdminRefresh } from './googleRefresh';
 import { AdminRefreshError } from './refresh';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     error: jest.fn(),

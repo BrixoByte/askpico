@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
-import { logger, ResourceCapabilityMap } from '@librechat/data-schemas';
+import { logger, ResourceCapabilityMap } from '@pico/data-schemas';
 import {
   EToolResources,
   PermissionBits,
   Permissions,
   PermissionTypes,
   ResourceType,
-} from 'librechat-data-provider';
-import type { IRole, IUser, SystemCapability } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IRole, IUser, SystemCapability } from '@pico/data-schemas';
 import type { NextFunction, Request, Response } from 'express';
 import type { Types } from 'mongoose';
 import type { AgentManagementProjectionSource } from './management';

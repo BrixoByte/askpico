@@ -10,7 +10,7 @@ jest.mock('@librechat/agents', () => ({
 }));
 
 /* Inline the identity helpers' validation rules instead of pulling
- * them through `@librechat/api`'s root barrel (which has init-time
+ * them through `@pico/api`'s root barrel (which has init-time
  * provider-config side effects that don't matter here) or its leaf
  * module (the package's `exports` field only surfaces the root).
  * The real implementation lives in `packages/api/src/files/code/identity.ts`
@@ -31,7 +31,7 @@ const validateIdentity = ({ kind, id, version }, label) => {
   }
 };
 
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   const http = require('http');
   const https = require('https');
   return {
@@ -81,7 +81,7 @@ const {
   codeServerHttpsAgent,
   getCodeApiAuthHeaders,
   getCodeExecutionBaseUrl,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   deleteCodeEnvFile,
   getCodeOutputDownloadStream,

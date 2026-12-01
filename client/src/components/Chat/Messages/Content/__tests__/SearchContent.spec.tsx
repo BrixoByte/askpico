@@ -2,8 +2,8 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { render as rtlRender, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ContentTypes, ErrorTypes, ViolationTypes } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes, ErrorTypes, ViolationTypes } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import SearchContent, {
   rendersMarkdownLite,
 } from '~/components/Chat/Messages/Content/SearchContent';
@@ -13,8 +13,8 @@ jest.mock('~/hooks', () => ({
 }));
 
 /** `Container` reads message context for sequential-agent layout; not under test. */
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 /**

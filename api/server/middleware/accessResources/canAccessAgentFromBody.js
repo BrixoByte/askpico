@@ -1,4 +1,4 @@
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   Constants,
   Permissions,
@@ -7,8 +7,8 @@ const {
   PermissionTypes,
   isAgentsEndpoint,
   isEphemeralAgentId,
-} = require('librechat-data-provider');
-const { resolveModelSpecForEndpoint } = require('@librechat/api');
+} = require('pico-data-provider');
+const { resolveModelSpecForEndpoint } = require('@pico/api');
 const { checkPermission } = require('~/server/services/PermissionService');
 const { canAccessResource } = require('./canAccessResource');
 const db = require('~/models');

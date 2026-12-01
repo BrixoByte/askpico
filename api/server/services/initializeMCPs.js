@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const { logger } = require('@librechat/data-schemas');
-const { resolveMCPAppsPolicy } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { resolveMCPAppsPolicy } = require('pico-data-provider');
 const {
   registerShutdownTask,
   setMCPToolsChangedHandler,
@@ -11,7 +11,7 @@ const {
   createMCPAppBindingCodec,
   createMCPPolicyResolver,
   reportStoredMCPTombstones,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { syncStaticTools, mergeAppTools, getAppConfig, invalidateCachedTools } = require('./Config');
 const { startMCPAuthorizationFenceRetryWorker } = require('./MCPAuthorizationFenceRetry');
 const {

@@ -1,12 +1,7 @@
 import { Types } from 'mongoose';
-import { logger, encryptV2, decryptV2, createMethods } from '@librechat/data-schemas';
-import {
-  ResourceType,
-  AccessRoleIds,
-  PrincipalType,
-  PermissionBits,
-} from 'librechat-data-provider';
-import type { AllMethods, MCPServerDocument, IAgent } from '@librechat/data-schemas';
+import { logger, encryptV2, decryptV2, createMethods } from '@pico/data-schemas';
+import { ResourceType, AccessRoleIds, PrincipalType, PermissionBits } from 'pico-data-provider';
+import type { AllMethods, MCPServerDocument, IAgent } from '@pico/data-schemas';
 import type { IServerConfigsRepositoryInterface } from '~/mcp/registry/ServerConfigsRepositoryInterface';
 import type { ParsedServerConfig, AddServerResult } from '~/mcp/types';
 import type { ResolvedPrincipal } from '~/types/principal';

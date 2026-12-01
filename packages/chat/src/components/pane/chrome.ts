@@ -1,4 +1,4 @@
-import type { TChatProject, TConversation } from 'librechat-data-provider';
+import type { TChatProject, TConversation } from 'pico-data-provider';
 import type { ChatPaneView } from './view';
 
 /** What the pane shows around its column, derived from the session and the host's footers. */

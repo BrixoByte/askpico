@@ -1,9 +1,9 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   ContentTypes,
   isAgentsEndpoint,
   DEFAULT_MAX_RETAINED_TOOL_COUNT_CHARS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   labelContentByAgent,
   extractImageDimensions,
@@ -15,7 +15,7 @@ import {
 } from '@librechat/agents';
 import type { MessageContentComplex, TokenCounter } from '@librechat/agents';
 import type { BaseMessage } from '@librechat/agents/langchain/messages';
-import type { Agent, TMessage } from 'librechat-data-provider';
+import type { Agent, TMessage } from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 import { getSafeErrorMetadata, mergeQuotedText, formatQuotesAsMarkdown } from '~/utils';
 import { ATTACHMENT_ONLY_TEXT } from '~/files/context';

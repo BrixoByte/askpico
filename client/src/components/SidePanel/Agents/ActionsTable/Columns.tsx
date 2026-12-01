@@ -1,6 +1,6 @@
-import { SeriesLabel } from '@librechat/client';
-import type { SeriesLabelHue } from '@librechat/client';
+import { SeriesLabel } from '@pico/client';
 import type { ColumnDef } from '@tanstack/react-table';
+import type { SeriesLabelHue } from '@pico/client';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize } from '~/hooks';
 

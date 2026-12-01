@@ -1,7 +1,7 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn() },
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   inspectContent: jest.fn(),
   extractFileContent: jest.fn((input) => [input]),
   hasActiveFileFieldPolicy: jest.fn((filters, candidates) => {
@@ -57,7 +57,7 @@ const {
   contentFilterBlockResponse,
   contentFilterUninspectableResponse,
   getBlockedUninspectableFileField,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { resizeAvatar } = require('~/server/services/Files/images/avatar');
 const { getFileStrategy } = require('~/server/utils/getFileStrategy');

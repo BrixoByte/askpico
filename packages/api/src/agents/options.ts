@@ -1,4 +1,4 @@
-import type { AgentToolOptions } from 'librechat-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 
 // Security ceilings, not tunable quotas: legacy reads and authoring must share the same bounds.
 export const MAX_TOOL_OPTION_KEY_LENGTH = 1024;

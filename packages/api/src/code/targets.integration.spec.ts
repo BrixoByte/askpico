@@ -1,7 +1,7 @@
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels, tenantStorage } from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+import { createMethods, createModels, tenantStorage } from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { CodeEnvironmentPrincipalContext } from './environments';
 import type { CodeEnvironmentConfig } from '~/agents/execution';
 import type { SubagentCodeAgent } from './targets';

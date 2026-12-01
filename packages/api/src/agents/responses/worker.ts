@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import jwt from 'jsonwebtoken';
-import { getTenantId, tenantStorage } from '@librechat/data-schemas';
-import type { IUser, ResponseStorage, StoredResponseRecord } from '@librechat/data-schemas';
+import { getTenantId, tenantStorage } from '@pico/data-schemas';
+import type { IUser, ResponseStorage, StoredResponseRecord } from '@pico/data-schemas';
 import type { Request, RequestHandler } from 'express';
 import type { ResumedAgentExecutionIdentity } from '../remote/lifecycle';
 import type { TurnConversationRequest } from '~/conversations/save';
@@ -154,7 +154,11 @@ export function createBackgroundResponseWorkerAuth(
   ordinaryAuth: RequestHandler,
 ): RequestHandler {
   return async (req, res, next) => {
-    if (req.headers['x-lc-response-worker'] !== '1') return ordinaryAuth(req, res, next);
+    if (
+      req.headers['x-pico-response-worker'] !== '1' &&
+      req.headers['x-lc-response-worker'] !== '1'
+    )
+      return ordinaryAuth(req, res, next);
     const deny = (code: WorkerTokenError = 'invalid_response_worker') => {
       res.status(401).json({ error: { code, message: 'Unauthorized' } });
     };

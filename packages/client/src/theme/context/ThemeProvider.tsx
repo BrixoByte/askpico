@@ -17,8 +17,8 @@ import {
   collectThemeWarnings,
   resolveTheme,
   validateThemeDefinition,
-} from 'librechat-data-provider';
-import type { IThemeRGB, ThemeDefinition, ThemeMode } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeRGB, ThemeDefinition, ThemeMode } from 'pico-data-provider';
 import applyTheme, {
   applyResolvedTheme,
   clearAppliedTheme,

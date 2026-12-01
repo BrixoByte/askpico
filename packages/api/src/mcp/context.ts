@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { normalizeServerName, buildServerNameAliases } from 'librechat-data-provider';
-import type { MCPOptions } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { normalizeServerName, buildServerNameAliases } from 'pico-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import type { ParsedServerConfig } from '~/mcp/types';
 
 export interface MCPServerContext {

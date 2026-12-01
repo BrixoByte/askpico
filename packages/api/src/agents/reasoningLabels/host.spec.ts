@@ -1,5 +1,5 @@
 import { GraphEvents } from '@librechat/agents';
-import { ContentTypes, StepTypes, ReasoningLabelEvents } from 'librechat-data-provider';
+import { ContentTypes, StepTypes, ReasoningLabelEvents } from 'pico-data-provider';
 import {
   createReasoningLabelHostWiring,
   getLabelUsageSequenceSeed,

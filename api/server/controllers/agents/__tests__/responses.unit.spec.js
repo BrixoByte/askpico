@@ -3,7 +3,7 @@
  * Tests that recordCollectedUsage is called correctly for token spending
  */
 
-const { ErrorTypes, ResourceType, ContentTypes } = require('librechat-data-provider');
+const { ErrorTypes, ResourceType, ContentTypes } = require('pico-data-provider');
 
 const mockSpendTokens = jest.fn().mockResolvedValue({});
 const mockSpendStructuredTokens = jest.fn().mockResolvedValue({});
@@ -186,8 +186,8 @@ jest.mock('uuid', () => ({
   v4: jest.fn(() => 'mock-uuid-456'),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -211,50 +211,49 @@ jest.mock('~/server/services/ApiKeys/grants', () => ({
   prepare: (...args) => mockPrepareKeyGrant(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createApiModelCallbacks: (...args) =>
-    jest.requireActual('@librechat/api').createApiModelCallbacks(...args),
+    jest.requireActual('@pico/api').createApiModelCallbacks(...args),
   captureResponseAccountingUsage: (...args) =>
-    jest.requireActual('@librechat/api').captureResponseAccountingUsage(...args),
+    jest.requireActual('@pico/api').captureResponseAccountingUsage(...args),
   resolveResponseContinuation: (...args) =>
-    jest.requireActual('@librechat/api').resolveResponseContinuation(...args),
+    jest.requireActual('@pico/api').resolveResponseContinuation(...args),
   buildResponseInputChain: (...args) =>
-    jest.requireActual('@librechat/api').buildResponseInputChain(...args),
+    jest.requireActual('@pico/api').buildResponseInputChain(...args),
   loadForegroundResponseHistory: (...args) =>
-    jest.requireActual('@librechat/api').loadForegroundResponseHistory(...args),
+    jest.requireActual('@pico/api').loadForegroundResponseHistory(...args),
   projectStoredResponseMessage: (...args) =>
-    jest.requireActual('@librechat/api').projectStoredResponseMessage(...args),
+    jest.requireActual('@pico/api').projectStoredResponseMessage(...args),
   requireResponseStorageWrite: (...args) =>
-    jest.requireActual('@librechat/api').requireResponseStorageWrite(...args),
+    jest.requireActual('@pico/api').requireResponseStorageWrite(...args),
   saveForegroundResponseInputs: (...args) =>
-    jest.requireActual('@librechat/api').saveForegroundResponseInputs(...args),
-  createResponseTurn: (...args) => jest.requireActual('@librechat/api').createResponseTurn(...args),
+    jest.requireActual('@pico/api').saveForegroundResponseInputs(...args),
+  createResponseTurn: (...args) => jest.requireActual('@pico/api').createResponseTurn(...args),
   createStoredForegroundResponseReader: (...args) =>
-    jest.requireActual('@librechat/api').createStoredForegroundResponseReader(...args),
+    jest.requireActual('@pico/api').createStoredForegroundResponseReader(...args),
   createResponseAccountingSnapshot: (...args) =>
-    jest.requireActual('@librechat/api').createResponseAccountingSnapshot(...args),
+    jest.requireActual('@pico/api').createResponseAccountingSnapshot(...args),
   withResponsePersistenceErrors: (...args) =>
-    jest.requireActual('@librechat/api').withResponsePersistenceErrors(...args),
-  createFileProvisionRecovery: () =>
-    jest.requireActual('@librechat/api').createFileProvisionRecovery(),
+    jest.requireActual('@pico/api').withResponsePersistenceErrors(...args),
+  createFileProvisionRecovery: () => jest.requireActual('@pico/api').createFileProvisionRecovery(),
   ...jest.requireActual('../../../../../packages/api/src/agents/responses/persistence'),
   createResponseExecutionRuntime: (...args) =>
-    jest.requireActual('@librechat/api').createResponseExecutionRuntime(...args),
-  GenerationJobManager: jest.requireActual('@librechat/api').GenerationJobManager,
-  getPluginHookSource: () => jest.requireActual('@librechat/api').getPluginHookSource(),
+    jest.requireActual('@pico/api').createResponseExecutionRuntime(...args),
+  GenerationJobManager: jest.requireActual('@pico/api').GenerationJobManager,
+  getPluginHookSource: () => jest.requireActual('@pico/api').getPluginHookSource(),
   getAgentErrorMetadata: (...args) =>
-    jest.requireActual('@librechat/api').getAgentErrorMetadata(...args),
-  loadSkillAccess: (...args) => jest.requireActual('@librechat/api').loadSkillAccess(...args),
+    jest.requireActual('@pico/api').getAgentErrorMetadata(...args),
+  loadSkillAccess: (...args) => jest.requireActual('@pico/api').loadSkillAccess(...args),
   getConversationWriteContext: (...args) =>
-    jest.requireActual('@librechat/api').getConversationWriteContext(...args),
-  isTemporaryTurn: (...args) => jest.requireActual('@librechat/api').isTemporaryTurn(...args),
-  getModelEndUsage: (...args) => jest.requireActual('@librechat/api').getModelEndUsage(...args),
+    jest.requireActual('@pico/api').getConversationWriteContext(...args),
+  isTemporaryTurn: (...args) => jest.requireActual('@pico/api').isTemporaryTurn(...args),
+  getModelEndUsage: (...args) => jest.requireActual('@pico/api').getModelEndUsage(...args),
   announceReply: jest.fn().mockResolvedValue(undefined),
   /* Provisioning moved into this package; the controllers build the callback from it. */
   createProvisionFilesCallback: () => async () => {},
   createAgentExecutionContext: (context) => context,
   resolveApiConversationProject: jest.fn((...args) =>
-    jest.requireActual('@librechat/api').resolveApiConversationProject(...args),
+    jest.requireActual('@pico/api').resolveApiConversationProject(...args),
   ),
   /** Grants both by default; the capability set is what these specs vary. */
   resolveToolRoleGrants: jest.fn(async () => ({
@@ -293,7 +292,7 @@ jest.mock('@librechat/api', () => ({
     processStream: jest.fn().mockResolvedValue(undefined),
   }),
   createTerminalRunErrorObserver: (...args) =>
-    jest.requireActual('@librechat/api').createTerminalRunErrorObserver(...args),
+    jest.requireActual('@pico/api').createTerminalRunErrorObserver(...args),
   buildInitialToolSessions: jest.fn().mockReturnValue(mockInitialSessions),
   applyContextToAgent: (...args) => mockApplyContextToAgent(...args),
   buildRunToolSet: jest.fn().mockReturnValue(new Set()),
@@ -307,13 +306,13 @@ jest.mock('@librechat/api', () => ({
   AgentRunEnvelopeError: MockAgentRunEnvelopeError,
   createAgentRunEnvelope: (...args) => mockCreateAgentRunEnvelope(...args),
   createRemoteExecutionContext: jest.fn((...args) =>
-    jest.requireActual('@librechat/api').createRemoteExecutionContext(...args),
+    jest.requireActual('@pico/api').createRemoteExecutionContext(...args),
   ),
-  getRemoteRunKeyId: (...args) => jest.requireActual('@librechat/api').getRemoteRunKeyId(...args),
+  getRemoteRunKeyId: (...args) => jest.requireActual('@pico/api').getRemoteRunKeyId(...args),
   resolveAdmittedCodeEnvironmentDecision: (...args) =>
-    jest.requireActual('@librechat/api').resolveAdmittedCodeEnvironmentDecision(...args),
+    jest.requireActual('@pico/api').resolveAdmittedCodeEnvironmentDecision(...args),
   resolvePersistableCodeEnvironmentDecision: (...args) =>
-    jest.requireActual('@librechat/api').resolvePersistableCodeEnvironmentDecision(...args),
+    jest.requireActual('@pico/api').resolvePersistableCodeEnvironmentDecision(...args),
   createMCPRuntimeRequestBody: ({
     messageId,
     conversationId,
@@ -495,7 +494,7 @@ jest.mock('@librechat/api', () => ({
   executeAgentRun: async (params) => {
     if (mockRealExecutionManager)
       return jest
-        .requireActual('@librechat/api')
+        .requireActual('@pico/api')
         .executeAgentRun(params, { manager: mockRealExecutionManager });
     const {
       envelope,
@@ -668,7 +667,7 @@ describe('createResponse controller', () => {
     jest.clearAllMocks();
     resetMockExecution();
     mockGlobalDiscoveredAgentConfigs = null;
-    require('@librechat/api').inspectContent.mockReset().mockReturnValue(null);
+    require('@pico/api').inspectContent.mockReset().mockReturnValue(null);
 
     const controller = require('../responses');
     createResponse = controller.createResponse;
@@ -706,8 +705,8 @@ describe('createResponse controller', () => {
     ['max_output_tokens', null, 200],
     ['temperature', null, 200],
   ])('mounted numeric control contract: %s=%p returns %s', async (field, value, status) => {
-    const api = require('@librechat/api');
-    const actual = jest.requireActual('@librechat/api');
+    const api = require('@pico/api');
+    const actual = jest.requireActual('@pico/api');
     const express = require('express');
     const request = require('supertest');
     api.validateResponseRequest.mockImplementationOnce(actual.validateResponseRequest);
@@ -755,8 +754,8 @@ describe('createResponse controller', () => {
     ['max_output_tokens', '10'],
     ['temperature', '1'],
   ])('rejects malformed numeric control before execution: %s=%p', async (field, value) => {
-    const api = require('@librechat/api');
-    const actual = jest.requireActual('@librechat/api');
+    const api = require('@pico/api');
+    const actual = jest.requireActual('@pico/api');
     api.validateResponseRequest.mockImplementationOnce(actual.validateResponseRequest);
     api.isValidationFailure.mockImplementationOnce(actual.isValidationFailure);
     req.body[field] = value;
@@ -769,8 +768,8 @@ describe('createResponse controller', () => {
   it.each(['max_output_tokens', 'temperature'])(
     'admits nullable numeric control without normalizing into another value: %s',
     async (field) => {
-      const api = require('@librechat/api');
-      const actual = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const actual = jest.requireActual('@pico/api');
       api.validateResponseRequest.mockImplementationOnce(actual.validateResponseRequest);
       api.isValidationFailure.mockImplementationOnce(actual.isValidationFailure);
       req.body[field] = null;
@@ -791,7 +790,7 @@ describe('createResponse controller', () => {
   ])(
     'passes explicit or owner-loaded workspace selections to runtime: continuation=%s moves=%s',
     async (continuation, movesEnabled) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const selections = [{ environmentId: 'machine', workspaceId: 'project' }];
       req.config.endpoints.agents.statefulCodeSessions = {
         conversationMoves: { enabled: movesEnabled },
@@ -833,7 +832,7 @@ describe('createResponse controller', () => {
    *  boundary, so a stored summary whose round failed would replace the turns it
    *  never finished summarizing. The formatter must see the stripped history. */
   it('formats continued history only after unusable summaries are stripped', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const db = require('~/models');
     const { formatAgentMessages } = require('@librechat/agents');
     const storedContent = [
@@ -868,7 +867,7 @@ describe('createResponse controller', () => {
   it.each([false, true])(
     'persists the normalized no-attached decision atomically: stream=%s',
     async (stream) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       api.validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -894,7 +893,7 @@ describe('createResponse controller', () => {
   );
 
   it('keeps the stored decision when a continued conversation is saved', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const db = require('~/models');
     api.validateResponseRequest.mockReturnValueOnce({
       request: {
@@ -930,11 +929,11 @@ describe('createResponse controller', () => {
         protocol: 'responses',
       }),
     );
-    const { createRun } = require('@librechat/api');
+    const { createRun } = require('@pico/api');
     const processStream = await createRun.mock.results.at(-1).value;
     expect(mockExecution.beginProviderExecution).toHaveBeenCalledTimes(1);
     expect(mockExecution.beginProviderExecution.mock.invocationCallOrder[0]).toBeLessThan(
-      require('@librechat/api').initializeAgent.mock.invocationCallOrder[0],
+      require('@pico/api').initializeAgent.mock.invocationCallOrder[0],
     );
     expect(mockExecution.beginProviderExecution.mock.invocationCallOrder[0]).toBeLessThan(
       processStream.processStream.mock.invocationCallOrder[0],
@@ -948,7 +947,7 @@ describe('createResponse controller', () => {
     const providerError = new Error('provider aborted');
     const artifactWrite = Promise.resolve(null);
     const processStream = jest.fn().mockRejectedValue(providerError);
-    const { createRun } = require('@librechat/api');
+    const { createRun } = require('@pico/api');
     const { createToolEndCallback } = require('~/server/controllers/agents/callbacks');
     createRun.mockResolvedValueOnce({ processStream });
     createToolEndCallback.mockImplementationOnce(({ artifactPromises }) => {
@@ -987,7 +986,7 @@ describe('createResponse controller', () => {
 
     expect(mockExecution.abort).toHaveBeenCalledTimes(1);
     expect(mockExecution.beginProviderExecution).toHaveBeenCalledTimes(1);
-    expect(require('@librechat/api').initializeAgent).not.toHaveBeenCalled();
+    expect(require('@pico/api').initializeAgent).not.toHaveBeenCalled();
     expect(mockExecution.settle).toHaveBeenCalledWith(
       expect.objectContaining({ code: 'RUN_REPLACED' }),
     );
@@ -1003,8 +1002,8 @@ describe('createResponse controller', () => {
   });
 
   it('includes persistent-memory guidance in an inline agent with no saved memories', async () => {
-    const api = require('@librechat/api');
-    const { memoryInstructions, buildInlineMemoryContext } = jest.requireActual('@librechat/api');
+    const api = require('@pico/api');
+    const { memoryInstructions, buildInlineMemoryContext } = jest.requireActual('@pico/api');
     const agent = {
       id: 'agent-123',
       model: 'claude-3',
@@ -1031,7 +1030,7 @@ describe('createResponse controller', () => {
   });
 
   it('resolves saved graph subagents for remote Responses API runs', async () => {
-    const { initializeAgent, resolveSubagentGraphs } = require('@librechat/api');
+    const { initializeAgent, resolveSubagentGraphs } = require('@pico/api');
     const primaryConfig = {
       id: 'agent-123',
       model: 'claude-3',
@@ -1092,7 +1091,7 @@ describe('createResponse controller', () => {
     expect(mockResolveMemoryAvailability).toHaveBeenCalledWith(
       expect.objectContaining({ enabledCapabilities: expect.any(Set), user: req.user }),
     );
-    const { createRun } = require('@librechat/api');
+    const { createRun } = require('@pico/api');
     expect(createRun).toHaveBeenCalledWith(
       expect.objectContaining({
         initialSessions: mockInitialSessions,
@@ -1105,7 +1104,7 @@ describe('createResponse controller', () => {
   it.each([false, true])(
     'excludes caller-executed tools from eager execution: stream=%s',
     async (stream) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const clientToolNames = new Set(['submit_sql']);
       api.validateResponseRequest.mockReturnValueOnce({
         request: { model: 'agent-123', input: 'Hello', stream },
@@ -1125,7 +1124,7 @@ describe('createResponse controller', () => {
   );
 
   it('invokes the graph with the resolved recursion limit rather than the SDK default', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const processStream = jest.fn().mockResolvedValue(undefined);
     api.createRun.mockResolvedValueOnce({ processStream });
     api.resolveRecursionLimit.mockReturnValueOnce(123);
@@ -1140,7 +1139,7 @@ describe('createResponse controller', () => {
   });
 
   it('returns 503 when an agent expects MCP tools but resolves none', async () => {
-    const { initializeAgent, sendResponsesErrorResponse } = require('@librechat/api');
+    const { initializeAgent, sendResponsesErrorResponse } = require('@pico/api');
     const { loadAgentTools } = require('~/server/services/ToolService');
     const toolError = Object.assign(new Error('Expected MCP tools are unavailable'), {
       code: 'AGENT_EXPECTED_MCP_TOOLS_UNAVAILABLE',
@@ -1174,7 +1173,7 @@ describe('createResponse controller', () => {
   });
 
   it('returns the resource recovery status and code before model invocation', async () => {
-    const { initializeAgent, sendResponsesErrorResponse } = require('@librechat/api');
+    const { initializeAgent, sendResponsesErrorResponse } = require('@pico/api');
     const { loadAgentTools } = require('~/server/services/ToolService');
     const toolError = Object.assign(new Error('resource recovery required'), {
       code: ErrorTypes.RESOURCE_RECOVERY_REQUIRED,
@@ -1205,7 +1204,7 @@ describe('createResponse controller', () => {
   });
 
   it('stores Langfuse trace markers with a persisted response', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const { saveMessage } = require('~/models');
     api.validateResponseRequest.mockReturnValueOnce({
       request: { ...req.body, store: true },
@@ -1230,7 +1229,7 @@ describe('createResponse controller', () => {
   });
 
   it('stores a connected user-to-assistant message tree and reports storage success', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const db = require('~/models');
     api.validateResponseRequest.mockReturnValueOnce({ request: { ...req.body, store: true } });
     api.convertInputToMessages.mockReturnValueOnce([
@@ -1259,7 +1258,7 @@ describe('createResponse controller', () => {
   });
 
   it('continues a stored response ID in its owner-scoped conversation', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const db = require('~/models');
     api.validateResponseRequest.mockReturnValueOnce({
       request: { ...req.body, previous_response_id: 'resp_first' },
@@ -1300,7 +1299,7 @@ describe('createResponse controller', () => {
   });
 
   it('reports unsuccessful optional storage without exposing database details', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const db = require('~/models');
     api.validateResponseRequest.mockReturnValueOnce({ request: { ...req.body, store: true } });
     db.saveConvo.mockRejectedValueOnce(new Error('database contains sensitive diagnostics'));
@@ -1366,7 +1365,7 @@ describe('createResponse controller', () => {
   it.each([false, true])(
     'runs and records a forced-temporary turn as temporary for Langfuse: stream=%s',
     async (stream) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       req.config.interfaceConfig = { retentionMode: 'ephemeral', temporaryChatRetention: 1 };
       api.validateResponseRequest.mockReturnValueOnce({
         request: { ...req.body, stream, store: true },
@@ -1384,7 +1383,7 @@ describe('createResponse controller', () => {
   it.each([false, true])(
     'stores input and output under the retention write context: stream=%s',
     async (stream) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       req.config.interfaceConfig = { retentionMode: 'ephemeral', temporaryChatRetention: 1 };
       req.body.isTemporary = false;
@@ -1435,7 +1434,7 @@ describe('createResponse controller', () => {
         isTemporary: true,
       };
       req.body = requestBody;
-      const { validateResponseRequest, initializeAgent } = require('@librechat/api');
+      const { validateResponseRequest, initializeAgent } = require('@pico/api');
       validateResponseRequest.mockReturnValueOnce({ request: requestBody });
 
       await createResponse(req, res);
@@ -1478,7 +1477,7 @@ describe('createResponse controller', () => {
 
     it('returns a protocol 400 when the envelope rejects a non-JSON payload', async () => {
       const message = 'payload.max_output_tokens must contain only finite numbers';
-      const { sendResponsesErrorResponse, initializeAgent } = require('@librechat/api');
+      const { sendResponsesErrorResponse, initializeAgent } = require('@pico/api');
       mockCreateAgentRunEnvelope.mockImplementationOnce(() => {
         throw new MockAgentRunEnvelopeError(message);
       });
@@ -1506,8 +1505,8 @@ describe('createResponse controller', () => {
         },
       },
     ])('rejects opaque caller tools in the final post-merge file check: %j', async (fields) => {
-      const api = require('@librechat/api');
-      const real = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const real = jest.requireActual('@pico/api');
       req.config.filters = {
         files: {
           pii: {
@@ -1567,7 +1566,7 @@ describe('createResponse controller', () => {
     });
 
     it('replaces a blocked agent-derived conversation title before persistence', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       api.validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -1609,7 +1608,7 @@ describe('createResponse controller', () => {
     });
 
     it('blocks opaque response input before conversion or agent loading', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const input = [
         {
@@ -1647,7 +1646,7 @@ describe('createResponse controller', () => {
     });
 
     it('returns a raw-free error when nested response input exhausts its budget', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       req.config.filters = { messages: { pii: { starterPatterns: [] } } };
       api.extractMessageContent.mockImplementationOnce(() => {
@@ -1676,7 +1675,7 @@ describe('createResponse controller', () => {
     });
 
     it('continues when exhausted response parameters are outside the active policy', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       api.extractModelParameterContent.mockImplementationOnce(() => {
         throw {
@@ -1705,7 +1704,7 @@ describe('createResponse controller', () => {
     });
 
     it('retains earlier request fragments when a function schema exhausts traversal', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const instructionFragment = {
         id: 'agent.instructions',
@@ -1786,7 +1785,7 @@ describe('createResponse controller', () => {
     });
 
     it('blocks instructions and input before loading the agent', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       api.validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -1834,7 +1833,7 @@ describe('createResponse controller', () => {
     });
 
     it('blocks manually selected skill names before resolving the skill', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       req.body.manualSkills = ['PRIVATE-SKILL'];
       api.extractManualSkills.mockReturnValueOnce(['PRIVATE-SKILL']);
@@ -1860,7 +1859,7 @@ describe('createResponse controller', () => {
     });
 
     it('blocks previously stored model-bound content before provider invocation', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const blockedError = Object.assign(
         new Error('Submitted content contains a private value. Remove it and try again.'),
         {
@@ -1892,7 +1891,7 @@ describe('createResponse controller', () => {
     });
 
     it('preserves imported whole-assistant provenance and blocks its stored text', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const storedMessage = {
         messageId: 'imported-assistant',
@@ -1951,7 +1950,7 @@ describe('createResponse controller', () => {
     });
 
     it('preserves path-marked assistant content and blocks only the submitted block', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const content = [
         { type: 'text', text: 'neighboring model prose' },
@@ -2017,7 +2016,7 @@ describe('createResponse controller', () => {
     });
 
     it('allows neighboring unmarked assistant prose when marked content is safe', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const content = [
         { type: 'text', text: 'sk-model-generated-prose' },
@@ -2063,7 +2062,7 @@ describe('createResponse controller', () => {
     });
 
     it('preflights request and context attachments from every run agent under a files-only policy', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const primaryRequestFile = { filename: 'primary-request.txt', content: 'primary request' };
       const primaryContextFile = { filename: 'primary-context.txt', content: 'primary context' };
       const handoffRequestFile = { filename: 'handoff-request.txt', content: 'handoff request' };
@@ -2135,7 +2134,7 @@ describe('createResponse controller', () => {
     });
 
     it('preflights each exact synthesized dynamic tool context as file content', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const nestedPureSubagent = {
         id: 'agent-nested-pure',
         model: 'claude-3',
@@ -2234,7 +2233,7 @@ describe('createResponse controller', () => {
     });
 
     it('re-inspects agents after dynamic context is applied', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const blockedError = Object.assign(new Error('Submitted content was blocked.'), {
         code: 'content_filter_block',
         statusCode: 400,
@@ -2281,7 +2280,7 @@ describe('createResponse controller', () => {
         MCPAuthenticationRejectedError,
         MCPAuthenticationRefreshError,
         OboTokenResolutionError,
-      } = jest.requireActual('@librechat/api');
+      } = jest.requireActual('@pico/api');
       return [
         [new OpenIDReauthRequiredError('Please sign in again'), 401, undefined],
         [
@@ -2309,7 +2308,7 @@ describe('createResponse controller', () => {
     it.each(credentialCases())(
       'preserves remote Responses credential metadata: %s',
       async (error, status, code) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         api.initializeAgent.mockRejectedValueOnce(error);
         await createResponse(req, res);
         expect(api.sendResponsesErrorResponse).toHaveBeenCalledWith(
@@ -2323,8 +2322,8 @@ describe('createResponse controller', () => {
     );
 
     it('does not classify a client disconnect as an upstream model error', async () => {
-      const api = require('@librechat/api');
-      const { logger } = require('@librechat/data-schemas');
+      const api = require('@pico/api');
+      const { logger } = require('@pico/data-schemas');
       const abortError = Object.assign(new Error('request aborted'), { name: 'AbortError' });
       api.createRun.mockImplementationOnce(async (options) => ({
         processStream: jest.fn(async () => {
@@ -2346,8 +2345,8 @@ describe('createResponse controller', () => {
     });
 
     it('logs bounded metadata and returns a raw-free provider error', async () => {
-      const api = require('@librechat/api');
-      const { logger } = require('@librechat/data-schemas');
+      const api = require('@pico/api');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-RESPONSES-PROVIDER-PAYLOAD';
       const providerError = Object.assign(new Error(`Provider echoed ${rawValue}`), {
         code: 'ERR_REMOTE',
@@ -2379,8 +2378,8 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'classifies a terminal model callback failure and correlates its trace: stream=%s',
       async (stream) => {
-        const api = require('@librechat/api');
-        const { logger } = require('@librechat/data-schemas');
+        const api = require('@pico/api');
+        const { logger } = require('@pico/data-schemas');
         const rawValue = 'PRIVATE-RESPONSES-UPSTREAM-PAYLOAD';
         const providerError = Object.assign(new Error(`Provider echoed ${rawValue}`), {
           code: 'ERR_REMOTE',
@@ -2421,7 +2420,7 @@ describe('createResponse controller', () => {
     );
 
     it('preserves the legacy provider error when protection is inactive', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const rawValue = 'LEGACY-RESPONSES-PROVIDER-ERROR';
       api.createRun.mockRejectedValueOnce(
         Object.assign(new Error(rawValue), { code: 'ERR_LEGACY_REMOTE' }),
@@ -2442,7 +2441,7 @@ describe('createResponse controller', () => {
       ['a management-only prompt', { prompts: { pii: {} } }],
       ['an inert message', { messages: { pii: { starterPatterns: [] } } }],
     ])('preserves the legacy provider error for %s policy', async (_policy, filters) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const rawValue = 'LEGACY-RESPONSES-CONFIGURED-PROVIDER-ERROR';
       req.config.filters = filters;
       api.createRun.mockRejectedValueOnce(new Error(rawValue));
@@ -2458,8 +2457,8 @@ describe('createResponse controller', () => {
     });
 
     it('logs bounded metadata for tool callback failures', async () => {
-      const api = require('@librechat/api');
-      const { logger } = require('@librechat/data-schemas');
+      const api = require('@pico/api');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-RESPONSES-TOOL-PAYLOAD';
       const toolError = Object.assign(new Error(`Tool echoed ${rawValue}`), {
         code: 'ERR_TOOL',
@@ -2493,7 +2492,7 @@ describe('createResponse controller', () => {
     });
 
     it('should return 400 when previous_response_id is not a string', async () => {
-      const { validateResponseRequest, sendResponsesErrorResponse } = require('@librechat/api');
+      const { validateResponseRequest, sendResponsesErrorResponse } = require('@pico/api');
       validateResponseRequest.mockReturnValueOnce({
         request: {
           model: 'agent-123',
@@ -2513,7 +2512,7 @@ describe('createResponse controller', () => {
     });
 
     it('should return 404 when conversation is not owned by user', async () => {
-      const { validateResponseRequest, sendResponsesErrorResponse } = require('@librechat/api');
+      const { validateResponseRequest, sendResponsesErrorResponse } = require('@pico/api');
       const { getConvo, getAgent } = require('~/models');
       validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2536,7 +2535,7 @@ describe('createResponse controller', () => {
       );
     });
     it('starts the agent read while owner-scoped conversation validation is in flight', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const models = require('~/models');
       models.getConvo.mockResolvedValueOnce({ conversationId: 'resp_abc', user: 'user-123' });
       let resolveAgent;
@@ -2549,7 +2548,7 @@ describe('createResponse controller', () => {
       api.resolveApiConversationProject.mockImplementationOnce(async (...args) => {
         expect(models.getAgent).toHaveBeenCalledWith({ id: 'agent-123' });
         resolveAgent({ id: 'agent-123', name: 'Test Agent' });
-        return jest.requireActual('@librechat/api').resolveApiConversationProject(...args);
+        return jest.requireActual('@pico/api').resolveApiConversationProject(...args);
       });
       api.validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2569,7 +2568,7 @@ describe('createResponse controller', () => {
     });
 
     it('keeps Project-unavailable errors as Responses not-found responses', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const models = require('~/models');
       api.validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2596,7 +2595,7 @@ describe('createResponse controller', () => {
     });
 
     it('rechecks conversation existence after enrollment before provider or persistence work', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const models = require('~/models');
       api.validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2626,7 +2625,7 @@ describe('createResponse controller', () => {
     });
 
     it('should proceed when conversation is owned by user', async () => {
-      const { validateResponseRequest, sendResponsesErrorResponse } = require('@librechat/api');
+      const { validateResponseRequest, sendResponsesErrorResponse } = require('@pico/api');
       const { getConvo } = require('~/models');
       validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2653,7 +2652,7 @@ describe('createResponse controller', () => {
         validateResponseRequest,
         sendResponsesErrorResponse,
         CHILD_THREAD_READ_ONLY_ERROR,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const { getConvo, saveConvo, saveMessage } = require('~/models');
       validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2684,7 +2683,7 @@ describe('createResponse controller', () => {
     });
 
     it('should return 500 when getConvo throws a DB error', async () => {
-      const { validateResponseRequest, sendResponsesErrorResponse } = require('@librechat/api');
+      const { validateResponseRequest, sendResponsesErrorResponse } = require('@pico/api');
       const { getConvo } = require('~/models');
       validateResponseRequest.mockReturnValueOnce({
         request: {
@@ -2711,7 +2710,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'persists completed server tool results for continued history (stream=%s)',
       async (stream) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         api.validateResponseRequest.mockReturnValueOnce({
           request: { ...req.body, stream, store: true },
         });
@@ -2769,7 +2768,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'preserves canonical tool completion and artifact callbacks (stream=%s)',
       async (stream) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         req.body.stream = stream;
         api.validateResponseRequest.mockReturnValueOnce({ request: { ...req.body } });
         await createResponse(req, res);
@@ -2784,7 +2783,7 @@ describe('createResponse controller', () => {
     );
 
     it('passes on what the execution context says about attendance, not an answer of its own', async () => {
-      const { initializeAgent, createRemoteExecutionContext } = require('@librechat/api');
+      const { initializeAgent, createRemoteExecutionContext } = require('@pico/api');
       const { loadAgentTools } = require('~/server/services/ToolService');
       createRemoteExecutionContext.mockReturnValueOnce({
         principal: { userId: 'user-123' },
@@ -2808,7 +2807,7 @@ describe('createResponse controller', () => {
     });
 
     it('puts a personal key run under its grant before any tool is loaded', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       req.apiKeyId = 'key-1';
       let initialized = false;
       mockPrepareKeyGrant.mockImplementationOnce(async () => {
@@ -2836,7 +2835,7 @@ describe('createResponse controller', () => {
     });
 
     it('loads nothing when the grant check fails', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       req.apiKeyId = 'key-1';
       initializeAgent.mockClear();
       mockPrepareKeyGrant.mockClear();
@@ -2856,7 +2855,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'threads the remote-agent permission boundary through initialization and tool loading (stream=%s)',
       async (stream) => {
-        const { initializeAgent, createToolExecuteHandler } = require('@librechat/api');
+        const { initializeAgent, createToolExecuteHandler } = require('@pico/api');
         const { loadAgentTools, loadToolsForExecution } = require('~/server/services/ToolService');
         const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
 
@@ -2865,7 +2864,7 @@ describe('createResponse controller', () => {
           completionResultMaxChars: 4096,
         };
         req.body.stream = stream;
-        require('@librechat/api').validateResponseRequest.mockReturnValueOnce({
+        require('@pico/api').validateResponseRequest.mockReturnValueOnce({
           request: { ...req.body },
         });
         await createResponse(req, res);
@@ -3001,7 +3000,7 @@ describe('createResponse controller', () => {
 
   describe('agent context parity with UI path', () => {
     it('applies agent-scoped attachment context before createRun', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       api.initializeAgent.mockResolvedValueOnce({
         id: 'agent-123',
         model: 'claude-3',
@@ -3039,7 +3038,7 @@ describe('createResponse controller', () => {
     });
 
     it('applies context to primary and discovered handoff agents', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const handoffConfig = {
         id: 'agent-handoff',
         model: 'claude-3',
@@ -3086,7 +3085,7 @@ describe('createResponse controller', () => {
     beforeEach(() => {
       req.body.stream = true;
 
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       api.validateResponseRequest.mockReturnValue({
         request: { model: 'agent-123', input: 'Hello', stream: true },
       });
@@ -3116,7 +3115,7 @@ describe('createResponse controller', () => {
 
   describe('collectedUsage population', () => {
     it('should collect usage from on_chat_model_end events', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
 
       api.createRun.mockImplementation(async ({ customHandlers }) => {
         return {
@@ -3149,7 +3148,7 @@ describe('createResponse controller', () => {
     });
 
     it('uses collected usage for the non-streaming response', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       api.validateResponseRequest.mockReturnValueOnce({
         request: { model: 'agent-123', input: 'Hello', stream: false },
       });
@@ -3167,7 +3166,7 @@ describe('createResponse controller', () => {
     });
 
     it('uses collected usage for the completed streaming event', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       api.validateResponseRequest.mockReturnValueOnce({
         request: { model: 'agent-123', input: 'Hello', stream: true },
       });
@@ -3206,8 +3205,8 @@ describe('createResponse controller', () => {
     let originalContextualize;
     let originalToolEnd;
     beforeEach(() => {
-      const api = require('@librechat/api');
-      const actual = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const actual = jest.requireActual('@pico/api');
       originals = new Map(names.map((name) => [name, api[name].getMockImplementation()]));
       for (const name of names) api[name].mockImplementation(actual[name]);
       const sdk = require('@librechat/agents');
@@ -3283,7 +3282,7 @@ describe('createResponse controller', () => {
     afterEach(async () => {
       await mockRealExecutionManager?.destroy();
       mockRealExecutionManager = undefined;
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       for (const [name, implementation] of originals) api[name].mockImplementation(implementation);
       api.createRun.mockImplementation(originalRun);
       require('@librechat/agents').ToolEndHandler.mockImplementation(originalToolEnd);
@@ -3313,8 +3312,8 @@ describe('createResponse controller', () => {
       async (stream, blocked, continuation) => {
         const { createRemotePolicyFixture } = require('~/test/helpers/remotePolicy');
         const fixture = await createRemotePolicyFixture({ blocked });
-        const api = require('@librechat/api');
-        const actual = jest.requireActual('@librechat/api');
+        const api = require('@pico/api');
+        const actual = jest.requireActual('@pico/api');
         const db = require('~/models');
         fixture.configure(req);
         require('@librechat/agents').formatAgentMessages.mockImplementationOnce(
@@ -3393,11 +3392,11 @@ describe('createResponse controller', () => {
             await pending;
           },
         });
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const db = require('~/models');
         fixture.configure(req);
         api.initializeAgent.mockResolvedValueOnce(fixture.agent);
-        api.createRun.mockImplementation(jest.requireActual('@librechat/api').createRun);
+        api.createRun.mockImplementation(jest.requireActual('@pico/api').createRun);
         api.validateResponseRequest.mockReturnValueOnce({
           request: { model: 'agent-123', input: 'Hello', stream, store: true },
         });
@@ -3432,7 +3431,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'publishes tool results, accounting and successful storage after real host drain: stream=%s',
       async (stream) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const db = require('~/models');
         api.validateResponseRequest.mockReturnValueOnce({
           request: { model: 'agent-123', input: 'Hello', stream, store: true },
@@ -3514,7 +3513,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'retains provider output with store false on resolved conversation save failure: stream=%s',
       async (stream) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const db = require('~/models');
         api.validateResponseRequest.mockReturnValueOnce({
           request: { model: 'agent-123', input: 'Hello', stream, store: true },
@@ -3536,7 +3535,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'closes canonical cancellation without emitting success or persisting output: stream=%s',
       async (stream) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const db = require('~/models');
         const provider = api.createRun.getMockImplementation();
         api.validateResponseRequest.mockReturnValueOnce({
@@ -3575,7 +3574,7 @@ describe('createResponse controller', () => {
     it.each([false, true])(
       'closes outcome readback failure with a safe error after provider drain: stream=%s',
       async (stream) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const db = require('~/models');
         api.validateResponseRequest.mockReturnValueOnce({
           request: { model: 'agent-123', input: 'Hello', stream, store: true },
@@ -3605,7 +3604,7 @@ describe('createResponse controller', () => {
     );
 
     it('resolves a returned response ID before real host conversation admission and links its next input', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const priorConversation = '6834b9eb-9939-40d2-847a-ac9ad95fd88d';
       api.validateResponseRequest.mockReturnValueOnce({
@@ -3645,7 +3644,7 @@ describe('createResponse controller', () => {
 
   describe('handoff model validation', () => {
     it('validates handoff agents through a loader that reads only their own provider models', async () => {
-      const { initializeAgent, discoverConnectedAgents } = require('@librechat/api');
+      const { initializeAgent, discoverConnectedAgents } = require('@pico/api');
       const { getEndpointModelsConfig } = require('~/server/controllers/ModelController');
       initializeAgent.mockResolvedValueOnce({
         id: 'agent-123',
@@ -3672,7 +3671,7 @@ describe('createResponse controller', () => {
         initializeAgent,
         discoverConnectedAgents,
         createToolExecuteHandler,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const { loadToolsForExecution } = require('~/server/services/ToolService');
       const subAgent = { id: 'agent-sub', name: 'Sub Agent' };
       const subConfig = {
@@ -3755,7 +3754,7 @@ describe('createResponse controller', () => {
     };
 
     it('reports file search available when the capability and the grant agree', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       setCapabilities(['file_search']);
 
       await createResponse(req, res);
@@ -3770,7 +3769,7 @@ describe('createResponse controller', () => {
      *  flag, so a denied role must reach it — dropping the tool downstream still
      *  leaves the files read, their usage bumped and their resources primed. */
     it('withholds it when the role is denied FILE_SEARCH', async () => {
-      const { initializeAgent, resolveToolRoleGrants } = require('@librechat/api');
+      const { initializeAgent, resolveToolRoleGrants } = require('@pico/api');
       resolveToolRoleGrants.mockResolvedValueOnce({ runCode: true, fileSearch: false });
       setCapabilities(['file_search']);
 
@@ -3785,7 +3784,7 @@ describe('createResponse controller', () => {
     /** Both flags are false without their capability, so the role read would be
      *  pure load on every request. */
     it('reads no role at all when neither capability is enabled', async () => {
-      const { initializeAgent, resolveToolRoleGrants } = require('@librechat/api');
+      const { initializeAgent, resolveToolRoleGrants } = require('@pico/api');
       setCapabilities([]);
 
       await createResponse(req, res);
@@ -3800,7 +3799,7 @@ describe('createResponse controller', () => {
     /** One lookup answers both grants, so enabling either capability pays for
      *  the other's pairing too. */
     it('pairs both flags from a single role read', async () => {
-      const { initializeAgent, resolveToolRoleGrants } = require('@librechat/api');
+      const { initializeAgent, resolveToolRoleGrants } = require('@pico/api');
       setCapabilities(['file_search', 'execute_code']);
 
       await createResponse(req, res);
@@ -3819,7 +3818,7 @@ describe('createResponse controller', () => {
     };
 
     const passedResolver = () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       return initializeAgent.mock.calls[0][0].resolveWebSearchGrant;
     };
 
@@ -3827,7 +3826,7 @@ describe('createResponse controller', () => {
      *  so the resolver is handed over whatever the capabilities — but it reads
      *  nothing until the initializer finds native search in the built config. */
     it('hands initializeAgent a grant resolver without reading the role', async () => {
-      const { resolveToolRoleGrants } = require('@librechat/api');
+      const { resolveToolRoleGrants } = require('@pico/api');
       setCapabilities([]);
 
       await createResponse(req, res);
@@ -3837,7 +3836,7 @@ describe('createResponse controller', () => {
     });
 
     it('resolves the WEB_SEARCH grant against this request when called', async () => {
-      const { resolveToolRoleGrants } = require('@librechat/api');
+      const { resolveToolRoleGrants } = require('@pico/api');
       resolveToolRoleGrants.mockResolvedValueOnce({
         runCode: true,
         fileSearch: true,

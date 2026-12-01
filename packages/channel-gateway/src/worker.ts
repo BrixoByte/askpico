@@ -5,7 +5,7 @@ import type {
   ChannelDeliveryPart,
   ChannelRunView,
   ChannelRunFence,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChannelBundle, Lease, Logger, ResponseGrant } from './types';
 import type { GatewayConfig } from './config';
 import { durableSlackMessage, makeSlackPlan, supportedRenderer } from './render';

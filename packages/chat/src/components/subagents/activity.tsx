@@ -1,7 +1,7 @@
 import { useCallback, useId, useMemo, useState } from 'react';
 import { Bot, ChevronDown } from 'lucide-react';
-import { Button, cn, Shimmer, useLocalize, disabledInkClasses } from '@librechat/client';
-import type { ParentSubagentSummary } from 'librechat-data-provider';
+import { Button, cn, Shimmer, useLocalize, disabledInkClasses } from '@pico/client';
+import type { ParentSubagentSummary } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   isLiveSubagentStatus,

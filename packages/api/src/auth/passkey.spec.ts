@@ -1,9 +1,9 @@
 import Keyv from 'keyv';
-import { logger } from '@librechat/data-schemas';
-import { MAX_PASSKEYS_PER_USER } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { MAX_PASSKEYS_PER_USER } from 'pico-data-provider';
 import { createHash, generateKeyPairSync, sign } from 'node:crypto';
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server';
-import type { TCustomConfig } from 'librechat-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { PasskeyChallengeStore, PasskeyConfig } from './passkey';
 import {
   authenticationChallengeKey,

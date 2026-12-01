@@ -1,7 +1,7 @@
 import Redis from 'ioredis';
 import { Keyv } from 'keyv';
-import { logger } from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ConfigCacheInvalidation, ConfigInvalidationPubSub } from './invalidation';
 import type { RespServer } from '~/cache/__tests__/resp.helper';
 import { createConfigCacheInvalidation, createRedisConfigInvalidationPubSub } from './invalidation';

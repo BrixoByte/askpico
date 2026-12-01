@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
-import { logger, validateRelativePath } from '@librechat/data-schemas';
-import type { UpsertSkillFileInput } from '@librechat/data-schemas';
-import type { TSkillFile, TSkill } from 'librechat-data-provider';
+import { logger, validateRelativePath } from '@pico/data-schemas';
+import type { UpsertSkillFileInput } from '@pico/data-schemas';
+import type { TSkillFile, TSkill } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { StrategyFunctions, ServerRequest } from '~/types';
 import type { SaveBufferParams } from '~/storage/types';

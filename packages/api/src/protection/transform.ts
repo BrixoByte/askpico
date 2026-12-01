@@ -2,8 +2,8 @@ import {
   DEFAULT_PII_REDACTION_MAX_CHARACTERS,
   DEFAULT_PII_REDACTION_MAX_MATCHES,
   MAX_PII_PATTERNS_PER_SOURCE,
-} from 'librechat-data-provider';
-import type { FilterPiiAction, FilterPiiCategory } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FilterPiiAction, FilterPiiCategory } from 'pico-data-provider';
 import type { PatternContentInspectorConfig, PatternTextMatch } from './detectors/pattern';
 import type { TextContentFragment } from './types';
 import { createPatternContentInspector, PatternConfigurationError } from './detectors/pattern';

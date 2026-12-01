@@ -1,9 +1,9 @@
-import type { TInsightsAgent, TInsightsResponse } from 'librechat-data-provider';
+import type { TInsightsAgent, TInsightsResponse } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { createInsightsAccessHandler, createInsightsHandler } from './handlers';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn() },
 }));
 

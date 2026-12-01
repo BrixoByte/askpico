@@ -1,15 +1,11 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { HumanMessage } from '@librechat/agents/langchain/messages';
-import { SkillsScope, isEphemeralAgentId, resolveAgentSkillsScope } from 'librechat-data-provider';
+import { SkillsScope, isEphemeralAgentId, resolveAgentSkillsScope } from 'pico-data-provider';
 import { formatSkillCatalog, SkillToolDefinition, ReadFileToolDefinition } from '@librechat/agents';
-import type {
-  Agent,
-  CodeWorkspaceOperation,
-  CodeWorkspaceDescriptor,
-} from 'librechat-data-provider';
+import type { Agent, CodeWorkspaceOperation, CodeWorkspaceDescriptor } from 'pico-data-provider';
 import type { LCToolRegistry, LCTool, InjectedMessage } from '@librechat/agents';
 import type { BaseMessage } from '@librechat/agents/langchain/messages';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Types } from 'mongoose';
 import { getSkillToolDefinition, isSkillToolAvailable, registerCodeExecutionTools } from './tools';
 import { createSkillContentDigest } from './compatibility';
@@ -1395,7 +1391,7 @@ export interface InjectManualSkillPrimesResult {
  * both manual and always-apply primes, applies cross-list dedup, and
  * enforces the combined `MAX_PRIMED_SKILLS_PER_TURN` ceiling. Retained here
  * for backward compatibility with external consumers of
- * `@librechat/api` that import the manual-only splicer directly.
+ * `@pico/api` that import the manual-only splicer directly.
  */
 export function injectManualSkillPrimes(
   params: InjectManualSkillPrimesParams,

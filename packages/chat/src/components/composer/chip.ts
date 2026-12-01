@@ -1,8 +1,4 @@
-import {
-  disabledInkClasses,
-  composerControlClasses,
-  mergeComposerClasses,
-} from '@librechat/client';
+import { disabledInkClasses, composerControlClasses, mergeComposerClasses } from '@pico/client';
 
 export type ComposerChipClasses = {
   chipClasses: string;

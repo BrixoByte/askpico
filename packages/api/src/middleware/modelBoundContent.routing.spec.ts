@@ -1,13 +1,13 @@
 import { RE2JS } from 're2js';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   FileSources,
   EImageOutputType,
   mergeFileConfig,
   setFileConfigRegexCompiler,
-} from 'librechat-data-provider';
-import type { FiltersConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { resolveTurnDeliveryRouting } from '../agents/files/delivery';
 import { configureFileConfigRegexEngine } from '../files/regexEngine';
 import { filterFilesByEndpointRuntimeConfig } from '../files/filter';

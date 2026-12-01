@@ -1,18 +1,14 @@
-import { tenantStorage } from '@librechat/data-schemas';
+import { tenantStorage } from '@pico/data-schemas';
 import { createHash, createPublicKey, randomBytes, randomUUID } from 'node:crypto';
 import {
   isBrowserEnrollmentRequest,
   canonicalBrowserEnrollmentRequest,
   verifyBrowserEnrollmentRedemption,
   isBrowserEnrollmentApproval,
-} from '@librechat/code/browser-enrollment';
-import type {
-  BrowserSetupSession,
-  BrowserSetupStore,
-  BrowserSetupPatch,
-} from '@librechat/data-schemas';
-import type { BrowserEnrollmentRequest } from '@librechat/code/browser-enrollment';
-import type { CodeSetupAttempt } from 'librechat-data-provider';
+} from '@pico/code/browser-enrollment';
+import type { BrowserSetupSession, BrowserSetupStore, BrowserSetupPatch } from '@pico/data-schemas';
+import type { BrowserEnrollmentRequest } from '@pico/code/browser-enrollment';
+import type { CodeSetupAttempt } from 'pico-data-provider';
 import type { CodeEnvironmentSetupInput, CodeEnvironmentSummary } from '../environments';
 import type { SetupPolicyReader, SetupConfig, ExistingSetupPolicy } from './policy';
 import type { SetupBridge, SetupCredential } from './bridge';

@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import type {
   Text,
   TMessage,
@@ -9,7 +9,7 @@ import type {
   ChatContentFrame,
   EventSubmission,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 type TUseContentHandler = {
   setMessages: (messages: TMessage[]) => void;

@@ -1,5 +1,5 @@
-import { tenantStorage } from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+import { tenantStorage } from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { GetAppConfigOptions } from './service';
 
 interface UserForConfigResolution {

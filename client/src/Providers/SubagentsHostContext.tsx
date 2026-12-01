@@ -3,10 +3,10 @@ import { useSetAtom } from 'jotai';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { CSSTransition } from 'react-transition-group';
-import { createGenerationTransport } from '@librechat/chat';
-import { SteerPart, ScrollToBottom } from '@librechat/chat/components';
-import { ForkOptions, QueryKeys, dataService } from 'librechat-data-provider';
-import { sideChatAtom, useFollowChat, setDefaultSubagentsHost } from '@librechat/chat/react';
+import { createGenerationTransport } from '@pico/chat';
+import { SteerPart, ScrollToBottom } from '@pico/chat/components';
+import { ForkOptions, QueryKeys, dataService } from 'pico-data-provider';
+import { sideChatAtom, useFollowChat, setDefaultSubagentsHost } from '@pico/chat/react';
 import type {
   FollowedChat,
   SubagentsHost,
@@ -20,8 +20,8 @@ import type {
   SubagentJumpToLatestProps,
   SubagentContinueVariables,
   SubagentThreadReadOptions,
-} from '@librechat/chat/react';
-import type { ToolCallPartParams } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { ToolCallPartParams } from 'pico-data-provider';
 import {
   fetchStreamStatus,
   useToolCallPartQuery,

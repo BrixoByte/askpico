@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import { groupParallelContent, lastParallelColumnCursorIdx } from '../ParallelContent';
 
 describe('groupParallelContent', () => {

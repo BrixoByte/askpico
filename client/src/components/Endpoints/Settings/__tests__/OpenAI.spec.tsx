@@ -1,7 +1,7 @@
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { EModelEndpoint, ReasoningEffort, QueryKeys } from 'librechat-data-provider';
-import type { TSetOption } from 'librechat-data-provider';
+import { EModelEndpoint, ReasoningEffort, QueryKeys } from 'pico-data-provider';
+import type { TSetOption } from 'pico-data-provider';
 import type { TModelSelectProps } from '~/common';
 import {
   pruneAgentModelParameters,

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useStore, useSetAtom } from 'jotai';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
-import type { TMessage, TConversation, EventSubmission } from 'librechat-data-provider';
+import type { TMessage, TConversation, EventSubmission } from 'pico-data-provider';
 import type { EventHandlerContext, EventHandlerParams } from './context';
 import type { AttachmentHandler } from '../attachments';
 import type { ContentHandlers } from '../content';

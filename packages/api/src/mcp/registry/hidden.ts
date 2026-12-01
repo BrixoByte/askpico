@@ -1,5 +1,5 @@
-import { isProcessMCPServerConfig } from 'librechat-data-provider';
-import { logger, runAsSystem, scopedCacheKey } from '@librechat/data-schemas';
+import { isProcessMCPServerConfig } from 'pico-data-provider';
+import { logger, runAsSystem, scopedCacheKey } from '@pico/data-schemas';
 import type * as t from '~/mcp/types';
 import { getSafeErrorMetadata } from '~/utils/errors';
 import { isPluginSourced } from '~/utils/env';

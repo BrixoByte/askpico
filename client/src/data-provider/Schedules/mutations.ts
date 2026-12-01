@@ -1,12 +1,12 @@
 /* Scheduled chats */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, MutationKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, MutationKeys, dataService } from 'pico-data-provider';
 import type {
   TSchedule,
   TCreateSchedule,
   TUpdateSchedule,
   TScheduleRunNowResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseMutationOptions } from '@tanstack/react-query';
 import { trackScheduledRun } from './admission';
 

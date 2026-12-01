@@ -1,4 +1,4 @@
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { TriangleAlert, MousePointerClick } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '~/utils';

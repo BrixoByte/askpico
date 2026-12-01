@@ -1,6 +1,6 @@
 jest.mock('uuid', () => ({ v4: jest.fn(() => 'mock-uuid') }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), debug: jest.fn(), error: jest.fn(), info: jest.fn() },
   runAsSystem: jest.fn((fn) => fn()),
   createChatExpirationDate: jest.fn(() => new Date('2030-01-01T00:00:00.000Z')),
@@ -16,8 +16,8 @@ jest.mock('@librechat/agents', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     Providers: actual.Providers,
@@ -33,8 +33,8 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('@librechat/api', () => {
-  const actualDataProvider = jest.requireActual('librechat-data-provider');
+jest.mock('@pico/api', () => {
+  const actualDataProvider = jest.requireActual('pico-data-provider');
   const RetentionMode = actualDataProvider.RetentionMode ?? { ALL: 'all', TEMPORARY: 'temporary' };
   const getRetentionExpiry = jest.fn(() => ({}));
   const createCodeApiRateLimitBudget = jest.fn(() => ({
@@ -303,7 +303,7 @@ const {
   getAgentFileRetentionExpiry,
   sweepExpiredFiles: sweepExpiredFilesWithDeps,
   startExpiredFileSweep: startExpiredFileSweepWithDeps,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   EModelEndpoint,
   EToolResources,
@@ -311,13 +311,13 @@ const {
   FileContext,
   RetentionMode,
   AgentCapabilities,
-} = require('librechat-data-provider');
-const { mergeFileConfig } = require('librechat-data-provider');
+} = require('pico-data-provider');
+const { mergeFileConfig } = require('pico-data-provider');
 const { checkCapability } = require('~/server/services/Config');
 const { loadAuthValues } = require('~/server/services/Tools/credentials');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { uploadVectors } = require('./VectorDB/crud');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const db = require('~/models');
 const {
   processAgentFileUpload,
@@ -341,7 +341,7 @@ const {
   createCodeApiRateLimitBudget,
   getCodeApiUploadOptions,
   withCodeApiUploadRecovery,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const PDF_MIME = 'application/pdf';
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -810,7 +810,7 @@ describe('processAgentFileUpload', () => {
         handleFileUpload: jest.fn().mockRejectedValue(new Error('No text found in document')),
       });
       const req = makeReq({ mimetype: PDF_MIME, ocrConfig: null });
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
 
       await expect(
         processAgentFileUpload({ req, res: mockRes, metadata: makeMetadata() }),
@@ -899,7 +899,7 @@ describe('processAgentFileUpload', () => {
     test('fails closed when generic configured text extraction throws', async () => {
       const customMime = 'application/x-private-document';
       mergeFileConfig.mockReturnValue(makeFileConfig({ textSupportedMimeTypes: [customMime] }));
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       parseText.mockRejectedValueOnce(new Error('PRIVATE native extraction failure'));
       extractInspectableFileText.mockImplementationOnce(async ({ extract }) => {
         try {
@@ -962,7 +962,7 @@ describe('processAgentFileUpload', () => {
         mimetype: PDF_MIME,
         ocrConfig: { strategy: FileSources.mistral_ocr },
       });
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
 
       await expect(
         processAgentFileUpload({ req, res: mockRes, metadata: makeMetadata() }),
@@ -993,7 +993,7 @@ describe('processAgentFileUpload', () => {
     test('routes a document type to RAG /text (no native fallback) when admin narrows text config and RAG is set', async () => {
       process.env.RAG_API_URL = 'http://rag-api.test';
       mergeFileConfig.mockReturnValue(makeFileConfig({ textSupportedMimeTypes: DOCX_TEXT_REGEX }));
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       parseText.mockResolvedValueOnce({ text: 'rag extracted', bytes: 13 });
       const req = makeReq({ mimetype: DOCX_MIME, ocrConfig: null });
 
@@ -1010,7 +1010,7 @@ describe('processAgentFileUpload', () => {
       mergeFileConfig.mockReturnValue(
         makeFileConfig({ textSupportedMimeTypes: [/^[\w.-]+\/[\w.-]+$/] }),
       );
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       const req = makeReq({ mimetype: DOCX_MIME, ocrConfig: null });
 
       await processAgentFileUpload({ req, res: mockRes, metadata: makeMetadata() });
@@ -1022,7 +1022,7 @@ describe('processAgentFileUpload', () => {
     test('keeps the built-in document parser when RAG_API_URL is not configured', async () => {
       delete process.env.RAG_API_URL;
       mergeFileConfig.mockReturnValue(makeFileConfig({ textSupportedMimeTypes: DOCX_TEXT_REGEX }));
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       const req = makeReq({ mimetype: DOCX_MIME, ocrConfig: null });
 
       await processAgentFileUpload({ req, res: mockRes, metadata: makeMetadata() });
@@ -1034,7 +1034,7 @@ describe('processAgentFileUpload', () => {
     test('falls back to the built-in document parser (not native text) when RAG is unavailable', async () => {
       process.env.RAG_API_URL = 'http://rag-api.test';
       mergeFileConfig.mockReturnValue(makeFileConfig({ textSupportedMimeTypes: DOCX_TEXT_REGEX }));
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       parseText.mockRejectedValueOnce(new Error('native fallback is disabled'));
       const req = makeReq({ mimetype: DOCX_MIME, ocrConfig: null });
 
@@ -1051,7 +1051,7 @@ describe('processAgentFileUpload', () => {
     test('fails closed when RAG and its document-parser fallback cannot extract text', async () => {
       process.env.RAG_API_URL = 'http://rag-api.test';
       mergeFileConfig.mockReturnValue(makeFileConfig({ textSupportedMimeTypes: DOCX_TEXT_REGEX }));
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       parseText.mockRejectedValueOnce(new Error('PRIVATE RAG failure'));
       getStrategyFunctions.mockReturnValue({
         handleFileUpload: jest.fn().mockRejectedValue(new Error('PRIVATE parser failure')),
@@ -1089,7 +1089,7 @@ describe('processAgentFileUpload', () => {
     test('surfaces a persistence failure without retrying via the document parser', async () => {
       process.env.RAG_API_URL = 'http://rag-api.test';
       mergeFileConfig.mockReturnValue(makeFileConfig({ textSupportedMimeTypes: DOCX_TEXT_REGEX }));
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       parseText.mockResolvedValueOnce({ text: 'rag extracted', bytes: 13 });
       // RAG extraction succeeds, but persisting the result fails.
       db.createFile.mockRejectedValueOnce(new Error('DB down'));
@@ -1779,7 +1779,7 @@ describe('processAgentFileUpload', () => {
 
   describe('text delivery storage', () => {
     test('stores the original file durably for plain text delivery records', async () => {
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       const { createFile } = require('~/models');
       const storageUpload = jest.fn().mockResolvedValue({
         filepath: '/uploads/user-123/file-uuid-123__upload.bin',
@@ -2033,7 +2033,7 @@ describe('processAgentFileUpload', () => {
     });
 
     test('retains an auto-routed context upload as an agent resource', async () => {
-      const { getAgentFileRetentionExpiry } = require('@librechat/api');
+      const { getAgentFileRetentionExpiry } = require('@pico/api');
       mergeFileConfig.mockReturnValue(makeFileConfig());
       const req = makeReq({ mimetype: DOCX_MIME, ocrConfig: null });
 
@@ -2050,7 +2050,7 @@ describe('processAgentFileUpload', () => {
     });
 
     test('plans extraction with the promoted context resource for auto-routed text uploads', async () => {
-      const { getUploadExtractedTextPlan } = require('@librechat/api');
+      const { getUploadExtractedTextPlan } = require('@pico/api');
       mergeFileConfig.mockReturnValue(makeFileConfig());
       const req = makeReq({ mimetype: DOCX_MIME, ocrConfig: null });
 
@@ -2175,7 +2175,7 @@ describe('processAgentFileUpload', () => {
     });
 
     test('persists llmDeliveryPath text for explicit context uploads', async () => {
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       const { createFile } = require('~/models');
       const storageUpload = jest.fn().mockResolvedValue({
         filepath: '/uploads/user-123/file-uuid-123__upload.bin',
@@ -2212,7 +2212,7 @@ describe('processAgentFileUpload', () => {
     });
 
     test('normalizes explicit ocr uploads to context text delivery', async () => {
-      const { parseText } = require('@librechat/api');
+      const { parseText } = require('@pico/api');
       const { createFile, addAgentResourceFile } = require('~/models');
       const storageUpload = jest.fn().mockResolvedValue({
         filepath: '/uploads/user-123/file-uuid-123__upload.bin',
@@ -3344,7 +3344,7 @@ describe('native text fallback', () => {
   test('does not read a raster image as text when no extractor handles it', async () => {
     /* An administrator can route images to text; without OCR nothing parses them, and
      * reading the bytes directly would store mojibake as the file's text. */
-    const { parseText } = require('@librechat/api');
+    const { parseText } = require('@pico/api');
     const req = makeReq({ mimetype: 'image/png', ocrConfig: null });
     req.body.endpoint = EModelEndpoint.agents;
 
@@ -3364,7 +3364,7 @@ describe('native text fallback', () => {
   });
 
   test('still reads a text file directly', async () => {
-    const { parseText } = require('@librechat/api');
+    const { parseText } = require('@pico/api');
     const req = makeReq({ mimetype: 'text/plain', ocrConfig: null });
     req.body.endpoint = EModelEndpoint.agents;
 
@@ -3532,7 +3532,7 @@ describe('permanent unified uploads and unknown tool sets', () => {
 
   test('chooses an authorized consumer before routing an inferred destination', async () => {
     const { addAgentResourceFile } = require('~/models');
-    const { resolveToolRoleGrants } = require('@librechat/api');
+    const { resolveToolRoleGrants } = require('@pico/api');
     setupStoredFileUpload();
     resolveToolRoleGrants.mockResolvedValueOnce({ runCode: false, fileSearch: true });
     mergeFileConfig.mockReturnValue({
@@ -3754,7 +3754,7 @@ describe('fallback text for uploads left to tools', () => {
 
   test('stores the text a turn without a reading tool can fall back to', async () => {
     const { createFile } = require('~/models');
-    const { resolveUploadFallbackText } = require('@librechat/api');
+    const { resolveUploadFallbackText } = require('@pico/api');
     setupStoredFileUpload();
     resolveUploadFallbackText.mockResolvedValueOnce('region,total');
 
@@ -3779,7 +3779,7 @@ describe('fallback text for uploads left to tools', () => {
   });
 
   test('marks a legacy chooser upload as chosen, so no fallback text is extracted for it', async () => {
-    const { resolveUploadFallbackText } = require('@librechat/api');
+    const { resolveUploadFallbackText } = require('@pico/api');
     mergeFileConfig.mockReturnValue({
       ...makeFileConfig(),
       endpoints: {
@@ -3802,7 +3802,7 @@ describe('fallback text for uploads left to tools', () => {
 
   test('stores fallback text for an attachment filed under a tool a later turn may not run', async () => {
     const { createFile } = require('~/models');
-    const { resolveUploadFallbackText } = require('@librechat/api');
+    const { resolveUploadFallbackText } = require('@pico/api');
     setupStoredFileUpload();
     resolveUploadFallbackText.mockResolvedValueOnce('region,total');
 

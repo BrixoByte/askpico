@@ -1,7 +1,7 @@
 import React from 'react';
+import { Button } from '@pico/client';
 import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
-import { Button } from '@librechat/client';
 import { useLocalize } from '~/hooks';
 
 const fadeAnimation = {

@@ -1,4 +1,4 @@
-import { logger, SystemCapabilities } from '@librechat/data-schemas';
+import { logger, SystemCapabilities } from '@pico/data-schemas';
 import type { RequestHandler } from 'express';
 import type { CapabilityUser, HasCapabilityFn } from '../middleware/capabilities';
 import {

@@ -5,7 +5,7 @@ const mockApplySSRFSafeAgentIfDirect = jest.fn();
 jest.mock('axios', () => ({ post: jest.fn() }), { virtual: true });
 jest.mock('sharp', () => jest.fn(), { virtual: true });
 jest.mock('uuid', () => ({ v4: jest.fn() }), { virtual: true });
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn() },
 }));
 jest.mock(
@@ -16,14 +16,14 @@ jest.mock(
   { virtual: true },
 );
 jest.mock(
-  'librechat-data-provider',
+  'pico-data-provider',
   () => ({
     ContentTypes: {},
     FileContext: {},
   }),
   { virtual: true },
 );
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   applySSRFSafeAgentIfDirect: (...args) => mockApplySSRFSafeAgentIfDirect(...args),
   getBasePath: jest.fn(),
 }));

@@ -1,12 +1,7 @@
+import { Tools } from 'pico-data-provider';
+import { isMacPlatform } from '@pico/chat';
 import { Star, MapPin } from 'lucide-react';
-import { Tools } from 'librechat-data-provider';
-import { isMacPlatform } from '@librechat/chat';
-import type {
-  TAttachment,
-  ImageResult,
-  PlaceResult,
-  ShoppingResult,
-} from 'librechat-data-provider';
+import type { TAttachment, ImageResult, PlaceResult, ShoppingResult } from 'pico-data-provider';
 import { isSafeUrl } from '~/utils/markdown';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

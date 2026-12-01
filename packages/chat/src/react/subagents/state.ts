@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { atomFamily } from 'jotai/utils';
 import { atom, useAtomValue, useStore } from 'jotai';
-import { ContentTypes, getToolTimingDurations } from 'librechat-data-provider';
+import { ContentTypes, getToolTimingDurations } from 'pico-data-provider';
 import type {
   Agents,
   PartMetadata,
@@ -11,7 +11,7 @@ import type {
   TMessageContentParts,
   TAttachment,
   SubagentUpdateEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Getter, PrimitiveAtom, WritableAtom } from 'jotai';
 import type { SetStateAction } from 'react';
 import type { SubagentAggregatorState, SubagentContentPart, SubagentTickerState } from '../../core';
@@ -358,7 +358,7 @@ export type SubagentControlUiState = {
   retry?: SubagentControlRequest;
 };
 
-const SUBAGENT_CONTROL_STORAGE_PREFIX = 'librechat.subagent-control:';
+const SUBAGENT_CONTROL_STORAGE_PREFIX = 'pico.subagent-control:';
 const CONTROL_ACTIONS = new Set(['steer', 'queue', 'interrupt', 'cancel', 'cancel_message']);
 const storedControlState = (value: unknown): SubagentControlUiState | null => {
   if (value == null || typeof value !== 'object') return null;

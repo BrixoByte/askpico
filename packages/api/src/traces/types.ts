@@ -4,8 +4,8 @@ import type {
   TTraceErrorCode,
   TTraceRecordDetail,
   TResolvedTraceViewerConfig,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 /** One authorized read: the caller has already proven `userId` owns `conversationId`. */
 export interface TraceQuery {

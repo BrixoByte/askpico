@@ -1,11 +1,11 @@
 import React from 'react';
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useFilePreviewBlob } from './queries';
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: { getFileDownload: jest.fn(), getSharedFileDownload: jest.fn() },
 }));
 jest.mock('~/store', () => ({}));

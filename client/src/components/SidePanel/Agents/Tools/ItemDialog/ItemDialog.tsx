@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { OGDialog, OGDialogContent } from '@librechat/client';
+import { OGDialog, OGDialogContent } from '@pico/client';
 import type { AgentItem } from '../items/types';
 import { AgentPickerPortalContext } from '../../Advanced/AgentList';
 import ItemDialogHeader from './ItemDialogHeader';

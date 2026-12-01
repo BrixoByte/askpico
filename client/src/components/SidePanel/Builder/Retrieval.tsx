@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react';
-import { Capabilities } from 'librechat-data-provider';
+import { Capabilities } from 'pico-data-provider';
 import { useFormContext, Controller, useWatch } from 'react-hook-form';
 import {
   Checkbox,
@@ -8,8 +8,8 @@ import {
   HoverCardPortal,
   HoverCardTrigger,
   CircleHelpIcon,
-} from '@librechat/client';
-import type { AssistantsEndpoint } from 'librechat-data-provider';
+} from '@pico/client';
+import type { AssistantsEndpoint } from 'pico-data-provider';
 import type { AssistantForm } from '~/common';
 import OptionHover from '~/components/SidePanel/Parameters/OptionHover';
 import { useLocalize } from '~/hooks';

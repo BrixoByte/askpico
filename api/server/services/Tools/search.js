@@ -1,7 +1,7 @@
 const { nanoid } = require('nanoid');
-const { Tools } = require('librechat-data-provider');
-const { logger } = require('@librechat/data-schemas');
-const { GenerationJobManager, writeGuarded } = require('@librechat/api');
+const { Tools } = require('pico-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { GenerationJobManager, writeGuarded } = require('@pico/api');
 
 /**
  * Helper to write attachment events either to res or to job emitter.

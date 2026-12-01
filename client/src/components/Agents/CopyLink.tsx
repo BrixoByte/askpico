@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Check, Link } from 'lucide';
-import { Button, MorphIcon, useToastContext } from '@librechat/client';
+import { Button, MorphIcon, useToastContext } from '@pico/client';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 

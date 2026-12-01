@@ -4,7 +4,7 @@ const {
   formatToolError,
   formatToolHttpError,
   toolRequestBudget,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { Tool } = require('@librechat/agents/langchain/tools');
 const { getEnvironmentVariable } = require('@librechat/agents/langchain/utils/env');
 

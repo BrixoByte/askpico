@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   INSIGHTS_SEARCH_MAX_LENGTH,
   INSIGHTS_SEARCH_MIN_LENGTH,
   INSIGHTS_AGENT_ID_MAX_LENGTH,
   type TInsightsAgent,
   type TInsightsParams,
-} from 'librechat-data-provider';
-import type { InsightsMethods } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { InsightsMethods } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 

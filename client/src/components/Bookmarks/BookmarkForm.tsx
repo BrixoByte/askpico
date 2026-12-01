@@ -1,9 +1,9 @@
 import React from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { Controller, useForm } from 'react-hook-form';
 import { useQueryClient } from '@tanstack/react-query';
-import { Checkbox, FieldMessage, Label, TextareaAutosize, Input } from '@librechat/client';
-import type { TConversationTag, TConversationTagRequest } from 'librechat-data-provider';
+import { Checkbox, FieldMessage, Label, TextareaAutosize, Input } from '@pico/client';
+import type { TConversationTag, TConversationTagRequest } from 'pico-data-provider';
 import { useBookmarkContext } from '~/Providers/BookmarkContext';
 import { useConversationTagMutation } from '~/data-provider';
 import { useLocalize } from '~/hooks';

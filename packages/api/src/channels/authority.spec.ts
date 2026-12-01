@@ -13,7 +13,7 @@ import {
   hashToken,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   PermissionBits,
   Permissions,
@@ -24,15 +24,15 @@ import {
   CHANNEL_DELIVERY_PARTS_HARD_MAX,
   CHANNEL_DELIVERY_TEXT_MAX_CHARS,
   CHANNEL_DELIVERY_PRESENTATION_MAX_BYTES,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChannelRunAdmission,
   ChannelIdentityResult,
   ChannelRunSnapshot,
   ChannelRunSummary,
   ChannelDeliveryPlan,
-} from 'librechat-data-provider';
-import type { IUser, ChannelRunRecord } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser, ChannelRunRecord } from '@pico/data-schemas';
 import type { ChannelResponseCredentialDependencies } from './credentials';
 import type { BackgroundResponsesHost } from '~/agents/responses/host';
 import type { ApiKeyAuthRequest } from '~/apiKeys/middleware';

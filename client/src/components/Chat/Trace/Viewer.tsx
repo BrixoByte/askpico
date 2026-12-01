@@ -2,8 +2,8 @@ import { useId, useRef, useMemo, useState, useEffect, useCallback, useDeferredVa
 import axios from 'axios';
 import { useAtom } from 'jotai';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, resolveTraceViewerConfig } from 'librechat-data-provider';
-import { Button, Spinner, EmptyState, FilterInput, buttonVariants } from '@librechat/client';
+import { QueryKeys, resolveTraceViewerConfig } from 'pico-data-provider';
+import { Button, Spinner, EmptyState, FilterInput, buttonVariants } from '@pico/client';
 import {
   X,
   Clock,
@@ -22,7 +22,7 @@ import type {
   TTraceRecord,
   TTraceErrorCode,
   TTraceErrorResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { KeyboardEvent } from 'react';
 import type { TraceNode, TraceWindow } from './model';
 import type { TranslationKeys } from '~/hooks';

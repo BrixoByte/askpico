@@ -1,5 +1,5 @@
-import { megabyte } from 'librechat-data-provider';
-import type { FiltersConfig } from 'librechat-data-provider';
+import { megabyte } from 'pico-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import {
   getBlockedUninspectableFileField,
   hasActiveFilePolicy,

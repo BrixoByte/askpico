@@ -1,4 +1,4 @@
-import type { TPromptGroupSource } from 'librechat-data-provider';
+import type { TPromptGroupSource } from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 
 export interface IPrompt extends Document {

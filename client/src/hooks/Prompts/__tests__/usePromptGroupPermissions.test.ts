@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { PermissionBits } from 'librechat-data-provider';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { PermissionBits } from 'pico-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import usePromptGroupPermissions from '../usePromptGroupPermissions';
 
 jest.mock('~/hooks/useResourcePermissions', () => ({

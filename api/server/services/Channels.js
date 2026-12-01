@@ -14,13 +14,13 @@ const {
   createChannelCleanupRuntime,
   createChannelSummaryService,
   createChannelSummaryTraceResolver,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   logger,
   createResponseStorage,
   createChannelFeedbackStorage,
   createChannelSummaryStorage,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const mongoose = require('mongoose');
 const { getHeldCapabilities } = require('~/server/middleware/roles/capabilities');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');

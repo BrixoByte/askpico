@@ -1,5 +1,5 @@
-import { vertexAISchema, getVertexDeploymentName } from 'librechat-data-provider';
-import type { TVertexAISchema } from 'librechat-data-provider';
+import { vertexAISchema, getVertexDeploymentName } from 'pico-data-provider';
+import type { TVertexAISchema } from 'pico-data-provider';
 import { defaultVertexModels, validateVertexConfig } from './vertex';
 
 describe('defaultVertexModels', () => {

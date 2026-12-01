@@ -1,5 +1,5 @@
-import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'librechat-data-provider';
-import type { TPrincipal } from 'librechat-data-provider';
+import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'pico-data-provider';
+import type { TPrincipal } from 'pico-data-provider';
 
 export type { PermissionChange, PermissionSnapshot } from './types';
 

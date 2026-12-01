@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import type { ParentSubagentIndex, SubagentThreadView } from 'librechat-data-provider';
+import type { ParentSubagentIndex, SubagentThreadView } from 'pico-data-provider';
 import {
   isSubagentReadinessPending,
   parentSubagentsRefetchInterval,

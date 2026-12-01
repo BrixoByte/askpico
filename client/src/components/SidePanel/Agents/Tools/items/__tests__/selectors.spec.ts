@@ -1,4 +1,4 @@
-import { AgentCapabilities, Constants } from 'librechat-data-provider';
+import { AgentCapabilities, Constants } from 'pico-data-provider';
 import type { AgentItem } from '../types';
 import { makePlugin, makeSkill, makeMcpServer, makeAction } from 'test/itemFactories';
 import { deriveSelectedItems, matchesMcpServer } from '../selectors';

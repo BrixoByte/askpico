@@ -1,6 +1,6 @@
 import { createContext, useContext, useMemo } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useMessageContext } from '../message';
 

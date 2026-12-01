@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import { cn, Spinner } from '@librechat/client';
-import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { cn, Spinner } from '@pico/client';
+import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ExtendedFile } from '../../../core/files';
 import FilePreview from './FilePreview';

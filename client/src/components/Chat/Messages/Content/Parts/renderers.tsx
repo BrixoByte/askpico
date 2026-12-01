@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { AgentDisplay, TMessage } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { AgentDisplay, TMessage } from 'pico-data-provider';
 import type {
   MessagePartsImageProps,
   MessagePartsMarkdownProps,

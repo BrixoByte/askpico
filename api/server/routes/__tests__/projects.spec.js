@@ -32,7 +32,7 @@ const mockConfigMiddleware = jest.fn((req, _res, next) => {
   next();
 });
 
-jest.mock('@librechat/api', () => ({ createProjectHandlers: mockCreateProjectHandlers }));
+jest.mock('@pico/api', () => ({ createProjectHandlers: mockCreateProjectHandlers }));
 jest.mock('~/models', () => ({
   listChatProjects: jest.fn(),
   createChatProject: jest.fn(),

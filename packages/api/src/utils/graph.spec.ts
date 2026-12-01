@@ -1,4 +1,4 @@
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { GraphTokenResolver, GraphTokenOptions } from './graph';
 import {
   containsGraphTokenPlaceholder,
@@ -10,7 +10,7 @@ import {
 } from './graph';
 
 // Mock the logger
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     error: jest.fn(),

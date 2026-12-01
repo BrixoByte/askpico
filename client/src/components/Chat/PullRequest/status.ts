@@ -1,4 +1,4 @@
-import type { PullRequestProvider, TConversationPullRequest } from 'librechat-data-provider';
+import type { PullRequestProvider, TConversationPullRequest } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 
 export type PullRequestTone = 'success' | 'error' | 'warning' | 'neutral' | 'merged';

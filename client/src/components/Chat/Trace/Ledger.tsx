@@ -1,7 +1,7 @@
 import { memo, useId, useMemo, useState } from 'react';
 import { ChevronRight, CircleAlert, CircleDashed } from 'lucide-react';
 import type { RefObject, CSSProperties, KeyboardEvent } from 'react';
-import type { Agent } from 'librechat-data-provider';
+import type { Agent } from 'pico-data-provider';
 import type {
   TraceRow,
   TraceNode,

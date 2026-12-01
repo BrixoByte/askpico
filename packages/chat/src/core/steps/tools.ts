@@ -3,8 +3,8 @@ import {
   ContentTypes,
   getRunStepDurationMs,
   getRunStepCloseMetadata,
-} from 'librechat-data-provider';
-import type { Agents, TMessage, PartMetadata } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agents, TMessage, PartMetadata } from 'pico-data-provider';
 import { getStepMetadata, updateContent, isOAuthToolCallName } from './content';
 import { parseJsonField } from '../parts/parseJsonField';
 
@@ -13,7 +13,7 @@ type ToolTimingLookup = (
   index?: number,
 ) => Pick<PartMetadata, 'toolPreparationStartedAt' | 'toolDispatchedAt'>;
 
-/** Mirrors `SKILL_FILE_PREFIX` in `@librechat/api` file-authoring handlers. */
+/** Mirrors `SKILL_FILE_PREFIX` in `@pico/api` file-authoring handlers. */
 const SKILL_FILE_PREFIX = 'skills/';
 const FILE_AUTHORING_TOOLS = new Set(['create_file', 'edit_file']);
 

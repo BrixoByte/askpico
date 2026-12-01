@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import type { AppConfig, ConversationMethods } from '@librechat/data-schemas';
+import type { AppConfig, ConversationMethods } from '@pico/data-schemas';
 import { createRenameConversationHandler, getConversationTitleCapabilities } from './rename';
 
 type RenameHandler = ReturnType<typeof createRenameConversationHandler>;

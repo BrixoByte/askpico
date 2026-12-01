@@ -1,5 +1,5 @@
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   checkAccess,
   assertDirectToolOutputAllowed,
@@ -7,14 +7,14 @@ const {
   isContentFilterError,
   isActiveExpirationDate,
   getConversationExpirationDate,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Tools,
   AuthType,
   Permissions,
   ToolCallTypes,
   PermissionTypes,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { getRoleByName, createToolCall, getToolCallsByConvo, getMessage } = require('~/models');
 const { processFileURL, uploadImageBuffer } = require('~/server/services/Files/process');
 const { getRetentionExpiry } = require('~/server/services/Files/retention');

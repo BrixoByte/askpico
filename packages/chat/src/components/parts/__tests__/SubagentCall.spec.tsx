@@ -12,7 +12,7 @@ import type {
   SubagentIdentity,
   SubagentUpdateEvent,
   ParentSubagentSummary,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type {
   SubagentAggregatorState,

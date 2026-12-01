@@ -1,6 +1,6 @@
 import { memo, useMemo, Fragment } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
-import { Container } from '@librechat/chat/components';
+import { ContentTypes } from 'pico-data-provider';
+import { Container } from '@pico/chat/components';
 import {
   MIN_PARALLEL_LANES,
   UNATTRIBUTED_LANE,
@@ -8,8 +8,8 @@ import {
   getActivityLabelPart,
   getActivityLabelText,
   lastCursorContentIdx,
-} from '@librechat/chat';
-import type { TMessageContentParts, SearchResultData, TAttachment } from 'librechat-data-provider';
+} from '@pico/chat';
+import type { TMessageContentParts, SearchResultData, TAttachment } from 'pico-data-provider';
 import MemoryArtifacts from './MemoryArtifacts';
 import { cn, getPartKeyIndex } from '~/utils';
 import { SearchContext } from '~/Providers';

@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import type { RefObject } from 'react';
 import type { Bubble, LabelKey, Platform } from './engine/types';
 import type { TranslationKeys } from '~/hooks';

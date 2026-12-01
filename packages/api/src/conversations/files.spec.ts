@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TAttachment, TConversation, TMessage } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TAttachment, TConversation, TMessage } from 'pico-data-provider';
 import { forkFileScope, withoutMessageFiles, withoutConversationFiles } from './files';
 
 const upload = { file_id: 'upload-1', filename: 'screenshot.png', type: 'image/png' };

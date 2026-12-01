@@ -1,7 +1,7 @@
 import { useCallback, useState, useMemo, useRef, useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import { useAtom, useStore } from 'jotai';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   Constants,
@@ -11,20 +11,20 @@ import {
   Permissions,
   ResourceType,
   PermissionTypes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   useCancelMCPOAuthMutation,
   useUpdateUserPluginsMutation,
   useReinitializeMCPServerMutation,
   useGetAllEffectivePermissionsQuery,
-} from 'librechat-data-provider/react-query';
+} from 'pico-data-provider/react-query';
 import type {
   TUpdateUserPlugins,
   TPlugin,
   MCPServersResponse,
   MCPConnectionStatusResponse,
   MCPOAuthStatusResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { MCPServerInitState, MCPConnectResult } from '~/store/mcp';
 import type { MCPConnectionView } from './connection';
 import type { ConfigFieldDetail } from '~/common';

@@ -1,16 +1,16 @@
 import { RecoilRoot } from 'recoil';
+import { Constants, ReasoningEffort } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { Constants, ReasoningEffort } from 'librechat-data-provider';
-import { submissionByIndex, clearSubmissions } from '@librechat/chat/react';
+import { submissionByIndex, clearSubmissions } from '@pico/chat/react';
 import { Provider as JotaiProvider, createStore, getDefaultStore } from 'jotai';
-import { getReasoningStateKey, pendingReasoningOverrideFamily } from '@librechat/chat/react';
+import { getReasoningStateKey, pendingReasoningOverrideFamily } from '@pico/chat/react';
 import type {
   SettingDefinition,
   TConversation,
   TReasoningOverride,
   TSubmission,
   TReasoningCapabilityMap,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useComposerReasoning } from '../Reasoning';
 

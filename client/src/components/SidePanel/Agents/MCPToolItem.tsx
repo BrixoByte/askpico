@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { Check, Clock, Code2, Captions, Info, Zap } from 'lucide-react';
-import type { AgentToolType, AgentToolApprovalMode } from 'librechat-data-provider';
+import type { AgentToolType, AgentToolApprovalMode } from 'pico-data-provider';
 import ApprovalOption from './ApprovalOption';
 import OptionToggle from './OptionToggle';
 import { useLocalize } from '~/hooks';

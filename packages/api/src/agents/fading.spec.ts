@@ -1,4 +1,4 @@
-import { AGENT_FADING_TIER_VERSION } from '@librechat/data-schemas';
+import { AGENT_FADING_TIER_VERSION } from '@pico/data-schemas';
 import { AIMessage, HumanMessage, ToolMessage } from '@langchain/core/messages';
 import {
   FADING_TIER_VERSION,
@@ -6,8 +6,8 @@ import {
   resolveFadingCaps,
   seedFadingTier,
 } from '@librechat/agents';
-import type { IAgentFadingTier } from '@librechat/data-schemas';
 import type { BaseMessage } from '@langchain/core/messages';
+import type { IAgentFadingTier } from '@pico/data-schemas';
 import {
   isAgentFadingTier,
   isCurrentAgentFadingTier,

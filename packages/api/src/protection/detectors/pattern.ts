@@ -1,5 +1,5 @@
 import { RE2JS, RE2Set } from 're2js';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   MAX_PII_CUSTOM_REGEX_CHARACTERS,
   MAX_PII_CUSTOM_REGEX_INSTRUCTIONS,
@@ -7,12 +7,12 @@ import {
   MAX_PII_PATTERN_LABEL_LENGTH,
   MAX_PII_PATTERN_LENGTH,
   MAX_PII_PATTERNS_PER_SOURCE,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   FilterPiiCategory,
   MessageFilterPiiConfig,
   FilterPiiCustomPatternConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ProtectionFinding, TextContentFragment } from '../types';
 import { getPiiRegexProgramSize } from '../programSize';
 

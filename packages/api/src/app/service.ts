@@ -4,7 +4,7 @@ import {
   materializeModelSpecEndpoints,
   normalizeEndpointName,
   setMaxSubagents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   logger,
   getTenantId,
@@ -13,15 +13,15 @@ import {
   SPEC_INTERFACE_FIELDS,
   BASE_CONFIG_PRINCIPAL_ID,
   SYSTEM_TENANT_ID,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AppConfig,
   SpecInterfaceField,
   ConfigOverrideLayer,
   ConfigLayerResolution,
   AdminConfigLayerIgnored,
-} from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { Types } from 'mongoose';
 import type { CustomConfigLoadMode, ConfigLoadFailure, ConfigLoadResult } from './loader';
 import type { EnvReferencePolicy } from './allowlist';
@@ -493,7 +493,7 @@ export interface AppConfigServiceDeps {
   setCachedTools: (tools: Record<string, unknown>) => Promise<boolean | void>;
   /** Get a cache store by key. */
   getCache: (key: string) => CacheStore;
-  /** The CacheKeys constants from librechat-data-provider. */
+  /** The CacheKeys constants from pico-data-provider. */
   cacheKeys: { APP_CONFIG: string };
   /** Fetch applicable DB config overrides for a set of principals. */
   getApplicableConfigs: (principals?: AppConfigPrincipal[]) => Promise<ConfigOverrideLayer[]>;

@@ -1,4 +1,4 @@
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { NEW_CHAT_PATH } from './helpers';
 import { expect, test } from './fixtures';
 

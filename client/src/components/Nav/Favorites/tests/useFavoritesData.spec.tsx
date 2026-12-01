@@ -14,8 +14,8 @@ let mockStartupConfigData: { modelSpecs: { list: Array<Record<string, unknown>> 
   modelSpecs: { list: [] },
 };
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { getAgentById: (...args: unknown[]) => mockGetAgentById(...args) },

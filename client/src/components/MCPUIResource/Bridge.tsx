@@ -1,5 +1,5 @@
 import React from 'react';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import { MCPAppApproval, useMCPAppApproval } from '~/hooks/MCP/approval';
 import { useMCPAppsHost } from '~/Providers/MCPAppsPolicyContext';
 import { useAppBridge } from '~/hooks/MCP/useAppBridge';

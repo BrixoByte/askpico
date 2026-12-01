@@ -7,7 +7,7 @@ import {
   isAgentsEndpoint,
   defaultOrderQuery,
   defaultAssistantsVersion,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Action,
   TPreset,
@@ -22,14 +22,14 @@ import type {
   TCheckUserKeyResponse,
   SharedLinksListParams,
   SharedLinksResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   UseInfiniteQueryOptions,
   QueryObserverResult,
   UseQueryOptions,
   InfiniteData,
 } from '@tanstack/react-query';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import type { ConversationCursorData } from '~/utils/convos';
 import {
   acceptRunningConversation,

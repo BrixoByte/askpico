@@ -1,9 +1,9 @@
 import type {
   IAgentEventActorContextMeta,
   ICompactionSemanticIndexProjection,
-} from '@librechat/data-schemas';
-import type { ScheduleMCPOutcome, ScheduledMCPIdentity } from 'librechat-data-provider';
-import type { Agents, UserSubmittedMessageFieldPath } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ScheduleMCPOutcome, ScheduledMCPIdentity } from 'pico-data-provider';
+import type { Agents, UserSubmittedMessageFieldPath } from 'pico-data-provider';
 import type { EventEmitter } from 'events';
 import type {
   AgentEventDetachedTerminalEvidence,

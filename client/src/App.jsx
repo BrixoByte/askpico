@@ -3,7 +3,7 @@ import { RecoilRoot } from 'recoil';
 import { DndProvider } from 'react-dnd';
 import { RouterProvider } from 'react-router-dom';
 import { HTML5Backend } from 'react-dnd-html5-backend';
-import { Toast, ToastViewport, ToastProvider, useInputModality } from '@librechat/client';
+import { Toast, ToastViewport, ToastProvider, useInputModality } from '@pico/client';
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from '@tanstack/react-query';
 import { FilesHostProvider, appFilesHost } from '~/Providers/FilesHostContext';
 import Direction, { ToastSwipeProvider } from '~/Providers/Direction';

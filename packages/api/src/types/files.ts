@@ -1,5 +1,5 @@
-import type { BedrockDocumentFormat } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+import type { BedrockDocumentFormat } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { Readable } from 'stream';
 import type { FileStorageDeletionObserver } from '~/files/dispatch';
 import type { DownloadURLParams } from '~/storage/types';

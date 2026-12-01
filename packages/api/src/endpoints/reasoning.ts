@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import axios from 'axios';
 import crypto from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Time,
   CacheKeys,
@@ -11,9 +11,9 @@ import {
   getModelReasoning,
   effectiveModelReasoning,
   isOpenRouterEffortSupported,
-} from 'librechat-data-provider';
-import type { TEndpoint, TModelReasoning } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TEndpoint, TModelReasoning } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type {
   ReasoningCapabilityDeps,
   ReasoningCapabilityCache,

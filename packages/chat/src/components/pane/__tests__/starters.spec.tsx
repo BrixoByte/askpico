@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
 import ChatStarters from '../starters';
 

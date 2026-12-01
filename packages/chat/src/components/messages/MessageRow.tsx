@@ -1,8 +1,8 @@
+import { cn } from '@pico/client';
 import { Zap } from 'lucide-react';
-import { cn } from '@librechat/client';
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import type { ReactNode, ReactElement } from 'react';
+import type { TMessage } from 'pico-data-provider';
 import {
   useOffscreenRow,
   RowReachProvider,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ResourceType } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
 import GenericGrantAccessDialog from '../GenericGrantAccessDialog';
@@ -51,8 +51,8 @@ jest.mock('~/hooks', () => ({
   useCopyToClipboard: () => jest.fn(),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

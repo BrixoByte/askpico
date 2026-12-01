@@ -1,4 +1,4 @@
-import { MAX_MCP_ICON_PATH_LENGTH } from 'librechat-data-provider';
+import { MAX_MCP_ICON_PATH_LENGTH } from 'pico-data-provider';
 import type * as Icons from './icons';
 import { sanitizeMcpIconPath } from './icons';
 

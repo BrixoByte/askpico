@@ -1,7 +1,7 @@
-import { logger, tenantStorage } from '@librechat/data-schemas';
-import { Constants, EModelEndpoint } from 'librechat-data-provider';
-import type { CodeApprovalMode, TFile, TReasoningOverride } from 'librechat-data-provider';
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
+import { logger, tenantStorage } from '@pico/data-schemas';
+import { Constants, EModelEndpoint } from 'pico-data-provider';
+import type { CodeApprovalMode, TFile, TReasoningOverride } from 'pico-data-provider';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
 import type {
   AgentContinueTriggerEnvelope,
   AgentFireTriggerEnvelope,
@@ -20,7 +20,12 @@ import { dispatchAgentTrigger } from './dispatch';
 
 const DEFAULT_FIRE_TIMEOUT_MS = 30_000;
 const MAX_RESPONSE_BODY_BYTES = 64 * 1024;
-const GENERATION_PROTOCOL_HEADER = 'x-librechat-generation-protocol';
+const GENERATION_PROTOCOL_HEADER = 'x-pico-generation-protocol';
+const LEGACY_GENERATION_PROTOCOL_HEADER = 'x-librechat-generation-protocol';
+const GENERATION_PROTOCOL_HEADERS = {
+  [GENERATION_PROTOCOL_HEADER]: '2',
+  [LEGACY_GENERATION_PROTOCOL_HEADER]: '2',
+};
 const TRIGGER_USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 LibreChat-Agent-Trigger/1';
@@ -673,15 +678,18 @@ async function startRun(
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
           'User-Agent': TRIGGER_USER_AGENT,
+          'x-pico-agent-trigger': '1',
           'x-lc-agent-trigger': '1',
           'x-request-id': context.idempotencyKey,
           ...(envelope.mode === 'continue' && envelope.target.bindingId != null
             ? {
+                'x-pico-agent-event-binding': envelope.target.bindingId,
                 'x-lc-agent-event-binding': envelope.target.bindingId,
+                'x-pico-agent-event-source-key': envelope.target.sourceKeyId!,
                 'x-lc-agent-event-source-key': envelope.target.sourceKeyId!,
               }
             : {}),
-          [GENERATION_PROTOCOL_HEADER]: '2',
+          ...GENERATION_PROTOCOL_HEADERS,
         },
         body: JSON.stringify({
           text: input,
@@ -1003,9 +1011,10 @@ async function steer(
           Authorization: `Bearer ${token}`,
           'Content-Type': 'application/json',
           'User-Agent': TRIGGER_USER_AGENT,
+          'x-pico-agent-trigger': '1',
           'x-lc-agent-trigger': '1',
           'x-request-id': context.idempotencyKey,
-          [GENERATION_PROTOCOL_HEADER]: '2',
+          ...GENERATION_PROTOCOL_HEADERS,
         },
         body: JSON.stringify({
           agentId: envelope.target.agentId,

@@ -1,4 +1,4 @@
-const { createSubagentThreadTurnGuard, GenerationJobManager } = require('@librechat/api');
+const { createSubagentThreadTurnGuard, GenerationJobManager } = require('@pico/api');
 const subagentThreadTaskStore = require('~/server/services/Endpoints/agents/subagentThreadStore');
 const db = require('~/models');
 

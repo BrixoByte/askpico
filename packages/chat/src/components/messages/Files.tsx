@@ -1,6 +1,6 @@
 import { Fragment, memo, useMemo, useState, useCallback } from 'react';
-import { useLocalize } from '@librechat/client';
-import type { TFile, TMessage } from 'librechat-data-provider';
+import { useLocalize } from '@pico/client';
+import type { TFile, TMessage } from 'pico-data-provider';
 import type { NamedExoticComponent } from 'react';
 import { hydrateFileDeliveryMetadata, usesImagePreview } from '../../core/files';
 import FileContainer from '../composer/files/FileContainer';

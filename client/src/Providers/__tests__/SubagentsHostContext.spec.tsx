@@ -1,8 +1,8 @@
 import { Provider, createStore } from 'jotai';
-import { sideChatAtom } from '@librechat/chat/react';
-import { ForkOptions } from 'librechat-data-provider';
+import { sideChatAtom } from '@pico/chat/react';
+import { ForkOptions } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { ChatSettingsContext, defaultChatSettings } from '../ChatSettingsContext';
 import { appSubagentsHost } from '../SubagentsHostContext';
@@ -43,8 +43,8 @@ jest.mock('~/hooks/Conversations/useNavigateToConvo', () => ({
   default: () => ({ navigateToConvo: mockNavigateToConvo }),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useRemScale: () => mockRemScale,
   useMediaQuery: (query: string) => mockMediaQuery(query),
 }));

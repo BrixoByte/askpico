@@ -1,5 +1,5 @@
 const express = require('express');
-const { createProjectHandlers } = require('@librechat/api');
+const { createProjectHandlers } = require('@pico/api');
 const { configMiddleware, requireJwtAuth } = require('~/server/middleware');
 const db = require('~/models');
 

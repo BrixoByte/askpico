@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants, Tools } from 'librechat-data-provider';
-import type { Agent } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Constants, Tools } from 'pico-data-provider';
+import type { Agent } from 'pico-data-provider';
 import type { Types } from 'mongoose';
 import type {
   ResolveAlwaysApplySkillsParams,

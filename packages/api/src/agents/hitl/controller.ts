@@ -1,13 +1,13 @@
 import { z } from 'zod';
-import { logger, ResourceCapabilityMap } from '@librechat/data-schemas';
+import { logger, ResourceCapabilityMap } from '@pico/data-schemas';
 import {
   Constants,
   ResourceType,
   splitMCPToolKey,
   normalizeServerName,
   buildServerNameAliases,
-} from 'librechat-data-provider';
-import type { ToolApprovalGrantStorage, Agent } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ToolApprovalGrantStorage, Agent } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { HasCapabilityFn } from '~/middleware/capabilities';
 import type { MCPServerTools } from '~/tools/definitions';

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef } from 'react';
 import { TriangleAlert } from 'lucide-react';
-import { cn, Input, Button, useLocalize } from '@librechat/client';
-import type { Agents } from 'librechat-data-provider';
+import { cn, Input, Button, useLocalize } from '@pico/client';
 import type { KeyboardEvent, ReactNode } from 'react';
+import type { Agents } from 'pico-data-provider';
 import type { AskAnswerSubmit } from '../../../react/parts/ask';
 import { isCancelKey, isReboundSubmitChord, splitOtherOption } from '../../../core';
 import useArrivalFocus, { isFocusIdle } from '../../../react/parts/arrival';

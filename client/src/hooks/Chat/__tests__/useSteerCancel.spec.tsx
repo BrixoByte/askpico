@@ -1,18 +1,18 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
+import { ReasoningEffort } from 'pico-data-provider';
 import { useAtomValue, getDefaultStore } from 'jotai';
 import { act, renderHook } from '@testing-library/react';
-import { ReasoningEffort } from 'librechat-data-provider';
-import { useSteerCancel, useSteerMoveToQueue } from '@librechat/chat/react';
-import { queuedMessagesByConvoId, resetQueueFamilies } from '@librechat/chat/react';
-import { ComposerRestoreProvider, useComposerRestoreHost } from '@librechat/chat/react';
+import { useSteerCancel, useSteerMoveToQueue } from '@pico/chat/react';
+import { queuedMessagesByConvoId, resetQueueFamilies } from '@pico/chat/react';
+import { ComposerRestoreProvider, useComposerRestoreHost } from '@pico/chat/react';
 import {
   activeGenerationCreatedAtByConvoId,
   pendingSteersByConvoId,
   resetSteerFamilies,
-} from '@librechat/chat/react';
-import type { RestoreToComposer } from '@librechat/chat/react';
-import type { PendingSteer } from '@librechat/chat';
+} from '@pico/chat/react';
+import type { RestoreToComposer } from '@pico/chat/react';
+import type { PendingSteer } from '@pico/chat';
 import { SteerHostTestProvider } from 'test/steerHost';
 
 const mockCancelAsync = jest.fn();

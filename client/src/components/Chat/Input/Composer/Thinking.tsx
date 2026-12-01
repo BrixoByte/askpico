@@ -1,9 +1,9 @@
 import { memo, useMemo } from 'react';
 import { useAtomValue } from 'jotai';
-import { ThinkingControl } from '@librechat/chat/components';
-import { queuedMessagesByConvoId } from '@librechat/chat/react';
-import { Constants, reasoningSettingKeys } from 'librechat-data-provider';
-import { getBranchReasoning, getAppendParentMessageId } from '@librechat/chat';
+import { ThinkingControl } from '@pico/chat/components';
+import { queuedMessagesByConvoId } from '@pico/chat/react';
+import { Constants, reasoningSettingKeys } from 'pico-data-provider';
+import { getBranchReasoning, getAppendParentMessageId } from '@pico/chat';
 import { ReasoningControl, useComposerReasoning } from '../Reasoning';
 import { useGetStartupConfig } from '~/data-provider';
 import { useChatContext } from '~/Providers';

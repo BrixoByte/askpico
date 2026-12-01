@@ -5,8 +5,8 @@ import {
   isPlainRecord,
   webSearchPairedFields,
   getRebindingWebSearchKeys,
-} from '@librechat/data-schemas';
-import type { Config, ConfigOverrideIssue, ConfigOverrideState } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { Config, ConfigOverrideIssue, ConfigOverrideState } from '@pico/data-schemas';
 import { getSecretBindingKey, getBoundSecretLocations } from '~/app/rebinding';
 import { isEncryptedConfigSecret, isUserVariableTemplate } from './secrets';
 import { isUserProvided } from '~/utils/common';

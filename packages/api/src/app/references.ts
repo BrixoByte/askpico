@@ -1,5 +1,5 @@
-import { normalizeEndpointName } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { normalizeEndpointName } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 type ModelSpecs = NonNullable<AppConfig['modelSpecs']>;
 type ModelSpecList = ModelSpecs['list'];

@@ -1,7 +1,7 @@
 const mockGetInvite = jest.fn();
 const mockDeleteTokens = jest.fn();
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   getInvite: (...args) => mockGetInvite(...args),
 }));
 

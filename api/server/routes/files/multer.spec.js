@@ -7,8 +7,8 @@ const crypto = require('crypto');
 const multer = require('multer');
 const express = require('express');
 const request = require('supertest');
-const { ErrorController } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { ErrorController } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const {
   createMulterInstance,
   createStorage,
@@ -277,12 +277,8 @@ describe('Multer Configuration', () => {
 
   describe('File Filter with Real defaultFileConfig', () => {
     it('should use real fileConfig.checkType for validation', async () => {
-      // Test with actual librechat-data-provider functions
-      const {
-        fileConfig,
-        imageMimeTypes,
-        applicationMimeTypes,
-      } = require('librechat-data-provider');
+      // Test with actual pico-data-provider functions
+      const { fileConfig, imageMimeTypes, applicationMimeTypes } = require('pico-data-provider');
 
       // Test that the real checkType function works with regex patterns
       expect(fileConfig.checkType('image/jpeg', [imageMimeTypes])).toBe(true);
@@ -301,9 +297,9 @@ describe('Multer Configuration', () => {
 
     it('should reject unsupported file types using real config', async () => {
       // Mock defaultFileConfig for this specific test
-      const originalCheckType = require('librechat-data-provider').fileConfig.checkType;
+      const originalCheckType = require('pico-data-provider').fileConfig.checkType;
       const mockCheckType = jest.fn().mockReturnValue(false);
-      require('librechat-data-provider').fileConfig.checkType = mockCheckType;
+      require('pico-data-provider').fileConfig.checkType = mockCheckType;
 
       try {
         const multerInstance = await createMulterInstance();
@@ -313,12 +309,12 @@ describe('Multer Configuration', () => {
         expect(mockCheckType).toBeDefined();
       } finally {
         // Restore original function
-        require('librechat-data-provider').fileConfig.checkType = originalCheckType;
+        require('pico-data-provider').fileConfig.checkType = originalCheckType;
       }
     });
 
     it('should infer ZIP MIME type when multipart upload omits it', (done) => {
-      const { mergeFileConfig } = require('librechat-data-provider');
+      const { mergeFileConfig } = require('pico-data-provider');
       const fileFilter = createFileFilter(mergeFileConfig());
       const zipFile = {
         ...mockFile,
@@ -337,7 +333,7 @@ describe('Multer Configuration', () => {
     });
 
     it('uses a server-selected endpoint before multipart fields are parsed', (done) => {
-      const { mergeFileConfig } = require('librechat-data-provider');
+      const { mergeFileConfig } = require('pico-data-provider');
       const fileFilter = createFileFilter(
         mergeFileConfig({
           endpoints: {
@@ -363,7 +359,7 @@ describe('Multer Configuration', () => {
     it.each(['application/x-shellscript', 'text/x-shellscript'])(
       'should normalize %s to application/x-sh and accept the upload',
       (reportedType) => {
-        const { mergeFileConfig } = require('librechat-data-provider');
+        const { mergeFileConfig } = require('pico-data-provider');
         const fileFilter = createFileFilter(mergeFileConfig());
         const shellFile = {
           ...mockFile,
@@ -388,7 +384,7 @@ describe('Multer Configuration', () => {
     ])(
       'should keep accepting .sh for an existing workaround config allowing %s',
       (_label, supportedMimeTypes) => {
-        const { mergeFileConfig } = require('librechat-data-provider');
+        const { mergeFileConfig } = require('pico-data-provider');
         const fileFilter = createFileFilter(
           mergeFileConfig({ endpoints: { agents: { supportedMimeTypes } } }),
         );
@@ -407,7 +403,7 @@ describe('Multer Configuration', () => {
     );
 
     it('should reject an unsupported type with a 415 the client can surface', () => {
-      const { mergeFileConfig } = require('librechat-data-provider');
+      const { mergeFileConfig } = require('pico-data-provider');
       const fileFilter = createFileFilter(mergeFileConfig());
       const binaryFile = {
         ...mockFile,
@@ -427,7 +423,7 @@ describe('Multer Configuration', () => {
     });
 
     it('should use real mergeFileConfig function', async () => {
-      const { mergeFileConfig, mbToBytes } = require('librechat-data-provider');
+      const { mergeFileConfig, mbToBytes } = require('pico-data-provider');
 
       // Test with actual merge function - note that it converts MB to bytes
       const testConfig = {
@@ -742,7 +738,7 @@ describe('Multer Configuration', () => {
 
   describe('agent uploads and provider allowlists', () => {
     const configWithWiderProvider = () => {
-      const { mergeFileConfig } = require('librechat-data-provider');
+      const { mergeFileConfig } = require('pico-data-provider');
       return mergeFileConfig({
         endpoints: {
           agents: { supportedMimeTypes: ['^application/pdf$'] },

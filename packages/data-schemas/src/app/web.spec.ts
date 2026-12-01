@@ -1,5 +1,5 @@
-import { SafeSearchTypes, SearchProviders, ScraperProviders } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { SafeSearchTypes, SearchProviders, ScraperProviders } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import {
   webSearchAuth,
   getWebSearchKeys,

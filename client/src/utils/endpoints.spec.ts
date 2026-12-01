@@ -1,6 +1,6 @@
-import { EModelEndpoint, getEndpointField } from 'librechat-data-provider';
-import type { TEndpointsConfig, TConfig, TModelSpec } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { EModelEndpoint, getEndpointField } from 'pico-data-provider';
+import type { TEndpointsConfig, TConfig, TModelSpec } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import {
   getAvailableEndpoints,
   getConvoSwitchLogic,

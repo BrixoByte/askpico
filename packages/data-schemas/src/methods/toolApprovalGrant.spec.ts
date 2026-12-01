@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import type { ToolApprovalGrantBinding } from 'librechat-data-provider';
+import type { ToolApprovalGrantBinding } from 'pico-data-provider';
 import { createToolApprovalGrantModel } from '../models/toolApprovalGrant';
 import { createToolApprovalGrantMethods } from './toolApprovalGrant';
 import { tenantStorage } from '~/config/tenantContext';

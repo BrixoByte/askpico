@@ -3,12 +3,12 @@ import {
   extractEnvVariable,
   scheduledMCPIdentitySchema,
   scheduledMCPTargetSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ScheduledMCPIdentity,
   ScheduledMCPTarget,
   ScheduledMCPToolSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ScheduledMCPAuthority,
   ScheduledMCPResourceBearerResolver,

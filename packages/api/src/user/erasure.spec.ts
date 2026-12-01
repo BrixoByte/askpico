@@ -2,7 +2,7 @@ import { Keyv } from 'keyv';
 import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { ResourceType, PrincipalType } from 'librechat-data-provider';
+import { ResourceType, PrincipalType } from 'pico-data-provider';
 import {
   createPostgresFavoriteBackend,
   createPostgresDatabase,
@@ -13,9 +13,9 @@ import {
   tenantStorage,
   createSkillDeletionPersistenceAdapter,
   logger,
-} from '@librechat/data-schemas';
-import type { PostgresDatabase } from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { PostgresDatabase } from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { CheckpointDeletion } from '~/agents/checkpoints/deletion';
 import type { UserErasureDeps, MCPOAuthErasureHooks } from './erasure';
 import type { MCPOAuthTokens } from '~/mcp/oauth/types';
@@ -33,9 +33,9 @@ import { createFavoriteRuntime } from '~/app/persistence';
 import { FlowStateManager } from '~/flow/manager';
 
 /** Stored OAuth credentials are encrypted with a key read when the module loads. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY = process.env.CREDS_KEY || 'a'.repeat(64);
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const OWNER_BITS = 15;

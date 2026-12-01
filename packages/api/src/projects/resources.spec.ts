@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { FileContext, FileSources } from 'librechat-data-provider';
-import { createModels, createMethods } from '@librechat/data-schemas';
-import type { IChatProject, IMongoFile, ProjectFileRecord } from '@librechat/data-schemas';
+import { FileContext, FileSources } from 'pico-data-provider';
+import { createModels, createMethods } from '@pico/data-schemas';
+import type { IChatProject, IMongoFile, ProjectFileRecord } from '@pico/data-schemas';
 import {
   getChatProjectFileAvailability,
   listChatProjectFileViews,

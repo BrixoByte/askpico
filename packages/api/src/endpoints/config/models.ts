@@ -1,13 +1,13 @@
 import crypto from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   ErrorTypes,
   EModelEndpoint,
   extractEnvVariable,
   normalizeEndpointName,
-} from 'librechat-data-provider';
-import type { TModelsConfig, TEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TModelsConfig, TEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ServerRequest, GetUserKeyValuesFunction, UserKeyValues } from '~/types';
 import type { ServedCustomEndpoint } from '~/endpoints/custom/config';
 import type { FetchModelsParams } from '~/endpoints/models';

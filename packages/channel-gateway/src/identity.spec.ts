@@ -1,5 +1,5 @@
-import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'librechat-data-provider';
-import type { ChannelLinkView } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'pico-data-provider';
+import type { ChannelLinkView } from 'pico-data-provider';
 import type { ChannelBundle } from './types';
 import { IdentityFlow, safeIdentityTicket, safePrivateURL, validActorView } from './identity';
 import { ChannelClient } from './client';

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { PassThrough, Readable } from 'node:stream';
 import { pipeSegment, abortOnClose, pipeToResponse, isClientDisconnect } from './streams';
 import { isAbortError } from './errors';

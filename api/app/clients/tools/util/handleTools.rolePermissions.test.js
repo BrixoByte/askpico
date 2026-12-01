@@ -13,8 +13,8 @@ const mockPrimeCodeFiles = jest.fn(async () => ({ files: [], toolContext: undefi
 const mockCreateFileSearchTool = jest.fn(async () => ({ name: 'file_search' }));
 const mockCreateCodeExecutionTool = jest.fn(() => ({ name: 'execute_code' }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 
@@ -43,8 +43,8 @@ jest.mock('~/server/services/Files/Code/process', () => ({
   primeFiles: (...args) => mockPrimeCodeFiles(...args),
 }));
 
-const { Tools, Permissions, PermissionTypes } = require('librechat-data-provider');
-const { logger } = require('@librechat/data-schemas');
+const { Tools, Permissions, PermissionTypes } = require('pico-data-provider');
+const { logger } = require('@pico/data-schemas');
 const { loadTools } = require('./handleTools');
 
 /** Role document shape `checkAccess` reads; both role-gated tools granted. */

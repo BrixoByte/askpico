@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
-import { Input, Label, Button, Spinner } from '@librechat/client';
-import type { ScheduleReauthorization } from 'librechat-data-provider';
+import { Input, Label, Button, Spinner } from '@pico/client';
+import type { ScheduleReauthorization } from 'pico-data-provider';
 import GrantTools, { useGrantChoice } from '~/components/MCP/GrantTools';
 import { useScheduleMCPOffer } from '~/data-provider/Schedules/consent';
 import { useLocalize } from '~/hooks';

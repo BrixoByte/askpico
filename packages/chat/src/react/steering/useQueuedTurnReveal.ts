@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { useStore, useAtomValue } from 'jotai';
-import type { TMessage, TAgentQueuedTurnReceipt } from 'librechat-data-provider';
+import type { TMessage, TAgentQueuedTurnReceipt } from 'pico-data-provider';
 import type { RevealedQueuedTurn } from '../steer/atoms';
 import type { QueuedMessage, RunEnd } from '../../core';
 import { revealedQueuedTurnFamily, activeGenerationCreatedAtByConvoId } from '../steer/atoms';

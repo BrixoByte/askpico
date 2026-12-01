@@ -1,5 +1,5 @@
-import { InstructionsPromptErrorCode, PermissionBits, ResourceType } from 'librechat-data-provider';
-import type { AgentInstructionsPrompt } from 'librechat-data-provider';
+import { InstructionsPromptErrorCode, PermissionBits, ResourceType } from 'pico-data-provider';
+import type { AgentInstructionsPrompt } from 'pico-data-provider';
 import { ContentTraversalLimitError } from '~/protection/adapters/nested';
 import { LangfusePromptRequestError } from '~/langfuse/prompts';
 import { createInstructionsPromptAccess } from './access';

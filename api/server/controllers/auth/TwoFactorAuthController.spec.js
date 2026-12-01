@@ -9,7 +9,7 @@ const mockGetTOTPSecret = jest.fn();
 const mockVerifyTOTP = jest.fn();
 const mockVerifyBackupCode = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), warn: jest.fn() },
 }));
 
@@ -114,7 +114,7 @@ const {
   generateTwoFactorLoginChallengeToken,
   verifyTwoFactorSetupAcknowledgementToken,
   verifyTwoFactorSetupFinalizationToken,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 function createResponse() {
   return {

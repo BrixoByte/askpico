@@ -1,26 +1,26 @@
 import { Provider } from 'jotai';
 import download from 'downloadjs';
 import { toCanvas } from 'html-to-image';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { completeProgressiveRowMounts, revealOffscreenRows } from '@pico/chat/react';
 import { MemoryRouter, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import { completeProgressiveRowMounts, revealOffscreenRows } from '@librechat/chat/react';
-import type { TMessage, TConversation } from 'librechat-data-provider';
+import type { TMessage, TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { ScreenshotProvider, useScreenshot } from '~/hooks/ScreenshotContext';
 import useExportConversation from '../useExportConversation';
 
 const mockShowToast = jest.fn();
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));
 jest.mock('downloadjs', () => jest.fn());
 jest.mock('html-to-image', () => ({ toCanvas: jest.fn() }));
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   completeProgressiveRowMounts: jest.fn(),
   revealOffscreenRows: jest.fn(),
 }));

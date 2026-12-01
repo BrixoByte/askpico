@@ -1,8 +1,8 @@
 import { Suspense, useState, useMemo } from 'react';
 import { useAtomValue } from 'jotai';
 import { useRecoilValue } from 'recoil';
-import { ResizablePanel, ResizableHandleAlt, ResizablePanelGroup } from '@librechat/client';
-import type { TMessage } from 'librechat-data-provider';
+import { ResizablePanel, ResizableHandleAlt, ResizablePanelGroup } from '@pico/client';
+import type { TMessage } from 'pico-data-provider';
 import type { ArtifactsContextValue } from '~/Providers';
 import useArtifactsRegistryLifetime from '~/hooks/Artifacts/useArtifactsRegistryLifetime';
 import UndockedArtifacts from '~/components/Artifacts/UndockedArtifacts';

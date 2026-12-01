@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef } from 'react';
 import { atomFamily, selectAtom } from 'jotai/utils';
 import { useQueryClient } from '@tanstack/react-query';
 import { atom, useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { QueryKeys, StepEvents, apiBaseUrl } from 'librechat-data-provider';
+import { QueryKeys, StepEvents, apiBaseUrl } from 'pico-data-provider';
 import type {
   ChatEvent,
   SubagentUpdateEvent,
   SubagentTaskContentSnapshot,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ActiveSubagentPanel } from './state';
 import {
   closeParentSubagentProgress,

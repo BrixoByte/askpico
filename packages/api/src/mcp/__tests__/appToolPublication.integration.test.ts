@@ -1,7 +1,7 @@
 /** Real-SDK coverage for app-level catalogs that never reach agents (#14857). */
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { CacheKeys, Constants, normalizeServerName } from 'librechat-data-provider';
+import { CacheKeys, Constants, normalizeServerName } from 'pico-data-provider';
 import { ListToolsRequestSchema, type Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { MCPToolsChangedEvent } from '../toolsChanged';
 import type { ParsedServerConfig } from '../types';

@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { ContentTypes, SteerEvents } from 'librechat-data-provider';
-import type { TPendingSteer } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ContentTypes, SteerEvents } from 'pico-data-provider';
+import type { TPendingSteer } from 'pico-data-provider';
 import type {
   GenerationProtocolVersion,
   IJobStoreV2,

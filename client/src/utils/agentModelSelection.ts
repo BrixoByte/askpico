@@ -1,4 +1,4 @@
-import { resolveModelCatalogKey } from 'librechat-data-provider';
+import { resolveModelCatalogKey } from 'pico-data-provider';
 
 type ProviderOption = string | { value?: string | number | null };
 

@@ -1,5 +1,5 @@
-import { AuthType, EModelEndpoint, ReasoningParameterFormat } from 'librechat-data-provider';
-import type { TCustomEndpoints } from 'librechat-data-provider';
+import { AuthType, EModelEndpoint, ReasoningParameterFormat } from 'pico-data-provider';
+import type { TCustomEndpoints } from 'pico-data-provider';
 import {
   usesOpenRouterCatalog,
   loadCustomEndpointsConfig,

@@ -5,13 +5,13 @@ import {
   EModelEndpoint,
   isBedrockDocumentType,
   resolveTurnLLMDeliveryPath,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TFile,
   ImageDetail,
   TurnDeliveryRouting,
   TurnFileConsumers,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { BaseMessage } from '@librechat/agents/langchain';
 import type { ServerRequest, StrategyFunctions } from '~/types';
 import type { TokenCountFn } from '~/utils/text';

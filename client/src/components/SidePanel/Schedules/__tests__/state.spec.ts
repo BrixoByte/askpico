@@ -1,4 +1,4 @@
-import type { TSchedule } from 'librechat-data-provider';
+import type { TSchedule } from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 import { scheduleRowState } from '../state';
 

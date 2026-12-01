@@ -21,14 +21,14 @@ const mockHandlers = {
 };
 const mockGetAppConfig = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   SystemCapabilities: {
     ACCESS_ADMIN: 'access:admin',
     MANAGE_CODE_ENVIRONMENTS: 'manage:code_environments',
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createAdminCodeEnvironmentHandlers: jest.fn(() => mockHandlers),
   isAuditFailClosed: jest.fn(() => true),
 }));

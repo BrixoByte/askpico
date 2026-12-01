@@ -3,7 +3,7 @@ import { getDefaultStore } from 'jotai';
 import { MemoryRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { act, render, screen, waitFor } from '@testing-library/react';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import { navigationGenerationAtom } from '~/store/navigation';
 import UsePromptButton from '../UsePromptButton';
 

@@ -5,13 +5,13 @@ import {
   ReasoningEffort,
   ReasoningParameterFormat,
   EModelEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TConversation,
   TEndpointsConfig,
   TReasoningCapabilitiesResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { resolveSubmittedReasoning } from '../reasoning';
 
 const high = { key: 'reasoning_effort', value: ReasoningEffort.high } as const;

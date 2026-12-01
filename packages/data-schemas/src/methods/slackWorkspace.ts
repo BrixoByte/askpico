@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { slackAppNameSchema } from 'librechat-data-provider';
-import type { SlackWorkspace, SlackAppRegistration } from 'librechat-data-provider';
-import type { SlackBotManager } from 'librechat-data-provider';
+import { slackAppNameSchema } from 'pico-data-provider';
+import type { SlackWorkspace, SlackAppRegistration } from 'pico-data-provider';
+import type { SlackBotManager } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type {
   SlackInstallRecord,

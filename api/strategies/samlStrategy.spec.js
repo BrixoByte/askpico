@@ -19,7 +19,7 @@ jest.mock('path', () => {
 });
 jest.mock('node-fetch');
 jest.mock('@node-saml/passport-saml');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     debug: jest.fn(),
@@ -44,29 +44,29 @@ jest.mock('~/server/services/Config', () => ({
   },
   getAppConfig: jest.fn().mockResolvedValue({}),
 }));
-jest.mock('@librechat/api', () => ({
-  findSamlUser: jest.requireActual('@librechat/api').findSamlUser,
-  provisionSamlUser: jest.requireActual('@librechat/api').provisionSamlUser,
+jest.mock('@pico/api', () => ({
+  findSamlUser: jest.requireActual('@pico/api').findSamlUser,
+  provisionSamlUser: jest.requireActual('@pico/api').provisionSamlUser,
   isEmailDomainAllowed: jest.fn(() => true),
   getBalanceConfig: jest.fn(() => ({
     tokenCredits: 1000,
     startBalance: 1000,
   })),
   getAvatarFileStrategy: jest.fn((config, fallbackStrategy) => {
-    const { FileSources } = jest.requireActual('librechat-data-provider');
+    const { FileSources } = jest.requireActual('pico-data-provider');
     if (config?.fileStrategies) {
       return config.fileStrategies.avatar ?? config.fileStrategies.default ?? config.fileStrategy;
     }
     return config?.fileStrategy ?? fallbackStrategy ?? FileSources.local;
   }),
   getAvatarSaveParams: jest.fn((strategy, params) => {
-    const { FileSources } = jest.requireActual('librechat-data-provider');
+    const { FileSources } = jest.requireActual('pico-data-provider');
     return strategy === FileSources.s3 || strategy === FileSources.cloudfront
       ? { ...params, basePath: 'avatars' }
       : params;
   }),
   resolveAppConfigForUser: jest.fn(async (_getAppConfig, _user) => ({})),
-  resolvePreAuthAppConfig: jest.requireActual('@librechat/api').resolvePreAuthAppConfig,
+  resolvePreAuthAppConfig: jest.requireActual('@pico/api').resolvePreAuthAppConfig,
   resolveSamlSubject: jest.fn((profile) => ({ nameID: profile.nameID })),
   TRANSIENT_SAML_NAME_ID_FORMAT: 'urn:oasis:names:tc:SAML:2.0:nameid-format:transient',
 }));
@@ -89,9 +89,9 @@ const fs = require('fs');
 const path = require('path');
 const fetch = require('node-fetch');
 const { Strategy: SamlStrategy } = require('@node-saml/passport-saml');
-const { FileSources } = require('librechat-data-provider');
+const { FileSources } = require('pico-data-provider');
 const { findUser } = require('~/models');
-const { resolveAppConfigForUser } = require('@librechat/api');
+const { resolveAppConfigForUser } = require('@pico/api');
 const { resizeAvatar } = require('~/server/services/Files/images/avatar');
 const { getAppConfig } = require('~/server/services/Config');
 const { setupSaml, getCertificateContent } = require('./samlStrategy');
@@ -264,7 +264,7 @@ describe('setupSaml', () => {
     jest.clearAllMocks();
     verifyCallbacks.clear();
     getAppConfig.mockResolvedValue({});
-    require('@librechat/api').isEmailDomainAllowed.mockImplementation(() => true);
+    require('@pico/api').isEmailDomainAllowed.mockImplementation(() => true);
 
     // Configure mocks
     const { findUser, createUserIfAbsent, updateUser, claimSamlIdentity } = require('~/models');
@@ -507,7 +507,7 @@ u7wlOSk+oFzDIO/UILIA
     const result = await validate(baseProfile);
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
     expect(updateUser).not.toHaveBeenCalled();
   });
 
@@ -568,10 +568,8 @@ u7wlOSk+oFzDIO/UILIA
     });
 
     it("fails the login when the recovered account's role policy rejects the email", async () => {
-      const { isEmailDomainAllowed } = require('@librechat/api');
-      isEmailDomainAllowed.mockImplementation(
-        jest.requireActual('@librechat/api').isEmailDomainAllowed,
-      );
+      const { isEmailDomainAllowed } = require('@pico/api');
+      isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
       getAppConfig.mockImplementation(async (options) =>
         options?.role === 'USER' ? { registration: { allowedDomains: ['other.example'] } } : {},
       );
@@ -601,9 +599,7 @@ u7wlOSk+oFzDIO/UILIA
       const result = await validate(baseProfile);
 
       expect(result.user).toBe(false);
-      expect(result.details.message).toBe(
-        require('librechat-data-provider').ErrorTypes.AUTH_FAILED,
-      );
+      expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
       expect(claimSamlIdentity).not.toHaveBeenCalled();
       expect(updateUser).not.toHaveBeenCalled();
     });
@@ -611,20 +607,20 @@ u7wlOSk+oFzDIO/UILIA
 
   it.each([undefined, '', '   '])('should reject an invalid NameID value: %p', async (nameID) => {
     const { findUser, claimSamlIdentity } = require('~/models');
-    const { resolveSamlSubject } = require('@librechat/api');
+    const { resolveSamlSubject } = require('@pico/api');
     resolveSamlSubject.mockReturnValueOnce({ error: 'missing_name_id' });
 
     const result = await validate({ ...baseProfile, nameID });
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
     expect(findUser).not.toHaveBeenCalled();
     expect(claimSamlIdentity).not.toHaveBeenCalled();
   });
 
   it('should reject a transient NameID', async () => {
     const { findUser } = require('~/models');
-    const { resolveSamlSubject } = require('@librechat/api');
+    const { resolveSamlSubject } = require('@pico/api');
     resolveSamlSubject.mockReturnValueOnce({ error: 'transient_name_id' });
     const result = await validate({
       ...baseProfile,
@@ -632,20 +628,20 @@ u7wlOSk+oFzDIO/UILIA
     });
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
     expect(findUser).not.toHaveBeenCalled();
   });
 
   it('should reject an assertion from a different IdP issuer when configured', async () => {
     const { findUser } = require('~/models');
-    const { resolveSamlSubject } = require('@librechat/api');
+    const { resolveSamlSubject } = require('@pico/api');
     resolveSamlSubject.mockReturnValueOnce({ error: 'issuer_mismatch' });
     process.env.SAML_IDP_ISSUER = 'https://idp.example.com';
 
     const result = await validate({ ...baseProfile, issuer: 'https://other-idp.example.com' });
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
     expect(findUser).not.toHaveBeenCalled();
     expect(resolveSamlSubject).toHaveBeenCalledWith(
       expect.objectContaining({ issuer: 'https://other-idp.example.com' }),
@@ -666,7 +662,7 @@ u7wlOSk+oFzDIO/UILIA
     const result = await validate(baseProfile);
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
     expect(updateUser).not.toHaveBeenCalled();
     expect(claimSamlIdentity).not.toHaveBeenCalled();
   });
@@ -684,7 +680,7 @@ u7wlOSk+oFzDIO/UILIA
     const result = await validate(baseProfile, 'samlAdmin');
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
     expect(claimSamlIdentity).not.toHaveBeenCalled();
   });
 
@@ -705,7 +701,7 @@ u7wlOSk+oFzDIO/UILIA
     const result = await validate(profile);
 
     expect(result.user).toBe(false);
-    expect(result.details.message).toBe(require('librechat-data-provider').ErrorTypes.AUTH_FAILED);
+    expect(result.details.message).toBe(require('pico-data-provider').ErrorTypes.AUTH_FAILED);
   });
 
   it('should process and save the avatar through the shared avatar path if picture is provided', async () => {
@@ -782,7 +778,7 @@ u7wlOSk+oFzDIO/UILIA
   });
 
   it('should refuse to configure a transient NameID format', async () => {
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     process.env.SAML_NAME_ID_FORMAT = 'urn:oasis:names:tc:SAML:2.0:nameid-format:transient';
     const callCount = SamlStrategy.mock.calls.length;
 
@@ -798,7 +794,7 @@ u7wlOSk+oFzDIO/UILIA
   });
 
   it('should not log raw NameID or profile attributes', async () => {
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     const sensitiveValue = 'sensitive-profile-attribute';
 
     await validate({ ...baseProfile, sensitiveAttribute: sensitiveValue });
@@ -883,8 +879,8 @@ u7wlOSk+oFzDIO/UILIA
 
   it("should refuse a first sign-in the USER role's domain list excludes, creating nothing", async () => {
     const { createUserIfAbsent, updateUser } = require('~/models');
-    require('@librechat/api').isEmailDomainAllowed.mockImplementation(
-      jest.requireActual('@librechat/api').isEmailDomainAllowed,
+    require('@pico/api').isEmailDomainAllowed.mockImplementation(
+      jest.requireActual('@pico/api').isEmailDomainAllowed,
     );
     getAppConfig.mockImplementation(async (options) =>
       options?.role === 'USER' ? { registration: { allowedDomains: ['other.example'] } } : {},
@@ -914,11 +910,9 @@ u7wlOSk+oFzDIO/UILIA
   });
 
   it('should reject before the user lookup when the __base__ override excludes the domain', async () => {
-    const { isEmailDomainAllowed } = require('@librechat/api');
+    const { isEmailDomainAllowed } = require('@pico/api');
     const { createUserIfAbsent } = require('~/models');
-    isEmailDomainAllowed.mockImplementation(
-      jest.requireActual('@librechat/api').isEmailDomainAllowed,
-    );
+    isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
     getAppConfig.mockImplementation(async (options) =>
       options?.baseOnly ? {} : { registration: { allowedDomains: ['corp.example'] } },
     );
@@ -939,7 +933,7 @@ u7wlOSk+oFzDIO/UILIA
   });
 
   it('should block login when tenant config restricts the domain', async () => {
-    const { isEmailDomainAllowed } = require('@librechat/api');
+    const { isEmailDomainAllowed } = require('@pico/api');
     const existingUser = {
       _id: 'tenant-blocked',
       provider: 'saml',

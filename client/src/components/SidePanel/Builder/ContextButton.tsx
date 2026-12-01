@@ -1,5 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, defaultOrderQuery } from 'librechat-data-provider';
+import { QueryKeys, defaultOrderQuery } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -8,13 +8,13 @@ import {
   OGDialogTrigger,
   useToastContext,
   OGDialogTemplate,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   Assistant,
   AssistantListResponse,
   AssistantCreateParams,
   AssistantsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseMutationResult } from '@tanstack/react-query';
 import { useDeleteAssistantMutation } from '~/data-provider';
 import { useChatContext } from '~/Providers';

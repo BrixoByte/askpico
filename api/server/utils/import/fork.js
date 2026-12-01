@@ -8,9 +8,9 @@ const {
   forkFileScope,
   getAllMessagesUpToParent,
   transferNativeCopyProvenance,
-} = require('@librechat/api');
-const { logger, tenantStorage } = require('@librechat/data-schemas');
-const { EModelEndpoint, Constants, ForkOptions } = require('librechat-data-provider');
+} = require('@pico/api');
+const { logger, tenantStorage } = require('@pico/data-schemas');
+const { EModelEndpoint, Constants, ForkOptions } = require('pico-data-provider');
 const { getConvo, getMessages, getSharedMessages } = require('~/models');
 const { createImportBatchBuilder } = require('./importBatchBuilder');
 const { getAppConfig } = require('~/server/services/Config');

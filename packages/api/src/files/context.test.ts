@@ -1,6 +1,6 @@
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 
-import type { IMongoFile } from '@librechat/data-schemas';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 
 import { extractFileContext } from './context';

@@ -1,5 +1,5 @@
-import type { AppConfig } from '@librechat/data-schemas';
 import type { HookCallback } from '@librechat/agents';
+import type { AppConfig } from '@pico/data-schemas';
 
 /**
  * Per-run context handed to a {@link ToolApprovalHookFactory} when a run is built. It carries

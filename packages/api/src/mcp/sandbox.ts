@@ -1,5 +1,5 @@
-import { normalizeMCPAppCspDeclaration, resolveMCPAppCspLimits } from 'librechat-data-provider';
-import type { MCPAppCspDeclaration, MCPAppCspLimits } from 'librechat-data-provider';
+import { normalizeMCPAppCspDeclaration, resolveMCPAppCspLimits } from 'pico-data-provider';
+import type { MCPAppCspDeclaration, MCPAppCspLimits } from 'pico-data-provider';
 
 /** Replaced on the way out so the proxy can refuse to build a frame it has no response policy for. */
 const CSP_APPLIED_PLACEHOLDER = '/*__CSP_APPLIED__*/';

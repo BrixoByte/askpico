@@ -1,4 +1,4 @@
-import { ProviderId } from 'librechat-data-provider';
+import { ProviderId } from 'pico-data-provider';
 import type { ComponentType, SVGProps } from 'react';
 import type { BrandMarkId } from './marks';
 import GoogleMinimalIcon from '../../svgs/GoogleMinimalIcon';

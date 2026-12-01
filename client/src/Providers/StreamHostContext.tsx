@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { StreamHost } from '@librechat/chat/react';
+import type { StreamHost } from '@pico/chat/react';
 import {
   useActiveJobs,
   useStreamStatus,
@@ -46,4 +46,4 @@ export const appStreamHost: StreamHost = {
   useEventServices,
 };
 
-export { StreamHostProvider, useStreamHost } from '@librechat/chat/react';
+export { StreamHostProvider, useStreamHost } from '@pico/chat/react';

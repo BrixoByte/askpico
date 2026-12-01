@@ -5,9 +5,9 @@ import {
   isPlainThemeRecord,
   deploymentThemeSchema,
   collectThemeWarningIssues,
-} from 'librechat-data-provider';
-import type { ThemeIssue } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { ThemeIssue } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 const THEME_PATH = ['interface', 'theme'];
 

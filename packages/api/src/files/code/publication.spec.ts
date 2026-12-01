@@ -1,6 +1,6 @@
-import { FileContext, FileSources } from 'librechat-data-provider';
-import type { RunArtifactFile, RunArtifactScope } from '@librechat/data-schemas';
-import type { RunFileProvenance } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
+import type { RunArtifactFile, RunArtifactScope } from '@pico/data-schemas';
+import type { RunFileProvenance } from 'pico-data-provider';
 import type {
   ProcessPublishedCodeOutputInput,
   CodeOutputDownloadFallback,

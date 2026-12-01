@@ -11,7 +11,7 @@ const mockRegistryGetSkillByName = jest.fn();
 const mockRegistryListSkillsByAccess = jest.fn();
 const mockRegistryListAlwaysApplySkills = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -20,7 +20,7 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   ADDED_AGENT_ID: '__added_agent__',
   initializeAgent: (...args) => mockInitializeAgent(...args),
   validateAgentModel: (...args) => mockValidateAgentModel(...args),
@@ -60,7 +60,7 @@ jest.mock('~/models', () => ({
 }));
 
 const { processAddedConvo } = require('./addedConvo');
-const { Constants, ErrorTypes } = require('librechat-data-provider');
+const { Constants, ErrorTypes } = require('pico-data-provider');
 
 const makeReq = () => ({ user: { id: 'u1', role: 'USER' } });
 

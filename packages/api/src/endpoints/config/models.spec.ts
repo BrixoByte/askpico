@@ -1,7 +1,7 @@
-import { AppService, logger } from '@librechat/data-schemas';
-import { AuthType, PrincipalType, EModelEndpoint } from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { AppService, logger } from '@pico/data-schemas';
+import { AuthType, PrincipalType, EModelEndpoint } from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 
 const mockValidateEndpointURL = jest.fn().mockResolvedValue(undefined);

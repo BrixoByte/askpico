@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { Constants, PromptGroupSources } from 'librechat-data-provider';
+import { Constants, PromptGroupSources } from 'pico-data-provider';
 import type { IPromptGroupDocument } from '~/types';
 
 const promptGroupSchema: Schema<IPromptGroupDocument> = new Schema<IPromptGroupDocument>(

@@ -1,8 +1,8 @@
 import { useRef, useMemo, useCallback } from 'react';
 import { useDrop } from 'react-dnd';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import { NativeTypes } from 'react-dnd-html5-backend';
-import { isAssistantsEndpoint } from 'librechat-data-provider';
+import { isAssistantsEndpoint } from 'pico-data-provider';
 import type { DropTargetMonitor } from 'react-dnd';
 import { useChatContext } from '~/Providers/ChatContext';
 import useFileUploadRouter from './useFileUploadRouter';

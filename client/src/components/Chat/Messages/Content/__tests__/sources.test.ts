@@ -1,5 +1,5 @@
-import { Tools } from 'librechat-data-provider';
-import type { TAttachment } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import { getSourceDomains } from '../sources';
 
 const search = (

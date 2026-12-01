@@ -14,8 +14,8 @@ const mockModels = {
   findPasskeyByCredentialId: jest.fn(),
 };
 
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   return { ...actual, createPasskeyHandlers: jest.fn(actual.createPasskeyHandlers) };
 });
 jest.mock('~/models', () => mockModels);
@@ -25,8 +25,8 @@ jest.mock('~/server/middleware', () => ({
 }));
 
 const bcrypt = require('bcryptjs');
-const { CacheKeys } = require('librechat-data-provider');
-const { createPasskeyHandlers, compareSecret } = require('@librechat/api');
+const { CacheKeys } = require('pico-data-provider');
+const { createPasskeyHandlers, compareSecret } = require('@pico/api');
 const controller = require('./PasskeyController');
 
 const [deps] = createPasskeyHandlers.mock.calls[0];

@@ -26,8 +26,8 @@ const {
   isResponsesApiUpload,
   isSpeechProviderConfigured,
   getCustomEndpointProvider,
-} = require('librechat-data-provider');
-const { logger, runAsSystem } = require('@librechat/data-schemas');
+} = require('pico-data-provider');
+const { logger, runAsSystem } = require('@pico/data-schemas');
 const {
   sanitizeFilename,
   isMissingStorageError,
@@ -59,7 +59,7 @@ const {
   getCodeApiUploadOptions,
   withCodeApiUploadRecovery,
   isLeader,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   convertImage,
   resizeAndConvert,
@@ -455,7 +455,7 @@ const processFileURL = async ({
  * @param {Express.Response} [params.res] - The Express response object.
  * @param {ImageMetadata} params.metadata - Additional metadata for the file.
  * @param {boolean} params.returnFile - Return the converted file's metadata without persisting it, for a caller that creates its own record.
- * @param {import('@librechat/api').UploadSseStream | null} [params.sseStream] - Active upload SSE stream, if enabled.
+ * @param {import('@pico/api').UploadSseStream | null} [params.sseStream] - Active upload SSE stream, if enabled.
  * @returns {Promise<void>}
  */
 const processImageFile = async ({ req, res, metadata, returnFile = false, sseStream }) => {
@@ -618,7 +618,7 @@ const uploadImageBuffer = async ({ req, context, metadata = {}, resize = true })
  * @param {ServerRequest} params.req - The Express request object.
  * @param {Express.Response} params.res - The Express response object.
  * @param {FileMetadata} params.metadata - Additional metadata for the file.
- * @param {import('@librechat/api').UploadSseStream | null} [params.sseStream] - Active upload SSE stream, if enabled.
+ * @param {import('@pico/api').UploadSseStream | null} [params.sseStream] - Active upload SSE stream, if enabled.
  * @returns {Promise<void>}
  */
 /**
@@ -756,7 +756,7 @@ const processFileUpload = async ({ req, res, metadata, sseStream, openai: provid
  * @param {ServerRequest} params.req - The Express request object.
  * @param {Express.Response} params.res - The Express response object.
  * @param {FileMetadata} params.metadata - Additional metadata for the file.
- * @param {import('@librechat/api').UploadSseStream | null} [params.sseStream] - Active upload SSE stream, if enabled.
+ * @param {import('@pico/api').UploadSseStream | null} [params.sseStream] - Active upload SSE stream, if enabled.
  * @returns {Promise<void>}
  */
 /** Reader-facing names for the destinations an upload can be rejected against. */

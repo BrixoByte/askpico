@@ -21,8 +21,8 @@ import {
   clearTwoFactorSetupToken,
   persistTwoFactorSetupToken,
   TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE,
-} from 'librechat-data-provider';
-import type * as t from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type * as t from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   clearTTSCache,

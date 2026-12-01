@@ -1,4 +1,4 @@
-import { SystemRoles } from 'librechat-data-provider';
+import { SystemRoles } from 'pico-data-provider';
 import { AdminSettings } from '~/components/Skills/buttons';
 import SkillsSidePanel from './SkillsSidePanel';
 import { PanelFooter } from '~/components/ui';

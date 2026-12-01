@@ -1,4 +1,4 @@
-const librechatApi = require('@librechat/api');
+const librechatApi = require('@pico/api');
 const { GenerationJobManager } = librechatApi;
 const {
   acquireSubagentThreadLease,

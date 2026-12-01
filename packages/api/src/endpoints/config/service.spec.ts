@@ -1,6 +1,6 @@
-import { FileSources, resolveModelCatalogKey } from 'librechat-data-provider';
-import type { TModelsConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { FileSources, resolveModelCatalogKey } from 'pico-data-provider';
+import type { TModelsConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { createModelsService } from './service';

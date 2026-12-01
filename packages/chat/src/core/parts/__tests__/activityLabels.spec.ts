@@ -1,5 +1,5 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import type { TActivityLabelEvent, TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import type { TActivityLabelEvent, TMessage, TMessageContentParts } from 'pico-data-provider';
 import {
   applyActivityLabelPart,
   getActivityLabelText,

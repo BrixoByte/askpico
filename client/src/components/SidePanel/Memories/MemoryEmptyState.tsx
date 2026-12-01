@@ -1,5 +1,5 @@
 import { Brain } from 'lucide-react';
-import { EmptyState } from '@librechat/client';
+import { EmptyState } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 interface MemoryEmptyStateProps {

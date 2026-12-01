@@ -1,5 +1,5 @@
 import { CopyPlus } from 'lucide-react';
-import { useToastContext, TooltipAnchor, Button } from '@librechat/client';
+import { useToastContext, TooltipAnchor, Button } from '@pico/client';
 import { useDuplicateAgentMutation } from '~/data-provider';
 import { isEphemeralAgent } from '~/common';
 import { useLocalize } from '~/hooks';

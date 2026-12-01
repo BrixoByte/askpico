@@ -1,10 +1,10 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
+import { useChatHelpers } from '@pico/chat/react';
+import { RetentionMode } from 'pico-data-provider';
 import { renderHook } from '@testing-library/react';
-import { useChatHelpers } from '@librechat/chat/react';
-import { RetentionMode } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversation, TModelSpec } from 'librechat-data-provider';
+import type { TConversation, TModelSpec } from 'pico-data-provider';
 import type { MutableSnapshot } from 'recoil';
 import type { ChatSettings } from '../contract';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';

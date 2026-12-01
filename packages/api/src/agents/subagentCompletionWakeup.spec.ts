@@ -1,5 +1,5 @@
-import type { CodeApprovalMode } from 'librechat-data-provider';
-import type { IMessage } from '@librechat/data-schemas';
+import type { CodeApprovalMode } from 'pico-data-provider';
+import type { IMessage } from '@pico/data-schemas';
 import type { AgentContinueTriggerEnvelope } from './triggers/envelope';
 import type { SubagentTaskWakeupRegistration } from './subagentThreads';
 import type { EnqueueAgentTrigger } from './subagentCompletionWakeup';

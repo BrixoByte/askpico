@@ -8,8 +8,8 @@ import {
   resolveTheme,
   themeColorTokens,
   validateThemeDefinition,
-} from 'librechat-data-provider';
-import type { ThemeMode, IThemeRGB } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ThemeMode, IThemeRGB } from 'pico-data-provider';
 import { clickHouseDarkTheme, clickHouseLightTheme, clickHouseTheme } from './clickhouse';
 import { ThemeProvider } from '../context/ThemeProvider';
 

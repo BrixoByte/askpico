@@ -4,7 +4,7 @@ const {
   validateAssistantId,
   createContentFilter,
   extractAssistantContent,
-} = require('@librechat/api');
+} = require('@pico/api');
 const controllers = require('~/server/controllers/assistants/v1');
 const { getFiles } = require('~/models');
 const documents = require('./documents');

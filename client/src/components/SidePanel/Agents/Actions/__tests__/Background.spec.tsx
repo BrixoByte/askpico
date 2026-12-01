@@ -1,8 +1,8 @@
 import '@testing-library/jest-dom/extend-expect';
-import { AuthTypeEnum } from 'librechat-data-provider';
+import { AuthTypeEnum } from 'pico-data-provider';
 import { useForm, FormProvider, useWatch } from 'react-hook-form';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { Action, Agent } from 'librechat-data-provider';
+import type { Action, Agent } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { AgentForm } from '~/common';
 import ActionBackground from '../Background';

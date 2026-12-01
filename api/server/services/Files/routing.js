@@ -3,7 +3,7 @@ const {
   resolveEffectiveToolResource: resolveToolResource,
   resolveUploadEndpoint: resolveEndpoint,
   resolveUploadLLMDeliveryPath,
-} = require('@librechat/api');
+} = require('@pico/api');
 const db = require('~/models');
 
 /* Wiring only: binds this workspace's agent model to the upload routing implemented in

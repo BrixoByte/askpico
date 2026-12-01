@@ -3,13 +3,13 @@ import { RecoilRoot } from 'recoil';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { TemporaryChat, TemporaryChatIndicator } from '../TemporaryChat';
 import ChatSettingsProvider from '~/routes/ChatSettings';
 import store from '~/store';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   TooltipAnchor: ({ render: renderProp }: { render: React.ReactNode }) => <>{renderProp}</>,
 }));
 

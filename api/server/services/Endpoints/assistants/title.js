@@ -4,9 +4,9 @@ const {
   getAttachmentTitleText,
   publishConversationTitle,
   publishFallbackConversationTitle,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const getLogStores = require('~/cache/getLogStores');
 const initializeClient = require('./initalize');
 const { saveConvo, getConvo } = require('~/models');

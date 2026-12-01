@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
 import { useRecoilValue } from 'recoil';
-import { UserIcon, useAvatar, pxToRem } from '@librechat/client';
+import { UserIcon, useAvatar, pxToRem } from '@pico/client';
 import type { IconProps } from '~/common';
 import MessageEndpointIcon from './MessageEndpointIcon';
 import { useLocalize } from '~/hooks';

@@ -1,5 +1,5 @@
-import { Tools, ContentTypes } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { Tools, ContentTypes } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import { getOutcomeStatus, summarizeSpan } from '../outcome';
 
 const bashPart = (

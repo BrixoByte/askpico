@@ -1,13 +1,13 @@
 import { isMainThread } from 'node:worker_threads';
+import { PrincipalType } from 'pico-data-provider';
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { PrincipalType } from 'librechat-data-provider';
 import {
   logger,
   configCapability,
   SystemCapabilities,
   readConfigCapability,
-} from '@librechat/data-schemas';
-import type { SystemCapability, ConfigSection } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { SystemCapability, ConfigSection } from '@pico/data-schemas';
 import type { NextFunction, Response } from 'express';
 import type { Types, ClientSession } from 'mongoose';
 import type { ResolvedPrincipal } from '~/types/principal';

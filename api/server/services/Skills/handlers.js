@@ -1,6 +1,6 @@
-const { createSkillsHandlers } = require('@librechat/api');
-const { isValidObjectIdString } = require('@librechat/data-schemas');
-const { PermissionBits } = require('librechat-data-provider');
+const { createSkillsHandlers } = require('@pico/api');
+const { isValidObjectIdString } = require('@pico/data-schemas');
+const { PermissionBits } = require('pico-data-provider');
 const { createSkill, updateSkill, deleteSkillFile } = require('~/models');
 const {
   findAccessibleResources,

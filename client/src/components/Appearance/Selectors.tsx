@@ -1,5 +1,5 @@
 import { useRecoilValue } from 'recoil';
-import { Dropdown, Spinner } from '@librechat/client';
+import { Dropdown, Spinner } from '@pico/client';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 import store from '~/store';

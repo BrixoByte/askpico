@@ -5,16 +5,16 @@ const {
   runDirectoryOperation,
   getTokenCacheTtlMs,
   DEFAULT_OAUTH_TOKEN_TTL_SECONDS,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const { Client } = require('@microsoft/microsoft-graph-client');
 const { getOpenIdConfig } = require('~/strategies/openidStrategy');
 const getLogStores = require('~/cache/getLogStores');
 const runDirectoryTokenExchange = createDirectoryTokenRunner(client.customFetch);
 
 /**
- * @import { TPrincipalSearchResult, TGraphPerson, TGraphUser, TGraphGroup, TGraphPeopleResponse, TGraphUsersResponse, TGraphGroupsResponse } from 'librechat-data-provider'
+ * @import { TPrincipalSearchResult, TGraphPerson, TGraphUser, TGraphGroup, TGraphPeopleResponse, TGraphUsersResponse, TGraphGroupsResponse } from 'pico-data-provider'
  */
 
 /**

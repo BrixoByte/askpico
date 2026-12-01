@@ -1,4 +1,4 @@
-import type { TCheckpointerConfig } from 'librechat-data-provider';
+import type { TCheckpointerConfig } from 'pico-data-provider';
 import type { AgentEventCheckpointReference } from '../checkpointer';
 import {
   captureAgentEventCheckpoint,

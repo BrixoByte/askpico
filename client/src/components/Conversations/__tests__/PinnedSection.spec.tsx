@@ -3,7 +3,7 @@ import { render, screen, fireEvent, act } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
-import type { TConversation, TEndpointsConfig } from 'librechat-data-provider';
+import type { TConversation, TEndpointsConfig } from 'pico-data-provider';
 import FavoriteItem from '~/components/Nav/Favorites/FavoriteItem';
 import PinnedSection from '../PinnedSection';
 
@@ -56,7 +56,7 @@ jest.mock('~/data-provider', () => ({
   usePinConversationMutation: () => ({ mutate: jest.fn() }),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   /* The section headers compose through the shared variant recipe. */
   buttonVariants: () => '',
   Skeleton: () => <div data-testid="favorite-skeleton" />,

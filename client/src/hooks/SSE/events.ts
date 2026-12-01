@@ -1,16 +1,16 @@
 import { useMemo, useState, useCallback } from 'react';
 import { useSetAtom } from 'jotai';
 import { useQueryClient } from '@tanstack/react-query';
-import { getStreamStartFailureText } from '@librechat/chat';
+import { getStreamStartFailureText } from '@pico/chat';
 import {
   useUsageHandler,
   toResumableUsage,
   useEventHandlers,
   showStopButtonByIndex,
-} from '@librechat/chat/react';
-import type { ResumableRun, ResumableEvents, ResumableUsage } from '@librechat/chat';
-import type { EventHandlerParams } from '@librechat/chat/react';
-import type { EventSubmission } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { ResumableRun, ResumableEvents, ResumableUsage } from '@pico/chat';
+import type { EventHandlerParams } from '@pico/chat/react';
+import type { EventSubmission } from 'pico-data-provider';
 import type { TResData, TFinalResData } from '~/common';
 import { markStreamStartFailedMetadata } from '~/utils';
 import { reopenTermsOnRefusal } from '~/utils/terms';

@@ -4,14 +4,14 @@ const request = require('supertest');
 const mongoose = require('mongoose');
 const { v4: uuidv4 } = require('uuid');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createMethods, logger, SystemCapabilities } = require('@librechat/data-schemas');
+const { createMethods, logger, SystemCapabilities } = require('@pico/data-schemas');
 const {
   SystemRoles,
   AccessRoleIds,
   ResourceType,
   EToolResources,
   PrincipalType,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { createAgent, createFile } = require('~/models');
 
 // Only mock the external dependencies that we don't want to test
@@ -48,8 +48,8 @@ jest.mock('sharp', () =>
   })),
 );
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   refreshS3FileUrls: jest.fn(),
 }));
 
@@ -77,7 +77,7 @@ const {
   UninspectableFileError,
   SpreadsheetBusyError,
   SpreadsheetLimitError,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 // Import the router
 const router = require('~/server/routes/files/files');
@@ -107,7 +107,7 @@ describe('File Routes - Agent Files Endpoint', () => {
     await mongoose.connect(mongoUri);
 
     // Initialize all models using createModels
-    const { createModels } = require('@librechat/data-schemas');
+    const { createModels } = require('@pico/data-schemas');
     const models = createModels(mongoose);
 
     // Track which models we're adding

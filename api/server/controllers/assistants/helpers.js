@@ -2,8 +2,8 @@ const {
   EModelEndpoint,
   defaultOrderQuery,
   defaultAssistantsVersion,
-} = require('librechat-data-provider');
-const { logger, SystemCapabilities } = require('@librechat/data-schemas');
+} = require('pico-data-provider');
+const { logger, SystemCapabilities } = require('@pico/data-schemas');
 const {
   initializeClient: initAzureClient,
 } = require('~/server/services/Endpoints/azureAssistants');

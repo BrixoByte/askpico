@@ -1,4 +1,4 @@
-const { createSameOriginGuard } = require('@librechat/api');
+const { createSameOriginGuard } = require('@pico/api');
 
 module.exports = createSameOriginGuard({
   trustedOrigins: [

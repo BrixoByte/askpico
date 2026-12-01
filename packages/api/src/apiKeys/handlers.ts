@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { ResourceType, PermissionBits } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { ResourceType, PermissionBits } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { Types } from 'mongoose';
 import type { GetAppConfigOptions } from '~/app/service';

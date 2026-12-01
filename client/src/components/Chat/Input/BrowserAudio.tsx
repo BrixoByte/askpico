@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { useParams } from 'react-router-dom';
-import { Constants } from 'librechat-data-provider';
-import { BrowserAudio as BrowserAudioDriver } from '@librechat/chat/components';
+import { Constants } from 'pico-data-provider';
+import { BrowserAudio as BrowserAudioDriver } from '@pico/chat/components';
 import useTextToSpeechBrowser from '~/hooks/Input/useTextToSpeechBrowser';
 import useAutoplayTrigger from '~/hooks/Audio/useAutoplayTrigger';
 import { logger } from '~/utils';

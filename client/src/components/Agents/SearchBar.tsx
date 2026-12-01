@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { X } from 'lucide-react';
-import { Button, FilterInput } from '@librechat/client';
+import { Button, FilterInput } from '@pico/client';
 import { useDebounce, useLocalize } from '~/hooks';
 
 /**

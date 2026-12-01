@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FileUp } from 'lucide-react';
-import { cn, Button, useLocalize } from '@librechat/client';
+import { cn, Button, useLocalize } from '@pico/client';
 
 type FileUploadProps = {
   onFileSelected: (jsonData: Record<string, unknown>) => void;

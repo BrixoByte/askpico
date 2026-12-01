@@ -1,5 +1,5 @@
-import { DEFAULT_MCP_APP_OPERATION_LIMITS } from 'librechat-data-provider';
-import type { TMCPAppOperationLimits } from 'librechat-data-provider';
+import { DEFAULT_MCP_APP_OPERATION_LIMITS } from 'pico-data-provider';
+import type { TMCPAppOperationLimits } from 'pico-data-provider';
 
 /** Runtime consumers take a validated deployment snapshot rather than reading process state. */
 export const getMCPAppOperationLimits = (limits?: TMCPAppOperationLimits): TMCPAppOperationLimits =>

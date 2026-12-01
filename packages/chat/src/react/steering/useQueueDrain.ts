@@ -1,6 +1,6 @@
 import { useRef, useEffect, useMemo, useCallback } from 'react';
 import { useAtomValue, useStore } from 'jotai';
-import { Constants, DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS } from 'librechat-data-provider';
+import { Constants, DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS } from 'pico-data-provider';
 import type {
   QueueSendLock,
   QueuedTurnAsk,

@@ -1,9 +1,9 @@
-import { FileSources } from 'librechat-data-provider';
-import type { TFilePreview } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
+import type { TFilePreview } from 'pico-data-provider';
 
 const mockGetFilePreview = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

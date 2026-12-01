@@ -4,8 +4,8 @@
 import { Provider, createStore } from 'jotai';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { Constants, StepTypes, StepEvents, ContentTypes } from 'librechat-data-provider';
-import type { TMessage, ChatEvent, TConversation } from 'librechat-data-provider';
+import { Constants, StepTypes, StepEvents, ContentTypes } from 'pico-data-provider';
+import type { TMessage, ChatEvent, TConversation } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { ChatStream, ChatTransport, ChatStreamStatus } from '../../../core';
 import type { ChatContract } from '../../../react/chat/contract';

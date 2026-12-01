@@ -1,13 +1,13 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   FileSources,
   FileContext,
   EModelEndpoint,
   EToolResources,
   AgentCapabilities,
-} from 'librechat-data-provider';
-import type { TAgentsEndpoint, TFile } from 'librechat-data-provider';
-import type { IUser, AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TAgentsEndpoint, TFile } from 'pico-data-provider';
+import type { IUser, AppConfig } from '@pico/data-schemas';
 import type { Request as ServerRequest } from 'express';
 import type { TGetFiles, TFilterFilesByAgentAccess } from './resources';
 import { createDeleteFileWithSecondaryStorage } from '../files/storage';
@@ -15,7 +15,7 @@ import { createFileProvisionRecovery } from '../files/operations';
 import { primeResources } from './resources';
 
 // Mock logger
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
     info: jest.fn(),

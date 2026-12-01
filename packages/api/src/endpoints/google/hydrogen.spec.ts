@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import { AuthKeys, ThinkingLevel } from 'librechat-data-provider';
+import { AuthKeys, ThinkingLevel } from 'pico-data-provider';
 import { getGoogleConfig, getGoogleInputTokenLimit } from './llm';
 import { getGoogleTokenConfig } from './pricing';
 

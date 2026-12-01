@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { logger } from '@pico/data-schemas';
 import { pipeline } from 'node:stream/promises';
-import { logger } from '@librechat/data-schemas';
 import { getCodeBaseURL } from '@librechat/agents';
 import { createHash, randomUUID } from 'node:crypto';
 import {
@@ -10,8 +10,8 @@ import {
   getCodeEnvRefs,
   mergeCodeEnvRef,
   resolveSandboxFilename,
-} from 'librechat-data-provider';
-import type { CodeEnvRef, CodeEnvRefMap, TFile } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeEnvRef, CodeEnvRefMap, TFile } from 'pico-data-provider';
 import type { Readable } from 'node:stream';
 import type { FileStorageUploadObserver } from '../operations';
 import type { CodeExecutionContext } from '~/agents/execution';
@@ -161,7 +161,7 @@ export function createProvisionService({
   loadAuthValues,
 }: ProvisionDeps): ProvisionService {
   /* Created on first use rather than at module load: this module is pulled into the
-   * OpenAI-compatible controllers, whose tests partially mock @librechat/api, and a
+   * OpenAI-compatible controllers, whose tests partially mock @pico/api, and a
    * load-time call would throw before any provisioning is even requested. */
   let axiosInstance;
   const getAxios = () => (axiosInstance ??= createAxiosInstance());
@@ -239,7 +239,10 @@ export function createProvisionService({
     };
   }
 
-  /** Env var holding the code-execution API key (symmetric with LIBRECHAT_CODE_BASEURL). */
+  /** Env vars holding the code-execution API key (symmetric with PICO_CODE_BASEURL).
+   * `loadAuthValues` resolves `||` alternates in order, so the Pico name wins while
+   * the legacy name still resolves the env var and any stored user credential. */
+  const PICO_CODE_API_KEY_FIELD = 'PICO_CODE_API_KEY';
   const CODE_API_KEY_FIELD = 'LIBRECHAT_CODE_API_KEY';
 
   /**
@@ -253,10 +256,10 @@ export function createProvisionService({
   async function loadCodeApiKey(userId: string): Promise<string | undefined> {
     const result = await loadAuthValues({
       userId,
-      authFields: [CODE_API_KEY_FIELD],
+      authFields: [`${PICO_CODE_API_KEY_FIELD}||${CODE_API_KEY_FIELD}`],
       throwError: false,
     });
-    return result[CODE_API_KEY_FIELD];
+    return result[PICO_CODE_API_KEY_FIELD] ?? result[CODE_API_KEY_FIELD];
   }
 
   /**
@@ -267,7 +270,7 @@ export function createProvisionService({
    *
    * @param {object} params
    * @param {object} params.req - Express request object (needs req.user.id)
-   * @param {import('librechat-data-provider').TFile} params.file - The file record from DB
+   * @param {import('pico-data-provider').TFile} params.file - The file record from DB
    * @param {string} [params.entity_id] - Optional entity ID (agent_id); when present the ref
    *   is scoped to `kind: 'agent'`, otherwise it falls back to `kind: 'user'`.
    * @returns {Promise<{ referenceSet: { codeEnvRef: object, codeEnvRefs: object }, fileUpdate: object }>}
@@ -387,7 +390,7 @@ export function createProvisionService({
    *
    * @param {object} params
    * @param {object} params.req - Express request object
-   * @param {import('librechat-data-provider').TFile} params.file - The file record from DB
+   * @param {import('pico-data-provider').TFile} params.file - The file record from DB
    * @param {string} [params.entity_id] - Optional entity ID (agent_id)
    * @param {import('stream').Readable} [params.existingStream] - Pre-fetched download stream (avoids duplicate storage fetch)
    * @returns {Promise<{ embedded: boolean, fileUpdate: object | null }>} Result with deferred DB update
@@ -471,7 +474,7 @@ export function createProvisionService({
    * Groups files by session, makes one API call per session.
    *
    * @param {object} params
-   * @param {import('librechat-data-provider').TFile[]} params.files - Files with metadata.codeEnvRef
+   * @param {import('pico-data-provider').TFile[]} params.files - Files with metadata.codeEnvRef
    * @param {string} [params.apiKey] - Pre-loaded legacy CODE_API_KEY, when configured
    * @param {object} [params.req] - Request used to mint JWT code auth, when enabled
    * @param {number} [params.staleSafeWindowMs=21600000] - Skip the live check if the file was provisioned to the code env within this window (default 6h)

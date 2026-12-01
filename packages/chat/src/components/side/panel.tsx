@@ -1,10 +1,10 @@
 import { useRef, useEffect, useCallback } from 'react';
 import { useAtom, useStore } from 'jotai';
 import { ArrowUpRight, X } from 'lucide-react';
-import { cn, Button, Composer, useLocalize, useFocusTrap } from '@librechat/client';
-import type { ComposerStopProps, ComposerKeyVerdict } from '@librechat/client';
+import { cn, Button, Composer, useLocalize, useFocusTrap } from '@pico/client';
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { ComposerStopProps, ComposerKeyVerdict } from '@pico/client';
+import type { TMessage } from 'pico-data-provider';
 import type { FollowedGeneration, FollowedRunEnd } from '../../react/follow';
 import type { ChatContract } from '../../react/chat/contract';
 import type { DetachedRun, SubmittedTurn } from '../../core';

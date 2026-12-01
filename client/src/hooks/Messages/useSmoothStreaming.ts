@@ -1,5 +1,5 @@
 import { useAtomValue } from 'jotai';
-import { useMediaQuery } from '@librechat/client';
+import { useMediaQuery } from '@pico/client';
 import { smoothStreamingAtom } from '~/store/smoothStreaming';
 
 /**

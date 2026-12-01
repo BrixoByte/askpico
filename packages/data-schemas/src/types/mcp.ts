@@ -1,5 +1,5 @@
 import { Document, Types } from 'mongoose';
-import type { MCPServerDB } from 'librechat-data-provider';
+import type { MCPServerDB } from 'pico-data-provider';
 
 /**
  * Mongoose document interface for MCP Server

@@ -2,11 +2,7 @@ import React, { useCallback, useState, useRef } from 'react';
 import { useSetRecoilState } from 'recoil';
 import { SmartphoneIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-  isTwoFactorPolicyProvider,
-  type TUser,
-  type TVerify2FARequest,
-} from 'librechat-data-provider';
+import { isTwoFactorPolicyProvider, type TUser, type TVerify2FARequest } from 'pico-data-provider';
 import {
   OGDialog,
   useToastContext,
@@ -14,7 +10,7 @@ import {
   OGDialogHeader,
   OGDialogTitle,
   Progress,
-} from '@librechat/client';
+} from '@pico/client';
 import type { Variants } from 'framer-motion';
 import {
   useConfirmTwoFactorMutation,

@@ -23,7 +23,7 @@ jest.mock('~/data-provider', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

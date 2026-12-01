@@ -2,7 +2,7 @@ import { useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import * as Menu from '@ariakit/react/menu';
 import { PlusCircle, Maximize2 } from 'lucide-react';
-import { specialVariables } from 'librechat-data-provider';
+import { specialVariables } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -14,8 +14,8 @@ import {
   OGDialogTitle,
   OGDialogHeader,
   OGDialogContent,
-} from '@librechat/client';
-import type { TSpecialVarLabel } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TSpecialVarLabel } from 'pico-data-provider';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { isValidObjectIdString } from '@librechat/data-schemas';
+import { isValidObjectIdString } from '@pico/data-schemas';
 import {
   CODE_WORKSPACE_ID_PATTERN,
   MAX_AGENT_CODE_ENVIRONMENT_CHOICES,
@@ -13,14 +13,14 @@ import {
   MAX_SUBAGENT_GRAPH_NODES,
   MAX_GRAPH_SUBAGENT_MEMBERS,
   sdkRuntimeBindingSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   AgentGitIdentity,
   TModelsConfig,
   AgentSubagentsConfig,
   AgentInstructionsPrompt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import { getToolOptionsLimitError } from './options';
 

@@ -1,4 +1,4 @@
-import { AGENT_BACKGROUND_SHUTDOWN_INTERRUPT_GRACE_MS_DEFAULT } from 'librechat-data-provider';
+import { AGENT_BACKGROUND_SHUTDOWN_INTERRUPT_GRACE_MS_DEFAULT } from 'pico-data-provider';
 import type { BackgroundTask, BackgroundTaskShutdownHandle } from './background';
 import {
   BACKGROUND_TASK_SHUTDOWN_MESSAGE,

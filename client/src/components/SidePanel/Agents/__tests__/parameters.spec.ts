@@ -4,8 +4,8 @@ import {
   SettingTypes,
   ComponentTypes,
   ReasoningParameterFormat,
-} from 'librechat-data-provider';
-import type { AgentModelParameters, TModelReasoning } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { AgentModelParameters, TModelReasoning } from 'pico-data-provider';
 import { pruneAgentModelParameters, resolveAgentParameterSettings } from '../parameters';
 
 /**

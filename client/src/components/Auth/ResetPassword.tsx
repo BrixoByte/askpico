@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useOutletContext } from 'react-router-dom';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Spinner, Button, SecretInput, Alert } from '@librechat/client';
-import { useResetPasswordMutation } from 'librechat-data-provider/react-query';
-import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'librechat-data-provider';
-import type { TResetPassword } from 'librechat-data-provider';
+import { Spinner, Button, SecretInput, Alert } from '@pico/client';
+import { useResetPasswordMutation } from 'pico-data-provider/react-query';
+import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'pico-data-provider';
+import type { TResetPassword } from 'pico-data-provider';
 import type { TLoginLayoutContext } from '~/common';
 import { useLocalize } from '~/hooks';
 

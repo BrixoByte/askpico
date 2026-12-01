@@ -1,5 +1,5 @@
-import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'librechat-data-provider';
-import type { ResponseReviewDecision } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'pico-data-provider';
+import type { ResponseReviewDecision } from 'pico-data-provider';
 import type { ChannelBundle, Review } from './types';
 import type { ReviewInteraction } from './review';
 import { ReviewFlow, nativeDecision, reviewModal, simpleChoices } from './review';

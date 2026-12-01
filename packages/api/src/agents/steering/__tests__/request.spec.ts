@@ -1,5 +1,5 @@
-import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import { InMemoryEventTransport } from '~/stream/implementations/InMemoryEventTransport';
 import { handleSteerRequest, handleSteerCancel, handleSteerArm } from '../request';
 import { buildToolApprovalPayload } from '~/agents/hitl/__fixtures__/approval';

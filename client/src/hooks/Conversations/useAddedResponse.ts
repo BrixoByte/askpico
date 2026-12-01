@@ -6,13 +6,13 @@ import {
   getEndpointField,
   isAssistantsEndpoint,
   getDefaultParamsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TEndpointsConfig,
   TModelsConfig,
   EModelEndpoint,
   TConversation,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AddedChatContract } from '~/hooks/Chat/contract';
 import type { NewConversationParams } from '~/common';
 import { buildDefaultConvo, getDefaultEndpoint } from '~/utils';

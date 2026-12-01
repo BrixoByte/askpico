@@ -1,6 +1,6 @@
 const rateLimit = require('express-rate-limit');
-const { ViolationTypes } = require('librechat-data-provider');
-const { limiterCache, removePorts } = require('@librechat/api');
+const { ViolationTypes } = require('pico-data-provider');
+const { limiterCache, removePorts } = require('@pico/api');
 const logViolation = require('~/cache/logViolation');
 
 const getEnvironmentVariables = () => {

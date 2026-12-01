@@ -3,8 +3,8 @@ import type {
   MemoryByIdParams,
   SetMemoryByIdParams,
   SetMemoryByIdResult,
-} from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import { createMemoryManagementHandlers } from './handlers';
 import { projectStoredMemories } from './protection';

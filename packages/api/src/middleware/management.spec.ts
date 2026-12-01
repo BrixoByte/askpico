@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import { getTenantId } from '@librechat/data-schemas';
-import type { AppConfig, IUser } from '@librechat/data-schemas';
+import { getTenantId } from '@pico/data-schemas';
 import type { Request, Response, NextFunction } from 'express';
+import type { AppConfig, IUser } from '@pico/data-schemas';
 import type { JwtPayload } from 'jsonwebtoken';
 import type { AgentManagementAuthDeps } from './management';
 import { createAgentManagementAuth, getMachineClientId } from './management';

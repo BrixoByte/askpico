@@ -8,7 +8,7 @@ import {
   deleteMessagesByConversation,
 } from '../db';
 
-/** The footer `@librechat/chat`'s `MessageFooter` draws under a user prompt that has an edited
+/** The footer `@pico/chat`'s `MessageFooter` draws under a user prompt that has an edited
  *  sibling: aligned to the user's edge, with the sibling navigation at that edge after the
  *  actions. Seeded straight into Mongo so the prompt has two versions. */
 

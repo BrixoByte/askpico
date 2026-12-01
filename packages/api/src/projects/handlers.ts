@@ -1,7 +1,7 @@
 import {
   MAX_CHAT_PROJECT_DESCRIPTION_LENGTH,
   MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   DEFAULT_AVAILABLE_PROJECT_FILES_LIMIT,
   InvalidAvailableProjectFilesCursorError,
@@ -9,7 +9,7 @@ import {
   parseAvailableProjectFilesCursor,
   logger,
   isValidObjectIdString,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AppConfig,
   AvailableProjectFilesOptions,
@@ -19,7 +19,7 @@ import type {
   ChatProjectSortDirection,
   CreateChatProjectInput,
   UpdateChatProjectInput,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { GetProjectFiles } from './resources';
 import { toRuntimeFile, listChatProjectFileViews } from './resources';

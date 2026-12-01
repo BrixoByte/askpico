@@ -7,7 +7,7 @@ const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 
 jest.mock('axios');
 jest.mock('openai');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     error: jest.fn(),
@@ -15,8 +15,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
-  formatToolError: jest.requireActual('@librechat/api').formatToolError,
+jest.mock('@pico/api', () => ({
+  formatToolError: jest.requireActual('@pico/api').formatToolError,
   logAxiosError: jest.fn(),
   oaiToolkit: {
     image_gen_oai: {
@@ -328,8 +328,8 @@ describe('OpenAIImageTools - IMAGE_GEN_OAI_MODEL environment variable', () => {
 });
 
 describe('OpenAIImageTools - approved error text', () => {
-  const { logger } = require('@librechat/data-schemas');
-  const { logAxiosError } = require('@librechat/api');
+  const { logger } = require('@pico/data-schemas');
+  const { logAxiosError } = require('@pico/api');
   const SECRET = 'PRIVATE-PROVIDER-DETAIL';
   const FALLBACK = 'Error: The tool request failed.';
   let originalEnv;

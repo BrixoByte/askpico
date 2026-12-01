@@ -1,4 +1,4 @@
-import { Alert } from '@librechat/client';
+import { Alert } from '@pico/client';
 
 export const ErrorMessage = ({ children }: { children: React.ReactNode }) => (
   <Alert

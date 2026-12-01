@@ -7,7 +7,7 @@ import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { CellMeasurerCache, List } from 'react-virtualized';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { hasAttachmentsAtom, resetFacetsAtom } from '../facets';
 import { chatSortAtom } from '../chatFilters';
 import Conversations from '../Conversations';
@@ -79,7 +79,7 @@ jest.mock('~/hooks', () => ({
   TranslationKeys: {},
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   /* The section headers compose through the shared variant recipe. */
   buttonVariants: () => '',
   Button: ({ children, ...props }: React.ComponentProps<'button'>) => (
@@ -102,7 +102,7 @@ jest.mock('@librechat/client', () => ({
       {action}
     </div>
   ),
-  Shimmer: jest.requireActual('@librechat/client').Shimmer,
+  Shimmer: jest.requireActual('@pico/client').Shimmer,
   Spinner: () => <div data-testid="spinner" />,
   useMediaQuery: () => false,
   useToastContext: () => ({ showToast: jest.fn() }),

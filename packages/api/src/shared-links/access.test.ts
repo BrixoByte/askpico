@@ -1,20 +1,20 @@
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), info: jest.fn(), warn: jest.fn(), debug: jest.fn() },
 }));
 
 import mongoose, { Types, Model } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createModels, createMethods, tenantStorage } from '@librechat/data-schemas';
+import { createModels, createMethods, tenantStorage } from '@pico/data-schemas';
 import {
   ResourceType,
   PrincipalType,
   PrincipalModel,
   AccessRoleIds,
   PermissionBits,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response, NextFunction } from 'express';
-import type { IAclEntry, ISharedLink } from '@librechat/data-schemas';
+import type { IAclEntry, ISharedLink } from '@pico/data-schemas';
 import { AccessControlService } from '~/acl/accessControlService';
 import { createSharedLinkAccessMiddleware } from './access';
 

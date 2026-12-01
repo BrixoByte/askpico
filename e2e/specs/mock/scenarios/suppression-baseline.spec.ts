@@ -968,7 +968,7 @@ fs.utimesSync('packages/client/dist', when, when);
       expect(afterConfig.status, afterConfig.output).not.toBe(0);
 
       /** And the library's manifest, which names the entry point the rules
-       *  resolve `@librechat/client` through. */
+       *  resolve `@pico/client` through. */
       for (const entry of entries) at(join('packages/client', entry), 180);
       at('packages/client/dist', 180);
       rmSync(marker, { force: true });

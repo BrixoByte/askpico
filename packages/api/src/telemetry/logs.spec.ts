@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { OpenTelemetryTransportV3 } from '@opentelemetry/winston-transport';
 import { attachLogsTransport, detachLogsTransport } from './logs';
 import { getTelemetryConfig } from './config';

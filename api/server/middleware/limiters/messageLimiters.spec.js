@@ -5,7 +5,7 @@ const mockLimiter = jest.fn((_req, _res, next) => next());
 const mockRateLimit = jest.fn(() => mockLimiter);
 
 jest.mock('express-rate-limit', () => mockRateLimit);
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   limiterCache: jest.fn(() => ({})),
   removePorts: jest.fn(),
   getRateLimitReset: jest.requireActual('../../../../packages/api/src/utils/limiter.ts')
@@ -31,7 +31,7 @@ describe('agent event rate limiter', () => {
     process.env.AGENT_EVENT_USER_MAX = '80';
     process.env.AGENT_EVENT_USER_WINDOW = '2';
     const { agentEventUserLimiter } = require('./messageLimiters');
-    const { limiterCache } = require('@librechat/api');
+    const { limiterCache } = require('@pico/api');
     const next = jest.fn();
 
     agentEventUserLimiter({ apiKeyId: 'key-1' }, {}, next);

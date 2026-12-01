@@ -3,7 +3,7 @@
  */
 import { Provider, createStore } from 'jotai';
 import { render, screen } from '@testing-library/react';
-import type { TChatProject, TConversation, TFile, TMessage } from 'librechat-data-provider';
+import type { TChatProject, TConversation, TFile, TMessage } from 'pico-data-provider';
 import type { ChatContract } from '../../../react/chat/contract';
 import type { ChatScreenProps } from '../Screen';
 import { ChatContext } from '../../../react/chat/context';

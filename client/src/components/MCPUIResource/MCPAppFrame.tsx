@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button, Spinner } from '@librechat/client';
-import type { UIResource } from 'librechat-data-provider';
+import { Button, Spinner } from '@pico/client';
+import type { UIResource } from 'pico-data-provider';
 import type { MCPAppFrameState } from '~/hooks/MCP';
 import { useLocalize } from '~/hooks';
 

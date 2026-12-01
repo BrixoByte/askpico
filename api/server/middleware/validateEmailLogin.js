@@ -1,3 +1,3 @@
-const { validateEmailLogin } = require('@librechat/api');
+const { validateEmailLogin } = require('@pico/api');
 
 module.exports = validateEmailLogin;

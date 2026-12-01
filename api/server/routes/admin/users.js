@@ -7,8 +7,8 @@ const {
   createErasureResolver,
   createAdminUsersHandlers,
   revokeUserCodeEnvironmentWorkers,
-} = require('@librechat/api');
-const { SystemCapabilities, runAsSystem, tenantStorage } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { SystemCapabilities, runAsSystem, tenantStorage } = require('@pico/data-schemas');
 const { requireCapability } = require('~/server/middleware/roles/capabilities');
 const { requireJwtAuth } = require('~/server/middleware');
 const {

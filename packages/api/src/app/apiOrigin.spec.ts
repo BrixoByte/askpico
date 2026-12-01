@@ -31,11 +31,17 @@ describe('injectApiOrigin', () => {
   it('injects the origin meta into the head', () => {
     const html = '<html><head><title>x</title></head><body></body></html>';
     expect(injectApiOrigin(html, 'https://api.askpico.app')).toBe(
-      '<html><head><meta name="librechat-api-origin" content="https://api.askpico.app"><title>x</title></head><body></body></html>',
+      '<html><head><meta name="pico-api-origin" content="https://api.askpico.app"><meta name="librechat-api-origin" content="https://api.askpico.app"><title>x</title></head><body></body></html>',
     );
   });
 
   it('does not inject twice', () => {
+    const html =
+      '<html><head><meta name="pico-api-origin" content="https://api.askpico.app"></head></html>';
+    expect(injectApiOrigin(html, 'https://api.askpico.app')).toBe(html);
+  });
+
+  it('does not inject when only the legacy tag is present', () => {
     const html =
       '<html><head><meta name="librechat-api-origin" content="https://api.askpico.app"></head></html>';
     expect(injectApiOrigin(html, 'https://api.askpico.app')).toBe(html);

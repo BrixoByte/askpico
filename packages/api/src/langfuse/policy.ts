@@ -1,6 +1,6 @@
-import { isForcedTemporaryRetention } from 'librechat-data-provider';
-import type { TStartupConfig, TLangfuseUnavailableReason } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { isForcedTemporaryRetention } from 'pico-data-provider';
+import type { TStartupConfig, TLangfuseUnavailableReason } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { isFalseEnv, isTrueEnv } from './utils';
 import { normalizeString } from '~/utils/text';
 

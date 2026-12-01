@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Label, Radio } from '@librechat/client';
+import { Label, Radio } from '@pico/client';
 import { useFormContext, useWatch } from 'react-hook-form';
 import type { MCPServerFormData } from '../hooks/useMCPServerForm';
 import { useLocalize } from '~/hooks';

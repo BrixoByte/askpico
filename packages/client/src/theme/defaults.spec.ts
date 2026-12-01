@@ -7,8 +7,8 @@ import {
   defaultAppearance,
   darkAppearanceDefaults,
   themeAppearanceProperties,
-} from 'librechat-data-provider';
-import type { IThemeRGB } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeRGB } from 'pico-data-provider';
 
 const stylesheet = fs.readFileSync(path.resolve(__dirname, 'defaults.css'), 'utf8');
 

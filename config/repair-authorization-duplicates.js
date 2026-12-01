@@ -2,7 +2,7 @@ require('dotenv').config();
 process.env.MONGO_AUTO_INDEX = 'false';
 process.env.MONGO_AUTO_CREATE = 'false';
 const mongoose = require('mongoose');
-const { repairAuthorizationDuplicates } = require('@librechat/data-schemas');
+const { repairAuthorizationDuplicates } = require('@pico/data-schemas');
 
 (async () => {
   // Preview is the default. Apply needs both an explicit mode and a write-gate acknowledgement.

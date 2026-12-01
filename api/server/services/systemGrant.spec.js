@@ -1,14 +1,14 @@
 const mongoose = require('mongoose');
-const { createModels, createMethods } = require('@librechat/data-schemas');
+const { createModels, createMethods } = require('@pico/data-schemas');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { SystemRoles, PrincipalType } = require('librechat-data-provider');
-const { SystemCapabilities } = require('@librechat/data-schemas');
+const { SystemRoles, PrincipalType } = require('pico-data-provider');
+const { SystemCapabilities } = require('@pico/data-schemas');
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   getTransactionSupport: jest.fn().mockResolvedValue(false),
-  createModels: jest.requireActual('@librechat/data-schemas').createModels,
-  createMethods: jest.requireActual('@librechat/data-schemas').createMethods,
+  createModels: jest.requireActual('@pico/data-schemas').createModels,
+  createMethods: jest.requireActual('@pico/data-schemas').createMethods,
 }));
 
 jest.mock('~/server/services/GraphApiService', () => ({

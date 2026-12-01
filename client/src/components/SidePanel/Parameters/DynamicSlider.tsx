@@ -1,7 +1,7 @@
 import { useMemo, useCallback } from 'react';
-import { OptionTypes, clampSettingRange } from 'librechat-data-provider';
-import { Label, Slider, HoverCard, Input, InputNumber, HoverCardTrigger } from '@librechat/client';
-import type { DynamicSettingProps } from 'librechat-data-provider';
+import { OptionTypes, clampSettingRange } from 'pico-data-provider';
+import { Label, Slider, HoverCard, Input, InputNumber, HoverCardTrigger } from '@pico/client';
+import type { DynamicSettingProps } from 'pico-data-provider';
 import { useLocalize, useDebouncedInput, useParameterEffects, TranslationKeys } from '~/hooks';
 import { cn, defaultTextProps, optionText } from '~/utils';
 import { ESide, defaultDebouncedDelay } from '~/common';

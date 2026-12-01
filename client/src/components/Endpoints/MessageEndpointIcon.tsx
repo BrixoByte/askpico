@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { Feather } from 'lucide-react';
-import { EModelEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
-import { pxToRem, AssistantIcon, TooltipAnchor, ProviderAvatar } from '@librechat/client';
+import { EModelEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
+import { pxToRem, AssistantIcon, TooltipAnchor, ProviderAvatar } from '@pico/client';
 import type { IconProps } from '~/common';
 import { useProviderIcon } from '~/hooks/Endpoint';
 import { cn } from '~/utils';

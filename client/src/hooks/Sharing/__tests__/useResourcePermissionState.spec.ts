@@ -1,18 +1,18 @@
 import { renderHook } from '@testing-library/react';
-import { AccessRoleIds, PrincipalType, ResourceType } from 'librechat-data-provider';
+import { AccessRoleIds, PrincipalType, ResourceType } from 'pico-data-provider';
 import { useResourcePermissionState } from '../useResourcePermissionState';
 
 const mockUseGetResourcePermissionsQuery = jest.fn();
 const mockUseUpdateResourcePermissionsMutation = jest.fn();
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetResourcePermissionsQuery: (...args: unknown[]) =>
     mockUseGetResourcePermissionsQuery(...args),
   useUpdateResourcePermissionsMutation: () => mockUseUpdateResourcePermissionsMutation(),
 }));
 
 jest.mock('~/utils', () => {
-  const { AccessRoleIds: roleIds } = jest.requireActual('librechat-data-provider');
+  const { AccessRoleIds: roleIds } = jest.requireActual('pico-data-provider');
   return {
     getResourceConfig: () => ({ defaultViewerRoleId: roleIds.AGENT_VIEWER }),
   };

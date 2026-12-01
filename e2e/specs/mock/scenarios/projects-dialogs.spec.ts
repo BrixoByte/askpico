@@ -1,6 +1,6 @@
 import { randomUUID } from 'crypto';
 import type { Locator, Page, Route } from '@playwright/test';
-import { FileContext } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
 import { escapeRegExp, getAccessToken, uniqueName, NEW_CHAT_PATH } from '../helpers';
 import { requestResult } from '../content-filters.helpers';
 import { expect, test } from '../fixtures';

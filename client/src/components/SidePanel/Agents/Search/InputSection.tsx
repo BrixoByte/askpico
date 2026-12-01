@@ -1,6 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import * as Menu from '@ariakit/react/menu';
-import { Input, Label, SecretInput, DropdownPopup } from '@librechat/client';
+import { Input, Label, SecretInput, DropdownPopup } from '@pico/client';
 import type { UseFormRegister } from 'react-hook-form';
 import type { SearchApiKeyFormData } from '~/hooks/Plugins/useAuthSearchTool';
 import type { MenuItemProps } from '~/common';

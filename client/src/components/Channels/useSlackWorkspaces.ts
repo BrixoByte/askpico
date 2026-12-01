@@ -1,5 +1,5 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 
 /** Share paged installation metadata without sharing cache entries between accounts/tenants. */
 export function useSlackWorkspaces(principalKey: string, enabled = true) {

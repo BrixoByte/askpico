@@ -1,6 +1,6 @@
-import { Tools } from 'librechat-data-provider';
-import type { Agent, StatefulCodeEnvironment } from 'librechat-data-provider';
-import type { IConversation } from '@librechat/data-schemas';
+import { Tools } from 'pico-data-provider';
+import type { Agent, StatefulCodeEnvironment } from 'pico-data-provider';
+import type { IConversation } from '@pico/data-schemas';
 import type { CodeEnvironmentConfig, CodeExecutionContext } from '~/agents/execution';
 import type { RequestBody, ServerRequest } from '~/types';
 import {
@@ -208,7 +208,7 @@ export function withRequestCodeInputs({
     userId: params.userId ?? req.user?.id,
     implicitStatefulRouteAvailable: isImplicitStatefulCodeRouteAvailable(
       process.env.CODE_ENVIRONMENT_DECISION_VERSION,
-      process.env.LIBRECHAT_CODE_BASEURL_STATEFUL,
+      process.env.PICO_CODE_BASEURL_STATEFUL || process.env.LIBRECHAT_CODE_BASEURL_STATEFUL,
     ),
   };
 }

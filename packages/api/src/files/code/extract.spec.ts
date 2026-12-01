@@ -1,6 +1,6 @@
 import * as os from 'os';
 import * as path from 'path';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   extractCodeArtifactRawText,
   extractCodeArtifactInspectionText,
@@ -12,7 +12,7 @@ import {
 } from './extract';
 import { parseDocument } from '~/files/documents/crud';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     warn: jest.fn(),

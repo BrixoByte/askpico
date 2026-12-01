@@ -6,9 +6,9 @@ import {
   QueryKeys,
   hasSubagentReference,
   pruneSubagentReferences,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { QueryClient, UseMutationResult } from '@tanstack/react-query';
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 import { getAgentListQueryData, setAgentListQueryData } from './queries';
 
 /**

@@ -5,14 +5,14 @@ import {
   getAllowedCodeApprovalModes,
   resolveCodeApprovalMode,
   resolveCodePermissionDecision,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agents,
   CodeApprovalMode,
   CodeEnvironmentPermissionDecision,
   CodeEnvironmentUserConfigSchema,
   CodeEnvironmentUserSettings,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { HookCallback } from '@librechat/agents';
 import type { ResolvedToolApprovalHook } from './hooks';
 import {

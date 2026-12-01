@@ -1,13 +1,13 @@
 import type { AsyncLocalStorage } from 'async_hooks';
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { AsyncLocalStorage: ALS } = require('async_hooks');
   const tenantStorage = new ALS();
   return { tenantStorage, getTenantId: () => tenantStorage.getStore()?.tenantId };
 });
 
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { GetAppConfigOptions } from './service';
 import {
   resolveAppConfigForUser,
@@ -15,7 +15,7 @@ import {
   resolvePreLoginAppConfig,
 } from './resolve';
 
-const { tenantStorage } = jest.requireMock('@librechat/data-schemas') as {
+const { tenantStorage } = jest.requireMock('@pico/data-schemas') as {
   tenantStorage: AsyncLocalStorage<{ tenantId?: string }>;
 };
 

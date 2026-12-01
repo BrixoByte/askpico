@@ -1,4 +1,4 @@
-import type { TMessage, TSubmission, TConversation } from 'librechat-data-provider';
+import type { TMessage, TSubmission, TConversation } from 'pico-data-provider';
 import type { TerminalContext, StreamStatusResponse } from '../resumable';
 import { ResumableRun, ResumableSubscription, handleTransportFailure } from '../resumable';
 import { createHost, createScheduler } from '../__fixtures__/resumable';

@@ -103,7 +103,7 @@ test.describe('tool call steps', () => {
       .first();
     await expect(row).toBeVisible({ timeout: 30_000 });
 
-    /** The rule ships in `@librechat/client/style.css`; without it the row falls back to the
+    /** The rule ships in `@pico/client/style.css`; without it the row falls back to the
      *  inherited size and line height instead of the chat font scale. */
     const sizes = await row.evaluate((node) => {
       const probe = document.createElement('span');

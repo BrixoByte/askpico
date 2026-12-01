@@ -1,10 +1,10 @@
 import { memo, useState, useMemo, useCallback } from 'react';
+import { useRemScale } from '@pico/client';
 import { FixedSizeTree } from 'react-vtree';
 import { useNavigate } from 'react-router-dom';
-import { useRemScale } from '@librechat/client';
 import { ScrollText, ChevronDown, ChevronRight, Folder, Pin } from 'lucide-react';
 import type { FixedSizeNodeData, TreeWalkerValue, TreeWalker } from 'react-vtree';
-import type { TSkillSummary, TSkillFile } from 'librechat-data-provider';
+import type { TSkillSummary, TSkillFile } from 'pico-data-provider';
 import { useListSkillFilesQuery } from '~/data-provider';
 import { Collapse } from '~/components/ui';
 import { useLocalize } from '~/hooks';

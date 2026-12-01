@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { getEndpointField, resolveProviderId, endpointToProvider } from 'librechat-data-provider';
-import type { TEndpointsConfig, EModelEndpoint, ProviderId } from 'librechat-data-provider';
+import { getEndpointField, resolveProviderId, endpointToProvider } from 'pico-data-provider';
+import type { TEndpointsConfig, EModelEndpoint, ProviderId } from 'pico-data-provider';
 import { isImageURL } from '~/utils/icons';
 
 export interface ProviderIconResolution {

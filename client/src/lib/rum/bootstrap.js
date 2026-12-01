@@ -1,6 +1,7 @@
 import { getClientBuildId } from './build';
 
-const RUM_QUEUE_KEY = 'lc-rum-queue';
+const RUM_QUEUE_KEY = 'pico-rum-queue';
+const LEGACY_RUM_QUEUE_KEY = 'lc-rum-queue';
 const MAX_RUM_QUEUE = 20;
 
 function safeNow(targetWindow) {
@@ -32,9 +33,13 @@ export function installRumBootstrap(targetWindow) {
     targetSessionStorage = undefined;
   }
 
-  targetWindow.__lcRumQueue = Array.isArray(targetWindow.__lcRumQueue)
-    ? targetWindow.__lcRumQueue
-    : [];
+  /* One queue under both names: the inline stub or an asset of the other release
+   * may have registered only one of them. */
+  let existingQueue = targetWindow.__lcRumQueue;
+  if (!Array.isArray(existingQueue)) {
+    existingQueue = Array.isArray(targetWindow.__picoRumQueue) ? targetWindow.__picoRumQueue : [];
+  }
+  targetWindow.__lcRumQueue = targetWindow.__picoRumQueue = existingQueue;
 
   function enqueueRumEvent(event, shouldPersist) {
     if (targetWindow.__lcRumQueue.length >= MAX_RUM_QUEUE) {
@@ -71,12 +76,13 @@ export function installRumBootstrap(targetWindow) {
         throw new Error('sessionStorage unavailable');
       }
       targetSessionStorage.setItem(RUM_QUEUE_KEY, JSON.stringify(targetWindow.__lcRumQueue));
+      targetSessionStorage.setItem(LEGACY_RUM_QUEUE_KEY, JSON.stringify(targetWindow.__lcRumQueue));
     } catch {
       recordRumQueueStorageError('persist');
     }
   }
 
-  targetWindow.__lcRumPush = function (type, attributes) {
+  targetWindow.__picoRumPush = targetWindow.__lcRumPush = function (type, attributes) {
     try {
       enqueueRumEvent({
         type,
@@ -135,7 +141,7 @@ export function installRumBootstrap(targetWindow) {
       });
     });
     targetNavigator.serviceWorker.addEventListener('message', (event) => {
-      if (!event.data || event.data.type !== 'LC_SW_PING') {
+      if (!event.data || (event.data.type !== 'PICO_SW_PING' && event.data.type !== 'LC_SW_PING')) {
         return;
       }
       targetWindow.__lcRumPush('sw-ping');

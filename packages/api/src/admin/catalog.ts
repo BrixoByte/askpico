@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { logger, isBaseConfigPrincipal, BASE_CONFIG_PRINCIPAL_ID } from '@librechat/data-schemas';
+import { logger, isBaseConfigPrincipal, BASE_CONFIG_PRINCIPAL_ID } from '@pico/data-schemas';
 import {
   AuthType,
   PrincipalType,
@@ -9,7 +9,7 @@ import {
   getEnabledEndpoints,
   normalizeEndpointName,
   isProcessMCPServerConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AppConfig,
   ConfigRecord,
@@ -23,14 +23,14 @@ import type {
   AdminCatalogEndpointReason,
   AdminConfigCatalogResponse,
   AdminConfigEnvStatusResponse,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   TPlugin,
   TEndpoint,
   TModelsConfig,
   TCustomConfig,
   TEndpointsConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Response } from 'express';
 import type { CapabilityUser } from '~/middleware/capabilities';
 import type { GetAppConfigOptions } from '~/app/service';

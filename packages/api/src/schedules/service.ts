@@ -1,5 +1,5 @@
-import { isBalanceRefillDue, Permissions, PermissionTypes } from 'librechat-data-provider';
-import { logger, runAsSystem, tenantStorage, isRuntimeDisabled } from '@librechat/data-schemas';
+import { isBalanceRefillDue, Permissions, PermissionTypes } from 'pico-data-provider';
+import { logger, runAsSystem, tenantStorage, isRuntimeDisabled } from '@pico/data-schemas';
 import {
   DEFAULT_SCHEDULE_MCP_CONSENT_LIFETIME_HOURS,
   isScheduleMCPAuthorizationFailure,
@@ -8,10 +8,10 @@ import {
   projectScheduleMCPReceipt,
   readScheduleMCPReceipts,
   mergeScheduleMCPReceipts,
-} from 'librechat-data-provider';
-import type { ScheduleMethods, AppConfig, IBalance, IChatProject } from '@librechat/data-schemas';
-import type { TCheckpointerConfig } from 'librechat-data-provider';
-import type { ScheduleMCPOutcome } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ScheduleMethods, AppConfig, IBalance, IChatProject } from '@pico/data-schemas';
+import type { TCheckpointerConfig } from 'pico-data-provider';
+import type { ScheduleMCPOutcome } from 'pico-data-provider';
 import type { Types } from 'mongoose';
 import type {
   ScheduleEngineDeps,
@@ -136,7 +136,7 @@ export type ScheduleResumeClaimResult =
 /**
  * Api-side dependencies the schedules service needs injected: model methods,
  * config/balance access, and the owner-scoped agent access check. Everything
- * else (job store and tenant context) lives in `@librechat/api` and is imported
+ * else (job store and tenant context) lives in `@pico/api` and is imported
  * directly.
  */
 export interface SchedulesServiceDeps {

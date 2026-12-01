@@ -1,10 +1,10 @@
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryKeys, tMessageSchema } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { QueryKeys, tMessageSchema } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useConversationSeen as usePackageConversationSeen } from '@librechat/chat/react';
-import type { TMessage } from 'librechat-data-provider';
+import { useConversationSeen as usePackageConversationSeen } from '@pico/chat/react';
+import type { TMessage } from 'pico-data-provider';
 import {
   markLocallyCommittedReply,
   markServerFetchedReply,
@@ -32,8 +32,8 @@ function useConversationSeen(
 
 const mockMarkSeen = jest.fn();
 const mockGetMessages = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

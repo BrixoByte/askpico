@@ -16,7 +16,7 @@ import type {
   TTokenUsageEvent,
   TContextUsageEvent,
   TSteerUpdatedEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { GenerationProtocolVersion } from '../protocol';
 import type { RunEnd } from '../steer/types';
 import type { StepEvent } from '../reducer';

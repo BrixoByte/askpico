@@ -7,7 +7,7 @@ import {
   ContentTypes,
   EModelEndpoint,
   getResponseSender,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SchemaWithMeiliMethods } from '~/models/plugins/mongoMeili';
 import type * as t from '~/types';
 import {
@@ -2877,7 +2877,7 @@ describe('Share Methods', () => {
     });
 
     test('should handle NO_PARENT constant correctly', async () => {
-      const { Constants } = await import('librechat-data-provider');
+      const { Constants } = await import('pico-data-provider');
       const userId = new mongoose.Types.ObjectId().toString();
       const conversationId = `conv_${nanoid()}`;
       const shareId = `share_${nanoid()}`;

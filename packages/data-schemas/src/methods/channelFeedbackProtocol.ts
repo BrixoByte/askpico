@@ -1,5 +1,5 @@
-import { CHANNEL_DELIVERY_PARTS_HARD_MAX } from 'librechat-data-provider';
-import type { ChannelFeedbackVote } from 'librechat-data-provider';
+import { CHANNEL_DELIVERY_PARTS_HARD_MAX } from 'pico-data-provider';
+import type { ChannelFeedbackVote } from 'pico-data-provider';
 
 export const CHANNEL_FEEDBACK_VOTE_SLOTS_HARD_MAX: number = CHANNEL_DELIVERY_PARTS_HARD_MAX * 12;
 /** Obsolete receipts retain a seven-day conflict/idempotency window; current checkpoints stay pinned. */

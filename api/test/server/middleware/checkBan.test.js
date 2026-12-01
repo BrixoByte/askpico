@@ -20,7 +20,7 @@ jest.mock('~/cache', () => ({
   getLogStores: jest.fn(() => mockBanLogs),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),
@@ -29,7 +29,7 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   isEnabled: (value) => {
     if (typeof value === 'boolean') {
       return value;
@@ -55,8 +55,8 @@ jest.mock('~/server/middleware/denyRequest', () => jest.fn().mockResolvedValue(u
 jest.mock('ua-parser-js', () => jest.fn(() => ({ browser: { name: 'Chrome' } })));
 
 const checkBan = require('~/server/middleware/checkBan');
-const { logger } = require('@librechat/data-schemas');
-const { ViolationTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { ViolationTypes } = require('pico-data-provider');
 const { findUser } = require('~/models');
 const denyRequest = require('~/server/middleware/denyRequest');
 const uap = require('ua-parser-js');

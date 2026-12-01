@@ -1,7 +1,7 @@
 /** @jest-environment jsdom */
+import { EModelEndpoint } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { Agent, Assistant, TConversation, TMessage } from 'librechat-data-provider';
+import type { Agent, Assistant, TConversation, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { MessageFeedbackEvents, MessagesHost } from '../../../react/messages/host';
 import type { MessagePartsHost, MessagePartsUser } from '../../../react/host';
@@ -11,7 +11,7 @@ import { MessagesHostProvider } from '../../../react/messages/host';
 import { MessagePartsHostProvider } from '../../../react/host';
 import useMessageActions from '../useMessageActions';
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useLocalize: () => (key: string) => key,
 }));
 

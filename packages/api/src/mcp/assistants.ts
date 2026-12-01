@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Constants,
   Tools,
   buildServerNameAliases,
   normalizeServerName,
   splitMCPToolKey,
-} from 'librechat-data-provider';
-import type { MCPOptions, UIResource } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { MCPOptions, UIResource } from 'pico-data-provider';
 import type { Artifacts, LCAvailableTools, LCFunctionTool, ParsedServerConfig } from '~/mcp/types';
 import { createConcurrencyLimiter } from '~/utils/promise';
 import { findShadowedServerNames } from '~/mcp/utils';

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { ComposerPalette } from '@librechat/chat/components';
-import { ComposerHostProvider, useComposerHost } from '@librechat/chat/react';
-import type { ComposerPaletteProps } from '@librechat/chat/components';
+import { ComposerPalette } from '@pico/chat/components';
+import { ComposerHostProvider, useComposerHost } from '@pico/chat/react';
+import type { ComposerPaletteProps } from '@pico/chat/components';
 import { usePaletteSources } from './Composer/sources';
 import PaletteList from './PaletteList';
 

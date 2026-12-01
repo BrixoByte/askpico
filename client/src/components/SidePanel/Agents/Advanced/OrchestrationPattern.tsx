@@ -1,4 +1,4 @@
-import { HoverCard, HoverCardPortal, HoverCardContent } from '@librechat/client';
+import { HoverCard, HoverCardPortal, HoverCardContent } from '@pico/client';
 import type { ReactNode } from 'react';
 import { BetaPill, InfoTrigger } from './ui';
 import { ESide } from '~/common';

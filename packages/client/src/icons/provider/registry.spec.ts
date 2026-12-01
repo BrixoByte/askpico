@@ -1,4 +1,4 @@
-import { ProviderId } from 'librechat-data-provider';
+import { ProviderId } from 'pico-data-provider';
 import { getProviderIconDef, providerIcons } from './registry';
 
 describe('providerIcons', () => {

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { GenerationSettledListener } from './GenerationJobManager';
 import type { GenerationSettlementState } from './interfaces/IJobStore';
 

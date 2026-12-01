@@ -1,5 +1,5 @@
-import { Tools, EToolResources } from 'librechat-data-provider';
-import type { IConversation } from '@librechat/data-schemas';
+import { Tools, EToolResources } from 'pico-data-provider';
+import type { IConversation } from '@pico/data-schemas';
 import {
   partitionCommittedFiles,
   readResolvedConversationFiles,

@@ -1,8 +1,8 @@
 import { useMemo, useCallback } from 'react';
+import { useToastContext } from '@pico/client';
 import { useQueries } from '@tanstack/react-query';
-import { useToastContext } from '@librechat/client';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { useUpdateUserPluginsMutation } from 'librechat-data-provider/react-query';
+import { useUpdateUserPluginsMutation } from 'pico-data-provider/react-query';
 import {
   Tools,
   AuthType,
@@ -11,8 +11,8 @@ import {
   dataService,
   PermissionTypes,
   AgentCapabilities,
-} from 'librechat-data-provider';
-import type { TSkillSummary } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 import type { AgentForm, ExtendedFile } from '~/common';
 import type { AgentItem } from './items/types';
 import { useVerifyAgentToolAuth, useGetAgentFiles } from '~/data-provider';

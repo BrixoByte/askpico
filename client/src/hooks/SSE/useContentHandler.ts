@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useContentHandler as useStreamContent } from '@librechat/chat/react';
-import type { TMessage, ImageFile, PartMetadata } from 'librechat-data-provider';
-import type { ContentHandlers } from '@librechat/chat/react';
+import { useContentHandler as useStreamContent } from '@pico/chat/react';
+import type { TMessage, ImageFile, PartMetadata } from 'pico-data-provider';
+import type { ContentHandlers } from '@pico/chat/react';
 import { addFileToCache } from '~/utils';
 
 /** The package's content-frame handler, caching streamed image files in the app's file list. */

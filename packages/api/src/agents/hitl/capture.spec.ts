@@ -1,5 +1,5 @@
 import { Constants } from '@librechat/agents';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import { captureCodeExecutionApprovalBinding } from '../execution';
 import { captureRunPendingAction } from './capture';
 import { toClientPendingAction } from './policy';

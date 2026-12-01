@@ -1,13 +1,8 @@
 const mongoose = require('mongoose');
-const { AccessControlService, isEnabled, createPrincipalService } = require('@librechat/api');
-const {
-  tenantStorage,
-  getTenantId,
-  logger,
-  runAfterTransaction,
-} = require('@librechat/data-schemas');
+const { AccessControlService, isEnabled, createPrincipalService } = require('@pico/api');
+const { tenantStorage, getTenantId, logger, runAfterTransaction } = require('@pico/data-schemas');
 const { RetryHandlerOptions } = require('@microsoft/microsoft-graph-client');
-const { ResourceType, PrincipalType } = require('librechat-data-provider');
+const { ResourceType, PrincipalType } = require('pico-data-provider');
 const {
   entraIdPrincipalFeatureEnabled,
   getUserOwnedEntraGroups,
@@ -30,7 +25,7 @@ const validateResourceType = (resourceType) => {
 };
 
 /**
- * @import { TPrincipal } from 'librechat-data-provider'
+ * @import { TPrincipal } from 'pico-data-provider'
  */
 /**
  * Grant a permission to a principal for a resource using a role

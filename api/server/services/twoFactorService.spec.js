@@ -8,14 +8,14 @@ jest.mock('node:crypto', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   decryptV3: jest.fn(),
   decryptV2: jest.fn(),
 }));
 
 jest.mock('~/models', () => ({ consumeBackupCode: jest.fn() }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   generateTwoFactorLoginChallengeToken: jest.fn(),
   ...jest.requireActual('../../../packages/api/src/auth/recovery'),
 }));

@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Folder } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { Button, Input, Label, Spinner, Textarea, useToastContext } from '@librechat/client';
+import { Button, Input, Label, Spinner, Textarea, useToastContext } from '@pico/client';
 import {
   MAX_CHAT_PROJECT_DESCRIPTION_LENGTH,
   MAX_CHAT_PROJECT_NAME_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { KeyboardEvent, MutableRefObject, RefObject } from 'react';
-import type { TChatProject } from 'librechat-data-provider';
+import type { TChatProject } from 'pico-data-provider';
 import { useUpdateProjectMutation, useGetStartupConfig } from '~/data-provider';
 import { NotificationSeverity } from '~/common';
 import { useLocalize } from '~/hooks';

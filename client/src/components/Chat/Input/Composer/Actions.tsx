@@ -1,6 +1,6 @@
 import { useWatch } from 'react-hook-form';
-import { ComposerActions } from '@librechat/chat/components';
-import type { ComposerActionsProps } from '@librechat/chat/components';
+import { ComposerActions } from '@pico/chat/components';
+import type { ComposerActionsProps } from '@pico/chat/components';
 import { useChatFormContext } from '~/Providers';
 
 /**

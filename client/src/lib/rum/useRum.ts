@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import type { TRumConfig, TUser } from 'librechat-data-provider';
+import type { TRumConfig, TUser } from 'pico-data-provider';
 import type { HyperDXActionClient } from './diagnostics';
 import type { BrowserConfig } from './browser';
 import {
@@ -17,7 +17,7 @@ import { isReplayRouteAllowed } from './privacy';
 import { normalizeRumPath } from './routes';
 import { getClientBuildId } from './build';
 
-const PROXY_API_KEY = 'librechat-rum-proxy';
+const PROXY_API_KEY = 'pico-rum-proxy';
 
 let rumProxyToken: string | undefined;
 let rumProxyFetchPatched = false;

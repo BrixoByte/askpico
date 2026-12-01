@@ -1,4 +1,4 @@
-import type { TLangfusePromptListItem, TLangfusePromptListResponse } from 'librechat-data-provider';
+import type { TLangfusePromptListItem, TLangfusePromptListResponse } from 'pico-data-provider';
 import type { PromptCatalogSyncDeps, PromptCatalogSyncSource } from './promptCatalogSync';
 import { syncLangfusePromptCatalog } from './promptCatalogSync';
 import { makeSourceAuthorId } from '~/utils/author';

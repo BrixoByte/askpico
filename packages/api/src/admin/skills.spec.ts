@@ -1,5 +1,5 @@
-import { SystemCapabilities } from '@librechat/data-schemas';
-import type { ISkillSyncStatus } from '@librechat/data-schemas';
+import { SystemCapabilities } from '@pico/data-schemas';
+import type { ISkillSyncStatus } from '@pico/data-schemas';
 import type { NextFunction, Response } from 'express';
 import { createAdminSkillsSyncAccess, createAdminSkillsSyncHandlers } from './skills';
 

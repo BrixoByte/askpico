@@ -1,4 +1,4 @@
-const { createProvisionService } = require('@librechat/api');
+const { createProvisionService } = require('@pico/api');
 const { loadAuthValues } = require('~/server/services/Tools/credentials');
 const { uploadVectors } = require('./VectorDB/crud');
 const { getStrategyFunctions } = require('./strategies');
@@ -8,7 +8,7 @@ const { getStrategyFunctions } = require('./strategies');
  * so they are bound here and injected.
  *
  * Built on first use rather than at module load: this module is reachable from the
- * OpenAI-compatible controllers, whose suites partially mock @librechat/api, and a
+ * OpenAI-compatible controllers, whose suites partially mock @pico/api, and a
  * load-time call would throw before any provisioning is requested. */
 let service;
 const getService = () =>

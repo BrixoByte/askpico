@@ -4,14 +4,14 @@
  * carry no recovery code of their own — the worker is the only code path
  * stale clients fetch fresh. Ping every window client; reload the ones
  * that cannot answer. */
-const PING_TYPE = 'LC_SW_PING';
-const PONG_TYPE = 'LC_SW_PONG';
+const PING_TYPES = ['PICO_SW_PING', 'LC_SW_PING'];
+const PONG_TYPES = ['PICO_SW_PONG', 'LC_SW_PONG'];
 const PONG_TIMEOUT_MS = 1500;
 
 const pendingPongs = new Map();
 
 self.addEventListener('message', (event) => {
-  if (!event.data || event.data.type !== PONG_TYPE || !event.source) {
+  if (!event.data || !PONG_TYPES.includes(event.data.type) || !event.source) {
     return;
   }
   const resolvePong = pendingPongs.get(event.source.id);
@@ -29,7 +29,9 @@ function pingClient(client) {
         resolve(false);
       }
     }, PONG_TIMEOUT_MS);
-    client.postMessage({ type: PING_TYPE });
+    for (const type of PING_TYPES) {
+      client.postMessage({ type });
+    }
   });
 }
 

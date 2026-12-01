@@ -1,6 +1,6 @@
 import { Keyv } from 'keyv';
 import { EventEmitter } from 'events';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   CallToolResultSchema,
   ReadResourceResultSchema,
@@ -9,8 +9,8 @@ import {
   McpError,
   ErrorCode,
 } from '@modelcontextprotocol/sdk/types.js';
-import type { TMCPAppsPolicy } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import type { TMCPAppsPolicy } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { GraphTokenResolver } from '~/utils/graph';
 import type { MCPOAuthTokens } from '~/mcp/oauth';
 import type * as t from '~/mcp/types';
@@ -47,7 +47,7 @@ import * as graphUtils from '~/utils/graph';
 import { processMCPEnv } from '~/utils/env';
 
 // Mock external dependencies
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   getTenantId: jest.fn(),
   logger: {
     info: jest.fn(),

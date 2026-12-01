@@ -24,7 +24,7 @@ import {
   Spinner,
   TooltipAnchor,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   defaultAgentCapabilities,
   EToolResources,
@@ -33,8 +33,8 @@ import {
   MAX_CHAT_PROJECT_FILES,
   PermissionTypes,
   Permissions,
-} from 'librechat-data-provider';
-import type { TChatProjectFile, TError, TFile, TFileUpload } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TChatProjectFile, TError, TFile, TFileUpload } from 'pico-data-provider';
 import type { FileView } from '~/components/Chat/Input/Composer/Files';
 import {
   useAddProjectFileMutation,

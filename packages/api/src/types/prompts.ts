@@ -1,4 +1,4 @@
-import type { IPromptGroup as IPromptGroup } from '@librechat/data-schemas';
+import type { IPromptGroup as IPromptGroup } from '@pico/data-schemas';
 
 export interface PromptGroupsListResponse<T = IPromptGroup> {
   promptGroups: T[];

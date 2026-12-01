@@ -1,6 +1,6 @@
-import { dataService, QueryKeys, ResourceType } from 'librechat-data-provider';
+import { dataService, QueryKeys, ResourceType } from 'pico-data-provider';
 import { useMutation, useQueryClient, UseMutationResult } from '@tanstack/react-query';
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 
 /**
  * Hook for creating a new MCP server

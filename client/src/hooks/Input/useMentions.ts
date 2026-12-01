@@ -9,8 +9,8 @@ import {
   getConfigDefaults,
   isAssistantsEndpoint,
   resolveModelSpecEndpoint,
-} from 'librechat-data-provider';
-import type { TAssistantsMap, TEndpointsConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TAssistantsMap, TEndpointsConfig } from 'pico-data-provider';
 import type { MentionOption } from '~/common';
 import {
   useModelCatalog,

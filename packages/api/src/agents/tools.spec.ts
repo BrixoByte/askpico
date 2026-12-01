@@ -74,7 +74,7 @@ import fs from 'fs';
 import path from 'path';
 import { CODE_EXECUTION_TOOLS, ReadFileToolDefinition } from '@librechat/agents';
 import type { LCTool, LCToolRegistry } from '@librechat/agents';
-import { CODE_WORKSPACE_OPERATIONS, Constants } from 'librechat-data-provider';
+import { CODE_WORKSPACE_OPERATIONS, Constants } from 'pico-data-provider';
 import {
   buildToolSet,
   buildRunToolSet,

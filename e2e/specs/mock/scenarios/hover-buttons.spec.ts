@@ -20,7 +20,7 @@ import {
   deleteMessagesByConversation,
 } from '../db';
 
-/** The toolbar `@librechat/chat` renders under each turn: rerun, continue, edit, copy and
+/** The toolbar `@pico/chat` renders under each turn: rerun, continue, edit, copy and
  *  read-aloud, with the thread and the read-aloud control supplied by the app's messages host. */
 
 const ROOT_PARENT = '00000000-0000-0000-0000-000000000000';

@@ -3,7 +3,7 @@ import { RecoilRoot } from 'recoil';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import { Permissions, PermissionTypes, dataService } from 'librechat-data-provider';
+import { Permissions, PermissionTypes, dataService } from 'pico-data-provider';
 import type { PermissionConfig } from '../AdminSettingsDialog';
 import AdminSettingsDialog from '../AdminSettingsDialog';
 import { AuthContext } from '~/hooks/AuthContext';
@@ -12,8 +12,8 @@ import { AuthContext } from '~/hooks/AuthContext';
  * The dialog runs on the real role selector, role menu and translations. Only the roles list
  * request is answered here; each role's permissions come from the signed-in session, as in the app.
  */
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, listRoles: jest.fn() } };
 });
 

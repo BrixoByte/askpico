@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { useCreateAgentApiKeyMutation } from 'librechat-data-provider/react-query';
-import { Button, Input, Label, Radio, Spinner, useToastContext } from '@librechat/client';
-import type { TAgentApiKeyCreateResponse } from 'librechat-data-provider';
+import { useCreateAgentApiKeyMutation } from 'pico-data-provider/react-query';
+import { Button, Input, Label, Radio, Spinner, useToastContext } from '@pico/client';
+import type { TAgentApiKeyCreateResponse } from 'pico-data-provider';
 import type { FormEvent } from 'react';
 import { computeExpiresAt, formatDate, DEFAULT_EXPIRY, EXPIRY_OPTIONS } from './utils';
 import { useLocalize } from '~/hooks';

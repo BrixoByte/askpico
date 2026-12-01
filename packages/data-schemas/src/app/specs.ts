@@ -2,8 +2,8 @@ import {
   EModelEndpoint,
   normalizeEndpointName,
   materializeModelSpecEndpoints,
-} from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import logger from '~/config/winston';
 
 /**

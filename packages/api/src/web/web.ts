@@ -3,7 +3,7 @@ import {
   webSearchKeys,
   webSearchUrlApiKeys,
   webSearchSelectionFields,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   AuthType,
   RerankerTypes,
@@ -13,9 +13,9 @@ import {
   ScraperProviders,
   webSearchSchema,
   extractVariableName,
-} from 'librechat-data-provider';
-import type { TWebSearchKeys, TWebSearchCategories } from '@librechat/data-schemas';
-import type { TCustomConfig, TWebSearchConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TWebSearchKeys, TWebSearchCategories } from '@pico/data-schemas';
+import type { TCustomConfig, TWebSearchConfig } from 'pico-data-provider';
 import type { KeenableScraperConfig } from '@librechat/agents';
 import { isSSRFTarget, resolveHostnameSSRF, getEffectivePort } from '../auth';
 import { resolveStoredConfigSecret } from '~/admin/secrets';

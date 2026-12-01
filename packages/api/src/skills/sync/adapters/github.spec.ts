@@ -1,4 +1,4 @@
-import type { SkillSyncGitHubSourceConfig } from 'librechat-data-provider';
+import type { SkillSyncGitHubSourceConfig } from 'pico-data-provider';
 import type { RepoCommit } from './types';
 import { createGitHubRepoAdapter } from './github';
 

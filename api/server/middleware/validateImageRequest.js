@@ -4,7 +4,7 @@ const {
   getAppConfigOptionsFromUser,
   getBasePath,
   isEnabled,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   findSession,
   getAgent,
@@ -29,7 +29,7 @@ const getAssistantEndpointConfigs = (appConfig) =>
   ].filter(Boolean);
 
 /**
- * Thin Express adapter for the typed image-authorization service in `@librechat/api`.
+ * Thin Express adapter for the typed image-authorization service in `@pico/api`.
  * @param {{secureImageLinks?: boolean, assistantEndpoints?: object[]}} [config]
  */
 function createValidateImageRequest(config = {}) {

@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
-import { Button, SecretInput } from '@librechat/client';
+import { Button, SecretInput } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 const fadeAnimation = {

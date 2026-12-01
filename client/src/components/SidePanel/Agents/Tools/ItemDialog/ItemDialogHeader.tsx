@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { OGDialogHeader, OGDialogTitle, OGDialogDescription } from '@librechat/client';
+import { OGDialogHeader, OGDialogTitle, OGDialogDescription } from '@pico/client';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { AgentItem } from '../items/types';
 import { getIconForItem } from '../items/icons';

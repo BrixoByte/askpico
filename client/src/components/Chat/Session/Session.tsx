@@ -1,9 +1,9 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { ListTodo } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import { TooltipAnchor } from '@pico/client';
 import { useAtom, useAtomValue } from 'jotai';
-import { TooltipAnchor } from '@librechat/client';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import {
   SESSION_RAIL_ID,
   sessionRailOpen,

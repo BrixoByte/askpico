@@ -30,7 +30,10 @@ export const generateAgentTriggerToken = (userId: string, expireIn: string = '60
 
 /** Verify the signed trigger scope together with its explicit transport marker. */
 export const isAgentTriggerRequest = (req?: AgentTriggerRequest): boolean => {
-  if (req?.headers?.['x-lc-agent-trigger'] !== '1') {
+  if (
+    req?.headers?.['x-pico-agent-trigger'] !== '1' &&
+    req?.headers?.['x-lc-agent-trigger'] !== '1'
+  ) {
     return false;
   }
   const auth = req.headers.authorization;

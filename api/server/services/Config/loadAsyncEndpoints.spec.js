@@ -23,17 +23,17 @@ function mockDependencies() {
     access: mockAccess,
   }));
 
-  mockOptionalModule('@librechat/api', () => ({
+  mockOptionalModule('@pico/api', () => ({
     isEnabled: (value) => value === true || value === 'true' || value === '1',
     isUserProvided: mockIsUserProvided,
     isServiceKeyAvailable: mockLoadServiceKey,
   }));
 
-  mockOptionalModule('@librechat/data-schemas', () => ({
+  mockOptionalModule('@pico/data-schemas', () => ({
     logger: mockLogger,
   }));
 
-  mockOptionalModule('librechat-data-provider', () => ({
+  mockOptionalModule('pico-data-provider', () => ({
     EModelEndpoint: {
       agents: 'agents',
       anthropic: 'anthropic',

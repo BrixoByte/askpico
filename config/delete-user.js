@@ -4,7 +4,7 @@
 const path = require('path');
 const mongoose = require('mongoose');
 const { randomUUID } = require('node:crypto');
-const { createModels, runAsSystem, tenantStorage } = require('@librechat/data-schemas');
+const { createModels, runAsSystem, tenantStorage } = require('@pico/data-schemas');
 const { User } = createModels(mongoose);
 require('module-alias')({ base: path.resolve(__dirname, '..', 'api') });
 const {
@@ -20,8 +20,8 @@ const {
   cleanupMCPServerOAuth,
   revokeUserCodeEnvironmentWorkers,
   deleteAllSharedLinksWithCleanup,
-} = require('@librechat/api');
-const { CacheKeys } = require('librechat-data-provider');
+} = require('@pico/api');
+const { CacheKeys } = require('pico-data-provider');
 const { getFlowStateManager } = require('~/config');
 const getLogStores = require('~/cache/getLogStores');
 const { getAppConfig } = require('~/server/services/Config');

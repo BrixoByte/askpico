@@ -1,4 +1,4 @@
-import type { TLangfusePromptListResponse } from 'librechat-data-provider';
+import type { TLangfusePromptListResponse } from 'pico-data-provider';
 import type { PromptGroupSourceIdentity } from '~/prompts/types';
 import type { PromptService } from '~/prompts/service';
 import type { DistributedLock } from '~/cache/lock';

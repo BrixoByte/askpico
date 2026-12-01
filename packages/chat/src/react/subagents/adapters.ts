@@ -1,4 +1,4 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import type {
   Agents,
   PartMetadata,
@@ -11,7 +11,7 @@ import type {
   TMessageContentParts,
   TAttachment,
   FullToolCall,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SubagentProgress } from './state';
 import { REDACTED_REASONING_MARKER } from './redaction';
 

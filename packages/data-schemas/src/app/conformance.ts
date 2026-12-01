@@ -16,8 +16,8 @@
  * spec. Tenant isolation has its own contract in `~/tenant/conformance`.
  */
 
-import { PrincipalType, PrincipalModel } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { PrincipalType, PrincipalModel } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { ConfigDraft, ConfigStore, ConfigRecord, ConfigPrincipal } from './store';
 import {
   isConfigMoveRefused,

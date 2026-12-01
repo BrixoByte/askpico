@@ -43,19 +43,19 @@ jest.mock('../../../../packages/api/src/mcp/oauth/cleanup', () => ({
   prepareMCPServerOAuthDeletion: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), info: jest.fn() },
   webSearchKeys: [],
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   Tools: {},
   CacheKeys: {},
   Constants: { mcp_delimiter: '::', mcp_prefix: 'mcp_' },
   FileSources: {},
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   clearSessionHintCookie: jest.fn(),
   createEmailChangeService: jest.fn(() => ({
     requestEmailChange: jest.fn(),
@@ -87,9 +87,7 @@ jest.mock('@librechat/api', () => ({
   openCheckpointDeletion: jest.fn(async (userId, tenantId, _root, cfg) => ({
     remember: jest.fn(),
     cleanup: () =>
-      jest
-        .requireMock('@librechat/api')
-        .deleteOwnedAgentCheckpoints(userId, tenantId, undefined, cfg),
+      jest.requireMock('@pico/api').deleteOwnedAgentCheckpoints(userId, tenantId, undefined, cfg),
     acknowledge: jest.fn(),
   })),
 }));
@@ -197,7 +195,7 @@ jest.mock('~/cache', () => ({
 }));
 
 const { deleteUserController } = require('~/server/controllers/UserController');
-const { deleteOwnedAgentCheckpoints, clearSessionHintCookie } = require('@librechat/api');
+const { deleteOwnedAgentCheckpoints, clearSessionHintCookie } = require('@pico/api');
 
 function createRes() {
   const res = {};
@@ -358,7 +356,7 @@ describe('deleteUserController - 2FA enforcement', () => {
   });
 
   it('logs the deleted account by id and tenant without the email address', async () => {
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     logger.info.mockClear();
     const req = {
       user: { id: USER_ID, _id: USER_ID, email: 'a@b.com', tenantId: 'tenant-1' },

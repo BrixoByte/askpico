@@ -1,4 +1,4 @@
-import { ResourceType, PermissionBits, hasPermissions } from 'librechat-data-provider';
+import { ResourceType, PermissionBits, hasPermissions } from 'pico-data-provider';
 import type { Types } from 'mongoose';
 
 export interface RemoteAgentAccessResult {

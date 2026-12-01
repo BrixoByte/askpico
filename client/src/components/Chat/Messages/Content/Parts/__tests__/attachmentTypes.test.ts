@@ -1,4 +1,4 @@
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import { artifactTypeForAttachment } from '../attachmentTypes';
 import { TOOL_ARTIFACT_TYPES } from '~/utils/artifacts';
 

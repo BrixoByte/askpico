@@ -1,4 +1,4 @@
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { areConversationRenderPropsEqual } from '../utils';
 
 const convo = { conversationId: 'c1', title: 'Chat' } as TConversation;

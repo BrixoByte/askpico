@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { compare, hash } from 'bcryptjs';
+import { logger } from '@pico/data-schemas';
 import { Worker } from 'node:worker_threads';
 import { availableParallelism } from 'node:os';
-import { logger } from '@librechat/data-schemas';
 import type { HashJob, HashReply } from './hash-worker';
 
 type HashRequest =
@@ -145,7 +145,7 @@ export function configureHashPool(config?: { maxWorkers?: number }): void {
 
 function getHashPool(): HashPool {
   pool ??= createHashPool(
-    path.join(path.dirname(require.resolve('@librechat/api')), 'auth/hash-worker.cjs'),
+    path.join(path.dirname(require.resolve('@pico/api')), 'auth/hash-worker.cjs'),
     configuredSize,
   );
   return pool;

@@ -1,4 +1,4 @@
-import type { TMCPAppsPolicy } from 'librechat-data-provider';
+import type { TMCPAppsPolicy } from 'pico-data-provider';
 
 export type MCPClientCapabilityProfile = 'standard' | 'apps';
 

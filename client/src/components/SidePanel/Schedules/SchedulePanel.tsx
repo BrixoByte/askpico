@@ -1,7 +1,7 @@
 import { useState, type ReactNode, useId } from 'react';
 import { Plus } from 'lucide-react';
-import { Button, FilterInput, TooltipAnchor } from '@librechat/client';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { Button, FilterInput, TooltipAnchor } from '@pico/client';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import { PanelContent, PanelFooter, PanelHeader } from '~/components/ui';
 import { useChatProjectNames } from './useScheduleProjects';
 import ScheduleCardSkeleton from './ScheduleCardSkeleton';

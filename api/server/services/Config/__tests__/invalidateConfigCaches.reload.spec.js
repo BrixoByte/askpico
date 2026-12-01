@@ -8,7 +8,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const yaml = require('js-yaml');
-const { Constants } = require('librechat-data-provider');
+const { Constants } = require('pico-data-provider');
 const { loadAndFormatTools } = require('~/server/services/start/tools');
 
 jest.mock('~/server/services/start/tools', () => ({

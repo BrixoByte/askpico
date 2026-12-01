@@ -2,14 +2,14 @@
  * @jest-environment jsdom
  */
 import { render, screen } from '@testing-library/react';
-import type { Agent } from 'librechat-data-provider';
+import type { Agent } from 'pico-data-provider';
 import type { MessagePartsHost, MessagePartsMarkdownProps } from '../../react/host';
 import { emptyToolCallChrome, MessagePartsHostProvider } from '../../react/host';
 import AgentUpdate from '../AgentUpdate';
 import Text from '../Text';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

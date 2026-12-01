@@ -1,4 +1,4 @@
-import type { ConfigOverrideState } from '@librechat/data-schemas';
+import type { ConfigOverrideState } from '@pico/data-schemas';
 import { bindSecretDestinations, entersBoundSecret } from './binding';
 import { getRebindingIdentity } from '~/app/rebinding';
 

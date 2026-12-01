@@ -16,7 +16,7 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual('react');
   return {
     Button: ({ children, ...rest }: any) => React.createElement('button', rest, children),

@@ -13,13 +13,13 @@ import {
   PrincipalType,
   PrincipalModel,
   PermissionTypes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   createMCPAuthorityBootRevision,
   createMCPAuthorityCredentialRevision,
   createMCPAuthorityDatabaseSourceRevision,
 } from '~/methods/mcpAuthority';
-import type { MCPOptions } from 'librechat-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import { tenantStorage } from '~/config/tenantContext';
 import type { AllMethods } from '~/methods';
 import { createMethods } from '~/methods';

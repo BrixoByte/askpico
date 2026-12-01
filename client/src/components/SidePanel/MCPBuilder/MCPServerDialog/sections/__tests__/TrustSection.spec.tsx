@@ -43,7 +43,7 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   return {
     Checkbox: ({

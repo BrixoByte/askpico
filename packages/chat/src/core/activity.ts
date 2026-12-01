@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 
 /**
  * The messages whose background activity a thread row shows after itself, or none.

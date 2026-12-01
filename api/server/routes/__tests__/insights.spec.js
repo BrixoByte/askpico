@@ -10,7 +10,7 @@ let mockAccessHandlerDeps;
 let mockDashboardHandlerDeps;
 let mockUser = { id: 'user-id', role: 'USER' };
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createInsightsAccessHandler: (...args) => {
     [mockAccessHandlerDeps] = args;
     return mockCreateInsightsAccessHandler(...args);

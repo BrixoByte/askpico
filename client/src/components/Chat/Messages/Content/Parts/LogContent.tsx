@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { isAfter } from 'date-fns';
-import { imageExtRegex } from 'librechat-data-provider';
-import type { TFile, TAttachment, TAttachmentMetadata } from 'librechat-data-provider';
+import { imageExtRegex } from 'pico-data-provider';
+import type { TFile, TAttachment, TAttachmentMetadata } from 'pico-data-provider';
 import type { Artifact } from '~/common';
 import {
   artifactTypeForAttachment,

@@ -1,6 +1,6 @@
-import { ProviderId } from 'librechat-data-provider';
+import { ProviderId } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import type { Endpoint, SelectedValues } from '~/common';
 import { EndpointModelItem } from '../EndpointModelItem';
 

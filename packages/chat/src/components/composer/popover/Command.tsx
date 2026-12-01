@@ -1,5 +1,5 @@
 import { useId, useRef, useEffect } from 'react';
-import { Input, Spinner, useRemScale } from '@librechat/client';
+import { Input, Spinner, useRemScale } from '@pico/client';
 import type { Dispatch, ReactNode, SetStateAction, KeyboardEvent } from 'react';
 import type { CommandListProps, CommandListRow } from '../../../react/input';
 import type { MentionItemProps } from '../MentionItem';

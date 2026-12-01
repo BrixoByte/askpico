@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { Providers } from '@librechat/agents';
 import { DynamicStructuredTool } from '@librechat/agents/langchain/tools';
 import type { EventHandler, StreamPreemption, ToolExecuteBatchRequest } from '@librechat/agents';
-import type { BackgroundToolResultClaim } from '@librechat/data-schemas';
+import type { BackgroundToolResultClaim } from '@pico/data-schemas';
 import type { InterruptibleToolBatchRequest } from '../tools';
 import { SteerToolInterrupt, interruptToolHandler, supportsRunInterruption } from '../tools';
 import { CHECK_BACKGROUND_TASK_NAME } from '~/agents/background';

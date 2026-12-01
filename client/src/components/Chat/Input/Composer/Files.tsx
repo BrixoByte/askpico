@@ -1,10 +1,10 @@
 import { memo, useRef, useMemo, useState, useEffect } from 'react';
 import { Eye, Search } from 'lucide-react';
-import { getPreviewKind } from '@librechat/chat';
-import { apiBaseUrl } from 'librechat-data-provider';
-import { Button, IconButton, Spinner, useToastContext } from '@librechat/client';
-import { FilePreview, getFileType, DialogImage } from '@librechat/chat/components';
-import type { TFile } from 'librechat-data-provider';
+import { getPreviewKind } from '@pico/chat';
+import { apiBaseUrl } from 'pico-data-provider';
+import { Button, IconButton, Spinner, useToastContext } from '@pico/client';
+import { FilePreview, getFileType, DialogImage } from '@pico/chat/components';
+import type { TFile } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import FilePreviewDialog, {
   formatBytes,

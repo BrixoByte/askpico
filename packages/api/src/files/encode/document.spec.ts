@@ -1,6 +1,6 @@
 import { Providers } from '@librechat/agents';
-import { mbToBytes } from 'librechat-data-provider';
-import type { AppConfig, IMongoFile } from '@librechat/data-schemas';
+import { mbToBytes } from 'pico-data-provider';
+import type { AppConfig, IMongoFile } from '@pico/data-schemas';
 import type { BedrockDocumentBlock, ServerRequest } from '~/types';
 import type { PayloadContentPart } from './document';
 import {

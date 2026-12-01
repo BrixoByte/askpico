@@ -1,4 +1,4 @@
-import type { MCPAuthorityProofV1, MCPAuthorityMethods } from '@librechat/data-schemas';
+import type { MCPAuthorityProofV1, MCPAuthorityMethods } from '@pico/data-schemas';
 import { MCPAuthorityProofResolver } from './index';
 
 const proof: MCPAuthorityProofV1 = Object.freeze({

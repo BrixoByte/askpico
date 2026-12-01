@@ -1,7 +1,7 @@
 const { fetch } = require('undici');
 const { Tool } = require('@librechat/agents/langchain/tools');
 const { getEnvironmentVariable } = require('@librechat/agents/langchain/utils/env');
-const { getEnvProxyDispatcher, runToolRequest, toolRequestBudget } = require('@librechat/api');
+const { getEnvProxyDispatcher, runToolRequest, toolRequestBudget } = require('@pico/api');
 
 const tavilySearchJsonSchema = {
   type: 'object',

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { isValidObjectIdString } from '@librechat/data-schemas';
+import { isValidObjectIdString } from '@pico/data-schemas';
 import { makeSourceAuthorId } from './author';
 
 describe('makeSourceAuthorId', () => {

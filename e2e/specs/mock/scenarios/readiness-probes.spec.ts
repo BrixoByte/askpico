@@ -108,14 +108,14 @@ async function until(check, expected, timeoutMs = 15000) {
   process.env.REDIS_RETRY_MAX_DELAY = '100';
 
   const express = require('express');
-  const { logger } = require('@librechat/data-schemas');
+  const { logger } = require('@pico/data-schemas');
   logger.silent = true;
   const {
     cacheConfig,
     ioredisClient,
     keyvRedisClient,
     createReadinessHandler,
-  } = require('@librechat/api');
+  } = require('@pico/api');
 
   const app = express();
   app.get('/livez', (_req, res) => res.status(200).send('OK'));

@@ -1,5 +1,5 @@
 import React, { useRef, useMemo, useState, useCallback } from 'react';
-import { SharePointIcon } from '@librechat/client';
+import { SharePointIcon } from '@pico/client';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import {
   FileSearch,
@@ -21,12 +21,8 @@ import {
   defaultAgentCapabilities,
   bedrockDocumentExtensions,
   isDocumentSupportedProvider,
-} from 'librechat-data-provider';
-import type {
-  TConversation,
-  EndpointFileConfig,
-  MimeUploadCapability,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation, EndpointFileConfig, MimeUploadCapability } from 'pico-data-provider';
 import type { SharePointFile } from '~/data-provider/Files/sharepoint';
 import type { ExtendedFile, FileSetter } from '~/common';
 import {

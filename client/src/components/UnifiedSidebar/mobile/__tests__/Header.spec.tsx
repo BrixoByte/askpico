@@ -11,7 +11,7 @@ jest.mock('~/hooks/useKeyboardShortcuts', () => ({
   useShortcutAriaKey: () => 'Meta+Shift+S',
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: jest
     .requireActual<typeof import('react')>('react')
     .forwardRef<

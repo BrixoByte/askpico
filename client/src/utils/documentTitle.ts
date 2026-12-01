@@ -1,4 +1,4 @@
-import { LocalStorageKeys } from 'librechat-data-provider';
+import { LocalStorageKeys } from 'pico-data-provider';
 
 export const CHAT_TITLE_IN_TAB_KEY = 'chatTitleInTab';
 export const DEFAULT_APP_TITLE = 'Pico';
@@ -6,7 +6,7 @@ let documentTitleRevision = 0;
 
 export const getDocumentTitleRevision = (): number => documentTitleRevision;
 
-export { hasRealTitle } from '@librechat/chat';
+export { hasRealTitle } from '@pico/chat';
 
 const getAppTitle = (): string => {
   try {

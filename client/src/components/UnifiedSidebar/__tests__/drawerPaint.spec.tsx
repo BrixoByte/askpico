@@ -20,7 +20,7 @@ import UnifiedSidebar from '../UnifiedSidebar';
 
 const mockSidebarState = { isSmallScreen: true, expanded: false, setExpanded: jest.fn() };
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useMediaQuery: () => false,
   useRemScale: () => 1,
 }));
@@ -45,8 +45,8 @@ jest.mock('~/hooks', () => ({
   useShowMarketplace: () => false,
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   ChatProvider: ({ children }: { children: ReactNode }) => <>{children}</>,
 }));
 

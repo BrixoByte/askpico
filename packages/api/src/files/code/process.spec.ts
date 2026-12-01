@@ -9,17 +9,17 @@ import { mockClient } from 'aws-sdk-client-mock';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { buffer as readStream } from 'node:stream/consumers';
+import { createMethods, fileSchema } from '@pico/data-schemas';
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3';
-import { createMethods, fileSchema } from '@librechat/data-schemas';
 import {
   FileContext,
   FileSources,
   EToolResources,
   getEndpointFileConfig,
   mergeFileConfig,
-} from 'librechat-data-provider';
-import type { CodeFileCommitData, IMongoFile } from '@librechat/data-schemas';
-import type { TFile } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeFileCommitData, IMongoFile } from '@pico/data-schemas';
+import type { TFile } from 'pico-data-provider';
 import type { CodeOutputProcessorDeps } from './process';
 import type { TGetFiles } from '~/agents/resources';
 import type { CodeFileAgent } from './queued';

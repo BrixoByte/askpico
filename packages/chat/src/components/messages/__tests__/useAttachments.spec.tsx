@@ -12,15 +12,15 @@
  */
 
 import { useEffect } from 'react';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { renderHook } from '@testing-library/react';
 import { Provider as JotaiProvider, useSetAtom } from 'jotai';
-import type { TAttachment, TFile, TAttachmentMetadata } from 'librechat-data-provider';
+import type { TAttachment, TFile, TAttachmentMetadata } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 
 type AttachmentFixture = TFile & TAttachmentMetadata;
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useLocalize: () => (key: string) => key,
 }));
 

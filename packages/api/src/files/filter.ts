@@ -3,9 +3,9 @@ import {
   getEndpointFileConfig,
   mergeFileConfig,
   fileConfig,
-} from 'librechat-data-provider';
-import type { RegexLike, TFile } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { RegexLike, TFile } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 /**
  * Checks if a MIME type is supported by the endpoint configuration

@@ -6,8 +6,8 @@ import type { EnvReferencePolicy } from './allowlist';
 type Allowlist = typeof import('./allowlist');
 
 /** Loaded after `CREDS_KEY` is set: the encryption key is read when data-schemas loads. */
-let encryptV3: typeof import('@librechat/data-schemas').encryptV3;
-let loadWebSearchConfig: typeof import('@librechat/data-schemas').loadWebSearchConfig;
+let encryptV3: typeof import('@pico/data-schemas').encryptV3;
+let loadWebSearchConfig: typeof import('@pico/data-schemas').loadWebSearchConfig;
 let parseEnvAllowlist: Allowlist['parseEnvAllowlist'];
 let getEnvReferenceIssues: Allowlist['getEnvReferenceIssues'];
 let neutralizeEnvReferences: Allowlist['neutralizeEnvReferences'];
@@ -18,7 +18,7 @@ let ENV_LITERAL_TEXT_PATHS: Allowlist['ENV_LITERAL_TEXT_PATHS'];
 let ENV_REFERENCE_NOT_ALLOWED: string;
 
 beforeAll(async () => {
-  ({ encryptV3, loadWebSearchConfig } = await import('@librechat/data-schemas'));
+  ({ encryptV3, loadWebSearchConfig } = await import('@pico/data-schemas'));
   ({
     parseEnvAllowlist,
     getEnvReferenceIssues,

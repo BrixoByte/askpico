@@ -1,6 +1,6 @@
-import { imageExtRegex } from 'librechat-data-provider';
-import { attachmentIdentity, attachmentFileKey } from '@librechat/chat';
-import type { TAttachment } from 'librechat-data-provider';
+import { imageExtRegex } from 'pico-data-provider';
+import { attachmentIdentity, attachmentFileKey } from '@pico/chat';
+import type { TAttachment } from 'pico-data-provider';
 
 /** Sources the browser already resolves on its own. */
 const ABSOLUTE_SOURCE_PATTERN = /^(?:[a-z][a-z\d+\-.]*:|\/\/)/i;

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { DEFAULT_CODE_HIGHLIGHT_THROTTLE_MS } from 'librechat-data-provider';
+import { DEFAULT_CODE_HIGHLIGHT_THROTTLE_MS } from 'pico-data-provider';
 
 import {
   enableCodeInterpreter,

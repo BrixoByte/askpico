@@ -1,4 +1,4 @@
-import { reasoningOverrideSchema, type TReasoningOverride } from 'librechat-data-provider';
+import { reasoningOverrideSchema, type TReasoningOverride } from 'pico-data-provider';
 
 export type PersistedReasoningOverrideInput = {
   rawReasoningOverride: unknown;

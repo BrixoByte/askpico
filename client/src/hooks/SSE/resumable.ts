@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { documentVisibility } from '@librechat/chat';
-import type { ResumableServices, ResumableStreamParams } from '@librechat/chat/react';
+import { documentVisibility } from '@pico/chat';
+import type { ResumableServices, ResumableStreamParams } from '@pico/chat/react';
 import { useGetUserBalance, fetchStreamStatus } from '~/data-provider';
 import { useChatTransport } from '~/Providers/ChatTransportContext';
 import { useChatSettings } from '~/Providers/ChatSettingsContext';
@@ -11,12 +11,12 @@ import useResumablePane from './pane';
 import useSteerState from './steer';
 import { logger } from '~/utils';
 
-export { ABORT_SWEEP_STATUSES, selectLocalSteersForQueue } from '@librechat/chat';
+export { ABORT_SWEEP_STATUSES, selectLocalSteersForQueue } from '@pico/chat';
 
 /**
  * The services a pane's resumable stream runs on in this app: its query cache, steer chips,
  * stream handlers, pane controls, balance refresh and transport. The binding in
- * `@librechat/chat/react` owns the run, the stream id and how a stream re-attaches.
+ * `@pico/chat/react` owns the run, the stream id and how a stream re-attaches.
  */
 export function useResumableServices({
   run,

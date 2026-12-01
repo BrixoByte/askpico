@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { Send } from 'lucide-react';
-import { Button } from '@librechat/client';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { Button } from '@pico/client';
+import type { TPromptGroup } from 'pico-data-provider';
 import useChatScopedRequest from '~/hooks/Prompts/useChatScopedRequest';
 import { useLocalize, useSubmitMessage } from '~/hooks';
 import { useRecordPromptUsage } from '~/data-provider';

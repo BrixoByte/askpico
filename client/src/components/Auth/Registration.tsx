@@ -1,9 +1,9 @@
 import React, { useContext, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { loginPage } from 'librechat-data-provider';
+import { loginPage } from 'pico-data-provider';
 import { Turnstile } from '@marsidev/react-turnstile';
+import { useRegisterUserMutation } from 'pico-data-provider/react-query';
 import { useNavigate, useOutletContext, useLocation } from 'react-router-dom';
-import { useRegisterUserMutation } from 'librechat-data-provider/react-query';
 import {
   ThemeContext,
   SecretInput,
@@ -12,8 +12,8 @@ import {
   Input,
   isDark,
   floatingLabel,
-} from '@librechat/client';
-import type { TRegisterUser, TError } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TRegisterUser, TError } from 'pico-data-provider';
 import type { TLoginLayoutContext } from '~/common';
 import { useLocalize, TranslationKeys } from '~/hooks';
 import { ErrorMessage } from './ErrorMessage';

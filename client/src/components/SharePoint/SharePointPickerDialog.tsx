@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { OGDialog, OGDialogTitle, OGDialogContent } from '@librechat/client';
+import { OGDialog, OGDialogTitle, OGDialogContent } from '@pico/client';
 import type { SharePointBatchProgress } from '~/data-provider/Files/sharepoint';
 import { useSharePointPicker, useLocalize } from '~/hooks';
 

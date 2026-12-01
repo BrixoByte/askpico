@@ -1,7 +1,7 @@
 import { useId, useState, useMemo, useEffect } from 'react';
 import TextareaAutosize from 'react-textarea-autosize';
-import { Label, Dropdown, HoverCard, HoverCardTrigger } from '@librechat/client';
-import type { Assistant, TPreset } from 'librechat-data-provider';
+import { Label, Dropdown, HoverCard, HoverCardTrigger } from '@pico/client';
+import type { Assistant, TPreset } from 'pico-data-provider';
 import type { TModelSelectProps, Option } from '~/common';
 import { useLocalize, useDebouncedInput, useAssistantListMap } from '~/hooks';
 import { cn, defaultTextProps, mapAssistants } from '~/utils';

@@ -4,7 +4,7 @@ import { randomUUID } from 'crypto';
 import path from 'path';
 import mongoose from 'mongoose';
 import { expect, test } from '@playwright/test';
-import { createModels, createMethods, tenantStorage } from '@librechat/data-schemas';
+import { createModels, createMethods, tenantStorage } from '@pico/data-schemas';
 import type { CodeProvisionRecord, RagEmbedRecord } from './helpers';
 import {
   managementUserId,

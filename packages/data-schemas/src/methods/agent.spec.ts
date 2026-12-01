@@ -11,7 +11,7 @@ import {
   SkillsScope,
   Constants,
   actionDelimiter,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   UpdateWithAggregationPipeline,
   RootFilterQuery,

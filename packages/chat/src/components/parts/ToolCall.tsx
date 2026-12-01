@@ -1,12 +1,12 @@
 import { useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import {
   Constants,
   actionDelimiter,
   actionDomainSeparator,
   splitToolCallName,
-} from 'librechat-data-provider';
-import type { PartMetadata, TAttachment } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { PartMetadata, TAttachment } from 'pico-data-provider';
 import type { CSSProperties, ReactNode } from 'react';
 import {
   LoneGroupContext,

@@ -1,6 +1,6 @@
 import { GraphEvents } from '@librechat/agents';
-import { ContentTypes } from 'librechat-data-provider';
-import type { Agents, TSteerAppliedEvent } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { Agents, TSteerAppliedEvent } from 'pico-data-provider';
 import type { createContentAggregator } from '@librechat/agents';
 import type { SubagentActivityUpdateEvent } from './subagentActivity';
 import type { ToolTimingAdapter } from './toolTiming';

@@ -5,8 +5,8 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import RemoveFile from '../RemoveFile';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

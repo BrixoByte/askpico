@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { normalizeServerName } from 'librechat-data-provider';
+import { normalizeServerName } from 'pico-data-provider';
 import type { MCPServerDocument } from '~/types';
 
 const mcpServerSchema: Schema<MCPServerDocument> = new Schema<MCPServerDocument>(

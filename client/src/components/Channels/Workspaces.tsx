@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link2Off, RotateCw, Trash2 } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { MutationKeys, QueryKeys, dataService } from 'librechat-data-provider';
+import { MutationKeys, QueryKeys, dataService } from 'pico-data-provider';
 import {
   Alert,
   Button,
@@ -12,8 +12,8 @@ import {
   SlackIcon,
   Spinner,
   TooltipAnchor,
-} from '@librechat/client';
-import type { SlackWorkspace } from 'librechat-data-provider';
+} from '@pico/client';
+import type { SlackWorkspace } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { watchOAuthSettlements } from '~/data-provider/PullRequest/signIn';
 import { useSlackWorkspaces } from './useSlackWorkspaces';

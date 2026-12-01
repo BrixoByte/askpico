@@ -45,7 +45,7 @@ jest.mock('~/server/services/Files/Code/process', () => ({
   writeSandboxFile: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   checkAccess: jest.fn(),
   createDeploymentSkillMethods: (...args) => mockCreateDeploymentSkillMethods(...args),
   createSkillFileSaver: (...args) => mockCreateSkillFileSaver(...args),
@@ -64,7 +64,7 @@ jest.mock('@librechat/api', () => ({
   resolveRequestTenantId: (...args) => mockResolveRequestTenantId(...args),
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   AccessRoleIds: { SKILL_OWNER: 'SKILL_OWNER' },
   FileContext: { skill_file: 'skill_file' },
   PermissionBits: { EDIT: 2 },

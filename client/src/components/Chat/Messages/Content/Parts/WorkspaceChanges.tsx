@@ -1,12 +1,12 @@
 import { memo, useId, useMemo, useState } from 'react';
-import { Button, IconButton } from '@librechat/client';
+import { Button, IconButton } from '@pico/client';
+import { useExpandCollapse } from '@pico/chat/components';
 import { ChevronDown, Download, Files } from 'lucide-react';
-import { useExpandCollapse } from '@librechat/chat/components';
 import type {
   TAttachment,
   TFile,
   WorkspaceChange as WorkspaceChangeMetadata,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { useAttachmentLink } from './LogLink';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

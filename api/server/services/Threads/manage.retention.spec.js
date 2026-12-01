@@ -2,8 +2,8 @@ const mongoose = require('mongoose');
 const { v4 } = require('uuid');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   countTokens: jest.fn().mockResolvedValue(1),
 }));
 

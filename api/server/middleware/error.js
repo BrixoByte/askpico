@@ -1,12 +1,12 @@
 const crypto = require('crypto');
-const { logger } = require('@librechat/data-schemas');
-const { parseConvo } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { parseConvo } = require('pico-data-provider');
 const {
   sendEvent,
   handleError,
   announceErrorTurn,
   sanitizeMessageForTransmit,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { saveMessage, getMessages, getConvo, stampConvoLastResponse } = require('~/models');
 
 /**

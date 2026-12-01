@@ -1,5 +1,5 @@
 const { GoogleGenAI } = require('@google/genai');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const createGeminiImageTool = require('../GeminiImageGen');
 
 jest.mock('@google/genai', () => ({ GoogleGenAI: jest.fn() }));

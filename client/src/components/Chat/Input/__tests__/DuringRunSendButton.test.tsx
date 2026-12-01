@@ -1,14 +1,14 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { ComposerActions } from '@librechat/chat/components';
+import { ComposerActions } from '@pico/chat/components';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { SteeringControls } from '@librechat/chat/react';
+import type { SteeringControls } from '@pico/chat/react';
 import type { ShortcutOverride } from '~/store/misc';
 import { ComposerHostTestProvider } from 'test/composerHost';
 import store from '~/store';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

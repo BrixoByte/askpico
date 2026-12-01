@@ -3,7 +3,7 @@ import type {
   TConversation,
   TEditedContent,
   TReasoningOverride,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** The user turn an `ask` call submits. */
 export type TAskProps = {

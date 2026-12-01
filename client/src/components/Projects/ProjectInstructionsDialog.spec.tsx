@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TChatProject } from 'librechat-data-provider';
+import type { TChatProject } from 'pico-data-provider';
 import type * as ReactModule from 'react';
 import type { ReactNode } from 'react';
 import ProjectInstructionsDialog from './ProjectInstructionsDialog';
@@ -13,7 +13,7 @@ jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ invalidateQueries: mockInvalidateQueries }),
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual<typeof ReactModule>('react');
   return {
     Button: ({ children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) =>

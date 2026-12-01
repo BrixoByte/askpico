@@ -1,11 +1,6 @@
 import { z } from 'zod';
-import { logger, ResourceCapabilityMap, validateRelativePath } from '@librechat/data-schemas';
-import {
-  PermissionBits,
-  Permissions,
-  PermissionTypes,
-  ResourceType,
-} from 'librechat-data-provider';
+import { logger, ResourceCapabilityMap, validateRelativePath } from '@pico/data-schemas';
+import { PermissionBits, Permissions, PermissionTypes, ResourceType } from 'pico-data-provider';
 import type {
   SkillFrontmatterValue,
   TCreateSkill,
@@ -13,7 +8,7 @@ import type {
   TDeleteSkillFileResponse,
   TSkill,
   TUpdateSkillPayload,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response, RequestHandler } from 'express';
 import type { SkillsHandlers, SkillsHandlersDeps } from './handlers';
 import type { AgentManagementReadDeps } from '../agents/reads';

@@ -6,13 +6,13 @@ import {
   createChannelFeedbackStorage,
   runAsSystem,
   tenantStorage,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   ChannelFeedbackActor,
   ChannelReplyMapping,
   ChannelReactionEvent,
-} from 'librechat-data-provider';
-import type { ChannelFeedbackStorage } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { ChannelFeedbackStorage } from '@pico/data-schemas';
 import type { ChannelFeedbackDependencies } from './feedback';
 import { createChannelFeedbackService, normalizeChannelRating } from './feedback';
 

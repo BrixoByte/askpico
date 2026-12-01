@@ -1,11 +1,11 @@
 import { useCallback } from 'react';
-import { QueryKeys, Constants, tConvoUpdateSchema } from 'librechat-data-provider';
+import { QueryKeys, Constants, tConvoUpdateSchema } from 'pico-data-provider';
 import type {
   TMessage,
   TConversation,
   EventSubmission,
   ChatCreatedFrame,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { EventHandlerContext } from './context';
 import { hasRealTitle, MESSAGE_UPDATE_INTERVAL, buildCreatedInitialResponse } from '../../../core';
 export type TSyncData = {

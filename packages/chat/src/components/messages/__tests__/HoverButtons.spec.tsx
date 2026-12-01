@@ -1,9 +1,9 @@
 /**
  * @jest-environment jsdom
  */
+import { EModelEndpoint } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { MessageAudioProps, MessagesHost } from '../../../react/messages/host';
 import type { ChatContract } from '../../../react/chat/contract';
 import { createMessagesHost } from '../../../__fixtures__/messagesHost';

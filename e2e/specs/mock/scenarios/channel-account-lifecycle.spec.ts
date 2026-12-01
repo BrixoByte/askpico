@@ -1,4 +1,4 @@
-import type { ChannelLinkView } from 'librechat-data-provider';
+import type { ChannelLinkView } from 'pico-data-provider';
 import { appURL } from '../../../setup/authenticate';
 import { openAgentBuilder } from '../agents.helpers';
 import { expect, test } from '../fixtures';

@@ -5,7 +5,7 @@ import * as React from 'react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen, waitFor, fireEvent } from '@testing-library/react';
-import type { Agent, TAgentsEndpoint } from 'librechat-data-provider';
+import type { Agent, TAgentsEndpoint } from 'pico-data-provider';
 import type { UseFormReturn } from 'react-hook-form';
 import type { useModelCatalog } from '~/data-provider/Endpoints/models';
 import type { AgentForm, AgentModelPanelProps } from '~/common';
@@ -81,8 +81,8 @@ jest.mock('~/common/types', () => ({
 jest.mock('~/store', () => {});
 
 // Mock the data service to control network responses
-jest.mock('librechat-data-provider', () => {
-  const actualModule = jest.requireActual('librechat-data-provider') as any;
+jest.mock('pico-data-provider', () => {
+  const actualModule = jest.requireActual('pico-data-provider') as any;
   return {
     ...actualModule,
     dataService: {
@@ -113,8 +113,8 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({
     get showToast() {
       return mockShowToast || jest.fn();
@@ -127,7 +127,7 @@ jest.mock('~/data-provider/Endpoints/models', () => ({
   useModelCatalog: (...args: Parameters<typeof useModelCatalog>) => mockUseModelCatalog(...args),
 }));
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetEffectivePermissionsQuery: () => ({
     data: { permissionBits: 0xffffffff }, // All permissions
     isLoading: false,
@@ -286,7 +286,7 @@ jest.mock('react-hook-form', () => {
 });
 
 // Import after mocks
-import { Providers, dataService, PermissionTypes, PermissionBits } from 'librechat-data-provider';
+import { Providers, dataService, PermissionTypes, PermissionBits } from 'pico-data-provider';
 import { useGetAgentByIdQuery, useGetExpandedAgentByIdQuery } from '~/data-provider';
 import AgentPanel from './AgentPanel';
 

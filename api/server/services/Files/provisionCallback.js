@@ -1,4 +1,4 @@
-const { createProvisionFilesCallback: createCallback } = require('@librechat/api');
+const { createProvisionFilesCallback: createCallback } = require('@pico/api');
 const { provisionToCodeEnv, provisionToVectorDB } = require('~/server/services/Files/provision');
 const db = require('~/models');
 const { getFileStorage } = require('~/server/services/Files/operations');

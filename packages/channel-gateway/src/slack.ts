@@ -1,5 +1,5 @@
 import { isIP } from 'node:net';
-import { isSlackReplyURL } from 'librechat-data-provider';
+import { isSlackReplyURL } from 'pico-data-provider';
 import { setTimeout as delay } from 'node:timers/promises';
 import { WebClient, LogLevel, WebAPIPlatformError, WebAPIRateLimitedError } from '@slack/web-api';
 import type { Block, KnownBlock, View } from '@slack/types';

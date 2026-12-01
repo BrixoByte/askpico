@@ -3,13 +3,13 @@ const { randomBytes, randomUUID } = require('node:crypto');
 const { FakeChatModel } = require('@langchain/core/utils/testing');
 const { AIMessage, AIMessageChunk, SystemMessage } = require('@langchain/core/messages');
 const { ChatGenerationChunk } = require('@langchain/core/outputs');
-const { agentsEndpointSchema } = require('librechat-data-provider');
+const { agentsEndpointSchema } = require('pico-data-provider');
 
 /** Real host model and authenticated socket bridge; only the provider and storage are fake. */
 async function createRemotePolicyFixture({ blocked = false, beforeProvider, usage } = {}) {
-  const api = jest.requireActual('@librechat/api');
+  const api = jest.requireActual('@pico/api');
   const { Run } = jest.requireActual('@librechat/agents');
-  const { createRemoteSdkServer } = jest.requireActual('@librechat/api/sdk');
+  const { createRemoteSdkServer } = jest.requireActual('@pico/api/sdk');
   const secret = randomBytes(32).toString('hex');
   const provider = jest.fn(async (_messages) => {
     await beforeProvider?.();

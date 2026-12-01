@@ -1,5 +1,5 @@
 // --- Mocks ---
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),
@@ -9,14 +9,14 @@ jest.mock('@librechat/data-schemas', () => ({
   tenantStorage: { run: (_store, fn) => fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
-  findLdapUser: jest.requireActual('@librechat/api').findLdapUser,
-  provisionLdapUser: jest.requireActual('@librechat/api').provisionLdapUser,
+jest.mock('@pico/api', () => ({
+  findLdapUser: jest.requireActual('@pico/api').findLdapUser,
+  provisionLdapUser: jest.requireActual('@pico/api').provisionLdapUser,
   isEnabled: jest.fn(() => false),
   isEmailDomainAllowed: jest.fn(() => true),
   getBalanceConfig: jest.fn(() => ({ enabled: false })),
   resolveAppConfigForUser: jest.fn(async (_getAppConfig, _user) => ({})),
-  resolvePreAuthAppConfig: jest.requireActual('@librechat/api').resolvePreAuthAppConfig,
+  resolvePreAuthAppConfig: jest.requireActual('@pico/api').resolvePreAuthAppConfig,
 }));
 
 jest.mock('~/models', () => ({
@@ -40,8 +40,8 @@ jest.mock('passport-ldapauth', () => {
   });
 });
 
-const { ErrorTypes } = require('librechat-data-provider');
-const { isEmailDomainAllowed, resolveAppConfigForUser } = require('@librechat/api');
+const { ErrorTypes } = require('pico-data-provider');
+const { isEmailDomainAllowed, resolveAppConfigForUser } = require('@pico/api');
 const { findUser, updateUser, countUsers, createUserIfAbsent } = require('~/models');
 const { getAppConfig } = require('~/server/services/Config');
 
@@ -240,9 +240,7 @@ describe('ldapStrategy', () => {
 
   it("refuses a first sign-in the USER role's domain list excludes, creating nothing", async () => {
     countUsers.mockResolvedValue(3);
-    isEmailDomainAllowed.mockImplementation(
-      jest.requireActual('@librechat/api').isEmailDomainAllowed,
-    );
+    isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
     getAppConfig.mockImplementation(async (options) =>
       options?.role === 'USER' ? { registration: { allowedDomains: ['other.example'] } } : {},
     );
@@ -268,9 +266,7 @@ describe('ldapStrategy', () => {
     resolveAppConfigForUser.mockResolvedValue({
       registration: { allowedDomains: ['other.example'] },
     });
-    isEmailDomainAllowed.mockImplementation(
-      jest.requireActual('@librechat/api').isEmailDomainAllowed,
-    );
+    isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
 
     const userinfo = { uid: 'uid-deployment', mail: 'deployment@example.com', cn: 'Dep' };
     const { user, info } = await callVerify(userinfo);
@@ -282,9 +278,7 @@ describe('ldapStrategy', () => {
   });
 
   it('rejects before the user lookup when the __base__ override excludes the domain', async () => {
-    isEmailDomainAllowed.mockImplementation(
-      jest.requireActual('@librechat/api').isEmailDomainAllowed,
-    );
+    isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
     getAppConfig.mockImplementation(async (options) =>
       options?.baseOnly ? {} : { registration: { allowedDomains: ['corp.example'] } },
     );

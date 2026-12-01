@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import type { SearchResultData } from 'librechat-data-provider';
-import type { TAttachment } from 'librechat-data-provider';
+import type { SearchResultData } from 'pico-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import { useSearchResultsByTurn } from './useSearchResultsByTurn';
 import { useMessagesHost } from '../../react/messages/host';
 import { mergeAttachments } from '../../core/attachments';

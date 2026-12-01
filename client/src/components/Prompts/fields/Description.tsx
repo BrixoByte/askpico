@@ -1,6 +1,6 @@
 import { useId, useState, useEffect } from 'react';
 import { Info } from 'lucide-react';
-import { Input } from '@librechat/client';
+import { Input } from '@pico/client';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 

@@ -3,7 +3,7 @@
  */
 import { createContext, useContext } from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { MessageScrollingInput } from '../useMessageScrolling';
 
 type MockScrollToBottom = jest.Mock & {

@@ -15,12 +15,12 @@ const mockRetryService = {
 let capturedDeps;
 
 jest.mock('mongoose', () => ({}));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   createMCPAuthorizationFenceRetryStorage: jest.fn(() => mockStorage),
   getTenantId: (...args) => mockGetTenantId(...args),
   tenantStorage: { run: (...args) => mockTenantRun(...args) },
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createMCPAuthorizationFenceRetryService: (deps) => {
     capturedDeps = deps;
     return mockRetryService;

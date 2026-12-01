@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { MCP_APP_CSP_MAX_LENGTH } from 'librechat-data-provider';
+import { MCP_APP_CSP_MAX_LENGTH } from 'pico-data-provider';
 import { buildSandboxResponse } from '../sandbox';
 
 const SANDBOX_PATH = path.resolve(__dirname, '../../../../../client/public/mcp-sandbox.html');

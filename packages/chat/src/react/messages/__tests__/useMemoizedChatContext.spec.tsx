@@ -1,6 +1,6 @@
 /** @jest-environment jsdom */
 import { renderHook } from '@testing-library/react';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ChatContract } from '../../chat/contract';
 import { createChatContract } from '../../../__fixtures__/chat';

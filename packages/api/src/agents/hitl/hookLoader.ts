@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { logger } from '@librechat/data-schemas';
-import type { TToolApprovalHookConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { TToolApprovalHookConfig } from 'pico-data-provider';
 import type { ToolApprovalHookFactory } from './hooks';
 import { registerToolApprovalHook } from './hooks';
 

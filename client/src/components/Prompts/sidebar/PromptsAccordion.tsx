@@ -1,4 +1,4 @@
-import { SystemRoles } from 'librechat-data-provider';
+import { SystemRoles } from 'pico-data-provider';
 import AutoSendPrompt from '../buttons/AutoSendPrompt';
 import { AdminSettings } from '~/components/Prompts';
 import PromptSidePanel from './GroupSidePanel';

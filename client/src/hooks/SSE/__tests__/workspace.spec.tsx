@@ -2,16 +2,16 @@ import { useState } from 'react';
 import { Provider } from 'jotai';
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
+import { useEventHandlers } from '@pico/chat/react';
 import { act, renderHook } from '@testing-library/react';
-import { useEventHandlers } from '@librechat/chat/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Constants, EModelEndpoint, QueryKeys, LocalStorageKeys } from 'librechat-data-provider';
+import { Constants, EModelEndpoint, QueryKeys, LocalStorageKeys } from 'pico-data-provider';
 import type {
   ChatCreatedFrame,
   EventSubmission,
   TConversation,
   TMessage,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   registerComposerDraft,
   adoptComposerConversation,

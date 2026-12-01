@@ -3,8 +3,8 @@ const {
   createMCPAuthorizationFenceRetryStorage,
   getTenantId,
   tenantStorage,
-} = require('@librechat/data-schemas');
-const { createMCPAuthorizationFenceRetryService } = require('@librechat/api');
+} = require('@pico/data-schemas');
+const { createMCPAuthorizationFenceRetryService } = require('@pico/api');
 
 let retryService;
 

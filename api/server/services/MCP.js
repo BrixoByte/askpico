@@ -1,5 +1,5 @@
 const { tool } = require('@librechat/agents/langchain/tools');
-const { logger, getTenantId } = require('@librechat/data-schemas');
+const { logger, getTenantId } = require('@pico/data-schemas');
 const { Providers, Constants: AgentConstants } = require('@librechat/agents');
 const {
   sendEvent,
@@ -59,7 +59,7 @@ const {
   getMCPUserConnectionPoolKey,
   bindScheduledMCPInvocation,
   ScheduledMCPPolicyError,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Time,
   CacheKeys,
@@ -67,7 +67,7 @@ const {
   Permissions,
   PermissionTypes,
   resolveMCPAppsPolicy,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   getOAuthReconnectionManager,
   getMCPServersRegistry,
@@ -164,7 +164,7 @@ async function getAppConfigForUser(userId, user) {
  * Resolves config-source MCP servers from admin Config overrides for the current
  * request context. Returns the parsed configs keyed by server name.
  * @param {import('express').Request} req - Express request with user context
- * @returns {Promise<Record<string, import('@librechat/api').ParsedServerConfig>>}
+ * @returns {Promise<Record<string, import('@pico/api').ParsedServerConfig>>}
  */
 async function resolveConfigServers(req) {
   try {
@@ -215,7 +215,7 @@ async function resolveMcpServerNames(req) {
  * so the tool-loading path does not pay two lookups for the same principal.
  * Degrades to empty like `resolveConfigServers` rather than aborting tool loading.
  * @param {import('express').Request} req
- * @returns {Promise<{ configServers: Record<string, import('@librechat/api').ParsedServerConfig>, serverNames: string[] }>}
+ * @returns {Promise<{ configServers: Record<string, import('@pico/api').ParsedServerConfig>, serverNames: string[] }>}
  */
 async function resolveMcpServerContext(req) {
   try {
@@ -238,7 +238,7 @@ async function resolveMcpServerContext(req) {
  * for the given user context. Shared helper for controllers needing the full merged config.
  * @param {string} userId
  * @param {{ id?: string, role?: string }} [user]
- * @returns {Promise<Record<string, import('@librechat/api').ParsedServerConfig>>}
+ * @returns {Promise<Record<string, import('@pico/api').ParsedServerConfig>>}
  */
 /**
  * Names of every MCP server the user can reach (operator config + user DB),
@@ -508,7 +508,7 @@ async function resolveCollisionAuditNames({ rawServerNames, accessibleServerName
  * so anything derived from it agrees with the catalog the client was given.
  * @param {string} userId
  * @param {string} [role]
- * @returns {Promise<Record<string, import('@librechat/api').ParsedServerConfig>>}
+ * @returns {Promise<Record<string, import('@pico/api').ParsedServerConfig>>}
  */
 async function getAccessibleMCPServers(userId, role) {
   return await resolveAllMcpConfigs(userId, role != null ? { role } : undefined);
@@ -533,7 +533,7 @@ async function resolveAllMcpConfigs(userId, user) {
 
 /**
  * Best-effort early gate; the authoritative check is
- * `assertResolvedRuntimeConfigAllowed` in `@librechat/api`, whose *URL*
+ * `assertResolvedRuntimeConfigAllowed` in `@pico/api`, whose *URL*
  * resolution this must mirror. It mirrors only that much: credential-bearing
  * fields are dropped here (`buildMCPDomainValidationConfig`) because this gate
  * runs before the connection path resolves them, so requiring them would reject
@@ -720,9 +720,9 @@ function resolveToolCallUserId({ effectiveUser, capturedUser, invocationUserId, 
 /**
  * @param {Object} params
  * @param {ServerResponse} params.res - The Express response object for sending events.
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO, built at the request boundary so this layer never receives the raw Express request.
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
- * @param {import('@librechat/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO, built at the request boundary so this layer never receives the raw Express request.
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
  * @param {IUser} params.user - The user from the request object.
  * @param {string} params.serverName
  * @param {AbortSignal} params.signal
@@ -731,9 +731,9 @@ function resolveToolCallUserId({ effectiveUser, capturedUser, invocationUserId, 
  * @param {string | null} [params.streamId] - The stream ID for resumable mode.
  * @param {number} [params.jobCreatedAt] - The generation epoch that owns emitted events.
  * @param {Record<string, Record<string, string>>} [params.userMCPAuthMap]
- * @param {import('@librechat/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
- * @param {import('@librechat/api').ParsedServerConfig} [params.serverConfig] - Used to bypass reconnect throttling for request-scoped servers.
- * @param {import('librechat-data-provider').TMCPAppsPolicy} [params.mcpApps]
+ * @param {import('@pico/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
+ * @param {import('@pico/api').ParsedServerConfig} [params.serverConfig] - Used to bypass reconnect throttling for request-scoped servers.
+ * @param {import('pico-data-provider').TMCPAppsPolicy} [params.mcpApps]
  * @returns { Promise<Array<typeof tool | { _call: (toolInput: Object | string) => unknown}>> } An object with `_call` method to execute the tool input.
  */
 async function reconnectServer({
@@ -839,14 +839,14 @@ async function reconnectServer({
  * @param {AbortSignal} [params.signal]
  * @param {string | null} [params.streamId] - The stream ID for resumable mode.
  * @param {number} [params.jobCreatedAt] - The generation epoch that owns emitted events.
- * @param {import('@librechat/api').ParsedServerConfig} [params.config]
- * @param {import('@librechat/api').RequestBody} [params.requestBody]
- * @param {import('@librechat/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
+ * @param {import('@pico/api').ParsedServerConfig} [params.config]
+ * @param {import('@pico/api').RequestBody} [params.requestBody]
+ * @param {import('@pico/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
  * @param {Record<string, Record<string, string>>} [params.userMCPAuthMap]
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO, built at the request boundary.
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
- * @param {import('@librechat/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
- * @param {import('librechat-data-provider').TMCPAppsPolicy} [params.mcpApps] - Request-admitted MCP Apps policy.
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO, built at the request boundary.
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
+ * @param {import('pico-data-provider').TMCPAppsPolicy} [params.mcpApps] - Request-admitted MCP Apps policy.
  * @returns { Promise<Array<typeof tool | { _call: (toolInput: Object | string) => unknown}>> } An object with `_call` method to execute the tool input.
  */
 function createMCPTools(params) {
@@ -994,14 +994,14 @@ async function createMCPToolsImpl({
  * @param {string | null} [params.streamId] - The stream ID for resumable mode.
  * @param {Providers | EModelEndpoint} params.provider - The provider for the tool.
  * @param {LCAvailableTools} [params.availableTools]
- * @param {import('@librechat/api').RequestBody} [params.requestBody]
- * @param {import('@librechat/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
+ * @param {import('@pico/api').RequestBody} [params.requestBody]
+ * @param {import('@pico/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
  * @param {Record<string, Record<string, string>>} [params.userMCPAuthMap]
- * @param {import('@librechat/api').ParsedServerConfig} [params.config]
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO, built at the request boundary.
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
- * @param {import('@librechat/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
- * @param {import('librechat-data-provider').TMCPAppsPolicy} [params.mcpApps] - Request-admitted MCP Apps policy.
+ * @param {import('@pico/api').ParsedServerConfig} [params.config]
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO, built at the request boundary.
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
+ * @param {import('pico-data-provider').TMCPAppsPolicy} [params.mcpApps] - Request-admitted MCP Apps policy.
  * @param {string} [params.serverName] - Resolved raw MCP server name from tool loading.
  * @param {(availableTools: LCAvailableTools) => void} [params.onAvailableTools]
  * @param {number} [params.jobCreatedAt] - The generation epoch that owns emitted events.
@@ -1564,7 +1564,7 @@ async function getMCPSetupData(userId, options = {}) {
     idOnTheSource,
   });
   const mcpManager = getMCPManager(userId);
-  /** @type {Map<string, import('@librechat/api').MCPConnection>} */
+  /** @type {Map<string, import('@pico/api').MCPConnection>} */
   let appConnections = new Map();
   try {
     // Use getLoaded() instead of getAll() to avoid forcing connection creation.

@@ -2,8 +2,8 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversationPullRequest } from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import {
   endPullRequestSession,
   pullRequestRefetchInterval,
@@ -22,8 +22,8 @@ jest.mock('../Endpoints', () => ({
   useGetStartupConfig: () => ({ data: mockStartup.current }),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

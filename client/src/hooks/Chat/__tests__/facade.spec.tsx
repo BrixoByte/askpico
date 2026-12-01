@@ -1,10 +1,10 @@
 import React from 'react';
-import { getMappingOptions } from '@librechat/chat';
+import { getMappingOptions } from '@pico/chat';
 import { act, render, renderHook } from '@testing-library/react';
-import { QueryKeys, Constants, ContentTypes } from 'librechat-data-provider';
-import { useChat, ChatContext, useChatActions, resumeRequestsAtom } from '@librechat/chat/react';
+import { QueryKeys, Constants, ContentTypes } from 'pico-data-provider';
+import { useChat, ChatContext, useChatActions, resumeRequestsAtom } from '@pico/chat/react';
 import { QueryClient, QueryClientProvider, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { TConversation, TMessage, TMessageContentParts } from 'librechat-data-provider';
+import type { TConversation, TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { ChatContract } from '../contract';
 import type { JotaiStore } from 'test/harness';
 import { createMessageCache } from '~/Providers/ChatHostContext';

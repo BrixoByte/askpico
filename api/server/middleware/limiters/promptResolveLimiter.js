@@ -1,4 +1,4 @@
-const { createPromptResolveLimiter } = require('@librechat/api');
+const { createPromptResolveLimiter } = require('@pico/api');
 
 const promptResolveLimiter = createPromptResolveLimiter();
 

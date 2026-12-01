@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { SystemRoles } from 'librechat-data-provider';
+import { SystemRoles } from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
 import type { StoredTwoFactorAccount, TokenIssuance } from './twoFactor';
 import type { CloudFrontCookieScope } from '~/cdn/cloudfront-cookies';

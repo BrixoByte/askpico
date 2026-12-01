@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import type {
   AgentDisplay,
   TMessage,
@@ -7,7 +7,7 @@ import type {
   TAttachment,
   TConversation,
   SearchResultData,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { MessageIconData } from '../../react/messages/host';
 import { getHeaderPrefixForScreenReader, getMessageAriaLabel } from './labels';

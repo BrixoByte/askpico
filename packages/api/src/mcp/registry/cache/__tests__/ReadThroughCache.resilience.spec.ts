@@ -316,7 +316,7 @@ describe('read-through cache resilience', () => {
   });
 
   test("invalidation in one tenant does not orphan another tenant's entries", async () => {
-    const { tenantStorage } = await import('@librechat/data-schemas');
+    const { tenantStorage } = await import('@pico/data-schemas');
     const namespace = `rtac-r-${randomUUID()}`;
     const cache = new ReadThroughAllCache<string>(namespace, 60_000);
     const { entry, generation } = storesFor(namespace);

@@ -1,4 +1,4 @@
-import { scopedCacheKey } from '@librechat/data-schemas';
+import { scopedCacheKey } from '@pico/data-schemas';
 import type {
   FiltersConfig,
   DeepPartial,
@@ -6,7 +6,7 @@ import type {
   AgentInstructionsPrompt,
   AgentInstructionsPromptSelection,
   RestrictedAgentInstructionsPrompt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ResolvedPrompt,
   PromptReference,

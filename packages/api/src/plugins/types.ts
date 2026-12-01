@@ -1,4 +1,4 @@
-import type { MCPOptions } from 'librechat-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import type { PluginHookPlan, PluginHooksDocument } from '~/agents/hooks';
 import type { MCP_PLUGIN_SOURCE } from '~/utils/env';
 import type { JsonValue } from '~/agents/envelope';

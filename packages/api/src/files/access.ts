@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { PermissionBits, ResourceType, hasPermissions } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { PermissionBits, ResourceType, hasPermissions } from 'pico-data-provider';
 
 type Stringable = string | { toString(): string };
 

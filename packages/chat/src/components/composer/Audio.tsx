@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { getSpeechText } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { getSpeechText } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 
 export interface BrowserAudioProps {
   /** The route lifetime that owns playback, including the new-chat route. */

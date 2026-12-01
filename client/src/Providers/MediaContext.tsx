@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 
 type MediaContext = {
   /**

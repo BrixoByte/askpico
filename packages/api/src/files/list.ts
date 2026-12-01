@@ -1,5 +1,5 @@
-import { CacheKeys, FileSources, Time } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { CacheKeys, FileSources, Time } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 
 /** Default maximum number of files returned for an explicitly limited list request. */
 export const DEFAULT_FILE_LIST_LIMIT = 100;

@@ -12,7 +12,7 @@ type DatabaseConnection = { connection: { close: () => Promise<void> } };
 function registerBackendAlias() {
   /* eslint-disable-next-line @typescript-eslint/no-require-imports */
   require('module-alias')({
-    base: path.dirname(require.resolve('@librechat/backend/package.json')),
+    base: path.dirname(require.resolve('@pico/backend/package.json')),
   });
 }
 
@@ -20,21 +20,14 @@ export default async function cleanupUser(user: TUser) {
   applyRuntimeEnv();
   registerBackendAlias();
   /* eslint-disable @typescript-eslint/no-require-imports */
-  const { connectDb } = require('@librechat/backend/db/connect');
+  const { connectDb } = require('@pico/backend/db/connect');
   const {
     findUser,
     deleteConvos,
     deleteMessages,
     deleteAllUserSessions,
-  } = require('@librechat/backend/models');
-  const {
-    User,
-    Balance,
-    Transaction,
-    AclEntry,
-    Token,
-    Group,
-  } = require('@librechat/backend/db/models');
+  } = require('@pico/backend/models');
+  const { User, Balance, Transaction, AclEntry, Token, Group } = require('@pico/backend/db/models');
   /* eslint-enable @typescript-eslint/no-require-imports */
 
   const { email } = user;

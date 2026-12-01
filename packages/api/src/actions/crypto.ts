@@ -1,4 +1,4 @@
-import { encryptV2, decryptV2 } from '@librechat/data-schemas';
+import { encryptV2, decryptV2 } from '@pico/data-schemas';
 
 /**
  * Encrypts an action credential, encoding it first so that reserved characters (`@`, `+`, `=`,

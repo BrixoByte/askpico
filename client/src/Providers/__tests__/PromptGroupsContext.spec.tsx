@@ -8,7 +8,7 @@
 import React from 'react';
 import { Cloud } from 'lucide-react';
 import { render, screen } from '@testing-library/react';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 
 jest.mock('~/hooks', () => ({
   usePromptGroupsNav: () => ({}),

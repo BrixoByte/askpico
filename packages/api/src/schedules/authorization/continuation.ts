@@ -1,6 +1,6 @@
-import { scheduledMCPIdentitySchema } from 'librechat-data-provider';
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
-import type { ScheduleMethods } from '@librechat/data-schemas';
+import { scheduledMCPIdentitySchema } from 'pico-data-provider';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
+import type { ScheduleMethods } from '@pico/data-schemas';
 import type { IJobStore } from '~/stream/interfaces/IJobStore';
 import { ScheduledMCPPolicyError } from './policy';
 

@@ -82,6 +82,57 @@ export function installStorageFallback(target: StorageHost): StorageName[] {
   });
 }
 
+/**
+ * One-time rebrand migration: every persisted `librechat*` key (and the `LC_*`
+ * debug flag and `lc-*` short-prefix families, e.g. `lc-rum-queue`) is copied to
+ * its `pico*`/`PICO_*`/`pico-*` equivalent so the renamed readers find existing
+ * data. The old keys are kept — a rollback to a build that reads them keeps
+ * working — until a later release drops them. A copy only happens when the new
+ * key is absent, so a value the new code already wrote wins. A third-party `lc-*`
+ * key copied this way is inert: readers only consult the specific renamed keys.
+ */
+const MIGRATED_PREFIXES: ReadonlyArray<readonly [string, string]> = [
+  ['librechat', 'pico'],
+  ['LC_', 'PICO_'],
+  ['lc-', 'pico-'],
+];
+
+export function migrateStorageBranding(target: StorageHost): void {
+  for (const name of STORAGE_NAMES) {
+    try {
+      if (!isAccessible(target, name)) {
+        continue;
+      }
+      const storage = target[name];
+      const keys: string[] = [];
+      for (let i = 0; i < storage.length; i++) {
+        const key = storage.key(i);
+        if (key != null) {
+          keys.push(key);
+        }
+      }
+      for (const key of keys) {
+        for (const [from, to] of MIGRATED_PREFIXES) {
+          if (!key.startsWith(from)) {
+            continue;
+          }
+          const migrated = `${to}${key.slice(from.length)}`;
+          if (storage.getItem(migrated) == null) {
+            const value = storage.getItem(key);
+            if (value != null) {
+              storage.setItem(migrated, value);
+            }
+          }
+          break;
+        }
+      }
+    } catch {
+      /* A store that cannot be enumerated gets no migration; readers run on defaults. */
+    }
+  }
+}
+
 if (typeof window !== 'undefined') {
   installStorageFallback(window);
+  migrateStorageBranding(window);
 }

@@ -7,8 +7,8 @@ import {
   PrincipalType,
   PrincipalModel,
   PermissionTypes,
-} from 'librechat-data-provider';
-import type { MCPOptions } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import type { MCPAuthorityTargetInput } from '~/types';
 import {
   MCPAuthorityProofError,

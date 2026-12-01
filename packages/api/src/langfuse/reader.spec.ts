@@ -1,5 +1,5 @@
-import { resolveTraceViewerConfig } from 'librechat-data-provider';
-import type { AppConfig, ConversationTraceRefs } from '@librechat/data-schemas';
+import { resolveTraceViewerConfig } from 'pico-data-provider';
+import type { AppConfig, ConversationTraceRefs } from '@pico/data-schemas';
 import type { LangfuseScoreDestination } from './destinations';
 import type { TraceQuery } from '~/traces/types';
 
@@ -7,7 +7,7 @@ process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), info: jest.fn() },
   }),
@@ -274,9 +274,7 @@ describe('createLangfuseTraceReader', () => {
 
     it('explains once when no destination can read traces at all', async () => {
       const { reader, hasSampledTraceMessage } = setup({ destinations: [] });
-      const { logger } = jest.requireMock<{ logger: { warn: jest.Mock } }>(
-        '@librechat/data-schemas',
-      );
+      const { logger } = jest.requireMock<{ logger: { warn: jest.Mock } }>('@pico/data-schemas');
       logger.warn.mockClear();
 
       await expect(reader.isAvailable(createQuery())).resolves.toEqual({ available: false });

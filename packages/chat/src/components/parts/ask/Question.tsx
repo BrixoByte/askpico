@@ -1,16 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { ChevronDown, MessageCircleQuestion, TriangleAlert } from 'lucide-react';
-import {
-  cn,
-  Button,
-  Shimmer,
-  TextareaAutosize,
-  TooltipAnchor,
-  useLocalize,
-} from '@librechat/client';
-import type { Agents } from 'librechat-data-provider';
+import { cn, Button, Shimmer, TextareaAutosize, TooltipAnchor, useLocalize } from '@pico/client';
 import type { KeyboardEvent, ReactNode } from 'react';
+import type { Agents } from 'pico-data-provider';
 import type { AskAnswerSubmit } from '../../../react/parts/ask';
 import {
   isCancelKey,

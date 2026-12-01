@@ -1,11 +1,7 @@
 import { memo, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getToolDisplayLabel } from '@librechat/chat';
-import type {
-  SubagentDigest,
-  SubagentDigestNode,
-  SubagentDigestStatus,
-} from 'librechat-data-provider';
+import { getToolDisplayLabel } from '@pico/chat';
+import type { SubagentDigest, SubagentDigestNode, SubagentDigestStatus } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { ToolIcon, getToolIconType } from './ToolOutput';
 import { cn, getRunStepDurationLabels } from '~/utils';

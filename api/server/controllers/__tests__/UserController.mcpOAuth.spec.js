@@ -10,26 +10,26 @@ const mockGetMCPServersRegistry = jest.fn();
 const mockPersistMCPAuthorizationFenceRetry = jest.fn();
 const mockClearMCPAuthorizationFenceRetry = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), info: jest.fn(), warn: jest.fn() },
   getTenantId: jest.fn(),
   webSearchKeys: [],
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   Tools: {},
   Constants: {
-    ...jest.requireActual('librechat-data-provider').Constants,
+    ...jest.requireActual('pico-data-provider').Constants,
     mcp_delimiter: '_mcp_',
     mcp_prefix: 'mcp_',
   },
   FileSources: {},
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   createEmailChangeService: jest.fn(() => ({
     requestEmailChange: jest.fn(),
     confirmEmailChange: jest.fn(),
@@ -127,8 +127,8 @@ jest.mock('~/cache', () => ({
   getLogStores: (...args) => mockGetLogStores(...args),
 }));
 
-const { logger, getTenantId } = require('@librechat/data-schemas');
-const { MCPTokenStorage, MCPOAuthHandler } = require('@librechat/api');
+const { logger, getTenantId } = require('@pico/data-schemas');
+const { MCPTokenStorage, MCPOAuthHandler } = require('@pico/api');
 const { updateUserPluginsController } = require('~/server/controllers/UserController');
 
 function createResponse() {

@@ -1,10 +1,5 @@
-import { FileSources } from 'librechat-data-provider';
-import type {
-  TFile,
-  TSchedule,
-  TConversationTag,
-  TSchedulesResponse,
-} from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
+import type { TFile, TSchedule, TConversationTag, TSchedulesResponse } from 'pico-data-provider';
 import type { Page, Locator } from '@playwright/test';
 import type { AgentSummary } from '../agents.helpers';
 import { getAccessToken, requestJson, uniqueName } from '../helpers';

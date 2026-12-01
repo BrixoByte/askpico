@@ -1,7 +1,7 @@
 const { inspect } = require('util');
-const dataSchemas = require('@librechat/data-schemas');
+const dataSchemas = require('@pico/data-schemas');
 const { logger } = dataSchemas;
-const { Constants, actionDelimiter, actionDomainSeparator } = require('librechat-data-provider');
+const { Constants, actionDelimiter, actionDomainSeparator } = require('pico-data-provider');
 
 const mockEmitChunk = jest.fn();
 const mockFindToken = jest.fn();
@@ -21,8 +21,8 @@ jest.mock('@librechat/agents', () => ({
   sleep: jest.fn().mockResolvedValue(undefined),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   validateActionOAuthMetadata: jest.fn().mockResolvedValue(undefined),
   GenerationJobManager: {
     emitChunk: (...args) => mockEmitChunk(...args),

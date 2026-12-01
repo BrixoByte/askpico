@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Constants, QueryKeys, dataService } from 'librechat-data-provider';
+import { Constants, QueryKeys, dataService } from 'pico-data-provider';
 import { useQuery, useQueries, useQueryClient } from '@tanstack/react-query';
 import type {
   Query,
@@ -8,7 +8,7 @@ import type {
   UseQueryOptions,
   QueryObserverResult,
 } from '@tanstack/react-query';
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 import {
   beginMessagesReplyFetch,
   completeMessagesReplyFetch,

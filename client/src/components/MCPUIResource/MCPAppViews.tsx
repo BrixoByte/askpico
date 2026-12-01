@@ -8,8 +8,8 @@ import React, {
   useRef,
   useState,
 } from 'react';
-import { Button } from '@librechat/client';
-import type { TAttachment, UIResource } from 'librechat-data-provider';
+import { Button } from '@pico/client';
+import type { TAttachment, UIResource } from 'pico-data-provider';
 import type { MCPAppResourceOccurrence } from '~/utils/mcpApps';
 import { useMCPAppsHost, useMCPAppViewAtCapacity } from '~/Providers/MCPAppsPolicyContext';
 import { selectToolCallUIResources, getInlineResourceHtml } from '~/utils/mcpApps';

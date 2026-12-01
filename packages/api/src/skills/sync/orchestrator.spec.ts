@@ -1,4 +1,4 @@
-import type { SkillSyncConfig } from 'librechat-data-provider';
+import type { SkillSyncConfig } from 'pico-data-provider';
 import type { SkillSyncTriggerRunnerFactoryInput } from './orchestrator';
 import type { GitHubSkillSyncRunner } from './github';
 import { createSkillSyncTriggerOrchestrator } from './orchestrator';

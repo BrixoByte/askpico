@@ -1,9 +1,9 @@
 import React from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, render, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ParentSubagentsProvider, useParentSubagents } from '@librechat/chat/react';
-import type { ParentSubagentIndex, ParentSubagentSummary } from 'librechat-data-provider';
+import { ParentSubagentsProvider, useParentSubagents } from '@pico/chat/react';
+import type { ParentSubagentIndex, ParentSubagentSummary } from 'pico-data-provider';
 import { SubagentIndexHostProvider } from 'test/streamHost';
 
 const mockUseParentSubagentsQuery = jest.fn();

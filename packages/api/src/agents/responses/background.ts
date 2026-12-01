@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import type { ResponseOwner, ResponseStorage, StoredResponseRecord } from '@librechat/data-schemas';
+import type { ResponseOwner, ResponseStorage, StoredResponseRecord } from '@pico/data-schemas';
 import type { ResponsesRunEnvelope, JsonValue } from '../envelope';
 import type { ResponseCompletionRecord } from './completion';
 import type { Response } from './types';

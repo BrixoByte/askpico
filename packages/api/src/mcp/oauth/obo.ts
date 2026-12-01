@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
-import type { IUser, OIDCTokens } from '@librechat/data-schemas';
-import type { TRole } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
+import type { IUser, OIDCTokens } from '@pico/data-schemas';
+import type { TRole } from 'pico-data-provider';
 import type { AuthIdentityContext } from '~/utils/identity';
 import type { OpenIDTokenInfo } from '~/utils/oidc';
 import type { MCPOAuthTokens } from './types';

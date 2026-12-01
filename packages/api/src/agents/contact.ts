@@ -1,4 +1,4 @@
-import type { AgentOwnerContact } from 'librechat-data-provider';
+import type { AgentOwnerContact } from 'pico-data-provider';
 
 export interface AgentContactSource {
   authorName?: string | null;

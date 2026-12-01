@@ -1,4 +1,4 @@
-import type { TCheckpointerConfig } from 'librechat-data-provider';
+import type { TCheckpointerConfig } from 'pico-data-provider';
 import { DEFAULT_CHECKPOINT_TTL_SECONDS } from '../../stream/checkpoints';
 
 const DEFAULT_CHECKPOINT_COLLECTION = 'agent_checkpoints';

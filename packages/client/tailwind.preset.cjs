@@ -147,7 +147,7 @@ module.exports = {
           '20%,50%': { opacity: '0' },
         },
         /** Radix Collapsible exposes its own height variable, not the accordion one. Lives in
-         *  the preset because chat components that ship from @librechat/chat animate with it.
+         *  the preset because chat components that ship from @pico/chat animate with it.
          *  The fade rides along so the rows dissolve instead of squashing. Opening
          *  decelerates into place; closing accelerates away, because a decelerating
          *  close stalls over its final pixels before the unmount. */
@@ -180,7 +180,7 @@ module.exports = {
         'hold-width': 'hold-width 0.3s',
       },
       /**
-       * `rounded-sm` through `rounded-3xl` are not restated here: `@librechat/client/theme.css`
+       * `rounded-sm` through `rounded-3xl` are not restated here: `@pico/client/theme.css`
        * maps them onto `--theme-radius-*` as `@theme inline`, the same declarations the app
        * compiles, so a consumer's corners are the app's and follow the same theme.
        */

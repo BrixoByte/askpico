@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import type { ReactNode } from 'react';
 
 const HUNK_HEADER = /^@@ -(\d+)(?:,\d+)? \+(\d+)(?:,\d+)? @@/;

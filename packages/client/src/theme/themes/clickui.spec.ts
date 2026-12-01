@@ -2,8 +2,8 @@ import { createElement } from 'react';
 import { join } from 'path';
 import { readFileSync } from 'fs';
 import { cleanup, fireEvent, render } from '@testing-library/react';
-import { resolveTheme, themeAppearanceProperties } from 'librechat-data-provider';
-import type { IThemeAppearance, IThemeRGB, ThemeMode } from 'librechat-data-provider';
+import { resolveTheme, themeAppearanceProperties } from 'pico-data-provider';
+import type { IThemeAppearance, IThemeRGB, ThemeMode } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import {
   Table,

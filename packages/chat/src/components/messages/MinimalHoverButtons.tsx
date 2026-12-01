@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Copy, Check } from 'lucide';
-import { Button, MorphIcon, useLocalize, TooltipAnchor } from '@librechat/client';
-import type { TMessage, SearchResultData } from 'librechat-data-provider';
+import { Button, MorphIcon, useLocalize, TooltipAnchor } from '@pico/client';
+import type { TMessage, SearchResultData } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { MarkdownVariant } from '../../react/messages/host';
 import { useMessagesHost } from '../../react/messages/host';

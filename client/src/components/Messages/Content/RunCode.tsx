@@ -1,9 +1,9 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import debounce from 'lodash/debounce';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { SquareTerminal, Check, X } from 'lucide';
-import { MorphIcon, Spinner, TooltipAnchor, useToastContext } from '@librechat/client';
-import type { IconNode } from '@librechat/client';
+import { MorphIcon, Spinner, TooltipAnchor, useToastContext } from '@pico/client';
+import type { IconNode } from '@pico/client';
 import type { CodeBarProps } from '~/common';
 import { useChatSettings } from '~/Providers/ChatSettingsContext';
 import { useToolCallMutation } from '~/data-provider';

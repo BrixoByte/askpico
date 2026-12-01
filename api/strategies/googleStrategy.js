@@ -1,5 +1,5 @@
 const { Strategy: GoogleStrategy } = require('passport-google-oauth20');
-const { createOAuthStateStore } = require('@librechat/api');
+const { createOAuthStateStore } = require('@pico/api');
 const socialLogin = require('./socialLogin');
 
 const getProfileDetails = ({ profile }) => ({
@@ -21,7 +21,7 @@ const getGoogleConfig = (callbackURL) => ({
   proxy: true,
 });
 
-/** @param {Omit<import('@librechat/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
+/** @param {Omit<import('@pico/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
 const googleStrategy = (stateOptions) =>
   new GoogleStrategy(
     {

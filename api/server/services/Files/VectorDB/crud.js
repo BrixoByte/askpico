@@ -3,7 +3,7 @@ const {
   generateShortLivedToken,
   createVectorFileDeleter,
   createVectorFileUploader,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const deleteVectors = (req, file) =>
   createVectorFileDeleter({

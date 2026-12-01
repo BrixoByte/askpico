@@ -1,6 +1,6 @@
 import { Socket } from 'node:net';
 import { IncomingMessage, ServerResponse } from 'node:http';
-import { logger as systemLogger } from '@librechat/data-schemas';
+import { logger as systemLogger } from '@pico/data-schemas';
 import {
   createMCPReauthenticationPrompt,
   createMCPAuthStepEmitter,

@@ -3,7 +3,7 @@ const {
   createUserPreferencesHandler,
   preAuthTenantMiddleware,
   requirePreAuthTenantContext,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   updateUserPluginsController,
   resendVerificationController,

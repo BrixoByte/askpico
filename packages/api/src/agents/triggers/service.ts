@@ -1,4 +1,4 @@
-import { AGENT_BACKGROUND_COMPLETION_RECEIPT_BATCHING_DEFAULT } from 'librechat-data-provider';
+import { AGENT_BACKGROUND_COMPLETION_RECEIPT_BATCHING_DEFAULT } from 'pico-data-provider';
 import {
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_RECEIPT_V2,
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_BATCH_V3,
@@ -9,11 +9,11 @@ import {
   AGENT_TRIGGER_WORKER_CAPABILITY_QUEUED_TURN_V3,
   logger,
   runAsSystem,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AgentTriggerDeliveryMethods,
   AgentTriggerDeliveryStatusRecord,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AgentTriggerDeliveryFailure,
   AgentTriggerDeliveryEngine,

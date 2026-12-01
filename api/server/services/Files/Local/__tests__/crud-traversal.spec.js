@@ -1,8 +1,8 @@
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   deleteRagFile: jest.fn(),
-  saveLocalBuffer: jest.requireActual('@librechat/api').saveLocalBuffer,
+  saveLocalBuffer: jest.requireActual('@pico/api').saveLocalBuffer,
 }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn() },
 }));
 

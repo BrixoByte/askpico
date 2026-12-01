@@ -1,13 +1,13 @@
 import React from 'react';
+import { ReasoningEffort } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
-import { ReasoningEffort } from 'librechat-data-provider';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import {
   pendingQuotesByConvoId,
   pendingManualSkillsByConvoId,
   pendingReasoningOverrideFamily,
-} from '@librechat/chat/react';
-import type { TMessage } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TMessage } from 'pico-data-provider';
 import type { ExtendedFile } from '~/common';
 import useComposerRestore from '../useComposerRestore';
 

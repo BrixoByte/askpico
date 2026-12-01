@@ -1,4 +1,4 @@
-import type { GraphEdge } from 'librechat-data-provider';
+import type { GraphEdge } from 'pico-data-provider';
 
 /**
  * Rewrites an agent id wherever it appears as an edge source.

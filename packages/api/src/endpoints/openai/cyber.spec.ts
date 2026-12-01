@@ -2,7 +2,7 @@ import fetch from 'node-fetch';
 import { createHash } from 'node:crypto';
 import { HumanMessage } from '@librechat/agents/langchain';
 import { Providers, initializeModel } from '@librechat/agents';
-import { EModelEndpoint, ReasoningEffort } from 'librechat-data-provider';
+import { EModelEndpoint, ReasoningEffort } from 'pico-data-provider';
 import type { OpenAIConfiguration, BaseInitializeParams } from '~/types';
 import { initializeOpenAI } from './initialize';
 import { getOpenAILLMConfig } from './llm';

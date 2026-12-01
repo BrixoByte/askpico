@@ -1,4 +1,4 @@
-import type { AppConfig, IUser } from '@librechat/data-schemas';
+import type { AppConfig, IUser } from '@pico/data-schemas';
 import { buildScheduledApprovalAdmissionHooks } from './execution';
 import { createScheduledPauseCheck } from './host';
 

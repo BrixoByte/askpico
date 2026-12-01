@@ -199,7 +199,7 @@ const baseEnv = {
   ...getLocalE2EEnv(),
   CONFIG_PATH: configPath,
   DEPLOYMENT_SKILLS_DIR: deploymentSkillsPath,
-  /** Loaded in-process by `@librechat/api`'s `createRun` to swap in a fake model —
+  /** Loaded in-process by `@pico/api`'s `createRun` to swap in a fake model —
    *  or, in model-fixture record mode, to tap the real provider stream. */
   LIBRECHAT_TEST_RUN_HOOK: modelFixtureRecording ? recordModelHookPath : fakeModelHookPath,
   ...(modelFixtureRecording

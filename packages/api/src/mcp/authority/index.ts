@@ -2,14 +2,14 @@ import {
   MCPAuthorityProofError,
   digestMCPAuthorityValue,
   createMCPAuthorityBootRevision,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   MCPAuthorityProofV1,
   MCPAuthorityMethods,
   MCPAuthorityTargetInput,
   MCPAuthorityBootRevision,
   MCPAuthorityImmutableConfig,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { ClientSession } from 'mongoose';
 
 export interface MCPAuthorityProofResolverOptions {

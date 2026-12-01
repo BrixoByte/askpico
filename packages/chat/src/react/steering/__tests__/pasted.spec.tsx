@@ -3,10 +3,10 @@
  */
 import React from 'react';
 import { createStore, Provider } from 'jotai';
+import { EModelEndpoint } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessage, TConversation } from 'librechat-data-provider';
+import type { TMessage, TConversation } from 'pico-data-provider';
 import type { ReactNode, SetStateAction } from 'react';
 import type { ChatTurnsParams, TurnServices } from '../../chat/host';
 import type { ExtendedFile, DuringRunAction } from '../../../core';

@@ -1,12 +1,12 @@
 import { Types } from 'mongoose';
 import { createHash } from 'crypto';
-import { EToolResources, FileContext, FileSources, getCodeEnvRefs } from 'librechat-data-provider';
+import { EToolResources, FileContext, FileSources, getCodeEnvRefs } from 'pico-data-provider';
 import type {
   TFile,
   CodeEnvRef,
   TFileWorkspaceImport,
   TFileWorkspaceImports,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { FilterQuery, SortOrder, Model } from 'mongoose';
 import type {
   IMongoFile,
@@ -60,7 +60,7 @@ export type ClearFileEmbeddingsParams = {
 export const DEFAULT_AVAILABLE_PROJECT_FILES_LIMIT = 20;
 export const MAX_AVAILABLE_PROJECT_FILES_LIMIT = 50;
 
-/** Plain projection of a candidate file. The picker's response crosses into `@librechat/api`
+/** Plain projection of a candidate file. The picker's response crosses into `@pico/api`
  * and the client, so this names no Mongoose type: `_id` and `user` are already strings here. */
 export type AvailableProjectFileRecord = {
   _id: string;

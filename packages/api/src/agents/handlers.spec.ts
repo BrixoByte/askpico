@@ -10,14 +10,14 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { Constants } from '@librechat/agents';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { tool } from '@librechat/agents/langchain/tools';
 import type {
   ToolExecuteBatchRequest,
   ToolExecuteResult,
   ToolCallRequest,
 } from '@librechat/agents';
-import type { CodeWorkspaceOperation, PtcToolCallEvent } from 'librechat-data-provider';
+import type { CodeWorkspaceOperation, PtcToolCallEvent } from 'pico-data-provider';
 import type { CodeExecutionContext } from './execution';
 import {
   createOwnedToolEndHandler,

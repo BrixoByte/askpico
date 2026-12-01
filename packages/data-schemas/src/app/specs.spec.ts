@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import { processModelSpecs } from './specs';
 
 const specsConfig = (list: unknown[]): TCustomConfig['modelSpecs'] =>

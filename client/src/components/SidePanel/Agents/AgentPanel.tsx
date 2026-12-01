@@ -1,7 +1,7 @@
 import React, { useMemo, useCallback, useEffect, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import isEqual from 'lodash/isEqual';
-import { Button, useToastContext } from '@librechat/client';
+import { Button, useToastContext } from '@pico/client';
 import { useWatch, useForm, FormProvider } from 'react-hook-form';
 import {
   MemoryScope,
@@ -16,8 +16,8 @@ import {
   resolveModelCatalogKey,
   resolveStatefulCodeEnvironment,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
-import type { Agent, AgentUpdateParams } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, AgentUpdateParams } from 'pico-data-provider';
 import type { FieldNamesMarkedBoolean } from 'react-hook-form';
 import type { InstructionsPromptStatus } from './Instructions';
 import type { TranslationKeys } from '~/hooks/useLocalize';

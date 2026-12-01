@@ -14,8 +14,8 @@ import { getToolReviewAuthority } from './approval';
  * @module packages/api/src/tools/classification
  */
 
-import { logger } from '@librechat/data-schemas';
-import { Constants, normalizeServerName } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Constants, normalizeServerName } from 'pico-data-provider';
 import {
   Providers,
   createToolSearch,
@@ -29,7 +29,7 @@ import type {
   GenericTool,
   LCTool,
 } from '@librechat/agents';
-import type { AgentGitIdentity, AgentToolOptions } from 'librechat-data-provider';
+import type { AgentGitIdentity, AgentToolOptions } from 'pico-data-provider';
 import type { CodeEnvironmentConfig, CodeExecutionContext } from '~/agents/execution';
 import type { CodeCapabilityConfigLoader } from '~/code/capabilities';
 import { supportsProgrammaticCodeExecution } from '~/code/capabilities';

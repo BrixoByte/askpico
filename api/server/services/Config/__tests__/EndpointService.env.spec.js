@@ -1,6 +1,6 @@
-const { BUILT_IN_ENDPOINT_ENV } = require('@librechat/api');
-require('librechat-data-provider');
-require('@librechat/data-schemas');
+const { BUILT_IN_ENDPOINT_ENV } = require('@pico/api');
+require('pico-data-provider');
+require('@pico/data-schemas');
 require('~/server/utils/handleText');
 
 /**

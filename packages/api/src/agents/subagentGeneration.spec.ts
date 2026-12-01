@@ -1,5 +1,5 @@
-import { StepEvents } from 'librechat-data-provider';
-import type { SubagentContentFrame } from 'librechat-data-provider';
+import { StepEvents } from 'pico-data-provider';
+import type { SubagentContentFrame } from 'pico-data-provider';
 import type { ChildGenerationInput, ChildGenerationManager } from './subagentGeneration';
 import type { ServerSentEvent } from '~/types';
 import { InMemoryEventTransport } from '~/stream/implementations/InMemoryEventTransport';

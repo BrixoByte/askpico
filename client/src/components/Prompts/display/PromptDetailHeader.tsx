@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
-import { TooltipAnchor } from '@librechat/client';
+import { TooltipAnchor } from '@pico/client';
 import { User, Calendar, EarthIcon, BarChart3, Cloud } from 'lucide-react';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import { useLocalize, useAuthContext } from '~/hooks';
 import CategoryIcon from '../utils/CategoryIcon';
 import { isExternalPromptGroup } from '~/utils';

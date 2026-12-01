@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef, useCallback } from 'react';
 import { useAtom } from 'jotai';
 import type { NamedExoticComponent, ReactElement, ReactNode } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ThreadMessageProps } from '../../../react/messages/types';
 import { useRowMounted } from '../../../react/messages/useProgressiveRowMount';
 import { siblingIdxFamily, siblingKey } from '../../../react/thread';

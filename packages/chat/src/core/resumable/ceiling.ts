@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { StreamStatusResponse } from './host';
 import type { TerminalContext } from './terminal';
 import {

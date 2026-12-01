@@ -1,5 +1,5 @@
+import { PrincipalType, PrincipalModel, ResourceType } from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
-import { PrincipalType, PrincipalModel, ResourceType } from 'librechat-data-provider';
 
 export type AclEntry = {
   /** The type of principal (PrincipalType.USER, PrincipalType.GROUP, PrincipalType.PUBLIC) */

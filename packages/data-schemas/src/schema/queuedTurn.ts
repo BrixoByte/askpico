@@ -1,9 +1,5 @@
 import { Schema } from 'mongoose';
-import {
-  Constants,
-  CODE_APPROVAL_MODES,
-  MAX_FILE_TEXT_PREVIEW_LENGTH,
-} from 'librechat-data-provider';
+import { Constants, CODE_APPROVAL_MODES, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
 import type { IAgentQueuedTurnDocument } from '~/types/queuedTurn';
 
 const fileRefSchema = new Schema(

@@ -1,4 +1,4 @@
-import type { PartMetadata } from 'librechat-data-provider';
+import type { PartMetadata } from 'pico-data-provider';
 import { areToolCallArgsComplete } from './parseJsonField';
 
 export interface ToolPreparationInput

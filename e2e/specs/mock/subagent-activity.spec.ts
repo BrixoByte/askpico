@@ -1,6 +1,6 @@
 import { rm } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import type { ParentSubagentIndex, SubagentThreadView, TMessage } from 'librechat-data-provider';
+import type { ParentSubagentIndex, SubagentThreadView, TMessage } from 'pico-data-provider';
 import type { BrowserContext, Locator, Page } from '@playwright/test';
 import type { AgentDetail } from './agents.helpers';
 import {

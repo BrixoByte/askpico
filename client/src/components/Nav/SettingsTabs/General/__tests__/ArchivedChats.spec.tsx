@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
+import { ToastProvider } from '@pico/client';
 import { MemoryRouter } from 'react-router-dom';
-import { ToastProvider } from '@librechat/client';
 import { render, screen } from '@testing-library/react';
 import { ArchivedChatsModal } from '../ArchivedChatsModal';
 

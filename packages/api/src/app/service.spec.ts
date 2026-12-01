@@ -1,11 +1,6 @@
 import Keyv from 'keyv';
 import { createHash } from 'node:crypto';
-import {
-  FileSources,
-  PrincipalType,
-  getMaxSubagents,
-  setMaxSubagents,
-} from 'librechat-data-provider';
+import { FileSources, PrincipalType, getMaxSubagents, setMaxSubagents } from 'pico-data-provider';
 import {
   logger,
   AppService,
@@ -13,8 +8,8 @@ import {
   tenantStorage,
   SYSTEM_TENANT_ID,
   BASE_CONFIG_PRINCIPAL_ID,
-} from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   createAppConfigService,
   createMessageBudgetReader,
@@ -1458,7 +1453,7 @@ describe('createAppConfigService', () => {
       });
 
       it('warns once when non-empty principals proceed without tenantId', async () => {
-        const { logger } = jest.requireActual('@librechat/data-schemas');
+        const { logger } = jest.requireActual('@pico/data-schemas');
         const warnSpy = jest.spyOn(logger, 'warn').mockImplementation(() => {});
         const deps = createDeps();
         const { getAppConfig } = createAppConfigService(deps);
@@ -1474,7 +1469,7 @@ describe('createAppConfigService', () => {
       });
 
       it('falls through to getApplicableConfigs when ALS has tenant context despite no tenantId param', async () => {
-        const { tenantStorage } = jest.requireActual('@librechat/data-schemas');
+        const { tenantStorage } = jest.requireActual('@pico/data-schemas');
         const deps = createDeps({
           getApplicableConfigs: jest
             .fn()
@@ -1512,7 +1507,7 @@ describe('createAppConfigService', () => {
       });
 
       it('scopes the override cache key to the ALS tenant when no tenantId param is given', async () => {
-        const { tenantStorage } = jest.requireActual('@librechat/data-schemas');
+        const { tenantStorage } = jest.requireActual('@pico/data-schemas');
         const deps = createDeps({
           getApplicableConfigs: jest
             .fn()
@@ -1534,7 +1529,7 @@ describe('createAppConfigService', () => {
       });
 
       it('does not serve one tenant a cached config built for another tenant', async () => {
-        const { tenantStorage, getTenantId } = jest.requireActual('@librechat/data-schemas');
+        const { tenantStorage, getTenantId } = jest.requireActual('@pico/data-schemas');
         // Each tenant's DB overrides carry a marker derived from the active ALS tenant.
         const deps = createDeps({
           getApplicableConfigs: jest

@@ -1,16 +1,10 @@
 import axios from 'axios';
 import crypto from 'crypto';
-import { logger } from '@librechat/data-schemas';
-import {
-  Time,
-  CacheKeys,
-  KnownEndpoints,
-  EModelEndpoint,
-  defaultModels,
-} from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Time, CacheKeys, KnownEndpoints, EModelEndpoint, defaultModels } from 'pico-data-provider';
 import type { AxiosRequestConfig, AxiosResponse } from 'axios';
-import type { TEndpoint } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import type { TEndpoint } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import {
   processModelData,
   extractBaseURL,

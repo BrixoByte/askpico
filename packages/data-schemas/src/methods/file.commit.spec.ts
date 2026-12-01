@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { FileContext, FileSources } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
 import type { CodeFileCommitData, IMongoFile } from '~/types/file';
 import { createFileMethods } from './file';
 import fileSchema from '~/schema/file';

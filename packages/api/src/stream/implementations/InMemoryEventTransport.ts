@@ -1,6 +1,6 @@
 import { EventEmitter } from 'events';
-import { logger } from '@librechat/data-schemas';
-import { subagentActivityConfigSchema } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { subagentActivityConfigSchema } from 'pico-data-provider';
 import type { ReplayLimits, ReplayPublication } from '../internal/replay';
 import type { IEventTransport } from '../interfaces/IJobStore';
 

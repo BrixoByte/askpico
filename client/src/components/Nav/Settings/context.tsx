@@ -6,7 +6,7 @@ import {
   PermissionTypes,
   SystemRoles,
   isTwoFactorPolicyProvider,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SettingsContextValue } from './types';
 import { useGetStartupConfig, usePullRequestConnectionStatus } from '~/data-provider';
 import useProviderKeys from '../SettingsTabs/ProviderKeys/useProviderKeys';

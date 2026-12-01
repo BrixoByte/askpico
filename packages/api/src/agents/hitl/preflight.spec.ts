@@ -1,4 +1,4 @@
-import { FileSources, type Agents } from 'librechat-data-provider';
+import { FileSources, type Agents } from 'pico-data-provider';
 import type { ResumeContentProtectionDependencies } from './protection';
 import type { PreflightResumeContentInput } from './preflight';
 import { getResumeProvenance, preflightResumeContent } from './preflight';

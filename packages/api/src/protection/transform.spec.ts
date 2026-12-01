@@ -1,9 +1,9 @@
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { TextContentFragment } from './types';
 import { createPiiTextTransformer, PiiTransformationError } from './transform';
 import { inspectContent } from './runtime';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

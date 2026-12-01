@@ -16,8 +16,8 @@ import {
   TableHeader,
   TableRow,
   Textarea,
-} from '@librechat/client';
-import type { TLangfusePromptGetParams, TLangfusePromptListParams } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TLangfusePromptGetParams, TLangfusePromptListParams } from 'pico-data-provider';
 import type { FormEvent } from 'react';
 import { useLangfusePromptQuery, useLangfusePromptsQuery } from '~/data-provider';
 import { getPromptErrorMessage } from '~/utils';

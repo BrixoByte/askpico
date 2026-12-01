@@ -1,4 +1,4 @@
-import { OCRStrategy } from 'librechat-data-provider';
+import { OCRStrategy } from 'pico-data-provider';
 import { loadOCRConfig } from './ocr';
 
 describe('loadOCRConfig', () => {

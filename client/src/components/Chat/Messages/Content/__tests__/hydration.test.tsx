@@ -1,6 +1,6 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { ContentTypes, dataService } from 'librechat-data-provider';
+import { ContentTypes, dataService } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import {
@@ -10,9 +10,9 @@ import {
   useToolContentPending,
   ToolDisclosureContext,
   ToolDisclosureKeyContext,
-} from '@librechat/chat/react';
-import type { TMessageContentParts, ToolCallPartResponse } from 'librechat-data-provider';
-import type { ToolContentQuery, ToolDisclosures } from '@librechat/chat/react';
+} from '@pico/chat/react';
+import type { TMessageContentParts, ToolCallPartResponse } from 'pico-data-provider';
+import type { ToolContentQuery, ToolDisclosures } from '@pico/chat/react';
 import { isPreviewedToolCallPart, PreviewedToolCallPart, withFullToolCall } from '../hydration';
 import { MessageContext } from '~/Providers';
 
@@ -20,12 +20,12 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, getToolCallPart: jest.fn() } };
 });
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Spinner: (props: React.HTMLAttributes<HTMLSpanElement>) => <span {...props} />,
 }));
 

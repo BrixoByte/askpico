@@ -3,8 +3,8 @@ import {
   defaultAppearance,
   highContrastTheme,
   resolveTheme,
-} from 'librechat-data-provider';
-import type { IThemeRGB, ThemeDefinition } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeRGB, ThemeDefinition } from 'pico-data-provider';
 import applyTheme, {
   applyResolvedTheme,
   clearAppliedTheme,

@@ -1,7 +1,7 @@
 import { memo, useId } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useTimeTick } from '@librechat/chat/react';
-import { Progress, Skeleton } from '@librechat/client';
+import { useTimeTick } from '@pico/chat/react';
+import { Progress, Skeleton } from '@pico/client';
 import type { BalanceSummary, BalanceTone, CurrencyConfig } from '~/utils';
 import type { BalanceState } from '~/hooks/useBalanceSummary';
 import { formatBalanceAmount, formatResetDate, formatTimeUntil } from '~/utils/balance';

@@ -1,10 +1,10 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { createMarkConvoSeenHandler, createMarkConvoUnreadHandler } from './read';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
   },

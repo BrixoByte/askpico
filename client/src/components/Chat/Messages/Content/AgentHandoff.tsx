@@ -1,22 +1,22 @@
 import React, { useEffect, useId, useMemo, useRef, useState, useCallback } from 'react';
 import copy from 'copy-to-clipboard';
 import { ChevronDown } from 'lucide-react';
-import { unescapeJsonString } from '@librechat/chat';
-import { EModelEndpoint, Constants } from 'librechat-data-provider';
-import { Button, disclosureChevronVariants } from '@librechat/client';
+import { unescapeJsonString } from '@pico/chat';
+import { EModelEndpoint, Constants } from 'pico-data-provider';
+import { Button, disclosureChevronVariants } from '@pico/client';
 import {
   useToolContentRequest,
   useToolContentPending,
   toolPanelSpacingClassName,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   PANE_COPY_REVEAL,
   TOOL_ROW_CLASSES,
   ROW_GLYPH_SLOT,
   CopyButton,
   useExpandCollapse,
-} from '@librechat/chat/components';
-import type { TMessage } from 'librechat-data-provider';
+} from '@pico/chat/components';
+import type { TMessage } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import useTranscriptAgent from '~/hooks/Agents/useTranscriptAgent';
 import MessageIcon from '~/components/Share/MessageIcon';

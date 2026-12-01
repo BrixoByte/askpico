@@ -1,10 +1,10 @@
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
-import { PrincipalType } from 'librechat-data-provider';
-import type { AppConfig, ConfigOverrideLayer } from '@librechat/data-schemas';
+import { PrincipalType } from 'pico-data-provider';
+import type { AppConfig, ConfigOverrideLayer } from '@pico/data-schemas';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Service = typeof import('./service');
 
 /** Loaded after `CREDS_KEY` is set: the encryption key is read when data-schemas loads. */
@@ -12,7 +12,7 @@ let dataSchemas: DataSchemas;
 let createAppConfigService: Service['createAppConfigService'];
 
 beforeAll(async () => {
-  dataSchemas = await import('@librechat/data-schemas');
+  dataSchemas = await import('@pico/data-schemas');
   ({ createAppConfigService } = await import('./service'));
 });
 

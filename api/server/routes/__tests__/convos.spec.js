@@ -24,7 +24,7 @@ const checkpointNamespace = (id) =>
   `${require(MOCKS).ownerPrefix('test-user-123')}00000000-0000-4000-8000-${String(id).padStart(12, '0')}`;
 
 jest.mock('@librechat/agents', () => require(MOCKS).agents());
-jest.mock('@librechat/api', () =>
+jest.mock('@pico/api', () =>
   require(MOCKS).api({
     createContentFilter: jest.fn((options) => (req, res, next) => {
       const extracted = [...options.extract(req)];
@@ -40,8 +40,8 @@ jest.mock('@librechat/api', () =>
     isContentFilterError: jest.fn((error) => error?.code === 'content_filter_block'),
   }),
 );
-jest.mock('@librechat/data-schemas', () => require(MOCKS).dataSchemas());
-jest.mock('librechat-data-provider', () => require(MOCKS).dataProvider());
+jest.mock('@pico/data-schemas', () => require(MOCKS).dataSchemas());
+jest.mock('pico-data-provider', () => require(MOCKS).dataProvider());
 jest.mock('~/models', () => require(MOCKS).sharedModels());
 jest.mock('~/server/services/Config', () => require(MOCKS).appConfig());
 jest.mock('~/server/middleware/requireJwtAuth', () => require(MOCKS).requireJwtAuth());
@@ -76,7 +76,7 @@ describe('Convos Routes', () => {
     deleteOwnedAgentCheckpoints,
     deleteAllSharedLinksWithCleanup,
     deleteConvoSharedLinksWithCleanup,
-  } = require('@librechat/api');
+  } = require('@pico/api');
   const subagentThreadStore = require('~/server/services/Endpoints/agents/subagentThreadStore');
 
   beforeAll(() => {
@@ -300,7 +300,7 @@ describe('Convos Routes', () => {
       expect(response.body).not.toHaveProperty('detectorId');
       expect(response.body).not.toHaveProperty('ruleId');
       expect(response.body).not.toHaveProperty('fragmentPath');
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).not.toHaveBeenCalled();
     });
 
@@ -318,7 +318,7 @@ describe('Convos Routes', () => {
 
       expect(response.status).toBe(413);
       expect(response.body).toEqual(error.body);
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).not.toHaveBeenCalled();
     });
 
@@ -330,7 +330,7 @@ describe('Convos Routes', () => {
 
       expect(response.status).toBe(500);
       expect(response.text).toBe('Error processing file');
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).toHaveBeenCalledWith('Error processing file', error);
     });
   });
@@ -431,7 +431,7 @@ describe('Convos Routes', () => {
 
       expect(response.status).toBe(413);
       expect(response.body).toEqual(error.body);
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).not.toHaveBeenCalled();
     });
   });
@@ -506,7 +506,7 @@ describe('Convos Routes', () => {
 
       expect(response.status).toBe(413);
       expect(response.body).toEqual(error.body);
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).not.toHaveBeenCalled();
     });
   });
@@ -760,7 +760,7 @@ describe('Convos Routes', () => {
       expect(response.text).toBe('Error clearing conversations');
 
       /** Verify error was logged */
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).toHaveBeenCalledWith('Error clearing conversations', expect.any(Error));
     });
 

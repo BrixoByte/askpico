@@ -1,4 +1,4 @@
-import type { TMessage, TConversation } from 'librechat-data-provider';
+import type { TMessage, TConversation } from 'pico-data-provider';
 import type { Dispatch, MouseEvent, SetStateAction } from 'react';
 import type { TAskFunction } from '../../core';
 

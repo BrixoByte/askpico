@@ -1,4 +1,4 @@
-import type { ChannelReplyMapping } from 'librechat-data-provider';
+import type { ChannelReplyMapping } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import { initializeResponseScopes, responseScopeKeys } from './responseScope';
 import { assertChannelTenant, touchChannelAuthority } from './channelScope';

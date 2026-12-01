@@ -1,10 +1,10 @@
-import { ContentTypes, SteerEvents, StepEvents } from 'librechat-data-provider';
+import { ContentTypes, SteerEvents, StepEvents } from 'pico-data-provider';
 import type {
   SubagentContentAppendResult,
   SubagentContentMethods,
   SubagentContentBatch,
   SubagentContentScope,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { SubagentUpdateEvent } from '@librechat/agents';
 import {
   createSubagentContentFold,

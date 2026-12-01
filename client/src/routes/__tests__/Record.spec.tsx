@@ -2,7 +2,7 @@ import React from 'react';
 import { atom, RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
 import { render, waitFor } from '@testing-library/react';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import {
   useGetMessagesByConvoId,
@@ -14,8 +14,8 @@ import ChatRecord from '../Record';
 
 const mockCurrentId = atom<string | null>({ key: 'record-test-current-id', default: null });
 let mockAuthenticated = true;
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

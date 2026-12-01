@@ -4,8 +4,8 @@
 import { render, screen } from '@testing-library/react';
 import HeaderLabel, { getHeaderHoverLabel, getHeaderModelName } from '../HeaderLabel';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<string, string>) =>
     key === 'com_ui_message_model' ? `Model: ${values?.[0]}` : key,
 }));

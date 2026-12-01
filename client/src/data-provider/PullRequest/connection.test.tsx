@@ -1,8 +1,8 @@
 import React from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryObserver, QueryClientProvider } from '@tanstack/react-query';
-import type { TPullRequestConnection, TStartupConfig } from 'librechat-data-provider';
+import type { TPullRequestConnection, TStartupConfig } from 'pico-data-provider';
 import {
   syncPullRequestConnection,
   resetPullRequestCredentials,
@@ -21,8 +21,8 @@ jest.mock('../Endpoints', () => ({
   useGetStartupConfig: () => ({ data: mockStartup.current }),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

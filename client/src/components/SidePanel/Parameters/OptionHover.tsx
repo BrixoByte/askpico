@@ -1,5 +1,5 @@
 import React from 'react';
-import { HoverCardPortal, HoverCardContent } from '@librechat/client';
+import { HoverCardPortal, HoverCardContent } from '@pico/client';
 import { TranslationKeys, useLocalize } from '~/hooks';
 import useDirection from '~/hooks/Nav/useDirection';
 import { ESide } from '~/common';

@@ -9,7 +9,7 @@
  * multiplies in its companion `--x-alpha` property, and Tailwind composes any `/50`
  * modifier on top through color-mix.
  *
- * client/src/style.css imports this file, and `@librechat/client/theme.css` publishes it, with the
+ * client/src/style.css imports this file, and `@pico/client/theme.css` publishes it, with the
  * stock value of every property it reads (`defaults.css`) and the font faces those values name
  * (`fonts.css`), both imported below.
  * Declaring a token here is what makes `bg-<token>` exist; @shadcn/lint reads these

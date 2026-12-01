@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import type { ExtendedFile } from '../../../../core/files';
 import { initEnglish } from '../../../../__fixtures__/i18n';
 import FileRow from '../FileRow';

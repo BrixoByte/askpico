@@ -12,7 +12,7 @@ const define = {
 };
 
 const copy = [
-  // The color tokens ship as CSS: an app imports `@librechat/client/theme.css` into the
+  // The color tokens ship as CSS: an app imports `@pico/client/theme.css` into the
   // stylesheet that imports Tailwind, and gets `bg-surface-primary` and the rest. `to` names
   // the destination directory, not the file, pointing it at `dist/theme.css` produced a
   // directory of that name holding `tokens.css`, and the export resolved to a folder, so the
@@ -58,7 +58,7 @@ export default defineConfig({
   // the copies once they land so a successful build always leaves `dist` fresh.
   hooks: { 'build:done': () => touchCopies() },
   // Extract all component CSS into a single `dist/style.css` (no import left in the JS, so the
-  // CJS output stays valid CommonJS). Consumers import `@librechat/client/style.css` once.
+  // CJS output stays valid CommonJS). Consumers import `@pico/client/style.css` once.
   css: { inject: false },
   // Externalize every third-party import (consumers provide the peers + react/jsx-runtime);
   // bundle only relative, `~`-aliased, and absolute sources.

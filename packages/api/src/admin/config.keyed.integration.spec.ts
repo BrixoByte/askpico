@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalModel, PrincipalType } from 'librechat-data-provider';
-import type { AppConfig, ConfigDraft } from '@librechat/data-schemas';
+import { PrincipalModel, PrincipalType } from 'pico-data-provider';
+import type { AppConfig, ConfigDraft } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 
@@ -9,7 +9,7 @@ process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 process.env.CREDS_IV = process.env.CREDS_IV ?? '0123456789abcdef0123456789abcdef';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Methods = ReturnType<DataSchemas['createMethods']>;
 type AdminConfigDeps = Parameters<typeof import('./config').createAdminConfigHandlers>[0];
 type Handlers = ReturnType<typeof import('./config').createAdminConfigHandlers>;
@@ -203,7 +203,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
 
 beforeAll(async () => {
   const [schemas, handlersModule, serviceModule, secretsModule, server] = await Promise.all([
-    import('@librechat/data-schemas'),
+    import('@pico/data-schemas'),
     import('./config'),
     import('~/app/service'),
     import('./secrets'),

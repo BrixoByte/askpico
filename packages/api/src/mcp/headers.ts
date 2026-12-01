@@ -1,4 +1,4 @@
-import type { MCPOptions } from 'librechat-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 
 type ApiKeyConfig = Partial<NonNullable<MCPOptions['apiKey']>> | null | undefined;
 

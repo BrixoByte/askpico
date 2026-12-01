@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createModels, createMethods, tenantStorage } from '@librechat/data-schemas';
+import { createModels, createMethods, tenantStorage } from '@pico/data-schemas';
 import { getLangfuseDestinationId } from './destinations';
 import { resolveLangfuseSession } from './session';
 

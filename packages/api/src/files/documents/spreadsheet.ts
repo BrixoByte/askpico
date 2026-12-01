@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { fork } from 'node:child_process';
 import { performance } from 'node:perf_hooks';
-import { spreadsheetParsingSchema } from 'librechat-data-provider';
-import type { SpreadsheetParsing } from 'librechat-data-provider';
+import { spreadsheetParsingSchema } from 'pico-data-provider';
+import type { SpreadsheetParsing } from 'pico-data-provider';
 import type { ChildProcess } from 'node:child_process';
 import type { SpreadsheetReply } from './spreadsheet-worker';
 import { SPREADSHEET_LIMITS, SpreadsheetLimitError } from './workbook';
@@ -96,10 +96,7 @@ export function spreadsheetToText(
   configured?: Partial<SpreadsheetParsing>,
 ): Promise<string> {
   parser ??= createSpreadsheetParser(
-    path.join(
-      path.dirname(require.resolve('@librechat/api')),
-      'files/documents/spreadsheet-worker.cjs',
-    ),
+    path.join(path.dirname(require.resolve('@pico/api')), 'files/documents/spreadsheet-worker.cjs'),
   );
   return parser(file.path, configured);
 }

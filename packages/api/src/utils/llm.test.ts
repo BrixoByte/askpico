@@ -1,4 +1,4 @@
-import { ImageDetail } from 'librechat-data-provider';
+import { ImageDetail } from 'pico-data-provider';
 import { extractLibreChatParams } from './llm';
 
 describe('extractLibreChatParams', () => {

@@ -1,6 +1,10 @@
 import { escapeHtmlAttribute } from '~/security/html';
 
-export const API_ORIGIN_META_NAME = 'librechat-api-origin';
+export const API_ORIGIN_META_NAME = 'pico-api-origin';
+export const LEGACY_API_ORIGIN_META_NAME = 'librechat-api-origin';
+
+/** New name first; the legacy name stays until old deployments and nginx injections are gone. */
+const API_ORIGIN_META_NAMES = [API_ORIGIN_META_NAME, LEGACY_API_ORIGIN_META_NAME];
 
 /**
  * Normalizes the deployment's API origin for the frontend shell.
@@ -39,9 +43,11 @@ export function injectApiOrigin(html: string, value: string | null | undefined):
   if (!origin) {
     return html;
   }
-  const tag = `<meta name="${API_ORIGIN_META_NAME}" content="${escapeHtmlAttribute(origin)}">`;
-  if (html.includes(`name="${API_ORIGIN_META_NAME}"`)) {
+  if (API_ORIGIN_META_NAMES.some((name) => html.includes(`name="${name}"`))) {
     return html;
   }
-  return html.replace(/<head([^>]*)>/i, `<head$1>${tag}`);
+  const tags = API_ORIGIN_META_NAMES.map(
+    (name) => `<meta name="${name}" content="${escapeHtmlAttribute(origin)}">`,
+  ).join('');
+  return html.replace(/<head([^>]*)>/i, `<head$1>${tags}`);
 }

@@ -1,5 +1,5 @@
-import { ComponentTypes, SettingTypes } from 'librechat-data-provider';
-import type { SettingDefinition, TConversation, TPreset } from 'librechat-data-provider';
+import { ComponentTypes, SettingTypes } from 'pico-data-provider';
+import type { SettingDefinition, TConversation, TPreset } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 
 export interface ParameterSection {

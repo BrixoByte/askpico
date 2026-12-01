@@ -1,6 +1,6 @@
 const fs = require('fs').promises;
 const express = require('express');
-const { logger, SystemCapabilities } = require('@librechat/data-schemas');
+const { logger, SystemCapabilities } = require('@pico/data-schemas');
 const {
   logAxiosError,
   getSafeErrorMetadata,
@@ -24,7 +24,7 @@ const {
   resolveAssistantToolPermissions,
   resolveDownloadPath,
   pipeToResponse,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   isUUID,
   FileSources,
@@ -36,7 +36,7 @@ const {
   isAssistantsEndpoint,
   hasActivePiiPatterns,
   mergeFileConfig,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   filterFile,
   processFileUpload,
@@ -170,7 +170,7 @@ router.get('/config', async (req, res) => {
  * Extends the deadline rather than clearing it; the real release happens at
  * send. The approval window is passed through so a queue waiting on a paused
  * run outlives that pause. Thin wrapper: validation, cap, hold window, and
- * best-effort semantics live in `@librechat/api` (`handleFilesUsageRequest`).
+ * best-effort semantics live in `@pico/api` (`handleFilesUsageRequest`).
  */
 router.post('/usage', async (req, res) => {
   try {

@@ -4,7 +4,7 @@ import {
   isMcpAppMimeType,
   DEFAULT_MCP_APP_MESSAGE_BYTES,
   MAX_MCP_APP_MESSAGE_BYTES,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** Leave 4 MiB for timestamps, metadata, later receipts and other non-App message fields. */
 export const MAX_MCP_APP_MESSAGE_BSON_BYTES: number = DEFAULT_MCP_APP_MESSAGE_BYTES;

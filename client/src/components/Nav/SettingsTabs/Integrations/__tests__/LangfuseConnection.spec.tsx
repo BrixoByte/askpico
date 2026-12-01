@@ -53,8 +53,8 @@ jest.mock('~/hooks', () => ({
     vars ? `${key} ${JSON.stringify(vars)}` : key,
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

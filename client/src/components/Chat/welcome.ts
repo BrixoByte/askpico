@@ -10,7 +10,7 @@
  * Coordinates are viewport coordinates, as `getBoundingClientRect` reports
  * them, and mark the centre of that final character. */
 
-export const GREETING_SETTLED = 'librechat:welcome-greeting-settled';
+export const GREETING_SETTLED = 'pico:welcome-greeting-settled';
 
 export interface GreetingSettled {
   clientX: number;

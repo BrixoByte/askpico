@@ -1,6 +1,6 @@
 const mockAuthenticatedFetch = jest.fn();
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   request: {
     authenticatedFetch: (...args: unknown[]) => mockAuthenticatedFetch(...args),
   },

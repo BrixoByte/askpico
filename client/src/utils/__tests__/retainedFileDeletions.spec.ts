@@ -1,6 +1,6 @@
-import { FileSources, LocalStorageKeys } from 'librechat-data-provider';
+import { FileSources, LocalStorageKeys } from 'pico-data-provider';
 
-const RETAINED_KEY = 'librechat-retained-file-deletions';
+const RETAINED_KEY = 'pico-retained-file-deletions';
 
 const record = {
   file_id: 'orphan-file',
@@ -99,7 +99,7 @@ describe('retained file deletions', () => {
 
   it('publishes all submission aliases in one bounded ledger write', async () => {
     const { markPasteSubmitted, isPasteSubmitted } = await import('../files');
-    const key = 'librechat-submitted-paste-file-ids';
+    const key = 'pico-submitted-paste-file-ids';
     localStorage.setItem(
       key,
       JSON.stringify(Object.fromEntries(Array.from({ length: 5000 }, (_, i) => [`old-${i}`, 1]))),
@@ -136,7 +136,7 @@ describe('retained file deletions', () => {
 
     expect(isPasteSubmitted('server-id')).toBe(true);
     expect(isPasteSubmitted('upload-id')).toBe(true);
-    localStorage.setItem('librechat-submitted-paste-file-ids', JSON.stringify({ other: 1 }));
+    localStorage.setItem('pico-submitted-paste-file-ids', JSON.stringify({ other: 1 }));
     expect(isPasteSubmitted('other')).toBe(true);
   });
 
@@ -175,10 +175,10 @@ describe('retained file deletions', () => {
     const { markPasteSubmitted, isPasteSubmitted } = await import('../files');
     markPasteSubmitted('long-ago');
     const stored = JSON.parse(
-      localStorage.getItem('librechat-submitted-paste-file-ids') ?? '{}',
+      localStorage.getItem('pico-submitted-paste-file-ids') ?? '{}',
     ) as Record<string, number>;
     localStorage.setItem(
-      'librechat-submitted-paste-file-ids',
+      'pico-submitted-paste-file-ids',
       JSON.stringify({ ...stored, 'long-ago': Date.now() - 2_592_000_000 }),
     );
 

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { tool } from '@langchain/core/tools';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { assertModelBoundContent } from './modelBoundContent';
 
 const opaque = 'data:application/pdf;base64,c2VjcmV0';

@@ -1,10 +1,10 @@
 import { memo, useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { createPortal } from 'react-dom';
+import { ContentTypes } from 'pico-data-provider';
 import { ChevronUp, ChevronDown } from 'lucide-react';
-import { ContentTypes } from 'librechat-data-provider';
-import { cn, pxToRem, useLocalize, useRemScale, disabledInkClasses } from '@librechat/client';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
-import type { TranslationKeys } from '@librechat/client';
+import { cn, pxToRem, useLocalize, useRemScale, disabledInkClasses } from '@pico/client';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
+import type { TranslationKeys } from '@pico/client';
 import { parseWakeupMessage } from '../../core/parts/wakeup';
 import { useMessagesHost } from '../../react/messages/host';
 import { useChatContext } from '../../react/chat/context';
@@ -413,7 +413,7 @@ const MessageRibs = memo(function MessageRibs({
   });
 });
 
-/** Built on call: this module must not read `@librechat/client` while it loads. */
+/** Built on call: this module must not read `@pico/client` while it loads. */
 const chevronButtonClasses = (): string =>
   cn(
     '-me-1 rounded-md p-0.5 text-text-tertiary opacity-40 transition-reveal duration-300 high-contrast:opacity-50',

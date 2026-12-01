@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import type { NamedExoticComponent, ReactNode } from 'react';
-import type { ProviderId } from 'librechat-data-provider';
+import type { ProviderId } from 'pico-data-provider';
 import type { JSX } from 'react/jsx-runtime';
 import { getProviderIconDef } from './registry';
 import { pxToRem } from '../../utils/theme';

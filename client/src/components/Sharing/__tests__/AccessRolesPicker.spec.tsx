@@ -1,15 +1,15 @@
 import React from 'react';
+import { AccessRoleIds } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { AccessRoleIds } from 'librechat-data-provider';
-import { OGDialog, OGDialogContent } from '@librechat/client';
+import { OGDialog, OGDialogContent } from '@pico/client';
 import { render, screen, within } from '@testing-library/react';
 import AccessRolesPicker from '../AccessRolesPicker';
 
 const onRoleChange = jest.fn();
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetAccessRolesQuery: () => {
-    const { AccessRoleIds: roleIds } = jest.requireActual('librechat-data-provider');
+    const { AccessRoleIds: roleIds } = jest.requireActual('pico-data-provider');
     return {
       data: [{ accessRoleId: roleIds.AGENT_VIEWER }, { accessRoleId: roleIds.AGENT_EDITOR }],
       isLoading: false,

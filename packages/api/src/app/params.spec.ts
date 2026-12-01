@@ -3,8 +3,8 @@ import {
   paramSettings,
   ComponentTypes,
   agentParamSettings,
-} from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
 import { expandCustomEndpoint } from './params';
 
 /** A custom endpoint as librechat.yaml writes it, where `customParams` may be compact. */

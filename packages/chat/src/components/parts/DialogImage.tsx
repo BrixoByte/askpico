@@ -9,7 +9,7 @@ import {
   useLocalize,
   useMediaQuery,
   useRemScale,
-} from '@librechat/client';
+} from '@pico/client';
 
 /** The lightbox is z-250 and not an OGDialog, so its tooltips would keep the default 150 and sit behind it. */
 const TOOLTIP_Z_INDEX = 300;

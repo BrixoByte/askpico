@@ -1,7 +1,7 @@
 import React from 'react';
+import { AccessRoleIds, PrincipalType } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { AccessRoleIds, PrincipalType } from 'librechat-data-provider';
-import type { TPrincipal } from 'librechat-data-provider';
+import type { TPrincipal } from 'pico-data-provider';
 import SelectedPrincipalsList from '../PeoplePicker/SelectedPrincipalsList';
 
 jest.mock('~/hooks', () => ({
@@ -18,8 +18,8 @@ jest.mock('../PrincipalAvatar', () => ({
   default: () => <div />,
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   TooltipAnchor: ({ render: trigger }: { render: React.ReactNode }) => trigger,
   useMediaQuery: () => false,
 }));

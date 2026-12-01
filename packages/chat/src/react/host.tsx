@@ -5,9 +5,9 @@ import type {
   TAttachment,
   SearchResultData,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
-import type { TShowToast } from '@librechat/client';
+import type { TShowToast } from '@pico/client';
 import type { ToolCallPhase } from '../core/parts/toolCallPhase';
 
 /** The message a part renders in, as its host reports it. */
@@ -197,7 +197,7 @@ export type MessagePartsMarkdownProps = {
  * the contract names no state library.
  *
  * It is an interface so an app can declare the members of parts it has not handed to this
- * package yet, by augmenting `@librechat/chat/react`.
+ * package yet, by augmenting `@pico/chat/react`.
  */
 export interface MessagePartsHost {
   /** The message the calling part renders in. */

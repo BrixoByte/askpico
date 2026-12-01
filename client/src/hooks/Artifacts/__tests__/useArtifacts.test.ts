@@ -1,5 +1,5 @@
 import { getDefaultStore } from 'jotai';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
 import type { Artifact } from '~/common';
 import { artifactsActiveTab } from '~/components/Artifacts/state';

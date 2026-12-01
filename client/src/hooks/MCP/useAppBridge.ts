@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef } from 'react';
-import { readThemeColor } from '@librechat/client';
+import { readThemeColor } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { JSONRPCMessageSchema } from '@modelcontextprotocol/sdk/types.js';
-import { QueryKeys, DEFAULT_MCP_APP_ACTION_PREVIEW_CHARS } from 'librechat-data-provider';
+import { QueryKeys, DEFAULT_MCP_APP_ACTION_PREVIEW_CHARS } from 'pico-data-provider';
 import { AppBridge, buildAllowAttribute } from '@modelcontextprotocol/ext-apps/app-bridge';
 import type {
   Transport,
@@ -10,7 +10,7 @@ import type {
 } from '@modelcontextprotocol/sdk/shared/transport.js';
 import type { McpUiStyles, McpUiStyleVariableKey } from '@modelcontextprotocol/ext-apps/app-bridge';
 import type { JSONRPCMessage, MessageExtraInfo } from '@modelcontextprotocol/sdk/types.js';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import type { AppToolResult } from '~/utils/mcpApps';
 import type { MCPAppAction } from './approval';
 import {

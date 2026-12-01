@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { ViolationTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { ViolationTypes } = require('pico-data-provider');
 const {
   isEnabled,
   math,
@@ -7,7 +7,7 @@ const {
   getBanIp,
   clearAuthCookie,
   clearSessionHintCookie,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { deleteAllUserSessions } = require('~/models');
 const getLogStores = require('./getLogStores');
 

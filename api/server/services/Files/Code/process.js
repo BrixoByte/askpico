@@ -1,5 +1,5 @@
 const path = require('path');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { getCodeBaseURL } = require('@librechat/agents');
 const {
   withTimeout,
@@ -46,7 +46,7 @@ const {
   normalizeArtifactDeliveryFailure,
   processCodeOutput: processCodeOutputWithDeps,
   resolveDownloadPath,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   megabyte,
   FileSources,
@@ -56,7 +56,7 @@ const {
   mergeFileConfig,
   mergeCodeEnvRef,
   getEndpointFileConfig,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
 const { getFiles, updateFile, claimCodeFile, commitCodeFile } = require('~/models');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
@@ -687,12 +687,12 @@ const getReuploadFailureCategory = (error) => {
  * @param {string} [options.agentId] - The agent ID for file access control
  * @param {string} [options.agentResourceType] - Permission resource type for the authorized agent route
  * @param {AbortSignal} [options.signal] - Effective run cancellation signal
- * @param {import('@librechat/api').CodeFileLocation} [options.codeFileLocation] - Where the model can open primed files
+ * @param {import('@pico/api').CodeFileLocation} [options.codeFileLocation] - Where the model can open primed files
  * @returns {Promise<{
  * files: Array<{ id: string; session_id: string; name: string }>,
  * toolContext: string,
  * missingFilesContext?: string,
- * contextFiles?: import('@librechat/api').CodeContextEntry[],
+ * contextFiles?: import('@pico/api').CodeContextEntry[],
  * }>}
  */
 const primeFiles = async (options) => {
@@ -1443,7 +1443,7 @@ async function previewWorkspaceEdit({
  * so the read lands in the same sandbox session that holds the agent's
  * prior-turn artifacts.
  *
- * Windowing, window sizing, and assembly live in `@librechat/api`
+ * Windowing, window sizing, and assembly live in `@pico/api`
  * (`readWindowedSandboxImage`); this function is the `/exec` transport it
  * calls, plus the rate-limit wait that keeps a multi-window read from
  * discarding the bytes it already pulled.
@@ -1529,7 +1529,7 @@ async function readSandboxImage({
  * shared parser. Rate limits are waited out inside the shared budget; a
  * truncated response comes back as a chunk the reader narrows for, not an
  * error, so it is neither logged nor thrown here.
- * @returns {Promise<import('@librechat/api').SandboxImageChunk>}
+ * @returns {Promise<import('@pico/api').SandboxImageChunk>}
  */
 async function execSandboxImageChunk({
   baseURL,

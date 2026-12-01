@@ -8,15 +8,15 @@ import {
   isActionTool,
   resolveModelCatalogKey,
   resolveAgentSkillsScope,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentMethods,
   IUser,
   AppConfig,
   AgentGraphNode,
   AgentGraphAccessContext,
-} from '@librechat/data-schemas';
-import type { TModelsConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TModelsConfig } from 'pico-data-provider';
 import { resolveReachableGraph } from '../agents/edges';
 
 export type ScheduleMCPGraphDeps = Pick<

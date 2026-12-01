@@ -11,7 +11,7 @@ import type {
   AgentInstructionFilterField,
   ConversationTitleFilterField,
   ConversationStarterFilterField,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type ContentSource =
   | 'message'

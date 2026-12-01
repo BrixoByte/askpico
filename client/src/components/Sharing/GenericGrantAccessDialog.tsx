@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, CopyCheck } from 'lucide';
 import { Share2Icon, Users, UserCheck, AlertCircle } from 'lucide-react';
-import { AccessRoleIds, ResourceType, SystemRoles } from 'librechat-data-provider';
+import { AccessRoleIds, ResourceType, SystemRoles } from 'pico-data-provider';
 import {
   Alert,
   Label,
@@ -18,8 +18,8 @@ import {
   OGDialogTrigger,
   TooltipAnchor,
   useToastContext,
-} from '@librechat/client';
-import type { TPrincipal } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TPrincipal } from 'pico-data-provider';
 import {
   usePeoplePickerPermissions,
   useResourcePermissionState,

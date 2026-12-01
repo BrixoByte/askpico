@@ -1,5 +1,5 @@
 const sharp = require('sharp');
-const { resolveImageMimeType } = require('@librechat/api');
+const { resolveImageMimeType } = require('@pico/api');
 
 jest.mock('~/models', () => ({ createFile: jest.fn(async (doc) => doc) }));
 jest.mock('~/server/utils/getFileStrategy', () => ({

@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 import { useRecoilState } from 'recoil';
-import { installCloudFrontImageRetry } from '@librechat/client';
+import { installCloudFrontImageRetry } from '@pico/client';
 import {
   getTokenHeader,
   LocalStorageKeys,
   PermissionTypes,
   Permissions,
   resolveModelSpecEndpoint,
-} from 'librechat-data-provider';
-import type { TStartupConfig, TUser } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TStartupConfig, TUser } from 'pico-data-provider';
 import { cleanupTimestampedStorage } from '~/utils/timestamps';
 import useSpeechSettingsInit from './useSpeechSettingsInit';
 import { useHasAccess, useCatalogReady } from '~/hooks';

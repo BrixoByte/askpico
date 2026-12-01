@@ -1,5 +1,5 @@
 import { useState, createContext, useContext } from 'react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ChatSettings, PaneConversationState } from '~/hooks/Chat/contract';
 
 /** A pane conversation held by the calling chat alone, for renders with no host pane store. */

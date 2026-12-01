@@ -3,15 +3,15 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { FileSources, PermissionBits } from 'librechat-data-provider';
+import { FileSources, PermissionBits } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   createResponseStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
-import type { StoredResponseRecord, ResponseStorage, IUser } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { StoredResponseRecord, ResponseStorage, IUser } from '@pico/data-schemas';
 import type { RequestHandler, Request, Response } from 'express';
 import type { RunStreamConfig } from '@librechat/agents';
 import type { BackgroundResponseWorkerDependencies } from './worker';
@@ -46,7 +46,7 @@ import { createResponseTurn } from './turn';
 const compiled = jest.requireActual<{
   createStoredForegroundResponseReader: typeof import('./stored').createStoredForegroundResponseReader;
   createBackgroundResponsesHost: typeof import('./host').createBackgroundResponsesHost;
-}>('@librechat/api');
+}>('@pico/api');
 
 let mongo: MongoMemoryReplSet;
 let storage: ResponseStorage;

@@ -1,14 +1,14 @@
 import { createElement } from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { Constants, QueryKeys, dataService } from 'pico-data-provider';
 import { act, render, renderHook, waitFor } from '@testing-library/react';
-import { Constants, QueryKeys, dataService } from 'librechat-data-provider';
 import {
   QueryClient,
   focusManager,
   useQueryClient,
   QueryClientProvider,
 } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   useCachedMessages,
@@ -23,8 +23,8 @@ import {
 } from '../queries';
 import { clearMessagesCache, hasServerFetchedReply, logger } from '~/utils';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

@@ -1,11 +1,11 @@
-import { StepTypes, ContentTypes, ToolCallTypes } from 'librechat-data-provider';
+import { StepTypes, ContentTypes, ToolCallTypes } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
   EventSubmission,
   SummaryContentPart,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   applyToolCallCompleted,
   calculateContentIndex,

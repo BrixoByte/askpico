@@ -10,7 +10,7 @@ function getService() {
   if (service != null) {
     return service;
   }
-  const { createSchedulesService } = require('@librechat/api');
+  const { createSchedulesService } = require('@pico/api');
   const { getAppConfig } = require('~/server/services/Config/app');
   const {
     enqueueAgentTrigger,
@@ -77,7 +77,7 @@ module.exports = {
   recordScheduleOutcome: invoke('recordScheduleOutcome'),
   registerMCPSettlement: invoke('registerMCPSettlement'),
   recordMCPToolAuthFailure: (input) =>
-    require('@librechat/api').recordScheduledMCPToolAuthFailure(
+    require('@pico/api').recordScheduledMCPToolAuthFailure(
       input,
       () => getService().recordMCPToolAuthFailure,
       () => getService().getMCPReceiptRetryPolicy(input),

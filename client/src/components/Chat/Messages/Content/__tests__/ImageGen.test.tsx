@@ -19,8 +19,8 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initialProgress: number) => (initialProgress >= 1 ? 1 : initialProgress),
 }));
 
@@ -59,7 +59,7 @@ jest.mock('../Parts/OpenAIImageGen/ProgressText', () => ({
   ),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   PixelCard: (props: Record<string, unknown>) => (
     <div data-testid="pixel-card" data-progress={props.progress} />
   ),

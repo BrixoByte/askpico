@@ -1,6 +1,6 @@
 import { Feather } from 'lucide-react';
-import { EModelEndpoint, alternateName } from 'librechat-data-provider';
-import { pxToRem, Sparkles, ProviderIcon, getProviderIconDef } from '@librechat/client';
+import { EModelEndpoint, alternateName } from 'pico-data-provider';
+import { pxToRem, Sparkles, ProviderIcon, getProviderIconDef } from '@pico/client';
 import type { IconProps } from '~/common';
 import { useProviderIcon } from '~/hooks/Endpoint';
 import { cn } from '~/utils';

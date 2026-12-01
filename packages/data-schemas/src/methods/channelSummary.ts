@@ -1,9 +1,9 @@
-import { channelStorageConfigSchema } from 'librechat-data-provider';
+import { channelStorageConfigSchema } from 'pico-data-provider';
 import type {
   ChannelRunSnapshot,
   ResponseAccounting,
   ChannelStorageConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChannelRunRecord } from '~/models/channelRun';
 
 export type ChannelSummaryScope = Pick<

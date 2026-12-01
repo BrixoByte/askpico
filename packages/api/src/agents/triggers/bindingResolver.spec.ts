@@ -1,5 +1,5 @@
 import { AIMessage } from '@langchain/core/messages';
-import type { IConversation } from '@librechat/data-schemas';
+import type { IConversation } from '@pico/data-schemas';
 import {
   EVENT_ACTOR_DETACHED_COMPLETION_SOURCE,
   EVENT_ACTOR_DETACHED_COMPLETION_TYPE,

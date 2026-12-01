@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { BALANCE_REFILL_MODES, REFILL_INTERVAL_UNITS } from 'librechat-data-provider';
+import { BALANCE_REFILL_MODES, REFILL_INTERVAL_UNITS } from 'pico-data-provider';
 import type * as t from '~/types';
 
 const balanceSchema: Schema<t.IBalance> = new Schema<t.IBalance>({

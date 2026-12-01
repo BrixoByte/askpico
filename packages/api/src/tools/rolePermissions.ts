@@ -1,11 +1,11 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Tools,
   Permissions,
   EToolResources,
   ToolCallTypes,
   PermissionTypes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request as ServerRequest } from 'express';
 import type { CheckAccessParams } from '../middleware/access';
 import { checkAccessWithRequestCache } from '../middleware/access';

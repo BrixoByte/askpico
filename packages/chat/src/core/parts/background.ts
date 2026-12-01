@@ -2,7 +2,7 @@ import type {
   SubagentDigest,
   SubagentDigestNode,
   BackgroundTaskDelivery,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { WakeupTaskStatus } from './wakeup';
 
 export function formatBackgroundCodeOutput(output: string): string {

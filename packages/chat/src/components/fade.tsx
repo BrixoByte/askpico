@@ -4,7 +4,7 @@ import type { CSSProperties, NamedExoticComponent } from 'react';
 import type { Root, Element, ElementContent } from 'hast';
 import type { Plugin } from 'unified';
 
-/** Must match the animation duration on `[data-lc-fade]` in @librechat/client theme/parts.css */
+/** Must match the animation duration on `[data-lc-fade]` in @pico/client theme/parts.css */
 export const FADE_DURATION_MS = 250;
 export const FADE_STAGGER_MS = 25;
 export const FADE_STAGGER_MAX_MS = 250;

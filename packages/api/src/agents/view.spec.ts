@@ -1,4 +1,4 @@
-import type { IConversation, IMessage } from '@librechat/data-schemas';
+import type { IConversation, IMessage } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import {
@@ -12,7 +12,7 @@ import {
   SUBAGENT_THREAD_VIEW_LIMITS,
 } from './view';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   CLIENT_MESSAGE_SELECT: '-_id -user',
   SUBAGENT_TRANSCRIPT_SOURCE_BYTE_LIMIT: 256 * 1024,
   logger: { error: jest.fn() },

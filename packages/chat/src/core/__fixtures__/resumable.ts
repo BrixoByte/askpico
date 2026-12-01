@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ResumableHost, ResumableScheduler, StreamStatusResponse } from '../resumable';
 
 /** A scheduler the test drives by hand. */

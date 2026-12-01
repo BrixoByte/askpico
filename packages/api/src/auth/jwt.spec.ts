@@ -1,4 +1,4 @@
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { AuthUserDocCacheMode } from './userDocCache';
 import {
   AUTH_USER_DOC_CACHE_TTL_MS,

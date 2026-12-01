@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { tmpdir } from 'node:os';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { mkdtemp, readFile, rm, unlink, writeFile } from 'node:fs/promises';
 import type { FileStorageDeletionObserver } from './dispatch';
 import { createDeleteFileWithSecondaryStorage, isMissingStorageError } from './storage';

@@ -1,1 +1,1 @@
-export { Attachment as default, AttachmentGroup } from '@librechat/chat/components';
+export { Attachment as default, AttachmentGroup } from '@pico/chat/components';

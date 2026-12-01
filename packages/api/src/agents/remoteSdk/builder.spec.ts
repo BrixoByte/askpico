@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { Providers } from '@librechat/agents';
 import { HumanMessage } from '@langchain/core/messages';
 import { tool } from '@librechat/agents/langchain/tools';
+import { agentsEndpointSchema } from 'pico-data-provider';
 import { FakeChatModel } from '@langchain/core/utils/testing';
-import { agentsEndpointSchema } from 'librechat-data-provider';
 import type { RunConfig } from '@librechat/agents';
 import { createSdkModelHost } from './builder';
 

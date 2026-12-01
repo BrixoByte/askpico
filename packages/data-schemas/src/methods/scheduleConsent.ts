@@ -6,13 +6,13 @@ import {
   scheduledMCPEnrollmentSchema,
   MAX_SCHEDULED_MCP_SERVER_TOOLS,
   grantLifetime,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   MCPGrantIdentity,
   MCPGrantEnrollment,
   AgentKeyMCPIdentity,
   ScheduledMCPIdentity,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model } from 'mongoose';
 
 export interface MCPConsentSnapshot<Identity extends MCPGrantIdentity = ScheduledMCPIdentity> {

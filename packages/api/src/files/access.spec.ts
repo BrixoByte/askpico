@@ -1,4 +1,4 @@
-import { PermissionBits, ResourceType } from 'librechat-data-provider';
+import { PermissionBits, ResourceType } from 'pico-data-provider';
 import { hasAgentBasedFileAccess } from './access';
 
 const params = { userId: 'user-1', role: 'USER', fileId: 'file-1', fileOwner: 'owner-1' };

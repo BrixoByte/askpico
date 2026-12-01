@@ -1,11 +1,11 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import { mergeErrorMessages, buildRecoveryPreset } from '@librechat/chat';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import { mergeErrorMessages, buildRecoveryPreset } from '@pico/chat';
 import type {
   TMessageContentParts,
   EventSubmission,
   TConversation,
   TMessage,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TResData } from '~/common';
 import { getFailedCodeDecisionRequest } from '~/hooks/Agents/codeDecision';
 import { stripStreamedIndexStamps, getPartKeyIndex } from '~/utils';

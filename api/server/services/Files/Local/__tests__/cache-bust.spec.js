@@ -3,12 +3,12 @@
  * `packages/api/src/storage/__tests__/path.test.ts`. These tests assert that the local read paths
  * hand their raw filepath to it, so a reused code output resolves to the file that exists on disk.
  */
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   deleteRagFile: jest.fn(),
   stripCacheBust: jest.fn((filepath) => filepath.split('?')[0]),
-  resolveLocalFile: jest.requireActual('@librechat/api').resolveLocalFile,
+  resolveLocalFile: jest.requireActual('@pico/api').resolveLocalFile,
 }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn() },
 }));
 
@@ -27,7 +27,7 @@ jest.mock('~/config/paths', () => {
 
 const fs = require('fs');
 const path = require('path');
-const { stripCacheBust } = require('@librechat/api');
+const { stripCacheBust } = require('@pico/api');
 const { getLocalFileStream } = require('../crud');
 
 const imageOutput = path.join(mockTmpBase, 'public', 'images');

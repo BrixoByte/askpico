@@ -1,5 +1,5 @@
-const { isEnabled, incrementViolationCount, appendViolationLog } = require('@librechat/api');
-const { ViolationTypes } = require('librechat-data-provider');
+const { isEnabled, incrementViolationCount, appendViolationLog } = require('@pico/api');
+const { ViolationTypes } = require('pico-data-provider');
 const getLogStores = require('./getLogStores');
 const banViolation = require('./banViolation');
 

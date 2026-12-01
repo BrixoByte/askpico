@@ -1,4 +1,4 @@
-import type { FileStorageClaim, FileProvisionCommit } from '@librechat/data-schemas';
+import type { FileStorageClaim, FileProvisionCommit } from '@pico/data-schemas';
 import type { FileDeleteStorage } from './operations';
 import {
   withFileDeletion,

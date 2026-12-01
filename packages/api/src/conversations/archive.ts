@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { isAllDataRetention } from 'librechat-data-provider';
-import type { AppConfig, ConversationMethods, IConversation } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { isAllDataRetention } from 'pico-data-provider';
+import type { AppConfig, ConversationMethods, IConversation } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { getSafeErrorMetadata } from '~/utils/errors';

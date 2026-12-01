@@ -2,8 +2,8 @@ import { useId, useState, useEffect } from 'react';
 import { ShieldOff } from 'lucide-react';
 import * as Ariakit from '@ariakit/react';
 import { useMutation } from '@tanstack/react-query';
-import { dataService, MutationKeys } from 'librechat-data-provider';
-import { Button, DropdownPopup, TooltipAnchor, useToastContext } from '@librechat/client';
+import { dataService, MutationKeys } from 'pico-data-provider';
+import { Button, DropdownPopup, TooltipAnchor, useToastContext } from '@pico/client';
 import { useGetAgentsConfig, useLocalize } from '~/hooks';
 
 /** Personal consent is independent of permission to edit the shared agent. */

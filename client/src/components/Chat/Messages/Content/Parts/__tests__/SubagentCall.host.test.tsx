@@ -1,13 +1,13 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { useAtomValue } from 'jotai';
-import { SubagentConversation } from '@librechat/chat/components';
-import { Constants, ContentTypes } from 'librechat-data-provider';
+import { SubagentConversation } from '@pico/chat/components';
+import { Constants, ContentTypes } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { activeSubagentPanel, MessagePartsHostProvider } from '@librechat/chat/react';
-import type { TAgentsMap, TAttachment } from 'librechat-data-provider';
-import type { ActiveSubagentPanel } from '@librechat/chat/react';
+import { activeSubagentPanel, MessagePartsHostProvider } from '@pico/chat/react';
+import type { TAgentsMap, TAttachment } from 'pico-data-provider';
+import type { ActiveSubagentPanel } from '@pico/chat/react';
 import { appMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import { AgentsMapContext } from '~/Providers/AgentsMapContext';
 import { MessageContext } from '~/Providers/MessageContext';

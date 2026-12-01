@@ -1,9 +1,9 @@
 /**
  * @jest-environment jsdom
  */
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
-import type { TMessage, TPayload, ChatEvent, UIMappingOptions } from 'librechat-data-provider';
+import type { TMessage, TPayload, ChatEvent, UIMappingOptions } from 'pico-data-provider';
 import type { ChatState, ChatStream, ChatSendResult } from '../../core';
 import { useCoreChat } from '../core';
 import { Chat } from '../../core';

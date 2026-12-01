@@ -1,5 +1,5 @@
 const express = require('express');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   createMessageFilterPii,
   getPreinspectedPrivateText,
@@ -10,8 +10,8 @@ const {
   GenerationJobManager,
   getSafeErrorMetadata,
   validateChatMessageIds,
-} = require('@librechat/api');
-const { PermissionTypes, Permissions, PermissionBits } = require('librechat-data-provider');
+} = require('@pico/api');
+const { PermissionTypes, Permissions, PermissionBits } = require('pico-data-provider');
 const {
   moderateText,
   // validateModel,

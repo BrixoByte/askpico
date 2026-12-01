@@ -13,8 +13,8 @@ let mockStatusQuery: {
   };
 };
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

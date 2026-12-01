@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { DynamicStructuredTool } from '@langchain/core/tools';
 import { HumanMessage, AIMessage } from '@langchain/core/messages';
 import { CallbackManager } from '@langchain/core/callbacks/manager';
-import { encryptV3, logger, mergeConfigOverrides } from '@librechat/data-schemas';
+import { encryptV3, logger, mergeConfigOverrides } from '@pico/data-schemas';
 import {
   EModelEndpoint,
   ReasoningEffort,
@@ -10,15 +10,15 @@ import {
   PrincipalType,
   MAX_SUBAGENT_DEPTH,
   MAX_SUBAGENT_RUN_CONFIGS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   CompactionSemanticIndex,
   SubagentTaskConfig,
   SubagentConfig,
   AgentInputs,
 } from '@librechat/agents';
-import type { AppConfig, ConfigOverrideLayer, IUser } from '@librechat/data-schemas';
-import type { SummarizationConfig, TEndpoint } from 'librechat-data-provider';
+import type { AppConfig, ConfigOverrideLayer, IUser } from '@pico/data-schemas';
+import type { SummarizationConfig, TEndpoint } from 'pico-data-provider';
 import type { BaseMessage } from '@langchain/core/messages';
 import type { OpenAI } from 'openai';
 import type { ModelBoundChatModelCallback } from '~/middleware/modelBoundContent';
@@ -30,7 +30,7 @@ import { initializeOpenAI } from '~/endpoints/openai/initialize';
 import { createSecretRebindingGuard } from '~/app/rebinding';
 import { getOpenAIConfig } from '~/endpoints/openai/config';
 
-// Mock winston logger — `format` must be callable so @librechat/data-schemas
+// Mock winston logger — `format` must be callable so @pico/data-schemas
 // dist module-load completes cleanly; see api/test/__mocks__/logger.js.
 jest.mock('winston', () => ({
   createLogger: jest.fn(() => ({
@@ -68,8 +68,8 @@ jest.mock('~/utils/env', () => {
   return { ...actual, resolveHeaders: jest.fn(actual.resolveHeaders) };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   decryptV3: jest.fn((value: string) => {
     if (value === 'v3:test:sk-tenant-1') {
       return 'sk-tenant-1';

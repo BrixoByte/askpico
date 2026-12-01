@@ -1,6 +1,6 @@
 import React from 'react';
 import { ChevronDown, ChevronUp } from 'lucide';
-import { cn, MorphIcon, useLocalize, TooltipAnchor } from '@librechat/client';
+import { cn, MorphIcon, useLocalize, TooltipAnchor } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 
 type CollapseChatProps = {

@@ -2,7 +2,7 @@ import {
   ACTION_METADATA_FILTER_FIELDS,
   hasActivePiiFields,
   type FiltersConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Response } from 'express';
 import type { AssistantActionContentInput } from '../protection/adapters/submissions';
 import { extractAssistantActionContent } from '../protection/adapters/submissions';

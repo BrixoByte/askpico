@@ -1,13 +1,8 @@
 import { useRef, useMemo, useState, useEffect, useCallback } from 'react';
 import { useStore } from 'jotai';
 import { useQueryClient } from '@tanstack/react-query';
-import { createGenerationTransport } from '@librechat/chat';
-import {
-  dataService,
-  QueryKeys,
-  isAgentsEndpoint,
-  isEphemeralAgentId,
-} from 'librechat-data-provider';
+import { createGenerationTransport } from '@pico/chat';
+import { dataService, QueryKeys, isAgentsEndpoint, isEphemeralAgentId } from 'pico-data-provider';
 import {
   filesFamily,
   useFollowChat,
@@ -15,15 +10,15 @@ import {
   useUsageHandler,
   toResumableUsage,
   useOwedSuccessor,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   FollowedChat,
   SideChatHost,
   FollowedRunEnd,
   SideChatOptions,
   FollowedGeneration,
-} from '@librechat/chat/react';
-import type { Agent, TMessage, TConversation, ChatFinalFrame } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { Agent, TMessage, TConversation, ChatFinalFrame } from 'pico-data-provider';
 import { isTemporaryConversation, proveFetchedReplyByIdentity } from '~/utils';
 import { stagedForHandoff, handedComposerFilesFamily } from '~/store/handoff';
 import useNavigateToConvo from '~/hooks/Conversations/useNavigateToConvo';

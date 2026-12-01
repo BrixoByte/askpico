@@ -5,8 +5,8 @@ import {
   isAgentsEndpoint,
   isAssistantsEndpoint,
   DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS,
-} from 'librechat-data-provider';
-import type { TMessage, TConversation, CodeEnvironmentMode } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TMessage, TConversation, CodeEnvironmentMode } from 'pico-data-provider';
 import type {
   SubmitSteerOptions,
   QueuedMessageContext,

@@ -1,4 +1,4 @@
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import type { ReactNode } from 'react';
 import { revealOnRowHoverClasses, messageFooterClasses } from './styles';
 import { useRowReached } from '../../react/messages/offscreen';

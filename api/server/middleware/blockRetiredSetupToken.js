@@ -1,4 +1,4 @@
-const { createBlockRetiredSetupToken } = require('@librechat/api');
+const { createBlockRetiredSetupToken } = require('@pico/api');
 const { getUserById } = require('~/models');
 
 module.exports = createBlockRetiredSetupToken({ getUserById });

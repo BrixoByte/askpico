@@ -3,9 +3,9 @@ import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { DynamicStructuredTool } from '@langchain/core/tools';
 import { AIMessage } from '@librechat/agents/langchain/messages';
-import { createModels, createMethods } from '@librechat/data-schemas';
+import { createModels, createMethods } from '@pico/data-schemas';
 import { Constants, HookRegistry, ToolNode, executeHooks } from '@librechat/agents';
-import type { AppConfig, AgentGraphAccessContext } from '@librechat/data-schemas';
+import type { AppConfig, AgentGraphAccessContext } from '@pico/data-schemas';
 import type { SchedulesServiceDeps } from '../service';
 import {
   createSchedulesService,

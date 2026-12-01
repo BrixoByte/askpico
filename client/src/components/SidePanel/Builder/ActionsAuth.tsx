@@ -2,11 +2,7 @@ import { useRef, useState, useLayoutEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useFormContext } from 'react-hook-form';
 import { ChevronRight, KeyRound, ShieldCheck, ShieldOff } from 'lucide-react';
-import {
-  AuthTypeEnum,
-  AuthorizationTypeEnum,
-  TokenExchangeMethodEnum,
-} from 'librechat-data-provider';
+import { AuthTypeEnum, AuthorizationTypeEnum, TokenExchangeMethodEnum } from 'pico-data-provider';
 import {
   Input,
   Radio,
@@ -17,7 +13,7 @@ import {
   OGDialogHeader,
   OGDialogContent,
   OGDialogTrigger,
-} from '@librechat/client';
+} from '@pico/client';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { TranslationKeys } from '~/hooks';

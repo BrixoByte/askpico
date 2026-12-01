@@ -1,12 +1,12 @@
 import { createHash } from 'crypto';
-import { logger, evictAuthUserDocs, isAuthUserDocEvictionFenced } from '@librechat/data-schemas';
+import { logger, evictAuthUserDocs, isAuthUserDocEvictionFenced } from '@pico/data-schemas';
 import {
   CacheKeys,
   AUTH_USER_DOC_MAX_AGE_MS,
   AUTH_USER_DOC_BY_ID_PREFIX,
   AUTH_USER_DOC_CACHE_TTL_MS,
-} from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import { cacheConfig } from '~/cache/cacheConfig';
 
 const AUTH_USER_DOC_CACHE_VERSION = 2;

@@ -90,7 +90,7 @@ jest.mock('../skills', () => require('express').Router());
 jest.mock('../middleware', () => ({
   requireAgentManagementAuth: mockRequireAgentManagementAuth,
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   ioredisClient: {},
   mapAgentManagementError: mockMapAgentManagementError,
   restoreTenantContextFromReq: jest.fn((_req, _res, next) => next()),

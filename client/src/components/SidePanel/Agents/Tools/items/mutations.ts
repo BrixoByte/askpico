@@ -1,4 +1,4 @@
-import { AgentCapabilities, ArtifactModes } from 'librechat-data-provider';
+import { AgentCapabilities, ArtifactModes } from 'pico-data-provider';
 import type { AgentItem } from './types';
 
 export type TogglePatch =

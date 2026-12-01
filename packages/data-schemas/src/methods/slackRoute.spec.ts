@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { ResourceType } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import type { SlackWorkspaceStorage } from './slackWorkspace';
 import type { SlackDispatchStorage } from './slackDispatch';

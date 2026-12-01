@@ -1,4 +1,4 @@
-import type { MCPServerStatus, MCPServersListResponse } from 'librechat-data-provider';
+import type { MCPServerStatus, MCPServersListResponse } from 'pico-data-provider';
 import type { MCPConnectResult } from '~/store/mcp';
 
 const discoveryFields = new Set([

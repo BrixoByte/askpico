@@ -4,11 +4,11 @@ const mockCheckPromptPermissionsMigration = jest.fn();
 const mockWarnOnMissingSearchTokens = jest.fn();
 const mockRunAsSystem = jest.fn((fn) => fn());
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   runAsSystem: (fn) => mockRunAsSystem(fn),
   warnOnMissingSearchTokens: (...args) => mockWarnOnMissingSearchTokens(...args),
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   checkStartupMigrations: (...args) => mockCheckStartupMigrations(...args),
   checkAgentPermissionsMigration: (...args) => mockCheckAgentPermissionsMigration(...args),
   checkPromptPermissionsMigration: (...args) => mockCheckPromptPermissionsMigration(...args),

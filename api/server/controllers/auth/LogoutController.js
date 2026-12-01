@@ -5,8 +5,8 @@ const {
   clearCloudFrontCookies,
   clearAuthCookie,
   clearSessionHintCookie,
-} = require('@librechat/api');
-const { logger, DEFAULT_REFRESH_TOKEN_EXPIRY } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger, DEFAULT_REFRESH_TOKEN_EXPIRY } = require('@pico/data-schemas');
 const { logoutUser } = require('~/server/services/AuthService');
 const { deleteAllRefreshTokenBridges } = require('~/server/services/RefreshTokenBridge');
 const { revokeOpenIDRefreshTokenChain } = require('~/server/services/OpenIDRefreshRecovery');

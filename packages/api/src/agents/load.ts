@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Constants,
   isAgentsEndpoint,
@@ -9,14 +9,9 @@ import {
   resolveMCPAppsPolicy,
   resolveSpecUserToggles,
   resolveSpecSkillsEnabled,
-} from 'librechat-data-provider';
-import type {
-  AgentModelParameters,
-  TEphemeralAgent,
-  TModelSpec,
-  Agent,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AgentModelParameters, TEphemeralAgent, TModelSpec, Agent } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { MCPClientCapabilityProfile } from '~/mcp/capabilities';
 import type { ParsedServerConfig } from '~/mcp/types';
 import {

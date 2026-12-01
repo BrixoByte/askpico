@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import type { ChannelExternalIdentity } from 'librechat-data-provider';
+import type { ChannelExternalIdentity } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import { applyTenantIsolation } from './plugins/tenantIsolation';
 

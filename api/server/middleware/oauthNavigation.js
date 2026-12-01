@@ -1,4 +1,4 @@
-const { redirectToAuthFailure } = require('@librechat/api');
+const { redirectToAuthFailure } = require('@pico/api');
 
 /**
  * Flags the request as a top-level browser navigation belonging to the OAuth flow.

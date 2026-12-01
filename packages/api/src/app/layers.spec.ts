@@ -1,15 +1,11 @@
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
-import { PrincipalType } from 'librechat-data-provider';
-import type {
-  AppConfig,
-  ConfigOverrideLayer,
-  AdminConfigLayerIgnored,
-} from '@librechat/data-schemas';
-import type { DeepPartial, TCustomConfig } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
+import type { AppConfig, ConfigOverrideLayer, AdminConfigLayerIgnored } from '@pico/data-schemas';
+import type { DeepPartial, TCustomConfig } from 'pico-data-provider';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Overrides = typeof import('./overrides');
 type Service = typeof import('./service');
 type Allowlist = typeof import('./allowlist');
@@ -53,7 +49,7 @@ const YAML: DeepPartial<TCustomConfig> = {
 let appConfig: AppConfig;
 
 beforeAll(async () => {
-  dataSchemas = await import('@librechat/data-schemas');
+  dataSchemas = await import('@pico/data-schemas');
   overrides = await import('./overrides');
   ({ createAppConfigService } = await import('./service'));
   ({ createEnvReferencePolicy } = await import('./allowlist'));

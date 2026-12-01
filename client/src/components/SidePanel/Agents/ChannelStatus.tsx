@@ -1,4 +1,4 @@
-import type { AgentChannel } from 'librechat-data-provider';
+import type { AgentChannel } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

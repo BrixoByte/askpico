@@ -1,5 +1,5 @@
 import { trace } from '@opentelemetry/api';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   codeEnvironmentAdmissionSchema,
   CODE_ENVIRONMENT_ADMISSION_MAX_MS,
@@ -9,8 +9,8 @@ import {
   CODE_ENVIRONMENT_COMMAND_ADMISSION_DEFAULT_MS,
   CODE_ENVIRONMENT_QUEUE_WAIT_DEFAULT_MS,
   CODE_ENVIRONMENT_REQUEST_TIMEOUT_HARD_MAX_MS,
-} from 'librechat-data-provider';
-import type { CodeEnvironmentUserConfigSchema } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeEnvironmentUserConfigSchema } from 'pico-data-provider';
 import type { WorkspaceEditMatch, WorkspaceEditMatching } from './edits';
 import type { CodeBridgeFetch } from './bridge';
 import { executeDurableWorkspaceRequest, WorkspaceResponseTransportError } from './requests';

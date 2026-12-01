@@ -3,8 +3,8 @@ import mongoose from 'mongoose';
 import request from 'supertest';
 import mongoSanitize from 'express-mongo-sanitize';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import type { AppConfig, IConfig } from '@librechat/data-schemas';
 import type { Request, Response, NextFunction } from 'express';
+import type { AppConfig, IConfig } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types/http';
 
 process.env.CREDS_KEY =
@@ -13,7 +13,7 @@ process.env.CREDS_IV = process.env.CREDS_IV ?? '0123456789abcdef0123456789abcdef
 /** An Azure group a write stores must resolve, its `${AZURE_API_KEY}` included. */
 process.env.AZURE_API_KEY = process.env.AZURE_API_KEY ?? 'test-azure-key';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Doc = Record<string, unknown>;
 type Handler = (req: ServerRequest, res: Response) => Promise<Response>;
 
@@ -36,7 +36,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
  */
 beforeAll(async () => {
   const [dataSchemas, handlersModule, sanitizerModule, server] = await Promise.all([
-    import('@librechat/data-schemas'),
+    import('@pico/data-schemas'),
     import('./config'),
     import('~/middleware/sanitize'),
     MongoMemoryServer.create(),

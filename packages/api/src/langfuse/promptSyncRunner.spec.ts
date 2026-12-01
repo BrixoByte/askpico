@@ -1,4 +1,4 @@
-import type { TLangfusePromptListItem, TLangfusePromptListResponse } from 'librechat-data-provider';
+import type { TLangfusePromptListItem, TLangfusePromptListResponse } from 'pico-data-provider';
 import type { LangfusePromptSyncRunnerDeps, LangfusePromptSyncRequest } from './promptSyncRunner';
 import type { DistributedLock } from '~/cache/lock';
 import { createLangfusePromptSyncRunner } from './promptSyncRunner';

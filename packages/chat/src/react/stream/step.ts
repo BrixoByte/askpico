@@ -5,7 +5,7 @@ import type {
   EventSubmission,
   SubagentUpdateEvent,
   PtcToolCallEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { StepEvent, StepEffect, StepContext, StreamState, AnnounceOptions } from '../../core';
 import {
   activeSubagentPanel,

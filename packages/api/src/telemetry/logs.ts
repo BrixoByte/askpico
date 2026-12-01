@@ -1,6 +1,6 @@
 import winston from 'winston';
 import { OpenTelemetryTransportV3 } from '@opentelemetry/winston-transport';
-import { logger, baseLogFormat, jsonTruncateFormat } from '@librechat/data-schemas';
+import { logger, baseLogFormat, jsonTruncateFormat } from '@pico/data-schemas';
 import type { TelemetryConfig } from './config';
 import { CONFIG_DIGEST_ATTRIBUTE, getConfigDigest } from './digest';
 import { emitTelemetryWarning } from './warnings';

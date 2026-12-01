@@ -1,10 +1,6 @@
 import { z } from 'zod';
-import { PrincipalType, PrincipalModel } from 'librechat-data-provider';
-import {
-  logger,
-  BASE_CONFIG_PRINCIPAL_ID,
-  isConfigRevisionConflict,
-} from '@librechat/data-schemas';
+import { PrincipalType, PrincipalModel } from 'pico-data-provider';
+import { logger, BASE_CONFIG_PRINCIPAL_ID, isConfigRevisionConflict } from '@pico/data-schemas';
 import type {
   TCustomConfig,
   TLangfuseConnectionStatus,
@@ -19,8 +15,8 @@ import type {
   TLangfusePromptGetResponse,
   TLangfusePromptSyncResult,
   TLangfusePromptErrorBody,
-} from 'librechat-data-provider';
-import type { MessageMethods } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { MessageMethods } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { LangfusePromptConnection, LangfuseTextPromptSelector } from '~/langfuse/prompts';
 import type { LangfuseTenantDestination } from '~/langfuse/tenantDestinations';

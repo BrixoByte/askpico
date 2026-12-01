@@ -1,11 +1,11 @@
 const { webcrypto, timingSafeEqual } = require('node:crypto');
-const { decryptV3, decryptV2 } = require('@librechat/data-schemas');
+const { decryptV3, decryptV2 } = require('@pico/data-schemas');
 const {
   generateTwoFactorLoginChallengeToken,
   generateTOTPSecret,
   createBackupCodeGenerator,
   createBackupCodeVerifier,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { consumeBackupCode } = require('~/models');
 
 const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';

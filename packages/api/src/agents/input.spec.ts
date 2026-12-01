@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { SettingTypes } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { SettingTypes } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   getAgentInferencePolicy,
   parseAgentInferenceInput,

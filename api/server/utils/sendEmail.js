@@ -3,13 +3,13 @@ const axios = require('axios');
 const FormData = require('form-data');
 const nodemailer = require('nodemailer');
 const handlebars = require('handlebars');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   isEnabled,
   handleEmailError,
   readFileAsString,
   serviceRequestBudget,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 /**
  * Sends an email using Mailgun API.

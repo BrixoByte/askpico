@@ -1,15 +1,15 @@
+import { encryptV3 } from '@pico/data-schemas';
 import { Run, Providers } from '@librechat/agents';
-import { encryptV3 } from '@librechat/data-schemas';
 import { HumanMessage } from '@librechat/agents/langchain/messages';
-import type { AppConfig, IUser } from '@librechat/data-schemas';
+import type { AppConfig, IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import { isLangfuseTraceSampled } from '~/langfuse/policy';
 import { traceIdForMessage } from '~/langfuse/trace';
 import { createMemoryProcessor } from './memory';
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const envKeys = [

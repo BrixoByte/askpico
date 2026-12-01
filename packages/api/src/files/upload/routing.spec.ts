@@ -1,6 +1,6 @@
 import { Readable } from 'node:stream';
-import { Constants, EModelEndpoint, EToolResources, Providers } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+import { Constants, EModelEndpoint, EToolResources, Providers } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 import { resolveUploadEndpoint, resolveEffectiveToolResource } from './routing';
 import { encodeAndFormatAudios } from '~/files/encode/audio';

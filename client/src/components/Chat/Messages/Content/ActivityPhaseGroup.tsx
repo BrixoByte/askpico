@@ -1,18 +1,13 @@
 import { useId, useCallback, useEffect, useMemo, useRef, useState, useContext } from 'react';
 import { useAtomValue } from 'jotai';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { Check, CircleX, Lightbulb, ChevronDown, TriangleAlert } from 'lucide-react';
-import {
-  getOutcomeStatus,
-  isSpanFailed,
-  summarizeSpan,
-  getActivityLabelText,
-} from '@librechat/chat';
+import { getOutcomeStatus, isSpanFailed, summarizeSpan, getActivityLabelText } from '@pico/chat';
 import {
   GeneratedToolLabelContext,
   useLazyCollapseBody,
   useThrottledValue,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   PhaseLabel,
   FOLD_EASING,
@@ -30,9 +25,9 @@ import {
   useFailedRevealTrigger,
   useExpandCollapse,
   EXPAND_TRANSITION,
-} from '@librechat/chat/components';
-import type { TAttachment, TMessageContentParts } from 'librechat-data-provider';
-import type { RailHover } from '@librechat/chat/components';
+} from '@pico/chat/components';
+import type { TAttachment, TMessageContentParts } from 'pico-data-provider';
+import type { RailHover } from '@pico/chat/components';
 import type { CSSProperties, ReactNode } from 'react';
 import {
   getLiveActivity,
@@ -54,7 +49,7 @@ import { AttachmentGroup } from './Parts';
 import SearchVerticals from './verticals';
 import { cn } from '~/utils';
 
-export { PhaseLabel } from '@librechat/chat/components';
+export { PhaseLabel } from '@pico/chat/components';
 
 type ActivityPhasePart = Extract<TMessageContentParts, { type: ContentTypes.ACTIVITY_LABEL }> & {
   activity_label_type?: 'phase';

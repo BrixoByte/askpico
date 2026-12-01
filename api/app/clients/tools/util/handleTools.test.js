@@ -30,8 +30,8 @@ jest.mock('~/server/services/Files/Code/process', () => ({
   primeFiles: (...args) => mockPrimeCodeFiles(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   loadWebSearchAuth: (...args) => mockLoadWebSearchAuth(...args),
 }));
 
@@ -69,7 +69,7 @@ jest.mock('~/server/services/MCP', () => ({
   resolveMcpServerContext: jest.fn(async () => ({ configServers: {}, serverNames: [] })),
   /** Mirrors the real resolver: threaded set wins, then the accessible fetch
    *  (union with raw so operator-only fixtures keep working), incomplete on
-   *  failure. The pure sensitivity predicate is the REAL @librechat/api one. */
+   *  failure. The pure sensitivity predicate is the REAL @pico/api one. */
   resolveCollisionAuditNames: jest.fn(async ({ rawServerNames, accessibleServerNames }) => {
     if (accessibleServerNames?.length) {
       return { names: accessibleServerNames, complete: true };
@@ -93,8 +93,8 @@ jest.mock('~/config', () => ({
 }));
 
 const { Calculator } = require('@librechat/agents');
-const { Tools, Constants } = require('librechat-data-provider');
-const { ASK_USER_QUESTION_TOOL_NAME, STANDARD_MCP_CAPABILITY_PROFILE } = require('@librechat/api');
+const { Tools, Constants } = require('pico-data-provider');
+const { ASK_USER_QUESTION_TOOL_NAME, STANDARD_MCP_CAPABILITY_PROFILE } = require('@pico/api');
 
 const { User } = require('~/db/models');
 const PluginService = require('~/server/services/PluginService');
@@ -381,7 +381,7 @@ describe('Tool Handlers', () => {
         MCPAuthenticationRejectedError,
         MCPAuthenticationRefreshError,
         OboTokenResolutionError,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const failures = [
         new OpenIDReauthRequiredError('Please sign in again'),
         new MCPAuthenticationRejectedError('private-mcp', false),

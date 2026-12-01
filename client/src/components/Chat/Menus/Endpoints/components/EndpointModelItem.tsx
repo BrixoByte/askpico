@@ -1,9 +1,9 @@
 import React, { useMemo } from 'react';
 import { Pin, PinOff } from 'lucide';
-import { MorphIcon } from '@librechat/client';
+import { MorphIcon } from '@pico/client';
 import { VisuallyHidden } from '@ariakit/react';
 import { CheckCircle2, EarthIcon } from 'lucide-react';
-import { isAgentsEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
+import { isAgentsEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
 import type { Endpoint } from '~/common';
 import { resolveProviderIcon } from '~/hooks/Endpoint/useProviderIcon';
 import { createEndpointIcon } from '~/hooks/Endpoint/useEndpoints';

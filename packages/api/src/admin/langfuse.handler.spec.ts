@@ -1,17 +1,14 @@
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
-import type {
-  TLangfuseUnavailableReason,
-  TLangfuseUnavailableResponse,
-} from 'librechat-data-provider';
+import type { TLangfuseUnavailableReason, TLangfuseUnavailableResponse } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 
 // Loaded via dynamic import in beforeAll so the crypto module initializes
 // after CREDS_KEY is set above (encryptV3 reads the key at module load).
-let encryptV3: typeof import('@librechat/data-schemas').encryptV3;
-let ConfigRevisionConflictError: typeof import('@librechat/data-schemas').ConfigRevisionConflictError;
+let encryptV3: typeof import('@pico/data-schemas').encryptV3;
+let ConfigRevisionConflictError: typeof import('@pico/data-schemas').ConfigRevisionConflictError;
 let createAdminLangfuseHandlers: typeof import('./langfuse').createAdminLangfuseHandlers;
 let getLangfuseDestinationId: typeof import('../langfuse/destinations').getLangfuseDestinationId;
 // Imported as a namespace, rather than destructured, so a test can `jest.spyOn`
@@ -30,7 +27,7 @@ function projectResponse(projectId = 'project-1') {
 }
 
 beforeAll(async () => {
-  ({ encryptV3, ConfigRevisionConflictError } = await import('@librechat/data-schemas'));
+  ({ encryptV3, ConfigRevisionConflictError } = await import('@pico/data-schemas'));
   ({ createAdminLangfuseHandlers } = await import('./langfuse'));
   ({ getLangfuseDestinationId } = await import('../langfuse/destinations'));
   promptsModule = await import('../langfuse/prompts');

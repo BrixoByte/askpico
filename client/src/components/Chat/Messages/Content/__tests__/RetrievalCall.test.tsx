@@ -1,10 +1,10 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { FilesHostProvider } from '@librechat/chat/react';
-import { GeneratedToolLabelContext } from '@librechat/chat/react';
+import { FilesHostProvider } from '@pico/chat/react';
+import { GeneratedToolLabelContext } from '@pico/chat/react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { FilesHost, MessagePartsFilePreviewProps } from '@librechat/chat/react';
-import type { TAttachment, TFile } from 'librechat-data-provider';
+import type { FilesHost, MessagePartsFilePreviewProps } from '@pico/chat/react';
+import type { TAttachment, TFile } from 'pico-data-provider';
 import { MessagePartsHostProvider, appMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import RetrievalCall from '../RetrievalCall';
 
@@ -42,8 +42,8 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: (isExpanded: boolean) => ({
     style: isExpanded
       ? { display: 'grid', gridTemplateRows: '1fr', opacity: 1 }
@@ -52,8 +52,8 @@ jest.mock('@librechat/chat/components', () => ({
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initialProgress: number) => (initialProgress >= 1 ? 1 : initialProgress),
 }));
 

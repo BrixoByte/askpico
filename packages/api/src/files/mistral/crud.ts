@@ -1,15 +1,15 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import FormData from 'form-data';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   FileSources,
   envVarRegex,
   extractEnvVariable,
   extractVariableName,
-} from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AxiosError, AxiosRequestConfig } from 'axios';
+import type { TCustomConfig } from 'pico-data-provider';
 import type {
   MistralFileUploadResponse,
   MistralSignedUrlResponse,

@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ReasoningCapabilityResult, ServerRequest } from '~/types';
 

@@ -1,5 +1,5 @@
+import { Button, MorphIcon } from '@pico/client';
 import { Download, CircleCheckBig } from 'lucide';
-import { Button, MorphIcon } from '@librechat/client';
 import type { Artifact } from '~/common';
 import useArtifactDownload from '~/hooks/Artifacts/useArtifactDownload';
 import { useLocalize } from '~/hooks';

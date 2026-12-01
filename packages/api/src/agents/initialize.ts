@@ -1,5 +1,5 @@
+import { logger } from '@pico/data-schemas';
 import { Providers } from '@librechat/agents';
-import { logger } from '@librechat/data-schemas';
 import {
   Tools,
   Constants,
@@ -16,7 +16,7 @@ import {
   replaceSpecialVars,
   providerEndpointMap,
   normalizeEndpointName,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentToolResources,
   AgentToolOptions,
@@ -29,9 +29,9 @@ import type {
   Agent,
   TUser,
   TurnFileConsumers,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { GenericTool, LCToolRegistry, ToolMap, LCTool } from '@librechat/agents';
-import type { AppConfig, IMongoFile, FileOwnerScope } from '@librechat/data-schemas';
+import type { AppConfig, IMongoFile, FileOwnerScope } from '@pico/data-schemas';
 import type { Request, Response as ServerResponse } from 'express';
 import type {
   TFileUpdate,
@@ -1206,7 +1206,7 @@ export interface InitializeAgentDbMethods extends EndpointDbMethods {
  * Initializes an agent for use in requests.
  * Handles file processing, tool loading, provider configuration, and context token calculations.
  *
- * This function is exported from @librechat/api and replaces the CJS version from
+ * This function is exported from @pico/api and replaces the CJS version from
  * api/server/services/Endpoints/agents/agent.js
  *
  * @param params - Initialization parameters
@@ -1698,7 +1698,7 @@ export async function initializeAgent(
     environments: configuredCodeEnvironments,
     implicitStatefulRouteAvailable: isImplicitStatefulCodeRouteAvailable(
       process.env.CODE_ENVIRONMENT_DECISION_VERSION,
-      process.env.LIBRECHAT_CODE_BASEURL_STATEFUL,
+      process.env.PICO_CODE_BASEURL_STATEFUL || process.env.LIBRECHAT_CODE_BASEURL_STATEFUL,
     ),
     userId: requestFileOwnerId,
     conversationId,

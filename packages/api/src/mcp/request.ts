@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Constants } from 'pico-data-provider';
 
 import type { MCPRuntimeRequestBody, RequestScopedMCPConnectionStore } from './types';
 import type { RequestBody } from '~/types';

@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { dataService, QueryKeys, MutationKeys, Constants } from 'librechat-data-provider';
+import { dataService, QueryKeys, MutationKeys, Constants } from 'pico-data-provider';
 import type { UseMutationResult, UseMutationOptions } from '@tanstack/react-query';
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 
 type EditArtifactContext = {
   previousMessages: Record<string, t.TMessage[] | undefined>;

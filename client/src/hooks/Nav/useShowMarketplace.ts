@@ -1,5 +1,5 @@
 import { useContext, useMemo } from 'react';
-import { PermissionTypes, Permissions, SystemRoles } from 'librechat-data-provider';
+import { PermissionTypes, Permissions, SystemRoles } from 'pico-data-provider';
 import { useHasAccess, AuthContext } from '~/hooks';
 
 /**

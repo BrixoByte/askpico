@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Variable, ChevronRight } from 'lucide-react';
-import { specialVariables } from 'librechat-data-provider';
-import type { TSpecialVarLabel } from 'librechat-data-provider';
+import { specialVariables } from 'pico-data-provider';
+import type { TSpecialVarLabel } from 'pico-data-provider';
 import { getSpecialVariableIcon } from '~/components/Prompts/utils';
 import { extractUniqueVariables, cn } from '~/utils';
 import { useLocalize } from '~/hooks';

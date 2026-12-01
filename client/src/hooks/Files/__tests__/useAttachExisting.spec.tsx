@@ -1,7 +1,7 @@
 /* eslint jest/expect-expect: ["warn", { "assertFunctionNames": ["expect", "refused"] }] */
 import { renderHook } from '@testing-library/react';
-import { FileSources, EModelEndpoint, mergeFileConfig } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { FileSources, EModelEndpoint, mergeFileConfig } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { ExtendedFile } from '~/common';
 import useAttachExisting from '../useAttachExisting';
 
@@ -26,7 +26,7 @@ let mockStaged: Map<string, ExtendedFile>;
  *  scales the megabyte limits twice and puts them out of reach. */
 let mockFileConfig: Parameters<typeof mergeFileConfig>[0];
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { resolveSender } from '@librechat/chat';
-import type { TEndpointOption } from 'librechat-data-provider';
+import { resolveSender } from '@pico/chat';
+import type { TEndpointOption } from 'pico-data-provider';
 import { useGetEndpointsQuery, useGetStartupConfig } from '~/data-provider';
 
 /**

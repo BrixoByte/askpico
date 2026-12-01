@@ -1,4 +1,4 @@
-import type { SubagentUpdateEvent } from 'librechat-data-provider';
+import type { SubagentUpdateEvent } from 'pico-data-provider';
 import type { SubagentContentPart, SubagentTickerLine } from '../subagents/content';
 import {
   foldSubagentEvent,

@@ -1,6 +1,6 @@
 import { useState, useId } from 'react';
-import { Button, Input, Label, Spinner, OGDialog, OGDialogTemplate } from '@librechat/client';
-import type { ScheduleMCPConsentView, ConfirmScheduleMCPConsent } from 'librechat-data-provider';
+import { Button, Input, Label, Spinner, OGDialog, OGDialogTemplate } from '@pico/client';
+import type { ScheduleMCPConsentView, ConfirmScheduleMCPConsent } from 'pico-data-provider';
 import type { UseMutationResult, UseQueryResult } from '@tanstack/react-query';
 import type { MutableRefObject, ReactNode } from 'react';
 import type { TranslationKeys } from '~/hooks';

@@ -1,4 +1,4 @@
-import type { MCPServerStatus } from 'librechat-data-provider';
+import type { MCPServerStatus } from 'pico-data-provider';
 import type { MCPConnection } from './connection';
 import type { ParsedServerConfig } from './types';
 import { requiresEphemeralUserConnection, hasRuntimeUrlPlaceholders } from './utils';

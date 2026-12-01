@@ -1,4 +1,4 @@
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import type { SkillUploadIntentDeps, SkillUploadOperation } from './intent';
 import { withSkillUploadIntent } from './intent';
 import { reserveSkillBlob } from './reservation';

@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { v4 } from 'uuid';
-import { parseJsonField } from '@librechat/chat';
+import { parseJsonField } from '@pico/chat';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { useQuery, useQueries } from '@tanstack/react-query';
-import { QueryKeys, dataService } from 'librechat-data-provider';
-import { getToolCallIntent, useParentSubagents } from '@librechat/chat/react';
-import type { TMessage, ParentSubagentSummary } from 'librechat-data-provider';
+import { getToolCallIntent, useParentSubagents } from '@pico/chat/react';
+import type { TMessage, ParentSubagentSummary } from 'pico-data-provider';
 import type { TaskRow, ToolCallArgs } from './rows';
 import {
   countActive,

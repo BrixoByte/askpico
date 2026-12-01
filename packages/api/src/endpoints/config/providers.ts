@@ -1,7 +1,7 @@
 import { Providers } from '@librechat/agents';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { InitializeResultBase, ProviderInitializeParams } from '~/types';
 import { resolveCustomEndpointSecrets } from '~/admin/secrets';
 import { initializeAnthropic } from '../anthropic/initialize';

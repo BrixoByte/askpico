@@ -1,4 +1,4 @@
-import type { ChannelRunView } from 'librechat-data-provider';
+import type { ChannelRunView } from 'pico-data-provider';
 import type { Presentation } from './presentation';
 import { makeSlackPlan, durableSlackMessage, rendererVersion, renderRichAnswer } from './render';
 import { channelPresentationSchema, parsePresentation, componentText } from './presentation';

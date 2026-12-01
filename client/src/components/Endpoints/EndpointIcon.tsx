@@ -1,11 +1,11 @@
-import { getEndpointField, isAssistantsEndpoint, isAgentsEndpoint } from 'librechat-data-provider';
+import { getEndpointField, isAssistantsEndpoint, isAgentsEndpoint } from 'pico-data-provider';
 import type {
   TPreset,
   TConversation,
   TAgentsMap,
   TAssistantsMap,
   TEndpointsConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import ConvoIconURL from '~/components/Endpoints/ConvoIconURL';
 import { getAgentAvatarUrl, getIconEndpoint } from '~/utils';
 import MinimalIcon from '~/components/Endpoints/MinimalIcon';

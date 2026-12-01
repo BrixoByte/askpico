@@ -1,4 +1,4 @@
-const { createEnrollmentControllers, clearCloudFrontCookies } = require('@librechat/api');
+const { createEnrollmentControllers, clearCloudFrontCookies } = require('@pico/api');
 const {
   verifyTOTP,
   getTOTPSecret,

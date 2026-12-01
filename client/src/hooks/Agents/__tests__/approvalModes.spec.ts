@@ -1,5 +1,5 @@
 import { validate as validateUUID } from 'uuid';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import { withApprovalModes } from '../useMCPToolOptions';
 
 test('bulk changes preserve other tool options and do not mutate the form snapshot', () => {

@@ -1,4 +1,4 @@
-import { SKILL_NAME_PATTERN } from 'librechat-data-provider';
+import { SKILL_NAME_PATTERN } from 'pico-data-provider';
 import type { EventHandler, SubagentExecutionContext } from '@librechat/agents';
 
 /** Server-owned identity, not skill content or permission grants. */

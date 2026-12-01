@@ -1,5 +1,5 @@
-import type { AgentChannelMethods, ChannelFeedbackStorage } from '@librechat/data-schemas';
-import type { ChannelFeedbackActor, ChannelReplyMapping } from 'librechat-data-provider';
+import type { AgentChannelMethods, ChannelFeedbackStorage } from '@pico/data-schemas';
+import type { ChannelFeedbackActor, ChannelReplyMapping } from 'pico-data-provider';
 import type { ChannelPolicySubject, ChannelFeedbackPolicySnapshot } from './settings';
 import type { SendFeedbackScoreParams } from '~/langfuse/feedback';
 import type { ChannelMessage } from './types';

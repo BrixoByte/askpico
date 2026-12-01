@@ -1,4 +1,4 @@
-import { isComposerFileTaken, releaseComposerFile } from '@librechat/chat';
+import { isComposerFileTaken, releaseComposerFile } from '@pico/chat';
 import type { ExtendedFile, FileSetter } from '~/common';
 import useSetFilesToDelete from './useSetFilesToDelete';
 

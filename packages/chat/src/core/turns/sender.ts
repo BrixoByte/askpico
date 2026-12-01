@@ -1,5 +1,5 @@
-import { getResponseSender, getEphemeralSender, isAgentsEndpoint } from 'librechat-data-provider';
-import type { TModelSpec, TEndpointOption, TEndpointsConfig } from 'librechat-data-provider';
+import { getResponseSender, getEphemeralSender, isAgentsEndpoint } from 'pico-data-provider';
+import type { TModelSpec, TEndpointOption, TEndpointsConfig } from 'pico-data-provider';
 
 /**
  * The response sender label for an endpoint option, mirroring the server's resolution

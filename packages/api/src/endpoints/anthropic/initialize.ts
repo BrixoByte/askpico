@@ -1,4 +1,4 @@
-import { EModelEndpoint, AuthKeys } from 'librechat-data-provider';
+import { EModelEndpoint, AuthKeys } from 'pico-data-provider';
 import type {
   InitializeResultBase,
   AnthropicConfigOptions,
@@ -29,7 +29,7 @@ export async function initializeAnthropic(
   let credentials: Record<string, unknown> = {};
   let vertexOptions: { region?: string; projectId?: string } | undefined;
 
-  /** @type {undefined | import('librechat-data-provider').TVertexAIConfig} */
+  /** @type {undefined | import('pico-data-provider').TVertexAIConfig} */
   const vertexConfig = appConfig?.endpoints?.[EModelEndpoint.anthropic]?.vertexConfig;
 
   // Check for Vertex AI configuration: YAML config takes priority over env var

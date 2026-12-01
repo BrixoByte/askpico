@@ -9,8 +9,8 @@ import {
   Input,
   isDark,
   floatingLabel,
-} from '@librechat/client';
-import type { TLoginUser, TStartupConfig } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TLoginUser, TStartupConfig } from 'pico-data-provider';
 import type { TAuthContext } from '~/common';
 import { useResendVerificationEmail, useGetStartupConfig } from '~/data-provider';
 import { validateEmail } from '~/utils';

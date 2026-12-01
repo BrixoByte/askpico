@@ -1,17 +1,17 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   Constants,
   TRACE_CURSOR_MAX_LENGTH,
   TRACE_RECORD_ID_MAX_LENGTH,
   TRACE_SOURCE_ID_MAX_LENGTH,
   resolveTraceViewerConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TTraceRecord,
   TTraceErrorCode,
   TTraceAvailability,
   TTraceErrorResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { TraceQuery, TraceReader } from './types';
 import type { ServerRequest } from '~/types/http';

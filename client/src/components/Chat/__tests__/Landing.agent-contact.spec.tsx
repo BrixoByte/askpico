@@ -16,14 +16,14 @@ jest.mock('@react-spring/web', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   EModelEndpoint: {
     azureOpenAI: 'azureOpenAI',
     openAI: 'openAI',
   },
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   BirthdayIcon: () => <span data-testid="birthday-icon" />,
   TooltipAnchor: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
   SplitText: ({ text }: { text: string }) => <span>{text}</span>,

@@ -6,7 +6,7 @@ import Rename from '../Rename';
 const mockMutateAsync = jest.fn();
 const mockShowToast = jest.fn();
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Label: (props: React.LabelHTMLAttributes<HTMLLabelElement>) => <label {...props} />,
   Input: jest
     .requireActual('react')

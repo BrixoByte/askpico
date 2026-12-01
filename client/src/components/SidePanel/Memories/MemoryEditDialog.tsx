@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import {
   OGDialog,
   OGDialogTemplate,
@@ -10,8 +10,8 @@ import {
   Spinner,
   Textarea,
   useToastContext,
-} from '@librechat/client';
-import type { TUserMemory } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TUserMemory } from 'pico-data-provider';
 import { getMemoryKeyError, getMemoryValueError, getMemoryApiErrorMessage } from '~/utils/memory';
 import { useUpdateMemoryMutation, useMemoriesQuery } from '~/data-provider';
 import { getMemoryAddress, getMemoryUpdateAddress } from './address';

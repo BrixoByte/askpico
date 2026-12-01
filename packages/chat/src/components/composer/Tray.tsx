@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useRef } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import { TextQuote, WandSparkles } from 'lucide-react';
 import type { Dispatch, MemoExoticComponent, SetStateAction } from 'react';
 import type { FileMapSetter } from '../../react/files';

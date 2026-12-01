@@ -42,7 +42,7 @@ jest.mock('axios', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     debug: jest.fn(),
@@ -78,7 +78,7 @@ import type {
   ServerRequest,
   OCRResult,
 } from '~/types';
-import { logger as mockLogger } from '@librechat/data-schemas';
+import { logger as mockLogger } from '@pico/data-schemas';
 import { decryptConfigSecret, isEncryptedSecretPayload } from '~/admin/secrets';
 import { logAxiosError } from '~/utils/axios';
 import { readFileAsBuffer } from '~/utils/files';

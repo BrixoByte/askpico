@@ -1,8 +1,5 @@
 import { createHash } from 'node:crypto';
-import {
-  channelGatewayWirePolicySchema,
-  channelStorageConfigSchema,
-} from 'librechat-data-provider';
+import { channelGatewayWirePolicySchema, channelStorageConfigSchema } from 'pico-data-provider';
 import type {
   ChannelRunActor,
   ChannelRunAdmission,
@@ -14,7 +11,7 @@ import type {
   ChannelArtifact,
   ResponseReviewDecision,
   ResponseReviewDecisionReceipt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChannelBundle,
   Lease,

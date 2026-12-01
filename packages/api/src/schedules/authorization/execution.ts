@@ -6,10 +6,10 @@ import {
   normalizeServerName,
   stripServerNamePrefix,
   buildServerNameAliases,
-} from 'librechat-data-provider';
-import type { MCPGrantIdentity, ScheduledMCPIdentity } from 'librechat-data-provider';
-import type { MCPConsentStorage } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { MCPGrantIdentity, ScheduledMCPIdentity } from 'pico-data-provider';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
+import type { MCPConsentStorage } from '@pico/data-schemas';
 import type { ParsedServerConfig, RequestScopedMCPConnectionStore } from '~/mcp/types';
 import type { ResolvedToolApprovalHook } from '~/agents/hitl/hooks';
 import type { MCPToolsSnapshot } from '~/mcp/connection';

@@ -1,4 +1,4 @@
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 
 /** A pending timer, as the scheduler that set it returns it. */
 export type TimerHandle = ReturnType<typeof setTimeout>;

@@ -1,7 +1,7 @@
 import { buildDigestTree, localizeDigestSummary } from '../SubagentProgress';
 
-jest.mock('@librechat/chat', () => ({
-  ...jest.requireActual('@librechat/chat'),
+jest.mock('@pico/chat', () => ({
+  ...jest.requireActual('@pico/chat'),
   getToolDisplayLabel: (name: string, _localize: unknown, serverNames?: readonly string[]) =>
     name === 'bash_tool' ? 'Code' : (serverNames?.find((server) => name.endsWith(server)) ?? name),
 }));

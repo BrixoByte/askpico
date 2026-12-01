@@ -1,4 +1,4 @@
-import type { SubagentIdentity } from 'librechat-data-provider';
+import type { SubagentIdentity } from 'pico-data-provider';
 
 /**
  * The saved agent behind a child, from live progress, then its persisted

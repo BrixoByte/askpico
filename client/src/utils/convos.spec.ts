@@ -1,6 +1,6 @@
 import { QueryClient, InfiniteData } from '@tanstack/react-query';
-import { EModelEndpoint, UNSEEN_REPLY_WATERMARK } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { EModelEndpoint, UNSEEN_REPLY_WATERMARK } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ConversationCursorData } from './convos';
 import {
   dateKeys,

@@ -6,12 +6,12 @@ import {
   createMethods,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   ResponseStorage,
   StoredResponseRecord,
   ResponseTerminalReceipt,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { createBackgroundResponseService, buildPendingBackgroundResponse } from './background';
 import { createCheckpointNamespace } from '~/stream/checkpoints';
 import { cleanupResponseCheckpoint } from './checkpoint';

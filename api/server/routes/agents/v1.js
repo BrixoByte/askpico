@@ -1,6 +1,6 @@
 const express = require('express');
-const { generateCheckAccess, listModelSpecHandoffs } = require('@librechat/api');
-const { PermissionTypes, Permissions, PermissionBits } = require('librechat-data-provider');
+const { generateCheckAccess, listModelSpecHandoffs } = require('@pico/api');
+const { PermissionTypes, Permissions, PermissionBits } = require('pico-data-provider');
 const {
   configMiddleware,
   strictConfigMiddleware,

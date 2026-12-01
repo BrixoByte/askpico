@@ -1,8 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import {
-  channelStorageConfigSchema,
-  CHANNEL_DELIVERY_PARTS_HARD_MAX,
-} from 'librechat-data-provider';
+import { channelStorageConfigSchema, CHANNEL_DELIVERY_PARTS_HARD_MAX } from 'pico-data-provider';
 import type {
   ChannelStorageConfig,
   ChannelRunFence,
@@ -10,7 +7,7 @@ import type {
   ChannelDeliveryPlan,
   ChannelDeliveryReceipt,
   ChannelRunProgress,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type { ChannelLaneScope, ChannelRunEnrollment } from './channelProtocol';
 import type { ChannelRunRecord, ChannelLaneRecord } from '~/models/channelRun';

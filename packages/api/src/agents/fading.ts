@@ -4,12 +4,12 @@ import {
   isAgentFadingTierEntry,
   isAgentFadingTierEntries,
   AGENT_FADING_TIER_VERSION,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   IAgentEventActorContextMeta,
   IAgentFadingTierEntry,
   IAgentFadingTier,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 
 export { isAgentFadingTier, isCurrentAgentFadingTier, isAgentFadingTierEntries };
 

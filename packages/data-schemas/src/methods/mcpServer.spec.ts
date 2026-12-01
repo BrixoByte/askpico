@@ -1,12 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import {
-  PrincipalType,
-  PrincipalModel,
-  ResourceType,
-  PermissionBits,
-} from 'librechat-data-provider';
-import type { MCPOptions } from 'librechat-data-provider';
+import { PrincipalType, PrincipalModel, ResourceType, PermissionBits } from 'pico-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import type * as t from '~/types';
 import { applyTenantIsolation } from '~/models/plugins/tenantIsolation';
 import { migrateTenantIndexes } from '~/migrations/tenantIndexes';

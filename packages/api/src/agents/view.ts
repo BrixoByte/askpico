@@ -2,7 +2,7 @@ import {
   logger,
   CLIENT_MESSAGE_SELECT,
   SUBAGENT_TRANSCRIPT_SOURCE_BYTE_LIMIT,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   ParentSubagentIndex,
   ParentSubagentSummary,
@@ -12,14 +12,14 @@ import type {
   SubagentThreadStatus,
   SubagentThreadTurn,
   SubagentThreadView,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ConversationMethods,
   MessageMethods,
   ParentSubagentTaskRecord,
   ParentSubagentThreadRecord,
   SubagentThreadViewMessageRecord,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { MessageRequestValidation } from '~/middleware/messageValidation';
 import type { ToolCallPartDeps, ToolCallPartRequest } from '~/messages/parts';

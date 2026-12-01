@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { buildAgentsOpenApiDocument } from './document';
 
-/** Run from the package root (`npm run -w @librechat/api openapi:...`), so cwd is packages/api. */
+/** Run from the package root (`npm run -w @pico/api openapi:...`), so cwd is packages/api. */
 const SPEC_PATH = path.resolve(process.cwd(), 'openapi', 'agents.openapi.json');
 
 function render(): string {
@@ -21,7 +21,7 @@ function check(): void {
   const existing = fs.existsSync(SPEC_PATH) ? fs.readFileSync(SPEC_PATH, 'utf8') : '';
   if (existing !== json) {
     console.error(
-      'The committed OpenAPI spec does not match the code. Run: npm run -w @librechat/api openapi:generate',
+      'The committed OpenAPI spec does not match the code. Run: npm run -w @pico/api openapi:generate',
     );
     process.exit(1);
   }

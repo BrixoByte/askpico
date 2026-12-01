@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { isSensitiveEnvVar } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { isSensitiveEnvVar } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { encodeHeaderValue, stripUnresolvedPlaceholders } from '~/utils/env';
 import { decryptConfigSecret } from '~/admin/secrets';
 import { normalizeString } from '~/utils/text';

@@ -1,11 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import {
-  EModelEndpoint,
-  getEnabledEndpoints,
-  resolveModelCatalogKey,
-} from 'librechat-data-provider';
-import type { TModelsConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { EModelEndpoint, getEnabledEndpoints, resolveModelCatalogKey } from 'pico-data-provider';
+import type { TModelsConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { GetAppConfigOptions } from '~/app/service';
 import type { EndpointsConfigDeps } from './endpoints';

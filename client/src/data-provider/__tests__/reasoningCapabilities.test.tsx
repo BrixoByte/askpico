@@ -1,5 +1,5 @@
 import { RecoilRoot } from 'recoil';
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import {
   QueryClient,
@@ -11,8 +11,8 @@ import type { ReactNode } from 'react';
 import { useReasoningCapabilitiesQuery } from '../Endpoints/queries';
 import store from '~/store';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { ...actual.dataService, getReasoningCapabilities: jest.fn() },

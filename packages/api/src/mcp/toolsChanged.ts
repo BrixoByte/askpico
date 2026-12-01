@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
-import { logger } from '@librechat/data-schemas';
-import { MCPOptionsSchema } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { MCPOptionsSchema } from 'pico-data-provider';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { MCPClientCapabilityProfile } from './capabilities';
 import type { MCPOptions, ParsedServerConfig } from './types';

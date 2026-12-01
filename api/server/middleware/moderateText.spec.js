@@ -1,9 +1,9 @@
 const axios = require('axios');
-const { getBoundedAskUserAnswerValues, serializeAskUserAnswerVariants } = require('@librechat/api');
+const { getBoundedAskUserAnswerValues, serializeAskUserAnswerVariants } = require('@pico/api');
 
 jest.mock('axios', () => ({ post: jest.fn() }));
 jest.mock('winston-daily-rotate-file', () => jest.fn());
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   isEnabled: () => true,
   getReferencedQuotes: () => undefined,
   mergeQuotedText: jest.fn(),
@@ -13,8 +13,8 @@ jest.mock('@librechat/api', () => ({
   outboundRequestBudget: (timeout) => ({ timeout, signal: AbortSignal.timeout(timeout) }),
   logAxiosError: jest.fn(),
 }));
-jest.mock('@librechat/data-schemas', () => ({ logger: { error: jest.fn() } }));
-jest.mock('librechat-data-provider', () => ({ ErrorTypes: { MODERATION: 'moderation' } }));
+jest.mock('@pico/data-schemas', () => ({ logger: { error: jest.fn() } }));
+jest.mock('pico-data-provider', () => ({ ErrorTypes: { MODERATION: 'moderation' } }));
 jest.mock('./denyRequest', () => jest.fn());
 
 const moderateText = require('./moderateText');

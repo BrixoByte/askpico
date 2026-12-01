@@ -1,4 +1,4 @@
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
 /** Deadline after which an invocation owner requests cancellation. */
 export const BACKGROUND_TASK_TIMEOUT_MS: number = 30 * 60 * 1000;
 /** Gives a cooperative tool a short window to settle after cancellation before

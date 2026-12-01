@@ -3,7 +3,7 @@
  */
 import { memo, createContext, useContext } from 'react';
 import { render, screen, within } from '@testing-library/react';
-import type { Agent, TConversation, TMessage } from 'librechat-data-provider';
+import type { Agent, TConversation, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { MessagePartsHost, ContentPartsSlotProps } from '../../../react/host';
 import type { TMessageChatContext } from '../../../react/messages/types';

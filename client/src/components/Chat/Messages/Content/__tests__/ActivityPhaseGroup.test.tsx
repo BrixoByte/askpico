@@ -1,11 +1,11 @@
 import { useContext } from 'react';
 import fs from 'fs';
-import { ContentTypes, Tools } from 'librechat-data-provider';
-import { GeneratedToolLabelContext } from '@librechat/chat/react';
+import { ContentTypes, Tools } from 'pico-data-provider';
+import { GeneratedToolLabelContext } from '@pico/chat/react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { PhaseLabel as PackagePhaseLabel, FOLD_EASING } from '@librechat/chat/components';
-import { ROW_GLYPH_SLOT, TOOL_ROW_CLASSES, useFailedReveal } from '@librechat/chat/components';
-import type { TAttachment, TMessageContentParts } from 'librechat-data-provider';
+import { PhaseLabel as PackagePhaseLabel, FOLD_EASING } from '@pico/chat/components';
+import { ROW_GLYPH_SLOT, TOOL_ROW_CLASSES, useFailedReveal } from '@pico/chat/components';
+import type { TAttachment, TMessageContentParts } from 'pico-data-provider';
 import ActivityPhaseGroup, { PhaseLabel } from '../ActivityPhaseGroup';
 import { MessageSurfaceContext } from '../../ui/surface';
 
@@ -23,8 +23,8 @@ jest.mock('~/hooks/MCP', () => ({
 }));
 
 /** Moved components read the localizer from the package, so it delegates to the `~/hooks` mock. */
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => jest.requireMock('~/hooks').useLocalize(),
 }));
 

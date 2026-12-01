@@ -1,19 +1,19 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { logger, createMethods, createModels } from '@librechat/data-schemas';
+import { logger, createMethods, createModels } from '@pico/data-schemas';
 import {
   ViolationTypes,
   MIN_BALANCE_RESERVATION_TTL_MS,
   DEFAULT_BALANCE_RESERVATION_TTL_MS,
-} from 'librechat-data-provider';
-import type { BalanceConfig, IBalance } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { BalanceConfig, IBalance } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { BalanceReservation, CheckBalanceDeps } from './checkBalance';
 import type { ServerRequest } from '~/types/http';
 import { checkBalance, createBalanceReservations, withBalanceReservations } from './checkBalance';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     error: jest.fn(),

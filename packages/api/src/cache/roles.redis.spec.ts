@@ -4,14 +4,14 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import KeyvRedis from '@keyv/redis';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { CacheKeys, PermissionTypes, Permissions } from 'librechat-data-provider';
+import { CacheKeys, PermissionTypes, Permissions } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   tenantStorage,
   createRoleChangeSource,
-} from '@librechat/data-schemas';
-import type { IRole, RoleChangeSource } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { IRole, RoleChangeSource } from '@pico/data-schemas';
 import { createRegionalRoleCache, startRoleCacheInvalidation } from './roles';
 import { generateCheckAccess } from '~/middleware/access';
 

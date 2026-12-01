@@ -5,7 +5,7 @@ const MOCKS = '../__test-utils__/convos-route-mocks';
 jest.mock('~/server/services/Config/app', () => ({ getAppConfig: jest.fn() }));
 
 jest.mock('@librechat/agents', () => require(MOCKS).agents());
-jest.mock('@librechat/api', () =>
+jest.mock('@pico/api', () =>
   require(MOCKS).api({
     limiterCache: jest.fn(() => undefined),
     createContentFilter: jest.fn(() => (req, res, next) => next()),
@@ -14,8 +14,8 @@ jest.mock('@librechat/api', () =>
     contentFilterBlockResponse: jest.fn(),
   }),
 );
-jest.mock('@librechat/data-schemas', () => require(MOCKS).dataSchemas());
-jest.mock('librechat-data-provider', () =>
+jest.mock('@pico/data-schemas', () => require(MOCKS).dataSchemas());
+jest.mock('pico-data-provider', () =>
   require(MOCKS).dataProvider({ ViolationTypes: { FILE_UPLOAD_LIMIT: 'file_upload_limit' } }),
 );
 

@@ -1,4 +1,4 @@
-import type { ParentSubagentIndexQuery } from '@librechat/chat/react';
+import type { ParentSubagentIndexQuery } from '@pico/chat/react';
 import { useParentSubagentsQuery } from '~/data-provider';
 
 /** The parent subagent index on the app's query cache, in the shape the stream host serves it. */

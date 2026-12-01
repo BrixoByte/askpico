@@ -1,4 +1,4 @@
-import { AskUserQuestions as Questions } from '@librechat/chat/components';
+import { AskUserQuestions as Questions } from '@pico/chat/components';
 import type { ComponentProps } from 'react';
 import { useResumeSubmit } from './ApprovalContext';
 

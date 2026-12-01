@@ -1,13 +1,9 @@
 import { useMemo } from 'react';
 import { SquareTerminal } from 'lucide-react';
-import { TOOL_ROW_CLASSES, BareStatus, Stdout } from '@librechat/chat/components';
-import { parseBackgroundHandle, splitBackgroundAttachments } from '@librechat/chat';
-import {
-  toolPanelSpacingClassName,
-  useFollowScroll,
-  useToolCallIntent,
-} from '@librechat/chat/react';
-import type { TAttachment, PartMetadata } from 'librechat-data-provider';
+import { TOOL_ROW_CLASSES, BareStatus, Stdout } from '@pico/chat/components';
+import { parseBackgroundHandle, splitBackgroundAttachments } from '@pico/chat';
+import { toolPanelSpacingClassName, useFollowScroll, useToolCallIntent } from '@pico/chat/react';
+import type { TAttachment, PartMetadata } from 'pico-data-provider';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import CommandTime, { useCommandClock } from './CommandTime';

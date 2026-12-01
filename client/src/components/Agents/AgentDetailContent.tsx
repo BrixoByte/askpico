@@ -1,7 +1,7 @@
 import React, { useCallback, useId, useLayoutEffect, useMemo, useRef } from 'react';
 import { useHref, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Constants, EModelEndpoint } from 'librechat-data-provider';
+import { Constants, EModelEndpoint } from 'pico-data-provider';
 import { ArrowUpRight, MessageSquarePlus, Pin, PinOff, X } from 'lucide-react';
 import {
   Button,
@@ -11,8 +11,8 @@ import {
   OGDialogDescription,
   OGDialogHeader,
   OGDialogTitle,
-} from '@librechat/client';
-import type t from 'librechat-data-provider';
+} from '@pico/client';
+import type t from 'pico-data-provider';
 import {
   agentMorphId,
   DETAIL_ENTER,

@@ -1,6 +1,6 @@
-import { isSafeLinkUrl } from 'librechat-data-provider';
-import type { TTermsOfService } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { isSafeLinkUrl } from 'pico-data-provider';
+import type { TTermsOfService } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 type InterfaceConfig = NonNullable<AppConfig['interfaceConfig']>;
 

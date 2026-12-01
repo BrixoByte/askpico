@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { getDefaultStore, useAtom } from 'jotai';
-import { filesFamily, isSubmittingFamily } from '@librechat/chat/react';
+import { filesFamily, isSubmittingFamily } from '@pico/chat/react';
 import '@testing-library/jest-dom';
 import axios from 'axios';
 import { RecoilRoot } from 'recoil';
@@ -10,9 +10,9 @@ import userEvent from '@testing-library/user-event';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { BrowserRouter as Router } from 'react-router-dom';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { QueryKeys, FileSources, EModelEndpoint } from 'librechat-data-provider';
+import { QueryKeys, FileSources, EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
-import type { TMessage, TFile, TFileUpload, TConversation } from 'librechat-data-provider';
+import type { TMessage, TFile, TFileUpload, TConversation } from 'pico-data-provider';
 import type { ChatFormValues } from '~/common';
 import { createMessageCache } from '~/Providers/ChatHostContext';
 import { ChatContext, ChatFormProvider } from '~/Providers';
@@ -42,8 +42,8 @@ afterEach(() => {
 const mockUpload = jest.fn();
 const mockAsk = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

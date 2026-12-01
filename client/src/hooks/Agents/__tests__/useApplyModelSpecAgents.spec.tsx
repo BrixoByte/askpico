@@ -1,8 +1,8 @@
 import React from 'react';
 import { RecoilRoot, useRecoilValue } from 'recoil';
 import { renderHook, act } from '@testing-library/react';
-import { Constants, EModelEndpoint } from 'librechat-data-provider';
-import type { TEphemeralAgent, TStartupConfig, TModelSpec } from 'librechat-data-provider';
+import { Constants, EModelEndpoint } from 'pico-data-provider';
+import type { TEphemeralAgent, TStartupConfig, TModelSpec } from 'pico-data-provider';
 import { useApplyModelSpecEffects, useApplyAgentTemplate } from '../useApplyModelSpecAgents';
 import { ephemeralAgentByConvoId, useUpdateEphemeralAgent } from '~/store/agents';
 

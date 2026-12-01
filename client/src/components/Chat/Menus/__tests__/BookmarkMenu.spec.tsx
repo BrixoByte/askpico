@@ -1,9 +1,9 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
+import { RetentionMode } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
-import { RetentionMode } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';
 import BookmarkMenu from '../BookmarkMenu';
 import store from '~/store';
@@ -18,7 +18,7 @@ jest.mock('~/hooks', () => ({
   useBookmarkSuccess: () => jest.fn(),
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const ReactActual = jest.requireActual<typeof import('react')>('react');
   return {
     DropdownPopup: ({ trigger }: { trigger: React.ReactNode }) =>

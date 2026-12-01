@@ -1,14 +1,14 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { TaskContentScopeContext } from '@librechat/chat/react';
+import { TaskContentScopeContext } from '@pico/chat/react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessage, ToolCallPartParams } from 'librechat-data-provider';
+import type { TMessage, ToolCallPartParams } from 'pico-data-provider';
 
 const mockThreadMessages = jest.fn();
 const mockThreadToolCallPart = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

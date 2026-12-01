@@ -1,7 +1,7 @@
 import {
   CODE_ENVIRONMENT_DECISION_VERSION,
   isCodeEnvironmentSelectionAllowed,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /**
  * Resolves the deployment-wide browser protocol gate. Unset or blank advertises the supported

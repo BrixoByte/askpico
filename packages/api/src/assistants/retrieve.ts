@@ -1,6 +1,6 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import { logger, SystemCapabilities } from '@librechat/data-schemas';
-import type { Assistant, TAssistantEndpoint, TAzureConfig } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import { logger, SystemCapabilities } from '@pico/data-schemas';
+import type { Assistant, TAssistantEndpoint, TAzureConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { CapabilityUser, HasCapabilityFn } from '../middleware/capabilities';
 

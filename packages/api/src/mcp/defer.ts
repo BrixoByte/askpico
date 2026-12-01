@@ -3,8 +3,8 @@ import {
   normalizeServerName,
   splitMCPToolKey,
   stripServerNamePrefix,
-} from 'librechat-data-provider';
-import type { AgentToolOptions } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { LCAvailableTools, ParsedServerConfig } from '~/mcp/types';
 import { canDeferOAuthSignIn, isMCPAllPlaceholder } from '~/mcp/utils';
 import { resolveToolOption } from '~/agents/selection';

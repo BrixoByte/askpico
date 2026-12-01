@@ -4,8 +4,8 @@ import type {
   ConversationMethods,
   IAgentEventActorSuspension,
   MessageMethods,
-} from '@librechat/data-schemas';
-import type { Agents } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { Agents } from 'pico-data-provider';
 import type { AgentEventActorDetachedResumeInput } from './detachedAction';
 import type { CompletedToolEvidence } from './expectedAction';
 import type { AgentTriggerExpectedAction } from './envelope';

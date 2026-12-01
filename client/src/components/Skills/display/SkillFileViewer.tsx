@@ -1,10 +1,10 @@
 import React, { memo, useMemo, useState, useCallback, useRef } from 'react';
 import { Copy, Check } from 'lucide';
 import { useNavigate } from 'react-router-dom';
-import { apiBaseUrl } from 'librechat-data-provider';
+import { apiBaseUrl } from 'pico-data-provider';
 import { ArrowLeft, FileText, FileQuestion, Pencil } from 'lucide-react';
-import { Button, Spinner, MorphIcon, TooltipAnchor, useToastContext } from '@librechat/client';
-import type { TSkill, TSkillFileContentResponse } from 'librechat-data-provider';
+import { Button, Spinner, MorphIcon, TooltipAnchor, useToastContext } from '@pico/client';
+import type { TSkill, TSkillFileContentResponse } from 'pico-data-provider';
 import { useGetSkillFileContentQuery } from '~/data-provider';
 import SkillMarkdownRenderer from './SkillMarkdownRenderer';
 import { useLocalize, useSkillPermissions } from '~/hooks';

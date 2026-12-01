@@ -4,7 +4,7 @@ import type {
   TSubmission,
   ChatTransport,
   ChatTransportOptions,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { PageVisibility, SubscriptionTarget, StreamStatusResponse } from '../resumable';
 import {
   ResumableRun,
@@ -119,7 +119,12 @@ describe('ResumableSubscription', () => {
     expect(handlers.onClose).toHaveBeenCalledTimes(1);
     expect(handlers.onFrame).toHaveBeenCalledTimes(1);
     expect(transport.reconnectToStream).toHaveBeenCalledWith(
-      expect.objectContaining({ headers: { 'X-LibreChat-Generation-Protocol': '2' } }),
+      expect.objectContaining({
+        headers: {
+          'X-Pico-Generation-Protocol': '2',
+          'X-LibreChat-Generation-Protocol': '2',
+        },
+      }),
       expect.objectContaining({ signal: sub.controller.signal }),
     );
   });

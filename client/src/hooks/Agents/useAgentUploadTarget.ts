@@ -4,8 +4,8 @@ import {
   resolveEffectiveUseResponsesApi,
   resolveEndpointType,
   resolveUseResponsesApi,
-} from 'librechat-data-provider';
-import type { EModelEndpoint, TConversation } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { EModelEndpoint, TConversation } from 'pico-data-provider';
 import { useGetEndpointsQuery, useGetAgentByIdQuery } from '~/data-provider';
 import { useAgentsMapContext } from '~/Providers/AgentsMapContext';
 

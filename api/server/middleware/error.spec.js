@@ -9,16 +9,16 @@ const mockSaveMessage = jest.fn();
 const mockStampConvoLastResponse = jest.fn();
 const mockHandleError = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), info: jest.fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   sendEvent: jest.fn(),
   handleError: (...args) => mockHandleError(...args),
   sanitizeMessageForTransmit: jest.fn((message) => message),
   /** Real, because when an error turn is stamped and what its event carries is under test. */
-  announceErrorTurn: jest.requireActual('@librechat/api').announceErrorTurn,
+  announceErrorTurn: jest.requireActual('@pico/api').announceErrorTurn,
 }));
 
 jest.mock('~/models', () => ({

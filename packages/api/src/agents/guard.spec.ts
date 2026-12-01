@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import type { AllMethods, IConversation } from '@librechat/data-schemas';
+import type { AllMethods, IConversation } from '@pico/data-schemas';
 import {
   CHILD_THREAD_READ_ONLY_ERROR,
   createBackgroundChildAbortGuard,

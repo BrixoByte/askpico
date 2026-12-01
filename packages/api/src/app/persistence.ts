@@ -1,9 +1,9 @@
-import { persistenceConfigSchema } from 'librechat-data-provider';
+import { persistenceConfigSchema } from 'pico-data-provider';
 import type {
   ToolFavoriteMethods,
   PostgresOptions,
   PostgresFavoriteBackend,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 
 export interface FavoriteRuntime {
   methods: ToolFavoriteMethods;

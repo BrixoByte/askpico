@@ -899,7 +899,7 @@ export type TVerify2FATempResponse = {
 /**
  * WebAuthn ceremony payloads, mirroring the W3C `*JSON` dictionaries that the
  * browser's `PublicKeyCredential` serializes to. They are declared here rather
- * than imported so `librechat-data-provider` stays dependency-free; the client
+ * than imported so `pico-data-provider` stays dependency-free; the client
  * hands them straight to `@simplewebauthn/browser`, which validates the shape.
  */
 export type TPasskeyTransport =

@@ -3,14 +3,14 @@
  * packages/api and has its behavioral coverage in files/list.spec.ts.
  */
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), debug: jest.fn(), error: jest.fn(), info: jest.fn() },
   SystemCapabilities: {},
 }));
 
 const mockHandleFileListRequest = jest.fn();
 const mockRefreshS3FileUrls = jest.fn();
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   handleFileListRequest: (...args) => mockHandleFileListRequest(...args),
   refreshS3FileUrls: (...args) => mockRefreshS3FileUrls(...args),
   resolveUploadErrorMessage: jest.fn(),
@@ -56,7 +56,7 @@ jest.mock('~/cache', () => ({
 
 const express = require('express');
 const request = require('supertest');
-const { FileSources } = require('librechat-data-provider');
+const { FileSources } = require('pico-data-provider');
 const filesRouter = require('./files');
 
 function buildApp(config = { fileStrategy: FileSources.local, fileListLimit: 100 }) {

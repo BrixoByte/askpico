@@ -52,7 +52,7 @@ const createWrapper = (generationCreatedAt: number | null) =>
 
 const wrapper = createWrapper(1000);
 
-const pendingAction: import('librechat-data-provider').Agents.PendingAction = {
+const pendingAction: import('pico-data-provider').Agents.PendingAction = {
   actionId: 'action-1',
   streamId: 'stream-1',
   payload: {
@@ -104,7 +104,7 @@ describe('useResumeSubmit', () => {
       }),
       { wrapper: hostWrapper },
     );
-    const decisions: import('librechat-data-provider').Agents.ToolApprovalResolution[] = [
+    const decisions: import('pico-data-provider').Agents.ToolApprovalResolution[] = [
       { tool_call_id: 'approve', decision: 'approve', scope: 'session' },
       {
         tool_call_id: 'edit',

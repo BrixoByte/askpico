@@ -10,7 +10,7 @@ export type {
   IThemeAppearance,
   ThemeModeDefinition,
   ResolvedThemeDefinition,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 // Export ThemeProvider, ThemeContext, useTheme hook, and the mode predicates
 export {
@@ -50,7 +50,7 @@ export {
   themeColorTokens,
   renamedColorTokens,
   validateThemeDefinition,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 // Export theme atoms for persistence
 export { themeModeAtom, themeColorsAtom, themeNameAtom } from './atoms/themeAtoms';

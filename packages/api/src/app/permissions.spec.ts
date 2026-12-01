@@ -1,13 +1,13 @@
-import { logger, loadDefaultInterface } from '@librechat/data-schemas';
+import { logger, loadDefaultInterface } from '@pico/data-schemas';
 import {
   SystemRoles,
   Permissions,
   roleDefaults,
   RetentionMode,
   PermissionTypes,
-} from 'librechat-data-provider';
-import type { TConfigDefaults, TCustomConfig } from 'librechat-data-provider';
-import type { AppConfig, IRole } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TConfigDefaults, TCustomConfig } from 'pico-data-provider';
+import type { AppConfig, IRole } from '@pico/data-schemas';
 import { updateInterfacePermissions } from './permissions';
 
 const mockUpdateAccessPermissions = jest.fn();

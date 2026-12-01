@@ -87,7 +87,7 @@ const request = require('supertest');
 const mongoose = require('mongoose');
 const { v4: uuidv4 } = require('uuid');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { hashToken, getRandomValues, createModels } = require('@librechat/data-schemas');
+const { hashToken, getRandomValues, createModels } = require('@pico/data-schemas');
 const {
   SystemRoles,
   ResourceType,
@@ -96,7 +96,7 @@ const {
   PrincipalModel,
   PermissionBits,
   EModelEndpoint,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 /** @type {import('mongoose').Model} */
 let Agent;

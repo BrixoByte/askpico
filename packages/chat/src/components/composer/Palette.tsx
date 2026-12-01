@@ -18,8 +18,8 @@ import {
   useLocalize,
   TooltipAnchor,
   useMediaQuery,
-} from '@librechat/client';
-import type { EndpointFileConfig, TConversation, TFile } from 'librechat-data-provider';
+} from '@pico/client';
+import type { EndpointFileConfig, TConversation, TFile } from 'pico-data-provider';
 import type {
   PaletteAttachView,
   PaletteCatalogSection,

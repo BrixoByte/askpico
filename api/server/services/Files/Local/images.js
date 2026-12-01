@@ -6,7 +6,7 @@ const {
   toLocalUrlPath,
   resolveLocalFile,
   convertImageBuffer,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { resizeImageBuffer } = require('../images/resize');
 const { updateUser, updateFile } = require('~/models');
 

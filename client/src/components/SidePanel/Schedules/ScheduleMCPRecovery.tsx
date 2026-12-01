@@ -1,4 +1,4 @@
-import type { ScheduleMCPOutcome } from 'librechat-data-provider';
+import type { ScheduleMCPOutcome } from 'pico-data-provider';
 import { scheduleMCPStatusLabel, scheduleMCPNeedsAgentRecovery } from './errors';
 import { useLocalize } from '~/hooks';
 

@@ -1,8 +1,8 @@
 import * as reactRouter from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 import userEvent from '@testing-library/user-event';
-import * as mockDataProvider from 'librechat-data-provider/react-query';
-import type { TStartupConfig } from 'librechat-data-provider';
+import * as mockDataProvider from 'pico-data-provider/react-query';
+import type { TStartupConfig } from 'pico-data-provider';
 import * as endpointQueries from '~/data-provider/Endpoints/queries';
 import { render, waitFor, screen } from 'test/layout-test-utils';
 import * as miscDataProvider from '~/data-provider/Misc/queries';
@@ -12,7 +12,7 @@ import Registration from '~/components/Auth/Registration';
 import AuthLayout from '~/components/Auth/AuthLayout';
 import i18n from '~/locales/i18n';
 
-jest.mock('librechat-data-provider/react-query');
+jest.mock('pico-data-provider/react-query');
 
 const mockStartupConfig = {
   isFetching: false,

@@ -1,7 +1,7 @@
 import { memo, useRef, useMemo, useEffect, useCallback, useContext, Fragment } from 'react';
 import { useStore } from 'jotai';
-import { Constants, ContentTypes, Tools, imageGenTools } from 'librechat-data-provider';
-import { PendingSkillCall, Container, HiddenAttachmentsContext } from '@librechat/chat/components';
+import { Constants, ContentTypes, Tools, imageGenTools } from 'pico-data-provider';
+import { PendingSkillCall, Container, HiddenAttachmentsContext } from '@pico/chat/components';
 import {
   hasParallelLanes,
   parallelLaneGroups,
@@ -9,7 +9,7 @@ import {
   groupActivityPhases,
   lastCursorContentIdx,
   getActivityLabelText,
-} from '@librechat/chat';
+} from '@pico/chat';
 import {
   ReasoningDisclosureContext,
   reasoningDisclosure,
@@ -21,16 +21,16 @@ import {
   SubagentAttachmentsContext,
   selectExactlyNestedAttachments,
   selectUnclaimedAttachments,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   SubagentAttachmentFile,
   TMessageContentParts,
   SearchResultData,
   TAttachment,
   Agents,
-} from 'librechat-data-provider';
-import type { ReasoningDisclosures, ToolDisclosures, NestedCall } from '@librechat/chat/react';
-import type { ActivityPhaseSegment } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { ReasoningDisclosures, ToolDisclosures, NestedCall } from '@pico/chat/react';
+import type { ActivityPhaseSegment } from '@pico/chat';
 import type { ReactNode, ReactElement } from 'react';
 import type { ToolCallGroupExpansionState } from './ToolCallGroup';
 import type { MCPAppResourceOccurrence } from '~/utils/mcpApps';

@@ -4,15 +4,15 @@ import {
   ErrorTypes,
   EModelEndpoint,
   MAX_SUBAGENT_GRAPH_NODES,
-} from 'librechat-data-provider';
-import type { Agent, GraphEdge } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, GraphEdge } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { GraphSubagentHostConfig } from './discovery';
 import type { InitializedAgent } from './initialize';
 import type { ServerRequest } from '~/types';
 import { modelSpecAgentId } from './specs';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     info: jest.fn(),

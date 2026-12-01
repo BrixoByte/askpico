@@ -8,7 +8,7 @@ import {
   SYSTEM_TENANT_ID,
   tenantStorage,
   logger,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Request, Response, NextFunction } from 'express';
 import type { ServerRequest } from '~/types/http';
 // Import directly from source file — _resetTenantMiddlewareStrictCache is intentionally

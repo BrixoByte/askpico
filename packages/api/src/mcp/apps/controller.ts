@@ -1,6 +1,6 @@
-import { resolveMCPAppsPolicy, resolveMCPAppOperationLimits } from 'librechat-data-provider';
-import type { MCPAppCspLimits, TMCPAppOperationLimits } from 'librechat-data-provider';
-import type { PluginAuthMethods, TokenMethods } from '@librechat/data-schemas';
+import { resolveMCPAppsPolicy, resolveMCPAppOperationLimits } from 'pico-data-provider';
+import type { MCPAppCspLimits, TMCPAppOperationLimits } from 'pico-data-provider';
+import type { PluginAuthMethods, TokenMethods } from '@pico/data-schemas';
 import type { Request, RequestHandler, Response } from 'express';
 import type { MCPAppAllowlists, MCPAppsProxyManager, AuthenticatedMCPAppUser } from '../apps';
 import type { UpstreamTokenProvider } from '../oauth/obo';

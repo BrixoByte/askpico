@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { FilesHostProvider } from '@librechat/chat/react';
-import { FileSources, EToolResources } from 'librechat-data-provider';
+import { FilesHostProvider } from '@pico/chat/react';
+import { FileSources, EToolResources } from 'pico-data-provider';
 import { render, screen, act, renderHook } from '@testing-library/react';
-import type { FilesHost } from '@librechat/chat/react';
+import type { FilesHost } from '@pico/chat/react';
 import type { ExtendedFile } from '~/common';
 import {
   clearRetainedFileDeletion,
@@ -23,8 +23,8 @@ jest.mock('~/data-provider', () => ({
   useDeleteFilesMutation: () => ({ mutateAsync: mockMutateAsync }),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

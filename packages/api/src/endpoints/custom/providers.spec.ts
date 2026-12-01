@@ -1,4 +1,4 @@
-import { ProviderId } from 'librechat-data-provider';
+import { ProviderId } from 'pico-data-provider';
 import { providerHosts, resolveEndpointProviderId } from './providers';
 
 describe('resolveEndpointProviderId', () => {

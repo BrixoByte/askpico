@@ -1,6 +1,6 @@
-import { EModelEndpoint, PULL_REQUEST_BATCH_VERSION } from 'librechat-data-provider';
-import type { PullRequestProvider, TAgentsEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint, PULL_REQUEST_BATCH_VERSION } from 'pico-data-provider';
+import type { PullRequestProvider, TAgentsEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { isPullRequestFeatureActive, resolvePullRequestOAuth } from './settings';
 
 export type PullRequestCapabilities = {

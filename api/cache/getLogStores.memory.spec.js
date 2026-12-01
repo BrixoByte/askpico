@@ -1,5 +1,5 @@
-jest.mock('@librechat/api', () => {
-  const api = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const api = jest.requireActual('@pico/api');
   return {
     ...api,
     standardCache: jest.fn(api.standardCache),
@@ -14,8 +14,8 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-const { standardCache, registerShutdownTask } = require('@librechat/api');
-const { CacheKeys } = require('librechat-data-provider');
+const { standardCache, registerShutdownTask } = require('@pico/api');
+const { CacheKeys } = require('pico-data-provider');
 jest.useFakeTimers();
 const getLogStores = require('./getLogStores');
 const index = standardCache.mock.calls.findIndex(([key]) => key === CacheKeys.ROLES);

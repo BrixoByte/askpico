@@ -1,5 +1,5 @@
 import { PlusCircle } from 'lucide-react';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import useMultiConvo from '~/hooks/Conversations/useMultiConvo';
 import { useLocalize } from '~/hooks';
 

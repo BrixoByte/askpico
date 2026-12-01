@@ -1,9 +1,9 @@
 import { createRef } from 'react';
+import { dataService } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { dataService } from 'librechat-data-provider';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ScheduleMCPConsentView } from 'librechat-data-provider';
+import type { ScheduleMCPConsentView } from 'pico-data-provider';
 import KeyGrant from '../KeyGrant';
 
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));
@@ -14,8 +14,8 @@ const agents = [
   { id: 'agent_a', name: 'Analyst' },
   { id: 'agent_b', name: 'Builder' },
 ];
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

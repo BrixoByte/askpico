@@ -1,6 +1,6 @@
-import { agentsEndpointSchema } from 'librechat-data-provider';
+import { agentsEndpointSchema } from 'pico-data-provider';
 import type { CodeEnvFile, SubagentExecutionContext } from '@librechat/agents';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { PublishedCodeOutputResult } from '~/files/code/publication';
 import type { ServerRequest, StrategyFunctions } from '~/types';
 import type { CodeExecutionContext } from '~/agents/execution';

@@ -1,10 +1,10 @@
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     logger: {
       debug: jest.fn(),
@@ -1148,7 +1148,7 @@ describe('Langfuse feedback scores', () => {
       .mockResolvedValueOnce(new Response('central down', { status: 500 }))
       .mockResolvedValueOnce(new Response(null, { status: 200 }));
     const { sendFeedbackScore } = await loadFeedback();
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
 
     await expect(
       sendFeedbackScore({
@@ -1177,7 +1177,7 @@ describe('Langfuse feedback scores', () => {
       .mockResolvedValueOnce(new Response(null, { status: 200 }))
       .mockResolvedValueOnce(new Response('tenant down', { status: 503 }));
     const { sendFeedbackScore } = await loadFeedback();
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
 
     await expect(
       sendFeedbackScore({

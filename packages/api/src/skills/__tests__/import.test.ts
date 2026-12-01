@@ -1,9 +1,9 @@
 import JSZip from 'jszip';
 import { Types } from 'mongoose';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 
-import type { ISkill, ISkillFile, CreateSkillResult } from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { ISkill, ISkillFile, CreateSkillResult } from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ImportSkillDeps } from '../import';
 

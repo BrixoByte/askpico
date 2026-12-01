@@ -1,4 +1,4 @@
-import type { AgentEventActorDetachedAction } from '@librechat/data-schemas';
+import type { AgentEventActorDetachedAction } from '@pico/data-schemas';
 import {
   createAgentEventActorDetachedActionLifecycle,
   createAgentEventDetachedResumeHandler,

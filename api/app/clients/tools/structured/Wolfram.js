@@ -1,6 +1,6 @@
 /* eslint-disable no-useless-escape */
 const axios = require('axios');
-const { formatToolError, toolRequestBudget, WOLFRAM_STATUS_TEXT } = require('@librechat/api');
+const { formatToolError, toolRequestBudget, WOLFRAM_STATUS_TEXT } = require('@pico/api');
 const { Tool } = require('@librechat/agents/langchain/tools');
 
 const wolframJsonSchema = {

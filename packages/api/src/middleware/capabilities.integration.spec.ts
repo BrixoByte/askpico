@@ -1,17 +1,17 @@
 import express from 'express';
 import request from 'supertest';
 import mongoose, { Types } from 'mongoose';
-import { tenantStorage } from '@librechat/data-schemas';
+import { tenantStorage } from '@pico/data-schemas';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalType, SystemRoles } from 'librechat-data-provider';
+import { PrincipalType, SystemRoles } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   SystemCapabilities,
   CapabilityImplications,
-} from '@librechat/data-schemas';
-import type { SystemCapability, ConfigSection } from '@librechat/data-schemas';
-import type { AllMethods } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { SystemCapability, ConfigSection } from '@pico/data-schemas';
+import type { AllMethods } from '@pico/data-schemas';
 import {
   generateCapabilityCheck,
   capabilityStore,
@@ -19,8 +19,8 @@ import {
 } from './capabilities';
 import { createResetToolApprovalController } from '~/agents/hitl/controller';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     error: jest.fn(),
     warn: jest.fn(),

@@ -18,7 +18,7 @@ type ClientManifest = { exports: Record<string, unknown>; files: string[] };
 
 const packageRoot = resolve(repoRoot, 'packages/client');
 const readmePath = resolve(packageRoot, 'src/theme/README.md');
-const PACKAGE_SPECIFIER = '@librechat/client/';
+const PACKAGE_SPECIFIER = '@pico/client/';
 
 /** The `content` array of the first fenced block under the Tailwind config step. */
 function documentedContentGlobs(): string[] {

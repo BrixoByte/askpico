@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { EModelEndpoint, ProviderId } from 'librechat-data-provider';
-import type { TModelSpec, TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint, ProviderId } from 'pico-data-provider';
+import type { TModelSpec, TEndpointsConfig } from 'pico-data-provider';
 import SpecIcon from '../SpecIcon';
 
 jest.mock('~/components/Endpoints/URLIcon', () => {

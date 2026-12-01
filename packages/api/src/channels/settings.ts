@@ -1,6 +1,6 @@
-import { channelConfigSchema } from 'librechat-data-provider';
-import type { ChannelConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { channelConfigSchema } from 'pico-data-provider';
+import type { ChannelConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 /** Deployment scheduling bounds carry no tenant/principal enablement decision. */
 export type ChannelWorkerSettings = Pick<

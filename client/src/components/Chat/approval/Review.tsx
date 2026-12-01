@@ -1,12 +1,12 @@
 import { memo, useCallback } from 'react';
+import { Button } from '@pico/client';
 import { ChevronDown } from 'lucide-react';
-import { Button } from '@librechat/client';
-import { ApprovalResumeHostProvider } from '@librechat/chat/react';
+import { ApprovalResumeHostProvider } from '@pico/chat/react';
 import {
   PendingToolApprovalButton as PackageButton,
   PendingToolApprovalPanel as PackagePanel,
-} from '@librechat/chat/components';
-import type { ApprovalRequestRenderProps } from '@librechat/chat/components';
+} from '@pico/chat/components';
+import type { ApprovalRequestRenderProps } from '@pico/chat/components';
 import type { ReactNode, RefObject } from 'react';
 import { useChatApprovalHost } from '~/components/Chat/Messages/Content/ApprovalContext';
 import ToolApproval from '~/components/Chat/Messages/Content/ToolApproval';

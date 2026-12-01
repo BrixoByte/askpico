@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { SystemRoles, STATEFUL_CODE_ENVIRONMENTS } from 'librechat-data-provider';
+import { SystemRoles, STATEFUL_CODE_ENVIRONMENTS } from 'pico-data-provider';
 import { applySearchTokens } from '~/models/plugins/searchTokens';
 import { isReservedTenantId } from '~/config/tenantContext';
 import { USER_SEARCH_TOKEN_FIELDS } from '~/utils/search';

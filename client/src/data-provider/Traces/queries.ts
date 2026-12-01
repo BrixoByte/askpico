@@ -1,4 +1,4 @@
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import type {
   QueryClient,
@@ -12,7 +12,7 @@ import type {
   TTraceAvailability,
   TTraceRecordParams,
   TTraceRecordDetail,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { getResponseStatus } from '~/utils/errors';
 
 const MAX_AVAILABILITY_RETRIES = 10;

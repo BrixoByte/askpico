@@ -1,7 +1,7 @@
 const { GraphEvents } = require('@librechat/agents');
 const { getMCPRequestContext } = require('~/server/services/MCPRequestContext');
 require('events').EventEmitter.defaultMaxListeners = 100;
-const { logger, MAX_AGENT_EVENT_ACTOR_ENCODING_LENGTH } = require('@librechat/data-schemas');
+const { logger, MAX_AGENT_EVENT_ACTOR_ENCODING_LENGTH } = require('@pico/data-schemas');
 const { getBufferString, HumanMessage } = require('@librechat/agents/langchain/messages');
 const {
   createRun,
@@ -220,7 +220,7 @@ const {
   hasEntityEmbeddings,
   restoreGoogleThoughtSignatures,
   getGoogleHistoryFormatOptions,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Run,
   Callback,
@@ -250,7 +250,7 @@ const {
   removeNullishValues,
   stripLangChainTroubleshootingUrl,
   DEFAULT_MEMORY_MAX_INPUT_TOKENS,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
 const { encodeAndFormat } = require('~/server/services/Files/images/encode');
 const { createContextHandlers } = require('~/app/clients/prompts');
@@ -667,7 +667,7 @@ class AgentClient extends BaseClient {
     this.maxContextTokens = maxContextTokens;
     /** Latest visible context snapshot for this response, captured live by the
      *  ON_CONTEXT_USAGE handler; persisted on `metadata.contextUsage`.
-     *  @type {{ latest: import('librechat-data-provider').TContextUsageEvent | null } | undefined} */
+     *  @type {{ latest: import('pico-data-provider').TContextUsageEvent | null } | undefined} */
     this.contextUsageSink = contextUsageSink;
     if (this.contextUsageSink != null) {
       this.contextUsageSink.onSnapshot = () => this.publishRunContextMeta({ live: true });
@@ -675,12 +675,12 @@ class AgentClient extends BaseClient {
     /** Every emitted `on_token_usage` payload for this response (primary,
      *  summarization, sequential, and subagent); aggregated into the rollup
      *  persisted on `metadata.usage`.
-     *  @type {Array<import('librechat-data-provider').TTokenUsageEvent> | undefined} */
+     *  @type {Array<import('pico-data-provider').TTokenUsageEvent> | undefined} */
     this.usageEmitSink = usageEmitSink;
     /** Schema-validation exceptions keyed by tool-call ID. The completion
      *  handler consumes these to distinguish execution failures from tool
      *  output that merely contains similar text.
-     *  @type {Map<string, import('@librechat/api').ToolInputValidationError> | undefined} */
+     *  @type {Map<string, import('@pico/api').ToolInputValidationError> | undefined} */
     this.toolInputValidationErrors = toolInputValidationErrors;
     /** @type {MessageContentComplex[]} */
     this.contentParts = contentParts;
@@ -690,7 +690,7 @@ class AgentClient extends BaseClient {
     this.stepMap = stepMap;
     /** @type {Array<UsageMetadata>} */
     this.collectedUsage = collectedUsage;
-    /** @type {import('@librechat/api').GoogleThoughtSignatures | undefined} */
+    /** @type {import('@pico/api').GoogleThoughtSignatures | undefined} */
     this.collectedThoughtSignatures = collectedThoughtSignatures;
     /** @type {ArtifactPromises} */
     this.artifactPromises = artifactPromises;
@@ -786,7 +786,7 @@ class AgentClient extends BaseClient {
     /** Mutable content-index shift shared with the steer offset handlers.
      *  Incremented each time a steer part is spliced into `contentParts`, so
      *  SDK-emitted indices that arrive after an injection land past it.
-     *  @type {import('@librechat/api').SteerOffsetState} */
+     *  @type {import('@pico/api').SteerOffsetState} */
     this.steerOffsetState = { offset: 0 };
     this.appliedSteerParts = new Map();
     this.admittedSteerAttachments = new Map();
@@ -867,7 +867,7 @@ class AgentClient extends BaseClient {
    * turn (stampSteerPartMedia), so unauthorized ids drop out there.
    *
    * @param {string} streamId
-   * @param {import('@librechat/api').SteerQueueItem} item
+   * @param {import('@pico/api').SteerQueueItem} item
    */
   async applySteerPart(streamId, item) {
     const index = this.contentParts.length;
@@ -2170,7 +2170,7 @@ class AgentClient extends BaseClient {
    * Resolves the committed Skill manifest and request-cached memory before the
    * actor chooses warm versus rebuilt continuation. No message history is read.
    *
-   * @param {import('@librechat/data-schemas').IAgentEventActorState | null} state
+   * @param {import('@pico/data-schemas').IAgentEventActorState | null} state
    */
   async prepareEventActorContext(state) {
     if (state?.contextFingerprint == null) {
@@ -3471,7 +3471,7 @@ class AgentClient extends BaseClient {
       agent.model_parameters,
     );
 
-    /** @type {import('@librechat/api').MemoryConfig} */
+    /** @type {import('@pico/api').MemoryConfig} */
     const config = {
       validKeys: memoryConfig.validKeys,
       instructions: agent.instructions,
@@ -3535,7 +3535,7 @@ class AgentClient extends BaseClient {
    * Returns the model-bound memory snapshots needed for event-actor compatibility.
    * The request-scoped memory cache makes this the same read used by buildMessages.
    *
-   * @param {Array<import('@librechat/api').InitializedAgent>} agents
+   * @param {Array<import('@pico/api').InitializedAgent>} agents
    * @returns {Promise<Array<{scope: string, withKeys?: string, withoutKeys?: string}>>}
    */
   async getEventActorMemorySnapshots(agents) {
@@ -3726,16 +3726,16 @@ class AgentClient extends BaseClient {
    * which rebuild the gauge breakdown and branch/total cost across reloads.
    * Returns undefined when nothing was captured.
    * @returns {{
-   *   thoughtSignatures?: import('@librechat/api').GoogleThoughtSignatures,
-   *   contextUsage?: import('librechat-data-provider').TContextUsageEvent,
-   *   usage?: import('librechat-data-provider').TResponseUsage,
+   *   thoughtSignatures?: import('@pico/api').GoogleThoughtSignatures,
+   *   contextUsage?: import('pico-data-provider').TContextUsageEvent,
+   *   usage?: import('pico-data-provider').TResponseUsage,
    * } | undefined}
    */
   buildResponseMetadata() {
     /** @type {{
-     *   thoughtSignatures?: import('@librechat/api').GoogleThoughtSignatures,
-     *   contextUsage?: import('librechat-data-provider').TContextUsageEvent,
-     *   usage?: import('librechat-data-provider').TResponseUsage,
+     *   thoughtSignatures?: import('@pico/api').GoogleThoughtSignatures,
+     *   contextUsage?: import('pico-data-provider').TContextUsageEvent,
+     *   usage?: import('pico-data-provider').TResponseUsage,
      * }} */
     const metadata = {};
     const signatures = this.collectedThoughtSignatures;
@@ -3814,7 +3814,7 @@ class AgentClient extends BaseClient {
    * untagged/unknown agent falls back to the primary config, so single-endpoint
    * graphs are unchanged.
    * @param {UsageMetadata} usage
-   * @returns {import('@librechat/api').EndpointTokenConfig | undefined}
+   * @returns {import('@pico/api').EndpointTokenConfig | undefined}
    */
   resolveAgentEndpointTokenConfig(usage) {
     return resolveAgentTokenConfig({
@@ -4103,7 +4103,7 @@ class AgentClient extends BaseClient {
    * hole reads as `undefined`, and one `undefined` key would falsely match
    * every hole in `previousParts` as a retained part.
    *
-   * @param {Array<import('librechat-data-provider').ContentPart | null | undefined>} previousParts
+   * @param {Array<import('pico-data-provider').ContentPart | null | undefined>} previousParts
    */
   rebaseActivityPhaseBounds(previousParts) {
     if (!Array.isArray(previousParts) || !Array.isArray(this.contentParts)) {
@@ -5449,8 +5449,8 @@ class AgentClient extends BaseClient {
    * @param {Agents.ToolApprovalDecisionMap | { answer: string }} params.resumeValue
    * @param {Array} [params.seedContent] - content aggregated before the pause
    * @param {Array<import('@librechat/agents').RunStep>} [params.runSteps] - run steps emitted before the pause
-   * @param {import('@librechat/api').ActivityPhaseSnapshot} [params.activityPhaseSnapshot]
-   * @param {import('@librechat/data-schemas').ICompactionSemanticIndexProjection} [params.compactionSemanticIndex]
+   * @param {import('@pico/api').ActivityPhaseSnapshot} [params.activityPhaseSnapshot]
+   * @param {import('@pico/data-schemas').ICompactionSemanticIndexProjection} [params.compactionSemanticIndex]
    * @param {Array} [params.storedMessages] - persisted user messages restored for the resume
    * @param {AbortController} [params.abortController]
    * @param {Pick<import('@langchain/langgraph').Command, 'update' | 'goto'>} [params.commandOptions]

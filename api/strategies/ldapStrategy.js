@@ -1,7 +1,7 @@
 const fs = require('fs');
 const LdapStrategy = require('passport-ldapauth');
-const { logger } = require('@librechat/data-schemas');
-const { ErrorTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { ErrorTypes } = require('pico-data-provider');
 const {
   isEnabled,
   findLdapUser,
@@ -10,7 +10,7 @@ const {
   isEmailDomainAllowed,
   resolvePreAuthAppConfig,
   resolveAppConfigForUser,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   findUser,
   updateUser,

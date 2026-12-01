@@ -1,4 +1,4 @@
-import type { SkillSyncConfig } from 'librechat-data-provider';
+import type { SkillSyncConfig } from 'pico-data-provider';
 import type { GitHubSkillSyncRunner } from './github';
 import { SKILL_SYNC_MAX_TIMER_INTERVAL_MINUTES, startGitHubSkillSyncScheduler } from './scheduler';
 import { __resetShutdownStateForTests } from '~/app/shutdown';

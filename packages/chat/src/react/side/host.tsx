@@ -1,6 +1,6 @@
 import { useContext, createContext } from 'react';
 import type { Context, ReactNode, ComponentType } from 'react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { FollowedChat, FollowChatOptions } from '../follow';
 import type { ChatContract } from '../chat/contract';
 

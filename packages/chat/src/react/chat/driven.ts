@@ -1,6 +1,6 @@
 import { useRef, useMemo, useState, useEffect, useCallback, useLayoutEffect } from 'react';
 import { useAtom, useStore, useSetAtom } from 'jotai';
-import type { TMessage, TSubmission } from 'librechat-data-provider';
+import type { TMessage, TSubmission } from 'pico-data-provider';
 import type { MouseEvent, SetStateAction } from 'react';
 import type { ChatTurnsParams, TurnServices } from './host';
 import type { ChatContract } from './contract';

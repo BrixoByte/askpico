@@ -4,7 +4,7 @@
 (TypeScript) and `packages/data-schemas` (database methods); `api` is legacy Express wiring.
 Shared API types and services live in `packages/data-provider`, and the React app lives in
 `client` with shared primitives in `packages/client`. Chat state, transport and message components
-are moving into `packages/chat` (`@librechat/chat`), which never imports the app.
+are moving into `packages/chat` (`@pico/chat`), which never imports the app.
 
 ## Branching and pull requests
 
@@ -164,7 +164,7 @@ to verify the actual SDK output through both proxy and direct export.
 
 ## Frontend theming and styling
 
-For frontend work, compose existing `@librechat/client` primitives and variants before adding
+For frontend work, compose existing `@pico/client` primitives and variants before adding
 feature-local styles. Use semantic theme/Tailwind roles for color and shared appearance; do not
 introduce raw palette utilities, hard-coded colors, or arbitrary theme CSS. If the system cannot
 express a reusable design need, deepen the shared primitive or versioned theme-token registry
@@ -224,7 +224,7 @@ state what was not measured rather than calling the impact negligible without ev
 
 ## Frontend rules
 
-Use the chat Share/Export action-menu pattern: `DropdownPopup` from `@librechat/client` with
+Use the chat Share/Export action-menu pattern: `DropdownPopup` from `@pico/client` with
 `Ariakit.MenuButton` (see `HeaderMenu.tsx` and `useExportShare.tsx`). Never introduce or reintroduce
 the Radix `DropdownMenu` family for app action or sort menus. Preserve the Share/Export
 dialog-item contract (`hideOnClick: false`, item ref, button render, and dialog `triggerRef`)

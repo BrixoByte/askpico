@@ -1,18 +1,14 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
-import { ContentTypes, Tools } from 'librechat-data-provider';
+import { ContentTypes, Tools } from 'pico-data-provider';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import {
   subagentProgressKey,
   reduceSubagentProgress,
   subagentProgressByToolCallId,
-} from '@librechat/chat/react';
-import type {
-  TMessageContentParts,
-  SubagentUpdateEvent,
-  TAttachment,
-} from 'librechat-data-provider';
-import type { SubagentProgress } from '@librechat/chat/react';
+} from '@pico/chat/react';
+import type { TMessageContentParts, SubagentUpdateEvent, TAttachment } from 'pico-data-provider';
+import type { SubagentProgress } from '@pico/chat/react';
 import { preserveStreamedContentIdentity } from '~/utils/messages';
 import { mapAttachments, groupSequentialToolCalls } from '~/utils';
 
@@ -69,8 +65,8 @@ jest.mock('../MemoryArtifacts', () => ({
       .hasMemoryArtifacts,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   PendingSkillCall: ({ skillName, loaded }: { skillName: string; loaded: boolean }) => (
     <div data-testid="pending-skill-call" data-skill={skillName} data-loaded={String(loaded)} />
   ),
@@ -138,7 +134,7 @@ jest.mock('../Part', () => {
     '~/Providers/MessageContext',
   );
   const { SoleToolContext } =
-    jest.requireActual<typeof import('@librechat/chat/react')>('@librechat/chat/react');
+    jest.requireActual<typeof import('@pico/chat/react')>('@pico/chat/react');
   const { useContext } = jest.requireActual<typeof import('react')>('react');
   return {
     __esModule: true,

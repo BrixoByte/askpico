@@ -1,7 +1,7 @@
 import { createReadStream } from 'node:fs';
+import { FileContext } from 'pico-data-provider';
 import { PassThrough, Readable } from 'node:stream';
-import { FileContext } from 'librechat-data-provider';
-import type { CodeEnvRef, TFile } from 'librechat-data-provider';
+import type { CodeEnvRef, TFile } from 'pico-data-provider';
 import {
   selectCodeFiles,
   createCodeFileUploadRef,

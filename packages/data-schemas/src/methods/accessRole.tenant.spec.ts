@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { AccessRoleIds, ResourceType } from 'librechat-data-provider';
+import { AccessRoleIds, ResourceType } from 'pico-data-provider';
 import { _resetStrictCache } from '../models/plugins/tenantIsolation';
 import { createAccessRoleModel } from '~/models/accessRole';
 import { createAccessRoleMethods } from './accessRole';

@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { FilesHost, AttachmentDownloadTarget } from '../../../react/files';
 import { createMessagePartsHost } from '../../../__fixtures__/partsHost';
@@ -19,8 +19,8 @@ const TRANSLATIONS: Record<string, string> = {
   com_ui_hide_n_files: 'Hide {{0}} files',
 };
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<string, string>) =>
     Object.entries(values ?? {}).reduce(
       (text, [name, value]) => text.replace(`{{${name}}}`, value),

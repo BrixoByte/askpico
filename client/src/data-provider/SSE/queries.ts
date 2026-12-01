@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ACTIVE_JOBS_SUCCESSOR_GRACE_MS } from '@librechat/chat/react';
+import { ACTIVE_JOBS_SUCCESSOR_GRACE_MS } from '@pico/chat/react';
 import { useQuery, useQueries, useQueryClient } from '@tanstack/react-query';
-import { apiBaseUrl, QueryKeys, request, dataService } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
-import type { StreamStatusResponse } from '@librechat/chat';
+import { apiBaseUrl, QueryKeys, request, dataService } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
+import type { StreamStatusResponse } from '@pico/chat';
 import {
   isNotFoundError,
   updateConvoInAllQueries,
@@ -13,7 +13,7 @@ import {
 import { generationProtocolHeaders, withGenerationProtocolQuery } from './protocol';
 import { useGetStartupConfig } from '../Endpoints';
 
-export type { StreamStatusResponse } from '@librechat/chat';
+export type { StreamStatusResponse } from '@pico/chat';
 
 export const streamStatusQueryKey = (conversationId: string) => ['streamStatus', conversationId];
 

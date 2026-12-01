@@ -1,5 +1,5 @@
-const { createScheduleMCPPreflight } = require('@librechat/api');
-const { CacheKeys } = require('librechat-data-provider');
+const { createScheduleMCPPreflight } = require('@pico/api');
+const { CacheKeys } = require('pico-data-provider');
 const { getMCPManager, getMCPServersRegistry, getFlowStateManager } = require('~/config');
 const { getAppConfig } = require('~/server/services/Config/app');
 const { getModelsConfig } = require('~/server/controllers/ModelController');
@@ -15,8 +15,8 @@ const methods = require('~/models');
  * credential source and therefore remains fail-closed for unattended OBO.
  *
  * @param {object} [options]
- * @param {import('@librechat/api').HostUpstreamTokenProviderResolver} [options.resolveUpstreamTokenProvider]
- * @param {import('@librechat/api').ScheduledMCPBearerHost} [options.scheduledBearerHost]
+ * @param {import('@pico/api').HostUpstreamTokenProviderResolver} [options.resolveUpstreamTokenProvider]
+ * @param {import('@pico/api').ScheduledMCPBearerHost} [options.scheduledBearerHost]
  */
 function createMCPPreflight(options = {}) {
   return createScheduleMCPPreflight({

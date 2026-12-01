@@ -1,8 +1,8 @@
 import { memo, useId, useMemo, useRef, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { Ellipsis, Trash2 } from 'lucide-react';
-import { DropdownPopup, buttonVariants } from '@librechat/client';
-import type { TConversation } from 'librechat-data-provider';
+import { DropdownPopup, buttonVariants } from '@pico/client';
+import type { TConversation } from 'pico-data-provider';
 import type { MenuItemProps } from '~/common';
 import DeleteButton from '~/components/Conversations/ConvoOptions/DeleteButton';
 import useProjectMenuItem from '~/hooks/Chat/useProjectMenuItem';

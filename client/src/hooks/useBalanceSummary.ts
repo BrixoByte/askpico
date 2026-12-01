@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { BALANCE_DISPLAY_MODES } from 'librechat-data-provider';
-import type { BalanceDisplay, TBalanceResponse } from 'librechat-data-provider';
+import { BALANCE_DISPLAY_MODES } from 'pico-data-provider';
+import type { BalanceDisplay, TBalanceResponse } from 'pico-data-provider';
 import type { BalanceSummary, CurrencyConfig } from '~/utils';
 import { useGetStartupConfig, useGetUserBalance } from '~/data-provider';
 import { useAuthContext } from '~/hooks/AuthContext';

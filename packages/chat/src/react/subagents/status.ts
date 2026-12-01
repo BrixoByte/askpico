@@ -1,5 +1,5 @@
 import { AlertCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
-import type { SubagentThreadStatus } from 'librechat-data-provider';
+import type { SubagentThreadStatus } from 'pico-data-provider';
 import type { LucideIcon } from 'lucide-react';
 
 /** Only abnormal endings earn a status chip — main chat conveys an in-flight

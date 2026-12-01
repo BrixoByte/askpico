@@ -1,7 +1,7 @@
 const path = require('path');
 const fs = require('fs').promises;
 const express = require('express');
-const { logger, SystemCapabilities } = require('@librechat/data-schemas');
+const { logger, SystemCapabilities } = require('@pico/data-schemas');
 const {
   getSafeErrorMetadata,
   shouldUseUploadSse,
@@ -13,7 +13,7 @@ const {
   hasActiveFilePolicy,
   sanitizeFilename,
   checkToolResourceUploadPermission,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   isAssistantsEndpoint,
   hasActivePiiPatterns,
@@ -24,7 +24,7 @@ const {
   isResponsesApiUpload,
   isSpeechProviderConfigured,
   getCustomEndpointProvider,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   processAgentFileUpload,
   processImageFile,

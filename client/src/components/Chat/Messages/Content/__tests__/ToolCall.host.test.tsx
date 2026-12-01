@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { Constants } from 'librechat-data-provider';
-import { ToolCall } from '@librechat/chat/components';
+import { Constants } from 'pico-data-provider';
+import { ToolCall } from '@pico/chat/components';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import '~/Providers/MessagePartsHostContext';
@@ -16,8 +16,8 @@ jest.mock('~/hooks/MCP', () => ({
   useMCPIconMap: () => mockIconMap,
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

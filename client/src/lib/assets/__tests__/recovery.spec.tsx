@@ -30,7 +30,9 @@ function loadRecoveryScript(): void {
 }
 
 afterEach(() => {
+  delete window.__picoRecoverStaleAssets;
   delete window.__lcRecoverStaleAssets;
+  delete window.__picoStaleAssetRecoveryPending;
   delete window.__lcStaleAssetRecoveryPending;
   sessionStorage.clear();
 });
@@ -124,8 +126,10 @@ describe('index.html recovery script', () => {
     expect(recover()).toBe(true);
     expect(Number(sessionStorage.getItem(RECOVERY_KEY))).toBeGreaterThan(0);
 
+    delete window.__picoStaleAssetRecoveryPending;
     delete window.__lcStaleAssetRecoveryPending;
     window.__lcRumQueue = [];
+    window.__picoRumQueue = [];
     loadRecoveryScript();
     expect(window.__lcRecoverStaleAssets?.()).toBe(false);
     expect(isStaleAssetRecoveryPending()).toBe(false);

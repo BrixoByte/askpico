@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { ErrorTypes } from 'librechat-data-provider';
-import type { AppConfig, UserRecord, NewUserData } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { ErrorTypes } from 'pico-data-provider';
+import type { AppConfig, UserRecord, NewUserData } from '@pico/data-schemas';
 import type {
   GetAppConfig,
   GetBalanceConfig,

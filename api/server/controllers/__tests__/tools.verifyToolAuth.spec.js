@@ -1,8 +1,8 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   checkAccess: jest.fn(),
   loadWebSearchAuth: jest.fn(),
 }));
@@ -31,8 +31,8 @@ jest.mock('~/app/clients/tools/util', () => ({
   loadTools: jest.fn(),
 }));
 
-const { Tools, AuthType } = require('librechat-data-provider');
-const { loadWebSearchAuth } = require('@librechat/api');
+const { Tools, AuthType } = require('pico-data-provider');
+const { loadWebSearchAuth } = require('@pico/api');
 const { verifyToolAuth } = require('../tools');
 
 /**

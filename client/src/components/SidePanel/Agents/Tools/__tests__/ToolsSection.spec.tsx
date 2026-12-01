@@ -108,7 +108,7 @@ jest.mock('../ItemDialog/ItemDialog', () => ({
     item ? <div data-testid="item-dialog">{item.id}</div> : null,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: jest.fn() }),
   Button: ({
     children,

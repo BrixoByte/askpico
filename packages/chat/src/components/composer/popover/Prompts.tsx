@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { useCombobox } from '@librechat/client';
+import { useCombobox } from '@pico/client';
 import type { KeyboardEvent, MutableRefObject } from 'react';
 import type { CommandOption, CommandDismissReason } from './Command';
 import { removeCharIfLast } from '../../../core/textarea';

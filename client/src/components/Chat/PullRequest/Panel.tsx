@@ -1,5 +1,5 @@
 import * as Ariakit from '@ariakit/react';
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import type { RefObject } from 'react';
 import { useLocalize } from '~/hooks';
 import PullRequestCard from './Card';

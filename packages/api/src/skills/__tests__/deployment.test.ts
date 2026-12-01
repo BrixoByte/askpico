@@ -2,8 +2,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { Types } from 'mongoose';
-import { logger } from '@librechat/data-schemas';
-import type { CodeEnvRef } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { CodeEnvRef } from 'pico-data-provider';
 import type { DeploymentSkillBaseMethods } from '../deployment';
 import {
   DEPLOYMENT_SKILLS_DIR_ENV,

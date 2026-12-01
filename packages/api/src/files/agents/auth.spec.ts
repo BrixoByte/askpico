@@ -1,7 +1,7 @@
-import { SystemRoles, PermissionBits } from 'librechat-data-provider';
+import { SystemRoles, PermissionBits } from 'pico-data-provider';
 import { checkAgentUploadAuth, verifyAgentUploadPermission } from './auth';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn() },
 }));
 

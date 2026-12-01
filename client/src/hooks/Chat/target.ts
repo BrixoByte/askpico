@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useCallback, useRef } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useGetEndpointModelsQuery, useUserKeyQuery } from 'librechat-data-provider/react-query';
+import { useGetEndpointModelsQuery, useUserKeyQuery } from 'pico-data-provider/react-query';
 import {
   dataService,
   QueryKeys,
@@ -10,8 +10,8 @@ import {
   isEphemeralAgentId,
   isAssistantsEndpoint,
   defaultAssistantsVersion,
-} from 'librechat-data-provider';
-import type { TConversation, AssistantsEndpoint } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation, AssistantsEndpoint } from 'pico-data-provider';
 import type { Dispatch, SetStateAction } from 'react';
 import {
   useGetStartupConfig,

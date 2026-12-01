@@ -1,10 +1,10 @@
 import * as router from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { useRequestPasswordResetMutation } from 'librechat-data-provider/react-query';
+import { useRequestPasswordResetMutation } from 'pico-data-provider/react-query';
 import RequestPasswordReset from '../RequestPasswordReset';
 
-jest.mock('librechat-data-provider/react-query');
+jest.mock('pico-data-provider/react-query');
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useOutletContext: jest.fn(),

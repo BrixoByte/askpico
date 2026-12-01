@@ -1,4 +1,4 @@
-import type { TPlugin, TSkillSummary, Action } from 'librechat-data-provider';
+import type { TPlugin, TSkillSummary, Action } from 'pico-data-provider';
 import type { MCPServerInfo } from '~/common';
 
 /**

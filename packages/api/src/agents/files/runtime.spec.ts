@@ -5,7 +5,7 @@ jest.mock('@librechat/agents', () => ({
 }));
 
 import { z } from 'zod';
-import { ImageDetail } from 'librechat-data-provider';
+import { ImageDetail } from 'pico-data-provider';
 import { Run, InMemorySubagentTaskStore } from '@librechat/agents';
 import { tool } from '@librechat/agents/langchain/tools';
 import type { LCTool, SubagentExecutionContext } from '@librechat/agents';

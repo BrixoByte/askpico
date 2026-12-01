@@ -1,11 +1,11 @@
 import userEvent from '@testing-library/user-event';
+import * as reactQuery from 'pico-data-provider/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
-import * as reactQuery from 'librechat-data-provider/react-query';
 import { MemoryRouter, Route, Routes, Outlet } from 'react-router-dom';
-import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'librechat-data-provider';
+import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'pico-data-provider';
 import ResetPassword from '~/components/Auth/ResetPassword';
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useResetPasswordMutation: jest.fn(),
 }));
 

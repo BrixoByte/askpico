@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
-import type { TCheckpointerConfig, MCPOptions } from 'librechat-data-provider';
-import type { AllMethods, IMongoFile } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { TCheckpointerConfig, MCPOptions } from 'pico-data-provider';
+import type { AllMethods, IMongoFile } from '@pico/data-schemas';
 import type {
   OAuthAclSubject,
   MCPOAuthRetainedFence,

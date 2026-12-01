@@ -7,8 +7,8 @@ import {
   isEphemeralAgentId,
   getEndpointFileConfig,
   defaultAgentCapabilities,
-} from 'librechat-data-provider';
-import type { EToolResources } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { EToolResources } from 'pico-data-provider';
 import { getViableUploadOptions, getUploadToolAllowances, isUnifiedUploadMode } from '~/utils';
 import useAgentToolPermissions from '~/hooks/Agents/useAgentToolPermissions';
 import useAgentCapabilities from '~/hooks/Agents/useAgentCapabilities';

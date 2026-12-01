@@ -1,8 +1,8 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   TWO_FACTOR_ENROLLMENT_REQUIRED_CODE,
   TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { StoredTwoFactorAccount } from './twoFactor';
 import type { UserDocumentId } from '~/auth/verification';

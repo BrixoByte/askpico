@@ -1,4 +1,4 @@
-import { createMongoCheckpointRepository } from '@librechat/data-schemas';
+import { createMongoCheckpointRepository } from '@pico/data-schemas';
 import { BaseCheckpointSaver, WRITES_IDX_MAP } from '@langchain/langgraph-checkpoint';
 import type {
   Checkpoint,
@@ -15,7 +15,7 @@ import type {
   CheckpointIdentity,
   SerializedCheckpoint,
   MongoCheckpointRepositoryOptions,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { MongoDBSaverParams } from '@langchain/langgraph-checkpoint-mongodb';
 import type { RunnableConfig } from '@langchain/core/runnables';
 import { LIBRECHAT_CHECKPOINT_STORAGE_OWNER_KEY } from './storage';

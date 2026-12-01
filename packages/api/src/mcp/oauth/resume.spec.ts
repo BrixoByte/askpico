@@ -1,6 +1,6 @@
-import { StepTypes } from 'librechat-data-provider';
+import { StepTypes } from 'pico-data-provider';
 
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type * as t from '~/types';
 
 import { projectPendingMCPOAuthPrompts } from './resume';

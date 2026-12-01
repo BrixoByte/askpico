@@ -1,4 +1,4 @@
-import { PrincipalType, SystemRoles } from 'librechat-data-provider';
+import { PrincipalType, SystemRoles } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import { tenantPartitionFilter } from '~/models/plugins/tenantIsolation';
 import { isCanonicalObjectIdString } from '~/utils/objectId';

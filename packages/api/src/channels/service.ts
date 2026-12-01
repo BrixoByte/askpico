@@ -1,14 +1,14 @@
 import { z } from 'zod';
 import { nanoid } from 'nanoid';
 import { timingSafeEqual } from 'node:crypto';
-import { runAsSystem, tenantStorage, TransactionUnavailableError } from '@librechat/data-schemas';
+import { runAsSystem, tenantStorage, TransactionUnavailableError } from '@pico/data-schemas';
 import {
   channelConfigSchema,
   channelGatewayWirePolicySchema,
   CHANNEL_GATEWAY_POLICY_VERSION,
-} from 'librechat-data-provider';
-import type { AgentChannelMethods, AgentChannelRecord } from '@librechat/data-schemas';
-import type { ChannelConfig, ChannelServiceBundle } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { AgentChannelMethods, AgentChannelRecord } from '@pico/data-schemas';
+import type { ChannelConfig, ChannelServiceBundle } from 'pico-data-provider';
 import type { Request, Response, RequestHandler } from 'express';
 import type { ChannelServiceGuard } from './types';
 import { encryptCredential, decryptCredential } from '~/crypto/credentials';

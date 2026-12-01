@@ -4,11 +4,11 @@ const mockCreateLangfusePromptSyncRunner = jest.fn(() => mockSyncPromptCatalog);
 const mockLogger = { warn: jest.fn(), error: jest.fn() };
 const mockPromptService = { importSourceGroup: jest.fn() };
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createLangfusePromptSyncRunner: mockCreateLangfusePromptSyncRunner,
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
 }));
 

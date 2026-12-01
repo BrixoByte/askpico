@@ -1,5 +1,5 @@
-import { ErrorTypes } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { ErrorTypes } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { CodeExecutionContext, CodeEnvironmentConfig } from '~/agents/execution';
 import {
   CodeWorkspaceSelectionError,

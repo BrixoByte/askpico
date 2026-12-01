@@ -3,7 +3,7 @@ const {
   cleanupMCPRequestContext,
   createMCPRequestContext,
   getMCPRequestContext,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 module.exports = {
   cleanupMCPRequestContextForReq,

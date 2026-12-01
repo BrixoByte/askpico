@@ -1,4 +1,4 @@
-const { logger, getTenantId } = require('@librechat/data-schemas');
+const { logger, getTenantId } = require('@pico/data-schemas');
 const { tool: toolFn, DynamicStructuredTool } = require('@librechat/agents/langchain/tools');
 const {
   sleep,
@@ -80,7 +80,7 @@ const {
   getToolErrorText,
   setMissingCodeFilesContext,
   getAssistantRun,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Time,
   Tools,
@@ -106,7 +106,7 @@ const {
   defaultAgentCapabilities,
   validateAndParseOpenAPISpec,
   resolveMCPAppsPolicy,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   createActionTool,
   legacyDomainEncode,
@@ -826,17 +826,17 @@ const isBuiltInTool = (toolName) =>
  * @param {ServerRequest} params.req - The request object
  * @param {ServerResponse} [params.res] - The response object for SSE events
  * @param {Object} params.agent - The agent configuration
- * @param {import('@librechat/api').RequestBody} [params.requestBody] - Normalized MCP body
+ * @param {import('@pico/api').RequestBody} [params.requestBody] - Normalized MCP body
  * @param {string} [params.agentResourceType] - Permission resource type for the authorized agent route
  * @param {string|null} [params.streamId] - Stream ID for resumable mode
  * @param {number} [params.jobCreatedAt] - The generation epoch that owns emitted tool events
  * @param {AbortSignal} [params.signal] - Effective run cancellation signal
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
  * @returns {Promise<{
- *   toolDefinitions?: import('@librechat/api').LCTool[];
- *   toolRegistry?: Map<string, import('@librechat/api').LCTool>;
- *   mcpAvailableTools?: Record<string, import('@librechat/api').LCAvailableTools>;
+ *   toolDefinitions?: import('@pico/api').LCTool[];
+ *   toolRegistry?: Map<string, import('@pico/api').LCTool>;
+ *   mcpAvailableTools?: Record<string, import('@pico/api').LCAvailableTools>;
  *   userMCPAuthMap?: Record<string, Record<string, string>>;
  *   hasDeferredTools?: boolean;
  * }>}
@@ -1055,7 +1055,7 @@ async function loadToolDefinitionsWrapper({
     unattended,
     logger,
   });
-  /** @type {Record<string, import('@librechat/api').LCAvailableTools>} */
+  /** @type {Record<string, import('@pico/api').LCAvailableTools>} */
   const mcpAvailableTools = {};
   const requestScopedConnections = getMCPRequestContext(req, res);
   const oboIdentityContext = createAuthIdentityContext({
@@ -1291,7 +1291,7 @@ async function loadToolDefinitionsWrapper({
       if (!isDomainAllowed) {
         logger.warn(
           `[Actions] Domain "${action.metadata.domain}" not in allowedDomains. ` +
-            `Add it to librechat.yaml actions.allowedDomains to enable this action.`,
+            `Add it to pico.yaml actions.allowedDomains to enable this action.`,
         );
         continue;
       }
@@ -1622,7 +1622,7 @@ async function loadToolDefinitionsWrapper({
  * @param {ServerRequest} params.req - The request object
  * @param {ServerResponse} params.res - The response object
  * @param {Object} params.agent - The agent configuration
- * @param {import('@librechat/api').RequestBody} [params.requestBody] - Normalized MCP body
+ * @param {import('@pico/api').RequestBody} [params.requestBody] - Normalized MCP body
  * @param {string} [params.agentResourceType] - Permission resource type for the authorized agent route
  * @param {AbortSignal} [params.signal] - Abort signal
  * @param {Object} [params.tool_resources] - Tool resources
@@ -1632,8 +1632,8 @@ async function loadToolDefinitionsWrapper({
  * @param {boolean} [params.definitionsOnly=true] - When true, returns only serializable
  *   tool definitions without creating full tool instances. Use for event-driven mode
  *   where tools are loaded on-demand during execution.
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
  */
 async function loadAgentTools({
   req,
@@ -2103,16 +2103,16 @@ async function loadAgentTools({
  * @param {ServerResponse} params.res - The response object
  * @param {AbortSignal} [params.signal] - Abort signal
  * @param {Object} params.agent - The agent object
- * @param {import('@librechat/api').RequestBody} [params.requestBody] - Normalized MCP body
+ * @param {import('@pico/api').RequestBody} [params.requestBody] - Normalized MCP body
  * @param {string} [params.agentResourceType] - Permission resource type for the authorized agent route
  * @param {string[]} params.toolNames - Names of tools to load
  * @param {Map} [params.toolRegistry] - Tool registry
  * @param {unknown} [params.callerCapabilityProjection] - SDK-owned live caller projection
- * @param {Record<string, import('@librechat/api').LCAvailableTools>} [params.mcpAvailableTools] - Run-scoped MCP tool definitions
- * @param {import('@librechat/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections] - Run-scoped MCP connections
+ * @param {Record<string, import('@pico/api').LCAvailableTools>} [params.mcpAvailableTools] - Run-scoped MCP tool definitions
+ * @param {import('@pico/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections] - Run-scoped MCP connections
  * @param {Record<string, Record<string, string>>} [params.userMCPAuthMap] - User MCP auth map
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
  * @param {Object} [params.tool_resources] - Tool resources
  * @param {string|null} [params.streamId] - Stream ID for web search callbacks
  * @param {number} [params.jobCreatedAt] - The generation epoch that owns emitted tool events
@@ -2593,7 +2593,7 @@ async function loadActionToolsForExecution({
     if (!isDomainAllowed) {
       logger.warn(
         `[Actions] Domain "${action.metadata.domain}" not in allowedDomains. ` +
-          `Add it to librechat.yaml actions.allowedDomains to enable this action.`,
+          `Add it to pico.yaml actions.allowedDomains to enable this action.`,
       );
       continue;
     }

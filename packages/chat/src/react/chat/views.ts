@@ -1,5 +1,5 @@
-import { toUIMessage } from 'librechat-data-provider';
-import type { TMessage, UIMessage, TAttachment } from 'librechat-data-provider';
+import { toUIMessage } from 'pico-data-provider';
+import type { TMessage, UIMessage, TAttachment } from 'pico-data-provider';
 import type { ChatViewContract } from './contract';
 
 /**

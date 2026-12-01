@@ -15,8 +15,8 @@ import {
   Button,
   Label,
   Input,
-} from '@librechat/client';
-import type { TDeleteUserRequest } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TDeleteUserRequest } from 'pico-data-provider';
 import BackupCodeInput, { isBackupCode } from '~/components/Auth/BackupCodeInput';
 import { useDeleteUserMutation } from '~/data-provider';
 import { useAuthContext } from '~/hooks/AuthContext';

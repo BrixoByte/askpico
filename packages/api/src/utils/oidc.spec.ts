@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import {
   getOpenIDBearerAudiences,
   getOpenIDAppAccessToken,

@@ -3,7 +3,7 @@ jest.mock('~/server/services/Endpoints/assistants', () => ({ initializeClient: j
 jest.mock('~/server/middleware/roles/capabilities', () => ({ hasCapability: jest.fn() }));
 jest.mock('~/server/services/Config', () => ({ getEndpointsConfig: jest.fn() }));
 
-const { SystemCapabilities } = require('@librechat/data-schemas');
+const { SystemCapabilities } = require('@pico/data-schemas');
 const { createAssistantRetriever } = require('../../../../packages/api/src/assistants/retrieve');
 const { filterAssistants } = require('./helpers');
 

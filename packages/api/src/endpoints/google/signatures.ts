@@ -8,7 +8,7 @@ import {
 } from '@librechat/agents';
 import type { BaseMessage } from '@langchain/core/messages';
 import type { GeminiReplayPart } from '@librechat/agents';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 
 const functionSignaturesKey = '__gemini_function_call_thought_signatures__';
 

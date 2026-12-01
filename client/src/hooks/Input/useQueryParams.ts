@@ -11,7 +11,7 @@ import {
   PermissionBits,
   getEndpointField,
   getDefaultParamsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentListResponse,
   TEndpointsConfig,
@@ -19,7 +19,7 @@ import type {
   TConversation,
   TStartupConfig,
   TPreset,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 import {
   clearModelForNonEphemeralAgent,

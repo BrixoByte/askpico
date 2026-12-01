@@ -1,4 +1,4 @@
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { parseToolName, getToolDisplayLabel, getToolFriendlyNameKeys } from '../toolLabels';
 
 describe('parseToolName', () => {

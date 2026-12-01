@@ -9,7 +9,7 @@ import {
   OGDialogClose,
   OGDialogTitle,
   OGDialogContent,
-} from '@librechat/client';
+} from '@pico/client';
 import type { MermaidDimensions } from '~/utils/diagram/export';
 import useMermaidZoom from './useMermaidZoom';
 import ZoomControls from './ZoomControls';

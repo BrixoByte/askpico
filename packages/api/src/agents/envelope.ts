@@ -1,4 +1,4 @@
-import type { TEphemeralAgent } from 'librechat-data-provider';
+import type { TEphemeralAgent } from 'pico-data-provider';
 import type { ResponseRequest } from './responses/types';
 import type { JsonPrimitive, JsonValue } from './json';
 import type { ChatCompletionRequest } from './openai';

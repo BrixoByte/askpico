@@ -264,7 +264,7 @@ export interface IThemeRGB {
   /**
    * Unchecked track of the shared `Switch`. A control state rather than a
    * palette entry, but it lives here because the package's own control renders
-   * it: left in the application stylesheet, a consumer of `@librechat/client`
+   * it: left in the application stylesheet, a consumer of `@pico/client`
    * got a switch with no track at all.
    */
   'rgb-switch-unchecked'?: string;

@@ -1,4 +1,4 @@
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { DEFAULT_FILE_LIST_LIMIT, handleFileListRequest, type FileListDependencies } from './list';
 
 const staleFile = {

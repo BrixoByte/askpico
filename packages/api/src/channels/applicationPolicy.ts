@@ -1,12 +1,7 @@
-import { getTenantId } from '@librechat/data-schemas';
-import { channelConfigSchema } from 'librechat-data-provider';
-import type {
-  AppConfig,
-  IUser,
-  AgentChannelRecord,
-  ChannelRunRecord,
-} from '@librechat/data-schemas';
-import type { ChannelConfig } from 'librechat-data-provider';
+import { getTenantId } from '@pico/data-schemas';
+import { channelConfigSchema } from 'pico-data-provider';
+import type { AppConfig, IUser, AgentChannelRecord, ChannelRunRecord } from '@pico/data-schemas';
+import type { ChannelConfig } from 'pico-data-provider';
 import type { Request } from 'express';
 import type {
   ChannelWorkerSettings,

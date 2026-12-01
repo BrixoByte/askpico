@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import {
   isMacPlatform,
   bindingDisplayString,

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ExtendedFile } from '~/common';
 import {
   captureComposerDraft,
@@ -40,7 +40,7 @@ jest.mock('~/data-provider', () => ({
   useProjectsInfiniteQuery: () => ({ data: { pages: [{ projects: mockProjects }] } }),
 }));
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   return {
     ControlCombobox: ({

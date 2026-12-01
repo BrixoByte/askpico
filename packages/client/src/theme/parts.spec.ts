@@ -4,7 +4,7 @@ import path from 'path';
 const stylesheet = fs.readFileSync(path.resolve(__dirname, 'parts.css'), 'utf8');
 
 /**
- * A host that loads only `@librechat/client` gets `parts.css` through its ThemeProvider and nothing
+ * A host that loads only `@pico/client` gets `parts.css` through its ThemeProvider and nothing
  * from the app's `style.css`. Every class the composer palette draws its motion with has to be
  * defined there, together with its reduced-motion override, or that host sees no transition.
  */

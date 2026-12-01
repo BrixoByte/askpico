@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { EModelEndpoint, FileSources } from 'librechat-data-provider';
+import { EModelEndpoint, FileSources } from 'pico-data-provider';
 import type { FilesHost } from '../../../../react/files';
 import { FilesHostProvider } from '../../../../react/files';
 import SourceIcon from '../SourceIcon';

@@ -1,4 +1,4 @@
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   ADDED_AGENT_ID,
   initializeAgent,
@@ -7,12 +7,12 @@ const {
   resolveModelSpecSkillIds,
   loadAddedAgent: loadAddedAgentFn,
   hasEntityEmbeddings,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   isEphemeralAgentId,
   resolveSpecUserToggle,
   resolveSpecSkillsEnabled,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
 const { getMCPServerTools } = require('~/server/services/Config');
 const { getAccessibleMcpServerNames, getAccessibleMCPServers } = require('~/server/services/MCP');
@@ -51,7 +51,7 @@ const loadAddedAgent = (params) =>
  * @param {Array} params.requestFiles - Request files
  * @param {string} params.conversationId - The conversation ID
  * @param {string} [params.parentMessageId] - The parent message ID for thread filtering
- * @param {import('@librechat/api').MCPRuntimeRequestBody} [params.requestBody]
+ * @param {import('@pico/api').MCPRuntimeRequestBody} [params.requestBody]
  * @param {Set} params.allowedProviders - Set of allowed providers
  * @param {Map} params.agentConfigs - Map of agent configs to add to
  * @param {string} params.primaryAgentId - The primary agent ID
@@ -71,7 +71,7 @@ const loadAddedAgent = (params) =>
  *   `codeEnvAvailable`. @see InitializeAgentParams.fileSearchAvailable.
  * @param {boolean} [params.statefulSessionsAvailable] - `stateful_code_sessions`
  *   capability flag; forwarded verbatim alongside `codeEnvAvailable`.
- * @param {import('@librechat/api').ResolveLinkedInstructions} [params.resolveLinkedInstructions] -
+ * @param {import('@pico/api').ResolveLinkedInstructions} [params.resolveLinkedInstructions] -
  *   Resolver for the added agent's own `instructionsPrompt` link, forwarded verbatim.
  * @param {boolean} [params.recordLinkedPromptUsage] - Forwarded to `initializeAgent`;
  *   defaults to `true` there when omitted.

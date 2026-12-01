@@ -1,8 +1,8 @@
 import React, { useMemo, useCallback } from 'react';
 import { useRecoilValue } from 'recoil';
 import * as Ariakit from '@ariakit/react';
+import { Tools } from 'pico-data-provider';
 import { VisuallyHidden } from '@ariakit/react';
-import { Tools } from 'librechat-data-provider';
 import { X, Globe, Newspaper, Image, ChevronDown, File, Download } from 'lucide-react';
 import {
   Button,
@@ -13,8 +13,8 @@ import {
   OGDialogContent,
   OGDialogTrigger,
   useToastContext,
-} from '@librechat/client';
-import type { ValidSource, ImageResult } from 'librechat-data-provider';
+} from '@pico/client';
+import type { ValidSource, ImageResult } from 'pico-data-provider';
 import { FaviconImage, getCleanDomain } from '~/components/Web/SourceHovercard';
 import SourcesErrorBoundary from './SourcesErrorBoundary';
 import { useFileDownload } from '~/data-provider';

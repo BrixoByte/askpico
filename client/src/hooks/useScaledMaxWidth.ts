@@ -1,4 +1,4 @@
-import { useMediaQuery, useRemScale } from '@librechat/client';
+import { useMediaQuery, useRemScale } from '@pico/client';
 import { scaledMaxWidthQuery } from '~/utils/breakpoints';
 
 /**

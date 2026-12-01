@@ -1,7 +1,7 @@
 import { useId } from 'react';
-import { Dropdown } from '@librechat/client';
+import { Dropdown } from '@pico/client';
 import { ArrowDownWideNarrow } from 'lucide-react';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import { useLocalize, TranslationKeys } from '~/hooks';
 
 /**

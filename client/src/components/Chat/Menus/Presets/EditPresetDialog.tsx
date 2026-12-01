@@ -6,7 +6,7 @@ import {
   alternateName,
   isAgentsEndpoint,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   Input,
   Label,
@@ -15,8 +15,8 @@ import {
   OGDialogTitle,
   ControlCombobox,
   OGDialogContent,
-} from '@librechat/client';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import { useSetIndexOptions, useLocalize, useDebouncedInput } from '~/hooks';
 import PopoverButtons from '~/components/Chat/Input/PopoverButtons';
 import { useModelCatalog } from '~/data-provider/Endpoints/models';

@@ -13,8 +13,8 @@ export interface ChannelMessage {
   langfuseSampled?: boolean | null;
   langfuseDestinationIds?: string[] | null;
 }
-import type { AgentChannelRecord } from '@librechat/data-schemas';
-import type { ChannelConfig } from 'librechat-data-provider';
+import type { AgentChannelRecord } from '@pico/data-schemas';
+import type { ChannelConfig } from 'pico-data-provider';
 import type { Request, Response, RequestHandler } from 'express';
 
 export type ChannelServiceGuard = (

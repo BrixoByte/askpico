@@ -4,9 +4,9 @@ import {
   MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH,
   MAX_CHAT_PROJECT_NAME_LENGTH,
   MAX_CHAT_PROJECT_DESCRIPTION_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { FilterQuery, Model, SortOrder, Types } from 'mongoose';
-import type { TChatProjectsConfig } from 'librechat-data-provider';
+import type { TChatProjectsConfig } from 'pico-data-provider';
 import type { IChatProject, IChatProjectDocument, IConversation, IMongoFile } from '~/types';
 import { buildRetentionVisibilityFilter } from '~/utils/retention';
 import { isValidObjectIdString } from '~/utils/objectId';

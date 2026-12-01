@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { loginAdmin, restoreRuntimeFilters, setRuntimeFilters } from '../content-filters.helpers';
 
 const CALL_ID = 'call_tool_output_probe';

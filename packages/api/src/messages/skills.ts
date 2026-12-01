@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ResolvedSkillPrime } from '~/agents/skills';
 
 interface SkillMessageInput {

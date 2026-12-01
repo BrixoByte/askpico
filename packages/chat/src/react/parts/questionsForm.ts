@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { atomFamily } from 'jotai/utils';
 import { atom, useAtom, useAtomValue } from 'jotai';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { AskAnswerStatus, AskAnswerSubmit } from './ask';
 import { ASK_USER_DECLINED_ANSWER } from '../../core/parts/questions';
 import { askSubmitStatusAtom } from './ask';

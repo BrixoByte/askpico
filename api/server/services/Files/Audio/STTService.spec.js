@@ -2,10 +2,10 @@
 jest.mock('axios');
 jest.mock('form-data');
 jest.mock('https-proxy-agent');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   inspectContent: jest.fn(),
   extractFileContent: jest.fn((input) => [input]),
   hasActiveFileFieldPolicy: jest.fn((filters, candidates) => {
@@ -51,18 +51,18 @@ jest.mock('@librechat/api', () => ({
     field,
   })),
 }));
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   extractEnvVariable: jest.fn(),
   /* Real selection logic: these tests are about which provider a schema resolves to. */
   listConfiguredSpeechProviders:
-    jest.requireActual('librechat-data-provider').listConfiguredSpeechProviders,
+    jest.requireActual('pico-data-provider').listConfiguredSpeechProviders,
   STTProviders: {},
 }));
 jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));
 
 const fs = require('fs').promises;
 const axios = require('axios');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   inspectContent,
   extractFileContent,
@@ -70,7 +70,7 @@ const {
   contentFilterBlockResponse,
   contentFilterUninspectableResponse,
   getBlockedUninspectableFileField,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { STTService, getFileExtensionFromMime, MIME_TO_EXTENSION_MAP } = require('./STTService');
 
 describe('getFileExtensionFromMime', () => {

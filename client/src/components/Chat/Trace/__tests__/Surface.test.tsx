@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import userEvent from '@testing-library/user-event';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TStartupConfig, TTraceViewerConfig } from 'librechat-data-provider';
+import type { TStartupConfig, TTraceViewerConfig } from 'pico-data-provider';
 import { IsolatedAtomStore } from 'test/harness';
 import useTraceControl from '../useTraceControl';
 import TraceSurface from '../Surface';
 import TraceButton from '../Button';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 
@@ -29,8 +28,8 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     TooltipAnchor: ({ render: node }: { render: React.ReactNode }) => node,

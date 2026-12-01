@@ -1,20 +1,20 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { dataService, request, QueryKeys, MutationKeys } from 'pico-data-provider';
 import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
-import { dataService, request, QueryKeys, MutationKeys } from 'librechat-data-provider';
-import { SLACK_CHANNEL_BOT_SCOPES, SLACK_CHANNEL_BOT_EVENTS } from 'librechat-data-provider';
-import type { AgentChannel, SlackChannelManifest, SlackWorkspace } from 'librechat-data-provider';
+import { SLACK_CHANNEL_BOT_SCOPES, SLACK_CHANNEL_BOT_EVENTS } from 'pico-data-provider';
+import type { AgentChannel, SlackChannelManifest, SlackWorkspace } from 'pico-data-provider';
 import Channels from '../Channels';
 
 jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
   useDebounce: jest.requireActual('~/hooks/Input/useDebounce').default,
 }));
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: {
-    ...jest.requireActual('librechat-data-provider').dataService,
+    ...jest.requireActual('pico-data-provider').dataService,
     listAgentChannels: jest.fn(),
     getSlackWorkspaces: jest.fn(),
     getSlackWorkspace: jest.fn(),
@@ -964,9 +964,7 @@ test('the actual activation adapter prevents credential-bearing failures reachin
   jest.mocked(dataService.listAgentChannels).mockResolvedValue([pending]);
   jest
     .mocked(dataService.activateAgentChannel)
-    .mockImplementation(
-      jest.requireActual('librechat-data-provider').dataService.activateAgentChannel,
-    );
+    .mockImplementation(jest.requireActual('pico-data-provider').dataService.activateAgentChannel);
   const unsafe = Object.assign(new Error('test-token'), {
     config: { data: JSON.stringify({ botToken: 'test-token', signingSecret: 'test-secret' }) },
     request: { authorization: 'test-token' },
@@ -1130,9 +1128,7 @@ test('the activation adapter preserves only the approved setup code and clears c
   jest.mocked(dataService.listAgentChannels).mockResolvedValue([pending]);
   jest
     .mocked(dataService.activateAgentChannel)
-    .mockImplementation(
-      jest.requireActual('librechat-data-provider').dataService.activateAgentChannel,
-    );
+    .mockImplementation(jest.requireActual('pico-data-provider').dataService.activateAgentChannel);
   const patch = jest.spyOn(request, 'patch').mockRejectedValueOnce({
     isAxiosError: true,
     response: { status: 503, data: { error: 'transactions_unavailable', secret: 'test-secret' } },

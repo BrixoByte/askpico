@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   SystemRoles,
   ResourceType,
   PermissionBits,
   isMessageFileUpload,
   isEphemeralAgentId,
-} from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { Types } from 'mongoose';
 import type { ServerRequest } from '~/types';

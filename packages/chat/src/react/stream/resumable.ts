@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { ResumableHost } from '../../core';
 import type { StreamChat } from './host';
 import {

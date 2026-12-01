@@ -1,9 +1,9 @@
 import path from 'path';
 import { v4 } from 'uuid';
 import { createHash } from 'node:crypto';
-import { megabyte, fileConfig, imageExtRegex, inferMimeType } from 'librechat-data-provider';
-import type { CodeEnvRef, FileSources, getEndpointFileConfig } from 'librechat-data-provider';
-import type { CodeFileCommitData } from '@librechat/data-schemas';
+import { megabyte, fileConfig, imageExtRegex, inferMimeType } from 'pico-data-provider';
+import type { CodeEnvRef, FileSources, getEndpointFileConfig } from 'pico-data-provider';
+import type { CodeFileCommitData } from '@pico/data-schemas';
 import type {
   CodeOutputResult,
   CodeOutputStoredFile,

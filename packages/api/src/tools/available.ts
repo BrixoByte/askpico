@@ -1,4 +1,4 @@
-import type { TCustomConfig, TPlugin } from 'librechat-data-provider';
+import type { TCustomConfig, TPlugin } from 'pico-data-provider';
 import { checkPluginAuth, filterUniquePlugins, getToolkitKey } from './format';
 import { filterGitHubComparePlugins } from './compare';
 

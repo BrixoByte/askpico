@@ -1,5 +1,5 @@
-import { runAsSystem, tenantStorage } from '@librechat/data-schemas';
-import type { ResponseStorage, StoredResponseRecord } from '@librechat/data-schemas';
+import { runAsSystem, tenantStorage } from '@pico/data-schemas';
+import type { ResponseStorage, StoredResponseRecord } from '@pico/data-schemas';
 import type { BackgroundResponseQueue } from './queue';
 
 const terminal = (record: StoredResponseRecord) =>

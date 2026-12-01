@@ -1,7 +1,7 @@
 /* eslint-disable jsx-a11y/media-has-caption */
 import { useEffect } from 'react';
 import { useRecoilValue } from 'recoil';
-import { VolumeIcon, VolumeMuteIcon, Spinner } from '@librechat/client';
+import { VolumeIcon, VolumeMuteIcon, Spinner } from '@pico/client';
 import type { TMessageAudio } from '~/common';
 import { useLocalize, useTTSBrowser, useTTSExternal } from '~/hooks';
 import { logger } from '~/utils';

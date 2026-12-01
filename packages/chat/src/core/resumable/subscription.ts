@@ -1,11 +1,11 @@
-import { apiBaseUrl } from 'librechat-data-provider';
+import { apiBaseUrl } from 'pico-data-provider';
 import type {
   TMessage,
   ChatEvent,
   TSubmission,
   ChatTransport,
   ChatStreamConnection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SubscriptionHost, SubscriptionTarget } from './host';
 import type { GenerationProtocolVersion } from '../protocol';
 import type { StepEvent } from '../reducer';

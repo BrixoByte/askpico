@@ -1,4 +1,4 @@
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { ChatCompletionChunkChoice, ToolCall } from './types';
 import { createOpenAIToolCallStream } from './handlers';
 

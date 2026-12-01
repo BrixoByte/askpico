@@ -1,13 +1,13 @@
 import { createElement } from 'react';
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TPromptGroup, TResolvedPromptResponse } from 'librechat-data-provider';
+import type { TPromptGroup, TResolvedPromptResponse } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import usePromptContent, { usePromptContentResolver } from '../usePromptContent';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

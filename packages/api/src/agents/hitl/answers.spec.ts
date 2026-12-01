@@ -1,4 +1,4 @@
-import { Constants, ContentTypes, DEFAULT_RETAINED_ANSWER_TOKENS } from 'librechat-data-provider';
+import { Constants, ContentTypes, DEFAULT_RETAINED_ANSWER_TOKENS } from 'pico-data-provider';
 import {
   formatAgentMessages,
   messagesStateReducer,
@@ -30,7 +30,7 @@ import { attachAskUserQuestionAnswers } from './resume';
 import Tokenizer from '~/utils/tokenizer';
 
 const mockWarn = jest.fn();
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: (...args: unknown[]) => mockWarn(...args),
     debug: jest.fn(),

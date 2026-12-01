@@ -1,13 +1,13 @@
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
-import { dataService, SystemRoles } from 'librechat-data-provider';
+import { dataService, SystemRoles } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import type { TPromptGroup, TResolvedLangfusePrompt } from 'librechat-data-provider';
+import type { TPromptGroup, TResolvedLangfusePrompt } from 'pico-data-provider';
 import PromptDetails from '../PromptDetails';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

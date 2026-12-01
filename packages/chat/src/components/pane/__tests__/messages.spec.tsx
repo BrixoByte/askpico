@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { Provider, createStore } from 'jotai';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { MessagesHost } from '../../../react/messages/host';
 import type { ChatContract } from '../../../react/chat/contract';

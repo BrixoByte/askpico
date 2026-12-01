@@ -1,12 +1,12 @@
 const cookie = require('cookie');
-const { logger, runAsSystem } = require('@librechat/data-schemas');
+const { logger, runAsSystem } = require('@pico/data-schemas');
 const {
   createOptionalShareFileAuth,
   clearCloudFrontCookies,
   isTwoFactorEnrollmentRequired,
   isTokenRetired,
   isEnabled,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getUserById, findSession } = require('~/models');
 
 module.exports = createOptionalShareFileAuth({

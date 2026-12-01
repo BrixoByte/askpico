@@ -1,8 +1,8 @@
 /* Scheduled chats */
 import { useQuery } from '@tanstack/react-query';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import type { UseQueryOptions, QueryObserverResult } from '@tanstack/react-query';
-import type { TSchedulesResponse } from 'librechat-data-provider';
+import type { TSchedulesResponse } from 'pico-data-provider';
 
 export const useSchedulesQuery = (
   config?: UseQueryOptions<TSchedulesResponse>,

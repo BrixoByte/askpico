@@ -1,5 +1,5 @@
 import type { SubagentExecutionContext } from '@librechat/agents';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type {
   SubagentCodeAgent,
   SubagentCodeFlags,

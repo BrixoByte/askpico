@@ -5,8 +5,8 @@ import {
   createPostgresDatabase,
   migratePostgres,
   importFavorites,
-} from '@librechat/data-schemas';
-import type { ToolFavoriteMethods } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ToolFavoriteMethods } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { createFavoriteRuntime, getPersistenceConfig } from './persistence';

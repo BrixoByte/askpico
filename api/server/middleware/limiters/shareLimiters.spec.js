@@ -3,7 +3,7 @@ const request = require('supertest');
 
 const mockLogViolation = jest.fn();
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   limiterCache: jest.fn(() => undefined),
   removePorts: (req) => req.ip,
 }));

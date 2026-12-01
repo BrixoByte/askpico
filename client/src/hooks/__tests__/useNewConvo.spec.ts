@@ -1,17 +1,12 @@
 import React from 'react';
+import { filesFamily } from '@pico/chat/react';
 import { getDefaultStore, useAtom } from 'jotai';
-import { filesFamily } from '@librechat/chat/react';
 import { renderHook, act } from '@testing-library/react';
+import { StreamHostProvider, useEventHandlers } from '@pico/chat/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { StreamHostProvider, useEventHandlers } from '@librechat/chat/react';
-import { Constants, LocalStorageKeys, EModelEndpoint } from 'librechat-data-provider';
-import type {
-  EventSubmission,
-  TConversation,
-  TPreset,
-  TStartupConfig,
-} from 'librechat-data-provider';
-import type { StreamHost } from '@librechat/chat/react';
+import { Constants, LocalStorageKeys, EModelEndpoint } from 'pico-data-provider';
+import type { EventSubmission, TConversation, TPreset, TStartupConfig } from 'pico-data-provider';
+import type { StreamHost } from '@pico/chat/react';
 import type { ExtendedFile } from '~/common';
 import {
   setFilesDraft,
@@ -106,12 +101,12 @@ jest.mock('recoil', () => ({
     return callback({ set: (key, update) => mockSetEphemeralAgent(key, update) });
   },
 }));
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetModelsQuery: () => ({ data: {} }),
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
 jest.mock('~/utils', () => ({
@@ -172,8 +167,8 @@ jest.mock('~/data-provider', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 jest.mock('~/Providers/AgentsMapContext', () => ({ useAgentsMapContext: () => ({}) }));

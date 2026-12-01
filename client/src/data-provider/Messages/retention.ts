@@ -5,7 +5,7 @@ import {
   DEFAULT_HISTORY_CACHE_RECENT,
   DEFAULT_HISTORY_CACHE_TTL_MS,
   DEFAULT_HISTORY_CACHE_MAX_BYTES,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Query, QueryClient } from '@tanstack/react-query';
 
 /** Gives a route change time to mount the next view before anything unobserved is judged. */

@@ -1,9 +1,9 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type {
   AuditActorInput,
   RecordAuditEntryInput,
   RecordAuditEntryOptions,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { ServerRequest } from '~/types/http';
 import { getSafeErrorMetadata } from '~/utils/errors';
 import { buildAuditContext } from './context';

@@ -1,5 +1,5 @@
-import { tenantIdSchema } from 'librechat-data-provider';
-import { SYSTEM_TENANT_ID, isReservedTenantId } from '@librechat/data-schemas';
+import { tenantIdSchema } from 'pico-data-provider';
+import { SYSTEM_TENANT_ID, isReservedTenantId } from '@pico/data-schemas';
 
 /**
  * Why a trusted `X-Tenant-Id` value names no tenant: a reserved persistence/system sentinel, or a value that is

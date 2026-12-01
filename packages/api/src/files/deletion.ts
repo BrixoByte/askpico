@@ -1,4 +1,4 @@
-import type { DeleteFilesResponse } from 'librechat-data-provider';
+import type { DeleteFilesResponse } from 'pico-data-provider';
 
 /** What a delete pass reports back about the records it was given. */
 export type FileDeletionOutcome = {

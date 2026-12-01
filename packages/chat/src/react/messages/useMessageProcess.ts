@@ -1,5 +1,5 @@
 import { useEffect, useRef, useMemo } from 'react';
-import type { TMessage, TConversation } from 'librechat-data-provider';
+import type { TMessage, TConversation } from 'pico-data-provider';
 import type { ThrottledFunction } from './throttle';
 import { useChatContext } from '../chat/context';
 import { throttle } from './throttle';

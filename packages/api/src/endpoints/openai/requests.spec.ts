@@ -1,5 +1,5 @@
 import { Providers, initializeModel } from '@librechat/agents';
-import { EModelEndpoint, ReasoningEffort } from 'librechat-data-provider';
+import { EModelEndpoint, ReasoningEffort } from 'pico-data-provider';
 import type { OpenAI } from 'openai';
 import type { OpenAIConfiguration } from '~/types';
 import { getOpenAIConfig } from './config';

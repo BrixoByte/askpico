@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useId, useMemo, useContext, useRef, useState } from 'react';
+import { ContentTypes } from 'pico-data-provider';
 import { Maximize2, Minimize2 } from 'lucide-react';
-import { ContentTypes } from 'librechat-data-provider';
-import { Alert, Button, cn, useLocalize } from '@librechat/client';
-import type { SearchResultData, TMessageContentParts } from 'librechat-data-provider';
-import type { TranslationKeys } from '@librechat/client';
+import { Alert, Button, cn, useLocalize } from '@pico/client';
+import type { SearchResultData, TMessageContentParts } from 'pico-data-provider';
+import type { TranslationKeys } from '@pico/client';
 import type { ReactNode, UIEvent } from 'react';
 import type { ChildActivity, ChildActivityItem } from '../../react/subagents/adapters';
 import type { SteerReceiptState } from '../composer/steering/Receipt';

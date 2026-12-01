@@ -2,8 +2,8 @@ import { useEffect, useCallback } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { QueryKeys, getSpeechText, getClientLimit, apiBaseUrl } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { QueryKeys, getSpeechText, getClientLimit, apiBaseUrl } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import {
   useCustomAudioRef,
   useAutoplayTrigger,

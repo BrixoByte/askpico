@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { FileContext, FileSources, isUUID } from 'librechat-data-provider';
-import type { RunFileProvenance } from 'librechat-data-provider';
+import { FileContext, FileSources, isUUID } from 'pico-data-provider';
+import type { RunFileProvenance } from 'pico-data-provider';
 import type { RunArtifactContent, RunArtifactScope } from '~/types/file';
 import { createFileMethods } from './file';
 import fileSchema from '~/schema/file';

@@ -1,6 +1,6 @@
-import { TERMS_NOT_ACCEPTED_CODE } from 'librechat-data-provider';
+import { TERMS_NOT_ACCEPTED_CODE } from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { AppConfigUserLike, GetAppConfigOptions } from '~/app/service';
 import { resolveStrictAppConfig } from '~/app/service';
 

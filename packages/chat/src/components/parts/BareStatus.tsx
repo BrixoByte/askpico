@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import type { ReactNode } from 'react';
 import { LoneGroupContext, SoleToolContext } from '../../react/parts/disclosure';
 

@@ -1,4 +1,4 @@
-import type { Agents, UserSubmittedMessageFieldPath } from 'librechat-data-provider';
+import type { Agents, UserSubmittedMessageFieldPath } from 'pico-data-provider';
 import type {
   AssertResumeContentAllowedInput,
   ResumeContentProtectionDependencies,

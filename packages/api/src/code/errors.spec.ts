@@ -1,4 +1,4 @@
-import { ErrorTypes } from 'librechat-data-provider';
+import { ErrorTypes } from 'pico-data-provider';
 import {
   CodeWorkspaceSelectionError,
   getCodeWorkspaceSelectionErrorDetails,

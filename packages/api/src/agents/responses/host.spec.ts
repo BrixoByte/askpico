@@ -3,7 +3,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { networkInterfaces } from 'node:os';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { PermissionBits, FileSources, RetentionMode } from 'librechat-data-provider';
+import { PermissionBits, FileSources, RetentionMode } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
@@ -12,8 +12,8 @@ import {
   runAsSystem,
   AGENT_TRIGGER_WORKER_CAPABILITY_RESPONSES_RESUME_V1,
   AGENT_TRIGGER_WORKER_CAPABILITY_RESPONSES_V1,
-} from '@librechat/data-schemas';
-import type { AppConfig, IUser, ResponseStorage } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AppConfig, IUser, ResponseStorage } from '@pico/data-schemas';
 import type { RequestHandler } from 'express';
 import type { Server } from 'node:http';
 import type { AgentTriggerDeliveryPersistence } from '../triggers/service';

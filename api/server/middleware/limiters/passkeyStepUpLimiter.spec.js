@@ -11,7 +11,7 @@ const createApp = () => {
     PASSKEY_STEPUP_WINDOW: '15',
   };
 
-  jest.doMock('@librechat/api', () => ({
+  jest.doMock('@pico/api', () => ({
     limiterCache: jest.fn(() => undefined),
     removePorts: (req) => req?.['ip'],
   }));
@@ -47,7 +47,7 @@ const post = (app, userId, ip) =>
 
 describe('passkeyStepUpLimiter', () => {
   afterEach(() => {
-    jest.dontMock('@librechat/api');
+    jest.dontMock('@pico/api');
     jest.dontMock('~/cache');
     process.env = originalEnv;
   });

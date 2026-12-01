@@ -1,6 +1,6 @@
-import { channelStorageConfigSchema } from 'librechat-data-provider';
-import type { ChannelStorageConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { channelStorageConfigSchema } from 'pico-data-provider';
+import type { ChannelStorageConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { GetAppConfigOptions } from '~/app/service';
 
 /** Config installs its reader during composition, without a models-to-config import cycle. */

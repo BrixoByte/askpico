@@ -1,4 +1,4 @@
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 
 export type GaugeTone = 'normal' | 'warning' | 'danger';
 

@@ -1,15 +1,10 @@
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { SystemCapabilities } = require('@librechat/data-schemas');
-const {
-  SystemRoles,
-  ResourceType,
-  AccessRoleIds,
-  PrincipalType,
-} = require('librechat-data-provider');
+const { SystemCapabilities } = require('@pico/data-schemas');
+const { SystemRoles, ResourceType, AccessRoleIds, PrincipalType } = require('pico-data-provider');
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   getTransactionSupport: jest.fn().mockResolvedValue(false),
 }));
 
@@ -98,7 +93,7 @@ beforeAll(async () => {
   mongoServer = await MongoMemoryServer.create();
   await mongoose.connect(mongoServer.getUri());
 
-  const { createModels } = jest.requireActual('@librechat/data-schemas');
+  const { createModels } = jest.requireActual('@pico/data-schemas');
   createModels(mongoose);
   const dbModels = require('~/db/models');
   Object.assign(mongoose.models, dbModels);

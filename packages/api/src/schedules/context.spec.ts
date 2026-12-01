@@ -1,4 +1,4 @@
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { ScheduledTokenContext } from './context';
 import {
   bindUpstreamTokenProviderResolver,

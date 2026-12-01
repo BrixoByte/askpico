@@ -3,9 +3,9 @@
  */
 import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import { readFileSync } from 'node:fs';
-import { Chat } from '@librechat/chat';
+import { Chat } from '@pico/chat';
 import { createInstance } from 'i18next';
-import { ContentTypes, EModelEndpoint } from 'librechat-data-provider';
+import { ContentTypes, EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   Part,
@@ -24,10 +24,10 @@ import {
   ComposerActions,
   getHeaderHoverLabel,
   EventSubagentActivityGroup,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import { initReactI18next, I18nextProvider } from 'react-i18next';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { Button, Textarea, ThemeProvider, clickHouseTheme } from '@librechat/client';
+import { Button, Textarea, ThemeProvider, clickHouseTheme } from '@pico/client';
 import {
   ChatContext,
   MessageContext,
@@ -39,7 +39,7 @@ import {
   MessagePartsHostProvider,
   ParentSubagentsProvider,
   emptyToolCallChrome,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import { createSteerHost } from '../src/__fixtures__/steerHost';
 import type {
   ChatEvent,
@@ -47,9 +47,9 @@ import type {
   ParentSubagentIndex,
   TConversation,
   TMessageContentParts,
-} from 'librechat-data-provider';
-import type { ChatState, ChatStream, ChatTransport } from '@librechat/chat';
-import type { PartRenderers } from '@librechat/chat/components';
+} from 'pico-data-provider';
+import type { ChatState, ChatStream, ChatTransport } from '@pico/chat';
+import type { PartRenderers } from '@pico/chat/components';
 import type {
   StreamHost,
   ChatSurface,
@@ -57,12 +57,12 @@ import type {
   MessagesHost,
   SteeringControls,
   MessagePartsHost,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type { ReactElement } from 'react';
 
 /**
  * An outside consumer of the package: it reaches LibreChat's chat only through the published
- * entries (`@librechat/chat`, `/react`, `/components`) and the `@librechat/client` theme, with an
+ * entries (`@pico/chat`, `/react`, `/components`) and the `@pico/client` theme, with an
  * in-memory transport in place of a server. Rows come from the package's `MessageRow`; the list
  * around them and the composer stay consumer-built until those move into the package.
  */
@@ -709,9 +709,9 @@ describe('a consumer styled by the published stylesheet alone', () => {
   const i18n = createInstance();
   void i18n.use(initReactI18next).init({ lng: 'en', resources: { en: { translation: {} } } });
 
-  /** What `@librechat/client/style.css` declares for an element's own classes. jsdom cannot load
+  /** What `@pico/client/style.css` declares for an element's own classes. jsdom cannot load
    *  the whole file (`@layer`, `:dir()`), so the rendered class list is matched by hand. */
-  const stylesheet = readFileSync(require.resolve('@librechat/client/style.css'), 'utf8');
+  const stylesheet = readFileSync(require.resolve('@pico/client/style.css'), 'utf8');
   const declaredFor = (element: Element): string =>
     Array.from(stylesheet.matchAll(/([^{}]+)\{([^{}]*)\}/g))
       .filter(([, selectors]) =>

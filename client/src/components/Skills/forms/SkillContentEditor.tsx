@@ -5,7 +5,7 @@ import supersub from 'remark-supersub';
 import { Check, SquarePen } from 'lucide';
 import ReactMarkdown from 'react-markdown';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { TextareaAutosize, Button, MorphIcon, TooltipAnchor } from '@librechat/client';
+import { TextareaAutosize, Button, MorphIcon, TooltipAnchor } from '@pico/client';
 import type { RegisterOptions } from 'react-hook-form';
 import type { PluggableList } from 'unified';
 import {

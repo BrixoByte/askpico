@@ -12,7 +12,7 @@ import type {
   CodeApprovalMode,
   TAgentQueuedTurnReceipt,
   TEnqueueAgentQueuedTurnRequest,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type {
   TMessage,
@@ -24,14 +24,14 @@ export type {
   UIMessagePart,
   UIReasoningPart,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 export {
   ContentTypes,
   toUIMessage,
   fromUIMessage,
   isUIToolPart,
   isUIDataPart,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /**
  * Where a chat is in its turn. AI SDK: `ChatStatus`.

@@ -10,7 +10,7 @@ import {
   OGDialogHeader,
   OGDialogContent,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type { FormEvent, RefObject } from 'react';
 import { useUpdateConversationMutation } from '~/data-provider';
 import { NotificationSeverity } from '~/common';

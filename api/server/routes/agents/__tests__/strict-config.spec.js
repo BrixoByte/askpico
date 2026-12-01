@@ -19,8 +19,8 @@ const mockBase = {
 jest.mock('~/server/services/Config', () => ({
   getAppConfig: (...args) => mockReadConfig(...args),
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   generateCheckAccess: () => (_req, _res, next) => next(),
 }));
 jest.mock('~/models', () => ({ getRoleByName: jest.fn() }));

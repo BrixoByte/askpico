@@ -1,5 +1,5 @@
 import { RE2JS } from 're2js';
-import { setFileConfigRegexCompiler } from 'librechat-data-provider';
+import { setFileConfigRegexCompiler } from 'pico-data-provider';
 
 /**
  * Route admin-configured file-config MIME patterns through a linear-time engine (RE2) on the

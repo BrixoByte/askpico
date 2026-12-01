@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { useStore } from 'jotai';
 import { ChevronDown } from 'lucide-react';
-import { isReportableRunStepDuration } from 'librechat-data-provider';
+import { isReportableRunStepDuration } from 'pico-data-provider';
 import {
   cn,
   Button,
@@ -10,7 +10,7 @@ import {
   useLocalize,
   PopoverTrigger,
   disclosureChevronVariants,
-} from '@librechat/client';
+} from '@pico/client';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 import type { ToolCallPhase } from '../../core/parts/toolCallPhase';
 import { PROGRESS_TEXT_CONTENT, PROGRESS_TEXT_WRAPPER, ROW_GLYPH_SLOT } from './rows';

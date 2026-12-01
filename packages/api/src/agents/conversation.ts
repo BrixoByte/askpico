@@ -1,4 +1,4 @@
-import type { TConversation, CodeWorkspaceSelection } from 'librechat-data-provider';
+import type { TConversation, CodeWorkspaceSelection } from 'pico-data-provider';
 
 /** Never turn another conversation's stored workspace into an explicit run selection. */
 export function resolveRunCodeWorkspaces({

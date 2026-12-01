@@ -1,13 +1,13 @@
 import { Types } from 'mongoose';
-import { SystemCapabilities } from '@librechat/data-schemas';
+import { SystemCapabilities } from '@pico/data-schemas';
 import {
   EToolResources,
   PermissionBits,
   Permissions,
   PermissionTypes,
   ResourceType,
-} from 'librechat-data-provider';
-import type { IRole, IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IRole, IUser } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { AgentManagementFileDeps } from './files';
 import {
@@ -16,7 +16,7 @@ import {
   createAgentUploadLock,
 } from './files';
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   return {
     ResourceCapabilityMap: { agent: 'MANAGE_AGENTS' },
     SystemCapabilities: { MANAGE_AGENTS: 'MANAGE_AGENTS' },

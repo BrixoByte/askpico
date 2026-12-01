@@ -14,7 +14,7 @@ const root = path.resolve(fileURLToPath(import.meta.url), '../..');
  */
 const targets = [
   {
-    name: '@librechat/api',
+    name: '@pico/api',
     dir: 'packages/api',
     entries: ['src/index.ts', 'src/telemetry.ts'],
     alias: { '~': 'src' },
@@ -22,11 +22,11 @@ const targets = [
     minModules: 200,
   },
   {
-    name: 'librechat-data-provider',
+    name: 'pico-data-provider',
     dir: 'packages/data-provider',
     entries: ['src/index.ts', 'src/react-query/index.ts'],
-    alias: { 'librechat-data-provider/react-query': 'src/react-query/index.ts', src: 'src' },
-    internal: ['src/', 'librechat-data-provider/react-query'],
+    alias: { 'pico-data-provider/react-query': 'src/react-query/index.ts', src: 'src' },
+    internal: ['src/', 'pico-data-provider/react-query'],
     minModules: 20,
     /**
      * Grandfathered: the core type modules (schemas, config, api-endpoints,
@@ -38,7 +38,7 @@ const targets = [
     typeEdges: false,
   },
   {
-    name: '@librechat/data-schemas',
+    name: '@pico/data-schemas',
     dir: 'packages/data-schemas',
     entries: ['src/index.ts', 'src/admin/capabilities.ts'],
     alias: { '~': 'src' },
@@ -46,7 +46,7 @@ const targets = [
     minModules: 75,
   },
   {
-    name: '@librechat/client',
+    name: '@pico/client',
     dir: 'packages/client',
     entries: ['src/index.ts'],
     alias: { '~': 'src' },
@@ -54,16 +54,16 @@ const targets = [
     minModules: 100,
   },
   {
-    name: '@librechat/chat',
+    name: '@pico/chat',
     dir: 'packages/chat',
     entries: ['src/index.ts', 'src/react.ts', 'src/components.ts'],
     /** A self-import through the package name crosses an entry; resolve it so the scan sees it. */
     alias: {
-      '@librechat/chat/components': 'src/components.ts',
-      '@librechat/chat/react': 'src/react.ts',
-      '@librechat/chat': 'src/index.ts',
+      '@pico/chat/components': 'src/components.ts',
+      '@pico/chat/react': 'src/react.ts',
+      '@pico/chat': 'src/index.ts',
     },
-    internal: ['@librechat/chat'],
+    internal: ['@pico/chat'],
     minModules: 3,
   },
   {

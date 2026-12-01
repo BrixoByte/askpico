@@ -3,8 +3,8 @@ const request = require('supertest');
 
 const mockOrder = [];
 let mockLimit;
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: () => true,
   captureScheduleFireContext: jest.fn(),
 }));

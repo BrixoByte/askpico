@@ -1,6 +1,6 @@
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 
-export { mapAttachments, filterAttachmentsForPart } from '@librechat/chat';
+export { mapAttachments, filterAttachmentsForPart } from '@pico/chat';
 
 /** Maps Files by `file_id` for quick lookup */
 export function mapFiles(files: t.TFile[]) {

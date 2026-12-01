@@ -4,7 +4,7 @@ const {
   generateShortLivedToken,
   logAxiosError,
   createRagContextHandlers,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 function createContextHandlers(req, userMessageContent) {
   return createRagContextHandlers({

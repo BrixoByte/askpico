@@ -1,4 +1,4 @@
-const { logger, buildRetentionVisibilityFilter } = require('@librechat/data-schemas');
+const { logger, buildRetentionVisibilityFilter } = require('@pico/data-schemas');
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

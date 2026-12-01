@@ -1,4 +1,4 @@
-import { Constants, EModelEndpoint } from 'librechat-data-provider';
+import { Constants, EModelEndpoint } from 'pico-data-provider';
 import useGenerationsByLatest from '../generations';
 
 const base = {

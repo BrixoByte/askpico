@@ -1,10 +1,10 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   STATEFUL_CODE_ENVIRONMENTS,
   resolveAllowedStatefulCodeEnvironments,
-} from 'librechat-data-provider';
-import type { StatefulCodeEnvironment } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { StatefulCodeEnvironment } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 

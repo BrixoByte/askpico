@@ -1,6 +1,6 @@
 import React from 'react';
 import '@testing-library/jest-dom';
-import type { ChatScreenProps } from '@librechat/chat/components';
+import type { ChatScreenProps } from '@pico/chat/components';
 import { renderMessages } from '../Messages/load';
 import { render } from 'test/layout-test-utils';
 import ChatView from '../ChatView';
@@ -27,8 +27,8 @@ jest.mock('~/data-provider', () => ({
   useProjectQuery: () => ({ data: undefined }),
 }));
 
-jest.mock('@librechat/chat/react', () => {
-  const actual = jest.requireActual('@librechat/chat/react');
+jest.mock('@pico/chat/react', () => {
+  const actual = jest.requireActual('@pico/chat/react');
   return {
     ...actual,
     ChatSessionProvider: ({
@@ -44,8 +44,8 @@ jest.mock('@librechat/chat/react', () => {
 });
 
 /** The screen is the subject's receiver: record what ChatView hands it. */
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   ChatScreen: (props: ChatScreenProps) => {
     mockScreenProps(props);
     return null;

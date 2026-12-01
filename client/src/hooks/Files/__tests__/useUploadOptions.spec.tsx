@@ -33,7 +33,7 @@ jest.mock('~/hooks/Agents/useAgentToolPermissions', () => ({
 jest.mock('~/data-provider', () => ({
   useGetFileConfig: () => ({
     data: jest
-      .requireActual('librechat-data-provider')
+      .requireActual('pico-data-provider')
       .mergeFileConfig({ endpoints: { 'Custom Provider': { legacyFileUploadUX: true } } }),
     isError: false,
     isPaused: false,

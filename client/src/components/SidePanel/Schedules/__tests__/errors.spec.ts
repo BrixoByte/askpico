@@ -1,4 +1,4 @@
-import { readScheduleMCPOutcomes } from 'librechat-data-provider';
+import { readScheduleMCPOutcomes } from 'pico-data-provider';
 import {
   scheduleMCPErrorMessage,
   scheduleMCPErrorOutcomes,

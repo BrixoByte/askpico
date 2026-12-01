@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { Search } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import { AgentCapabilities, removeCodeExecutionCaller } from 'librechat-data-provider';
+import { AgentCapabilities, removeCodeExecutionCaller } from 'pico-data-provider';
 import {
   Input,
   OGDialog,
@@ -10,7 +10,7 @@ import {
   OGDialogDescription,
   useMediaQuery,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type { AgentItem, AgentItemKind, ItemFilter } from './items/types';
 import type { CapabilityFileCounts } from './items/capabilities';
 import type { AgentForm } from '~/common';

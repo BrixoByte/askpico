@@ -1,4 +1,6 @@
-const GENERATION_PROTOCOL_HEADER = 'x-librechat-generation-protocol';
+const GENERATION_PROTOCOL_HEADER = 'x-pico-generation-protocol';
+const LEGACY_GENERATION_PROTOCOL_HEADER = 'x-librechat-generation-protocol';
+const GENERATION_PROTOCOL_HEADERS = [GENERATION_PROTOCOL_HEADER, LEGACY_GENERATION_PROTOCOL_HEADER];
 const GENERATION_PROTOCOL_V1 = 1;
 const GENERATION_PROTOCOL_V2 = 2;
 
@@ -22,6 +24,7 @@ function getRequestedGenerationProtocol(req) {
     req?.body?.generationProtocolVersion,
     req?.query?.generationProtocolVersion,
     req?.headers?.[GENERATION_PROTOCOL_HEADER],
+    req?.headers?.[LEGACY_GENERATION_PROTOCOL_HEADER],
   ]
     .filter((value) => value != null)
     .map(parseProtocolVersion);
@@ -57,8 +60,18 @@ function negotiateExistingGenerationProtocol(req, job) {
   return Math.min(getRequestedGenerationProtocol(req), getJobGenerationProtocol(job));
 }
 
+/** Sets the negotiated marker under both header names: new clients read the
+ * pico name, pre-rename clients and proxies still find the librechat one. */
+function setGenerationProtocolHeader(res, version) {
+  for (const name of GENERATION_PROTOCOL_HEADERS) {
+    res.set(name, String(version));
+  }
+}
+
 module.exports = {
   GENERATION_PROTOCOL_HEADER,
+  LEGACY_GENERATION_PROTOCOL_HEADER,
+  GENERATION_PROTOCOL_HEADERS,
   GENERATION_PROTOCOL_V1,
   GENERATION_PROTOCOL_V2,
   getRequestedGenerationProtocol,
@@ -66,4 +79,5 @@ module.exports = {
   getJobGenerationProtocol,
   negotiateNewGenerationProtocol,
   negotiateExistingGenerationProtocol,
+  setGenerationProtocolHeader,
 };

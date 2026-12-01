@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
-import type { IAgent, IMongoFile } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
+import type { IAgent, IMongoFile } from '@pico/data-schemas';
 import { finalizeFileDeletion } from './finalize';
 
 let mongo: MongoMemoryServer;

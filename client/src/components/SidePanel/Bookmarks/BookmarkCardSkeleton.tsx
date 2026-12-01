@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Mirrors BookmarkCard: drag handle, then the tag name */
 export default function BookmarkCardSkeleton({ count = 6 }: { count?: number }) {

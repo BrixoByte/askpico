@@ -2,14 +2,14 @@ import mongoose from 'mongoose';
 import { Readable } from 'node:stream';
 import { createHash } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { FileSources, FileContext } from 'librechat-data-provider';
-import { createModels, createMethods, tenantStorage, runAsSystem } from '@librechat/data-schemas';
+import { FileSources, FileContext } from 'pico-data-provider';
+import { createModels, createMethods, tenantStorage, runAsSystem } from '@pico/data-schemas';
 import type {
   ChannelRunRecord,
   RunArtifactScope,
   RunArtifactContent,
   ResponseArtifactFile,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { ChannelArtifactDependencies } from './artifacts';
 import { createChannelArtifactService } from './artifacts';
 

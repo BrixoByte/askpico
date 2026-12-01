@@ -1,5 +1,5 @@
-import type { MessageMethods, IMessage } from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { MessageMethods, IMessage } from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import {
   createPrivateTextIngress,
@@ -27,7 +27,7 @@ import { ContentFilterError } from '../../middleware/contentFilter';
 import { createPrivateTextCipher } from './crypto';
 import { createPrivateTextView } from './view';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), info: jest.fn(), error: jest.fn(), debug: jest.fn() },
 }));
 

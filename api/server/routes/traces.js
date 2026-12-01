@@ -5,7 +5,7 @@ const {
   createTraceReadLimiter,
   createLangfuseTraceReader,
   resolveLangfuseReadDestinations,
-} = require('@librechat/api');
+} = require('@pico/api');
 const configMiddleware = require('~/server/middleware/config/app');
 const { requireJwtAuth } = require('~/server/middleware');
 const db = require('~/models');

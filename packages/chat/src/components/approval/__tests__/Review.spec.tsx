@@ -4,7 +4,7 @@
 import React, { useEffect } from 'react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { ApprovalRequestRenderProps, ApprovalReviewCopy } from '../Review';
 import type { ApprovalResumeHost } from '../../../react/approval';
 import { ApprovalResumeHostProvider, pendingApprovalActionFamily } from '../../../react/approval';
@@ -60,7 +60,7 @@ function renderRequest(props: ApprovalRequestRenderProps) {
   return <FakeRequest {...props} />;
 }
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: jest
     .requireActual('react')
     .forwardRef(

@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { getAppConfigOptionsFromUser, isEmailDomainAllowed } = require('@librechat/api');
+const { logger } = require('@pico/data-schemas');
+const { getAppConfigOptionsFromUser, isEmailDomainAllowed } = require('@pico/api');
 const { getAppConfig } = require('~/server/services/Config');
 
 /**

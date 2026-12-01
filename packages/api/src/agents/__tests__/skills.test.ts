@@ -51,8 +51,8 @@ CONSTRAINTS:
 }));
 
 import { Types } from 'mongoose';
-import { logger } from '@librechat/data-schemas';
-import { SkillsScope } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { SkillsScope } from 'pico-data-provider';
 import { HumanMessage, AIMessage } from '@librechat/agents/langchain/messages';
 import {
   scopeSkillIds,
@@ -1002,7 +1002,7 @@ describe('injectSkillCatalog', () => {
   }
 
   it('warns when a skill description exceeds the catalog entry cap', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     const longSkill: PageSkill = {
       ...makeSkill('long-skill', userObjectId),
@@ -1026,7 +1026,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('warns for a sub-cap description the catalog budget still truncates', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     /* Every description sits under the per-entry cap, so a warning keyed to
        that cap alone stays silent — but a catalog this size overruns its
@@ -1052,7 +1052,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('reports descriptions as dropped when the catalog falls back to names-only', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     const skills = Array.from({ length: 10 }, (_, i) => ({
       ...makeSkill(`dropped-skill-${i}`, userObjectId),
@@ -1069,7 +1069,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('measures duplicate-named skills per entry rather than collapsing them', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     /* The catalog keeps both entries. Measuring by name alone would report the
        last entry's length for both and understate the first. */
@@ -1095,7 +1095,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('does not flag multiline descriptions the catalog kept intact', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     /* Nothing strips newlines from a description, so a catalog entry is not
        one physical line — and a leading newline leaves the first one empty. */
@@ -1117,7 +1117,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('stays aligned when a description imitates the next entry', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     /* A continuation line can look exactly like the next entry's marker. */
     const imitator: PageSkill = {
@@ -1137,7 +1137,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('still flags a dropped description that collides with another skill name', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     /* Names-only drops every description, but a one-word description can occur
        verbatim in the catalog as another skill's name. */
@@ -1159,7 +1159,7 @@ describe('injectSkillCatalog', () => {
   });
 
   it('flags truncation that splices an entry tail onto the next entry rendering', async () => {
-    const { logger } = await import('@librechat/data-schemas');
+    const { logger } = await import('@pico/data-schemas');
     const warnSpy = jest.spyOn(logger, 'warn');
     /* Cutting here leaves the catalog holding this description's full text
        across two entries, so matching the rendering would suppress the warning. */

@@ -1,16 +1,16 @@
 import { useAtom } from 'jotai';
 import { RecoilRoot } from 'recoil';
-import { activeSubagentPanel } from '@librechat/chat/react';
+import { activeSubagentPanel } from '@pico/chat/react';
+import { SharedSubagentActivityDialog } from '@pico/chat/components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { SharedSubagentActivityDialog } from '@librechat/chat/components';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Constants, ContentTypes, dataService, EModelEndpoint } from 'librechat-data-provider';
+import { Constants, ContentTypes, dataService, EModelEndpoint } from 'pico-data-provider';
 import type {
   FullToolCall,
   PartMetadata,
   TMessage,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { ShareMessagesProvider } from './ShareMessagesProvider';
 import { ShareContext } from '~/Providers/ShareContext';
 import { ChatSurfaceHarness } from 'test/harness';
@@ -31,8 +31,8 @@ const PRIVATE_READS = [
 ] as const;
 
 /** The HTTP boundary: every private subagent endpoint is a spy, so a read from a shared link shows. */
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

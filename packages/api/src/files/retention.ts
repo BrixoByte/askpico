@@ -1,6 +1,6 @@
-import { createFallbackRetentionDate } from '@librechat/data-schemas';
-import { isAllDataRetention, isForcedTemporaryRetention } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { createFallbackRetentionDate } from '@pico/data-schemas';
+import { isAllDataRetention, isForcedTemporaryRetention } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 type InterfaceConfig = AppConfig['interfaceConfig'];
 

@@ -1,9 +1,9 @@
 import { useContext, useMemo, useRef } from 'react';
 import { useAtomValue } from 'jotai';
-import { Constants } from 'librechat-data-provider';
-import { activeGenerationCreatedAtByConvoId } from '@librechat/chat/react';
-import { useResumeSubmit as resumeWithHost } from '@librechat/chat/components';
-import type { ApprovalResumeHost } from '@librechat/chat/react';
+import { Constants } from 'pico-data-provider';
+import { activeGenerationCreatedAtByConvoId } from '@pico/chat/react';
+import { useResumeSubmit as resumeWithHost } from '@pico/chat/components';
+import type { ApprovalResumeHost } from '@pico/chat/react';
 import { useSubmitAskAnswerMutation, useSubmitToolApprovalMutation } from '~/data-provider';
 import { useChatSettings } from '~/Providers/ChatSettingsContext';
 import { ChatContext } from '~/Providers/ChatContext';
@@ -13,8 +13,8 @@ export {
   ResumeSubmitContext,
   useApprovalContext,
   useAskSubmitStatus,
-} from '@librechat/chat/components';
-export type { ResumeSubmitTransport, ToolApprovalDecisionDraft } from '@librechat/chat/components';
+} from '@pico/chat/components';
+export type { ResumeSubmitTransport, ToolApprovalDecisionDraft } from '@pico/chat/components';
 
 /**
  * The app's resume adapter: conversation fields, ephemeral agent settings, and the

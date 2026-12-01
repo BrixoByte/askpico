@@ -3,7 +3,7 @@
  */
 import { lazy, useEffect } from 'react';
 import { Provider, createStore } from 'jotai';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { ChatPaneProps } from '../ChatPane';

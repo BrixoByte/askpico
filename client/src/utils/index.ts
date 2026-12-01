@@ -70,9 +70,9 @@ export {
   collectDroppedSteerQuotes,
   isLegacyDeliveryUncertain,
   collectQuotelessAppliedSteerIds,
-} from '@librechat/chat';
-export type { SteerCarriedContext } from '@librechat/chat';
-export { getChatPane, getFocusedChatPane, isFocusedChatPane } from '@librechat/chat';
+} from '@pico/chat';
+export type { SteerCarriedContext } from '@pico/chat';
+export { getChatPane, getFocusedChatPane, isFocusedChatPane } from '@pico/chat';
 export * from './agentModelSelection';
 export * from './runStepDuration';
 export * from './documentTitle';

@@ -6,8 +6,8 @@ import {
   defaultAppearance,
   highContrastDarkTheme,
   highContrastLightTheme,
-} from 'librechat-data-provider';
-import type { IThemeAppearance, IThemeRGB } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeAppearance, IThemeRGB } from 'pico-data-provider';
 import { clickHouseDarkTheme, clickHouseLightTheme, clickHouseTheme } from './themes/clickhouse';
 import { fieldControl } from '../components/Field';
 

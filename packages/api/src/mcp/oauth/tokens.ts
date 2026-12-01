@@ -1,14 +1,9 @@
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'crypto';
-import { MAX_MCP_OAUTH_PERSISTENCE_WAIT_MS } from 'librechat-data-provider';
-import { logger, encryptV2, decryptV2, getTenantId } from '@librechat/data-schemas';
-import type {
-  TokenMethods,
-  IToken,
-  TokenCreateData,
-  TokenUpdateData,
-} from '@librechat/data-schemas';
+import { MAX_MCP_OAUTH_PERSISTENCE_WAIT_MS } from 'pico-data-provider';
+import { logger, encryptV2, decryptV2, getTenantId } from '@pico/data-schemas';
 import type { OAuthTokens, OAuthClientInformation } from '@modelcontextprotocol/sdk/shared/auth.js';
+import type { TokenMethods, IToken, TokenCreateData, TokenUpdateData } from '@pico/data-schemas';
 import type { MCPOAuthTokens, ExtendedOAuthTokens, OAuthStoredClientMetadata } from './types';
 import type { FlowLease, FlowStateManager } from '~/flow/manager';
 import { getSafeErrorMetadata } from '~/utils/errors';

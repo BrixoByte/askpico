@@ -1,4 +1,4 @@
-const { createAgentEventDetachedResumeHandler } = require('@librechat/api');
+const { createAgentEventDetachedResumeHandler } = require('@pico/api');
 const methods = require('~/models');
 
 const resumeAgentEventDetachedAction = createAgentEventDetachedResumeHandler({

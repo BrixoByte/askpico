@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 
-import type { ConversationMethods } from '@librechat/data-schemas';
+import type { ConversationMethods } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 

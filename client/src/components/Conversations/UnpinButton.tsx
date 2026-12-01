@@ -1,5 +1,5 @@
 import { PinOff } from 'lucide-react';
-import { Button, TooltipAnchor, useMediaQuery } from '@librechat/client';
+import { Button, TooltipAnchor, useMediaQuery } from '@pico/client';
 import type { KeyboardEvent, MouseEvent } from 'react';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

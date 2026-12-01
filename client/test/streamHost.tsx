@@ -1,6 +1,6 @@
 import React from 'react';
-import { StreamHostProvider } from '@librechat/chat/react';
-import type { StreamHost } from '@librechat/chat/react';
+import { StreamHostProvider } from '@pico/chat/react';
+import type { StreamHost } from '@pico/chat/react';
 import { useParentSubagentIndex } from '~/data-provider/Subagents/parents';
 import { appStreamHost } from '~/Providers/StreamHostContext';
 

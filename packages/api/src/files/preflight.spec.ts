@@ -1,5 +1,5 @@
-import { EToolResources, mergeFileConfig } from 'librechat-data-provider';
-import type { FiltersConfig } from 'librechat-data-provider';
+import { EToolResources, mergeFileConfig } from 'pico-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { assertUploadContentAllowed, MAX_FILTERABLE_TEXT_BYTES } from './preflight';
 import { getContentFilterError } from '../middleware/contentFilter';
 

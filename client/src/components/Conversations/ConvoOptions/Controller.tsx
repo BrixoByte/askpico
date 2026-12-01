@@ -1,12 +1,12 @@
 import { useRef, useCallback, useLayoutEffect } from 'react';
 import { useStore, useSetAtom } from 'jotai';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useParams, useNavigate } from 'react-router-dom';
-import { QueryKeys, dataService, isAssistantsEndpoint } from 'librechat-data-provider';
-import { sideChatAtom, sideChatBesideAtom, sideChatRequestAtom } from '@librechat/chat/react';
+import { QueryKeys, dataService, isAssistantsEndpoint } from 'pico-data-provider';
+import { sideChatAtom, sideChatBesideAtom, sideChatRequestAtom } from '@pico/chat/react';
 import type { MouseEvent, MutableRefObject } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import {
   useDeleteConversationMutation,
   useArchiveConvoMutation,

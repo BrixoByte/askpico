@@ -2,7 +2,7 @@ import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MarketplaceProvider, useMarketplaceHost } from '../MarketplaceContext';
 import { useChatContext } from '~/Providers';
@@ -12,8 +12,8 @@ const mockResetNewConversation = jest.fn();
 const mockUseChatHelpers = jest.fn();
 
 /** The provider's contract is the spec's; it records the pane and route it was built for. */
-jest.mock('@librechat/chat/react', () => {
-  const actual = jest.requireActual('@librechat/chat/react');
+jest.mock('@pico/chat/react', () => {
+  const actual = jest.requireActual('@pico/chat/react');
   return {
     ...actual,
     ChatProvider: ({

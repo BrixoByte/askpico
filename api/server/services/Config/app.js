@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const { CacheKeys } = require('librechat-data-provider');
-const { AppService } = require('@librechat/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
+const { AppService } = require('@pico/data-schemas');
 const {
   isEnabled,
   expandCustomEndpoint,
@@ -15,7 +15,7 @@ const {
   ioredisClient,
   cacheConfig,
   standardCache,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { setCachedTools } = require('./getCachedTools');
 const { loadAndFormatTools } = require('~/server/services/start/tools');
 const loadCustomConfig = require('./loadCustomConfig');
@@ -130,7 +130,7 @@ function invalidateConfigCaches(tenantId) {
  * The same clear for the admin reload route, then librechat.yaml loaded again here and, when it
  * loaded, the broadcast; resolves with what each step reached.
  * @param {string} [tenantId] - Optional tenant ID to scope override cache clearing.
- * @returns {Promise<import('@librechat/api').ConfigReloadReport>}
+ * @returns {Promise<import('@pico/api').ConfigReloadReport>}
  */
 function reloadConfigCaches(tenantId) {
   return configCacheInvalidation.reload(tenantId);

@@ -1,5 +1,5 @@
-import type { MCPOptions } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import type { MCPOptions } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { ParsedServerConfig } from './types';
 import { buildMCPDomainValidationConfig } from './domainValidation';
 import { OpenIDReauthRequiredError } from '~/utils/oidc';

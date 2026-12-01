@@ -6,7 +6,7 @@ import {
   SystemCategories,
   PromptGroupSources,
   Time,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model, Types } from 'mongoose';
 import type {
   IAclEntry,

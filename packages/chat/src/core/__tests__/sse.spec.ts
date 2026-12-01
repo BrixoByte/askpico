@@ -1,5 +1,5 @@
-import { request } from 'librechat-data-provider';
-import type { ChatEvent, TPayload } from 'librechat-data-provider';
+import { request } from 'pico-data-provider';
+import type { ChatEvent, TPayload } from 'pico-data-provider';
 import { createSSETransport } from '../transport';
 
 /**
@@ -313,7 +313,10 @@ describe('createSSETransport().reconnectToStream', () => {
   const OriginalXHR = global.XMLHttpRequest;
   const stream = {
     url: '/api/agents/chat/stream/convo-1?resume=true',
-    headers: { 'X-LibreChat-Generation-Protocol': '2' },
+    headers: {
+      'X-Pico-Generation-Protocol': '2',
+      'X-LibreChat-Generation-Protocol': '2',
+    },
   };
   let xhrs: FakeXHR[];
   let events: ChatEvent[];
@@ -352,6 +355,7 @@ describe('createSSETransport().reconnectToStream', () => {
     expect(current().url).toBe(stream.url);
     expect(current().headers).toEqual({
       Authorization: 'Bearer token-1',
+      'X-Pico-Generation-Protocol': '2',
       'X-LibreChat-Generation-Protocol': '2',
     });
   });
@@ -514,6 +518,7 @@ describe('createSSETransport().reconnectToStream', () => {
     expect(current().method).toBe('GET');
     expect(current().headers).toEqual({
       Authorization: 'Bearer token-2',
+      'X-Pico-Generation-Protocol': '2',
       'X-LibreChat-Generation-Protocol': '2',
     });
     expect(events).toEqual([]);

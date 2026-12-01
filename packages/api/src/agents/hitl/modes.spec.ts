@@ -1,5 +1,5 @@
 import { HookRegistry, createToolPolicyHook, executeHooks } from '@librechat/agents';
-import type { ToolApprovalGrantStorage, Agents } from 'librechat-data-provider';
+import type { ToolApprovalGrantStorage, Agents } from 'pico-data-provider';
 import type { AgentApprovalSource } from './modes';
 import {
   createAgentToolApprovalSession,

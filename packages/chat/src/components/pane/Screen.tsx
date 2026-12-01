@@ -1,7 +1,7 @@
 import { lazy, useMemo } from 'react';
-import { useLocalize } from '@librechat/client';
-import { buildTree } from 'librechat-data-provider';
-import type { TChatProject, TFile, TMessage } from 'librechat-data-provider';
+import { useLocalize } from '@pico/client';
+import { buildTree } from 'pico-data-provider';
+import type { TChatProject, TFile, TMessage } from 'pico-data-provider';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 import type { ChatScreenMessagesProps, ChatScreenMessagesSlots } from './messages';
 import type { ChatPaneProps } from './ChatPane';

@@ -1,10 +1,6 @@
 import { useEffect } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
-import {
-  AuthTypeEnum,
-  AuthorizationTypeEnum,
-  TokenExchangeMethodEnum,
-} from 'librechat-data-provider';
+import { AuthTypeEnum, AuthorizationTypeEnum, TokenExchangeMethodEnum } from 'pico-data-provider';
 import {
   OGDialog,
   OGDialogTrigger,
@@ -12,7 +8,7 @@ import {
   OGDialogTemplate,
   useToastContext,
   TrashIcon,
-} from '@librechat/client';
+} from '@pico/client';
 import type { AssistantPanelProps, ActionAuthForm } from '~/common';
 import BackButton from '~/components/SidePanel/BackButton';
 import { useAssistantsMapContext } from '~/Providers';

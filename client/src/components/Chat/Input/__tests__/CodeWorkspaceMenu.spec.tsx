@@ -1,10 +1,10 @@
 import { AxiosError } from 'axios';
 import { Provider, createStore } from 'jotai';
+import { dataService } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { dataService } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { AxiosResponse } from 'axios';
 import type { CodeWorkspaceResult } from '~/hooks';
 import { codeEnvironmentReconciliationsAtom } from '~/store/codeEnvironmentReconciliation';
@@ -13,9 +13,8 @@ import CodeWorkspaceMenu from '../CodeWorkspaceMenu';
 
 const mockShowToast = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 
@@ -32,7 +31,7 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const {
     CheckboxGlyph,
     TooltipAnchor,
@@ -40,7 +39,7 @@ jest.mock('@librechat/client', () => {
     mergeComposerClasses,
     disabledFillClasses,
     disabledInkClasses,
-  } = jest.requireActual('@librechat/client');
+  } = jest.requireActual('@pico/client');
   return {
     cn,
     CheckboxGlyph,

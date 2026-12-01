@@ -7,8 +7,8 @@ import {
   isBrowserEnrollmentStatusRequest,
   isBrowserEnrollmentRedemption,
   signBrowserEnrollmentRedemption,
-} from '@librechat/code/browser-enrollment';
-import type { BrowserEnrollmentApproval } from '@librechat/code/browser-enrollment';
+} from '@pico/code/browser-enrollment';
+import type { BrowserEnrollmentApproval } from '@pico/code/browser-enrollment';
 import { createSetupBridge, setupRedemptionContract } from './bridge';
 
 function approval(): BrowserEnrollmentApproval {

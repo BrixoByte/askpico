@@ -1,6 +1,6 @@
 jest.mock('../ResetApprovals', () => () => null);
 import React from 'react';
-import * as t from 'librechat-data-provider';
+import * as t from 'pico-data-provider';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import CategoryTabs from '../CategoryTabs';
@@ -107,9 +107,9 @@ jest.mock('~/Providers', () => ({
   })),
 }));
 
-// Mock @librechat/client toast context
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+// Mock @pico/client toast context
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: jest.fn(() => ({
     showToast: jest.fn(),
   })),

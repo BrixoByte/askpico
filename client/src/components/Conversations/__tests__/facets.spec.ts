@@ -1,5 +1,5 @@
 import { createStore } from 'jotai';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import {
   chatFacetParamsAtom,
   createdRangeAtom,

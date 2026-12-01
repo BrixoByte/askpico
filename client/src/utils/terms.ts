@@ -1,4 +1,4 @@
-import { QueryKeys, TERMS_NOT_ACCEPTED_CODE } from 'librechat-data-provider';
+import { QueryKeys, TERMS_NOT_ACCEPTED_CODE } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 
 /** Reads the stable code from a flat `{ code }` or a nested `{ error: { code } }` response body. */

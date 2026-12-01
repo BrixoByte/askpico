@@ -1,7 +1,7 @@
 import { memo, useId, useMemo, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { ChevronDown } from 'lucide-react';
-import { DropdownPopup, buttonVariants } from '@librechat/client';
+import { DropdownPopup, buttonVariants } from '@pico/client';
 import type { NavLink } from '~/common';
 import type * as t from '~/common';
 import { useActivePanel, resolveActivePanel } from '~/Providers';

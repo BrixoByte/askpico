@@ -4,9 +4,9 @@ const {
   createResetToolApprovalController,
   createContentFilter,
   extractToolArgumentContent,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { callTool, verifyToolAuth, getToolCalls } = require('~/server/controllers/tools');
-const { ResourceType, PermissionBits } = require('librechat-data-provider');
+const { ResourceType, PermissionBits } = require('pico-data-provider');
 const { checkPermission } = require('~/server/services/PermissionService');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const { resolveAllMcpConfigs } = require('~/server/services/MCP');

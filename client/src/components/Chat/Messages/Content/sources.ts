@@ -3,4 +3,4 @@ export {
   getCleanDomain,
   getSourceDomains,
   getUniqueDomainSources,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';

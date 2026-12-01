@@ -1,5 +1,5 @@
 import path from 'path';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 
 /** A stored file as a download needs it: the recorded object key when one exists, else the URL or path. */
 export type StoredFileRef = Pick<TFile, 'filepath'> & { storageKey?: string | null };

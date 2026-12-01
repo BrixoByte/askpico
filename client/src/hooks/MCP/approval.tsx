@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { DEFAULT_MCP_APP_OPERATION_LIMITS } from 'librechat-data-provider';
+import { DEFAULT_MCP_APP_OPERATION_LIMITS } from 'pico-data-provider';
 import {
   AlertDialog,
   Button,
@@ -9,7 +9,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@librechat/client';
+} from '@pico/client';
 import type { ComponentProps } from 'react';
 import { useLocalize } from '~/hooks';
 

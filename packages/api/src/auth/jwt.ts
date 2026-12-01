@@ -1,5 +1,5 @@
-import { runAsSystem } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+import { runAsSystem } from '@pico/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { AuthUserDocCacheMode, AuthUserDocCacheStore, CachedAuthUser } from './userDocCache';
 import {
   timeAuthUserLookup,

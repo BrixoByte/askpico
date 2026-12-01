@@ -1,9 +1,9 @@
 import { useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { MutationKeys, QueryKeys } from 'librechat-data-provider';
-import { Alert, Button, Spinner, TooltipAnchor } from '@librechat/client';
+import { MutationKeys, QueryKeys } from 'pico-data-provider';
+import { Alert, Button, Spinner, TooltipAnchor } from '@pico/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ChannelIdentityClient, ChannelLinkView } from 'librechat-data-provider';
+import type { ChannelIdentityClient, ChannelLinkView } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import DeleteChannelDialog from '~/components/SidePanel/Agents/DeleteChannelDialog';
 import { useGetAgentByIdQuery } from '~/data-provider';

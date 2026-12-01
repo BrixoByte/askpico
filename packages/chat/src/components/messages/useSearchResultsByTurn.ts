@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { Tools } from 'librechat-data-provider';
-import { useLocalize } from '@librechat/client';
-import type { TAttachment, SearchResultData, ResultReference } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import { useLocalize } from '@pico/client';
+import type { TAttachment, SearchResultData, ResultReference } from 'pico-data-provider';
 
 interface FileSource {
   fileId: string;

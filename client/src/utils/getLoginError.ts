@@ -1,4 +1,4 @@
-import { ErrorTypes, TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE } from 'librechat-data-provider';
+import { ErrorTypes, TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE } from 'pico-data-provider';
 import { TranslationKeys } from '~/hooks';
 
 const getLoginError = (errorText: string): TranslationKeys => {

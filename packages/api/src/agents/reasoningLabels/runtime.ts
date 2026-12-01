@@ -6,8 +6,8 @@ import {
   isOpaqueReasoning,
   advanceOpaqueReasoning,
   OPAQUE_REASONING_START,
-} from 'librechat-data-provider';
-import type { OpaqueReasoningCursor } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { OpaqueReasoningCursor } from 'pico-data-provider';
 import type { EventHandler } from '@librechat/agents';
 import type { LooseContentPart } from '~/agents/activityLabels/wiring';
 

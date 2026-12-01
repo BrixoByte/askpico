@@ -1,6 +1,6 @@
-const { isEnabled, publishConversationTitle, raceWithTimeout } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+const { isEnabled, publishConversationTitle, raceWithTimeout } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const getLogStores = require('~/cache/getLogStores');
 const { saveConvo, getConvo } = require('~/models');
 const { resolveConversationTitle } = require('../titlePolicy');

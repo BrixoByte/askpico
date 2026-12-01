@@ -3,8 +3,8 @@ import {
   AgentCapabilities,
   defaultAssistantsVersion,
   setPiiRegexProgramSizer,
-} from 'librechat-data-provider';
-import type { DeepPartial, TCustomConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { DeepPartial, TCustomConfig } from 'pico-data-provider';
 import { AppService, loadFiltersConfig, loadSummarizationConfig } from './service';
 import logger from '~/config/winston';
 

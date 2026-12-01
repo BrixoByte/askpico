@@ -1,4 +1,4 @@
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import { createChannelStorageConfigReader } from './config';
 
 it('fails closed until the configuration service installs its reader', async () => {

@@ -18,7 +18,7 @@ export default defineConfig({
   unbundle: true,
   sourcemap: true,
   checks: { circularDependency: true },
-  // Same as @librechat/client: the package stays CommonJS for its jest and babel configs while
+  // Same as @pico/client: the package stays CommonJS for its jest and babel configs while
   // shipping .mjs/.cjs pairs.
   fixedExtension: true,
   // Every third-party import is a peer the consuming app provides; only the package's own

@@ -1,6 +1,6 @@
 import React from 'react';
+import { cn } from '@pico/client';
 import { Clock4 } from 'lucide-react';
-import { cn } from '@librechat/client';
 
 export interface MentionItemProps {
   name: string;

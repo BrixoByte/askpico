@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import * as Ariakit from '@ariakit/react';
 import type { ReactNode } from 'react';
 

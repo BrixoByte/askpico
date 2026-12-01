@@ -7,7 +7,7 @@ import {
   roleDefaults,
   PermissionTypes,
   CacheKeys,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { IRole, IUser, RolePermissions } from '..';
 import { _resetStrictCache } from '../models/plugins/tenantIsolation';
 import { createRoleMethods, RoleDeletionError } from './role';

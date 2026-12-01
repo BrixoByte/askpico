@@ -80,24 +80,24 @@ test.describe('the parallel test runner', () => {
 
   test('each suite starts after the builds its specs import @scenario:each-suite-waits-for-the-builds-it-imports', () => {
     const tasks = plan('test:ci');
-    expect(get(tasks, '@librechat/data-schemas#test:ci').dependencies).toContain(
-      'librechat-data-provider#build',
+    expect(get(tasks, '@pico/data-schemas#test:ci').dependencies).toContain(
+      'pico-data-provider#build',
     );
-    expect(get(tasks, '@librechat/api#test:ci').dependencies).toEqual(
-      expect.arrayContaining(['librechat-data-provider#build', '@librechat/data-schemas#build']),
+    expect(get(tasks, '@pico/api#test:ci').dependencies).toEqual(
+      expect.arrayContaining(['pico-data-provider#build', '@pico/data-schemas#build']),
     );
-    expect(get(tasks, '@librechat/channel-gateway#test:ci').dependencies).toContain(
-      'librechat-data-provider#build',
+    expect(get(tasks, '@pico/channel-gateway#test:ci').dependencies).toContain(
+      'pico-data-provider#build',
     );
-    expect(get(tasks, '@librechat/backend#test:ci').dependencies).toEqual(
+    expect(get(tasks, '@pico/backend#test:ci').dependencies).toEqual(
       expect.arrayContaining([
-        'librechat-data-provider#build',
-        '@librechat/data-schemas#build',
-        '@librechat/api#build',
+        'pico-data-provider#build',
+        '@pico/data-schemas#build',
+        '@pico/api#build',
       ]),
     );
-    expect(get(tasks, '@librechat/frontend#test:ci').dependencies).toEqual(
-      expect.arrayContaining(['librechat-data-provider#build', '@librechat/client#build']),
+    expect(get(tasks, '@pico/frontend#test:ci').dependencies).toEqual(
+      expect.arrayContaining(['pico-data-provider#build', '@pico/client#build']),
     );
   });
 
@@ -125,15 +125,15 @@ test.describe('the package build cache', () => {
   });
 
   test('a package build hashes its shipped assets but not its specs @scenario:a-spec-edit-keeps-the-package-build-cached', () => {
-    const inputs = Object.keys(get(plan('build'), '@librechat/api#build').inputs);
+    const inputs = Object.keys(get(plan('build'), '@pico/api#build').inputs);
     expect(inputs).toContain('openapi/agents.openapi.json');
     expect(inputs.some((file) => /\.spec\.|\.test\.|__tests__\//.test(file))).toBe(false);
     expect(inputs.some((file) => file.startsWith('src/'))).toBe(true);
   });
 
   test('the client package rebuilds when its baked logger setting changes @scenario:client-package-build-tracks-baked-env', () => {
-    const off = get(plan('build', { VITE_ENABLE_LOGGER: 'false' }), '@librechat/client#build');
-    const on = get(plan('build', { VITE_ENABLE_LOGGER: 'true' }), '@librechat/client#build');
+    const off = get(plan('build', { VITE_ENABLE_LOGGER: 'false' }), '@pico/client#build');
+    const on = get(plan('build', { VITE_ENABLE_LOGGER: 'true' }), '@pico/client#build');
     expect(on.hash).not.toBe(off.hash);
   });
 });

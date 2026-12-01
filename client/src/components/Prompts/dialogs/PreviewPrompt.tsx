@@ -1,5 +1,5 @@
-import { OGDialogContent, OGDialog, OGDialogTitle } from '@librechat/client';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { OGDialogContent, OGDialog, OGDialogTitle } from '@pico/client';
+import type { TPromptGroup } from 'pico-data-provider';
 import PromptDetails from '../display/PromptDetails';
 import { useLocalize } from '~/hooks';
 

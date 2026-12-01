@@ -32,12 +32,12 @@ const mockHandlers = {
 const mockSyncPromptCatalog = jest.fn();
 const mockLogger = { warn: jest.fn(), error: jest.fn() };
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
   SystemCapabilities: { ACCESS_ADMIN: 'access:admin', MANAGE_PROMPTS: 'manage:prompts' },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createAdminLangfuseHandlers: jest.fn(() => mockHandlers),
 }));
 
@@ -94,7 +94,7 @@ describe('admin Langfuse routes', () => {
   let handlerDepsAtLoad;
   beforeAll(() => {
     createApp();
-    const { createAdminLangfuseHandlers } = require('@librechat/api');
+    const { createAdminLangfuseHandlers } = require('@pico/api');
     handlerDepsAtLoad = createAdminLangfuseHandlers.mock.calls[0]?.[0];
   });
 

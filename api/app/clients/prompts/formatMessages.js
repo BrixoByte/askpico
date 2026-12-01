@@ -1,5 +1,5 @@
-const { ATTACHMENT_ONLY_TEXT } = require('@librechat/api');
-const { EModelEndpoint, ContentTypes } = require('librechat-data-provider');
+const { ATTACHMENT_ONLY_TEXT } = require('@pico/api');
+const { EModelEndpoint, ContentTypes } = require('pico-data-provider');
 const { AIMessage, HumanMessage, SystemMessage } = require('@librechat/agents/langchain/messages');
 
 /**

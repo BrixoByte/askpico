@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { Button, Label, ControlCombobox } from '@librechat/client';
+import { Button, Label, ControlCombobox } from '@pico/client';
 import type {
   PromptSelection,
   TPromptGroupSource,
   LangfuseAgentInstructionsPromptSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { TranslationKeys } from '~/hooks';
 import type { AgentForm } from '~/common';

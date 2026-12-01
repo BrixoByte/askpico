@@ -1,6 +1,6 @@
 import { useMemo, useCallback, useSyncExternalStore } from 'react';
 import { useStore } from 'jotai';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import type { ChatActions, SendMessage, UseChatHelpers, SendMessageInput } from './types';
 import type { ChatContract, TAskProps } from './contract';
 import { getChatStatus, findLatest } from './status';

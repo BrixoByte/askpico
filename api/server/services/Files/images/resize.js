@@ -1,6 +1,6 @@
 const sharp = require('sharp');
-const { resolveImageMimeType } = require('@librechat/api');
-const { EModelEndpoint } = require('librechat-data-provider');
+const { resolveImageMimeType } = require('@pico/api');
+const { EModelEndpoint } = require('pico-data-provider');
 
 /**
  * Resizes an image from a given buffer based on the specified resolution.

@@ -1,7 +1,7 @@
 import React, { Profiler } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { render } from '@testing-library/react';
-import { splitMarkdownIntoBlocks, splitMarkdownIntoBlocksUncached } from '@librechat/chat';
+import { splitMarkdownIntoBlocks, splitMarkdownIntoBlocksUncached } from '@pico/chat';
 import { getRemarkPlugins, getRehypePlugins, getMarkdownComponents } from './markdownConfig';
 import { ArtifactProvider, CodeBlockProvider, MessageContext } from '~/Providers';
 import { getLoadedRehypeModules, loadRehypeModules } from './rehype';

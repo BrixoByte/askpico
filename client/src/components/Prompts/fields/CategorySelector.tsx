@@ -1,10 +1,10 @@
 import React, { useId, useMemo, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { useTranslation } from 'react-i18next';
-import { LocalStorageKeys } from 'librechat-data-provider';
+import { LocalStorageKeys } from 'pico-data-provider';
 import { useFormContext, Controller } from 'react-hook-form';
-import { DropdownPopup, disabledFillClasses } from '@librechat/client';
-import type { MenuItemProps } from '@librechat/client';
+import { DropdownPopup, disabledFillClasses } from '@pico/client';
+import type { MenuItemProps } from '@pico/client';
 import type { ReactNode } from 'react';
 import { usePromptGroupsContext } from '~/Providers';
 import { useCategories } from '~/hooks';

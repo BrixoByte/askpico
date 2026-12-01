@@ -1,4 +1,4 @@
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import type { PullRequestSource, PullRequestLookupStore, PullRequestSharedValue } from './types';
 import { createPullRequestLookup } from './lookup';
 import { PullRequestSourceError } from './types';

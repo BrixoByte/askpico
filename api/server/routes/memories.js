@@ -1,5 +1,5 @@
 const express = require('express');
-const { isValidMemoryKey } = require('@librechat/data-schemas');
+const { isValidMemoryKey } = require('@pico/data-schemas');
 const {
   countTokens,
   generateCheckAccess,
@@ -8,13 +8,13 @@ const {
   blockFilteredMemoryContent,
   projectStoredMemories,
   createMemoryManagementHandlers,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   PermissionTypes,
   PermissionBits,
   ResourceType,
   Permissions,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { checkPermission, findAccessibleResources } = require('~/server/services/PermissionService');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const {

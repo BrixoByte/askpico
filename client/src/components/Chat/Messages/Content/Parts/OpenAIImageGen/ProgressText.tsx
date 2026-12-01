@@ -1,6 +1,6 @@
 import { AGENT_STYLE_TOOLS } from '.';
-import { Shimmer } from '@librechat/client';
-import { useToolPreparation } from '@librechat/chat/components';
+import { Shimmer } from '@pico/client';
+import { useToolPreparation } from '@pico/chat/components';
 import { useLocalize } from '~/hooks';
 
 export default function ProgressText({

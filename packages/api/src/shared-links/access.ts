@@ -1,7 +1,7 @@
-import { ResourceType, PermissionBits } from 'librechat-data-provider';
-import { getTenantId, runAsSystem, tenantStorage, createMethods } from '@librechat/data-schemas';
-import type { IUser, ShareMethods } from '@librechat/data-schemas';
+import { ResourceType, PermissionBits } from 'pico-data-provider';
+import { getTenantId, runAsSystem, tenantStorage, createMethods } from '@pico/data-schemas';
 import type { Request, Response, NextFunction } from 'express';
+import type { IUser, ShareMethods } from '@pico/data-schemas';
 import { AccessControlService } from '~/acl/accessControlService';
 import { autoMigrateLegacyLink } from './service';
 import { isEnabled } from '~/utils';

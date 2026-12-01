@@ -1,10 +1,10 @@
-import { ASK_USER_QUESTION } from 'librechat-data-provider';
+import { ASK_USER_QUESTION } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
   TMessageContentParts,
   AskUserQuestionContentPart,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /**
  * UI-only content-part type used to render an `ask_user_question` pause inline

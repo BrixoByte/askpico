@@ -1,12 +1,12 @@
 /* Memories */
+import { QueryKeys, MutationKeys, dataService } from 'pico-data-provider';
 import { useQuery, useQueryClient, useMutation } from '@tanstack/react-query';
-import { QueryKeys, MutationKeys, dataService } from 'librechat-data-provider';
 import type {
   UseQueryOptions,
   UseMutationOptions,
   QueryObserverResult,
 } from '@tanstack/react-query';
-import type { TUserMemory, MemoriesResponse, UpdateMemoryResponse } from 'librechat-data-provider';
+import type { TUserMemory, MemoriesResponse, UpdateMemoryResponse } from 'pico-data-provider';
 
 export const useMemoriesQuery = (
   config?: UseQueryOptions<MemoriesResponse>,

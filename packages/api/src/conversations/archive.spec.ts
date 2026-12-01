@@ -1,14 +1,14 @@
 import express from 'express';
 import request from 'supertest';
-import { logger } from '@librechat/data-schemas';
-import { RetentionMode } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { RetentionMode } from 'pico-data-provider';
 
-import type { AppConfig, ConversationMethods } from '@librechat/data-schemas';
+import type { AppConfig, ConversationMethods } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { createArchiveAllHandler, createArchiveHandler } from './archive';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
   },

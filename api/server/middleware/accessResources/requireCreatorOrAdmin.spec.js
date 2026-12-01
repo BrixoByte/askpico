@@ -1,4 +1,4 @@
-const { SystemRoles } = require('librechat-data-provider');
+const { SystemRoles } = require('pico-data-provider');
 const { requireCreatorOrAdmin } = require('./requireCreatorOrAdmin');
 
 const ownerOf = (info) => info?.author;

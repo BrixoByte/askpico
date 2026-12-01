@@ -1,4 +1,4 @@
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
 import type { ProtectionFinding, TextContentFragment } from '../protection/types';
 import {
@@ -15,7 +15,7 @@ import {
 import { extractAssistantContent, extractPresetContent } from '../protection/adapters/submissions';
 import { ContentFilterInputTooLargeError, UninspectableFileError } from '../protection/files';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

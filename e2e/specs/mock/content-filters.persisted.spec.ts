@@ -1,9 +1,9 @@
 import { randomUUID } from 'crypto';
 import { ObjectId } from 'mongodb';
 import { expect, test } from '@playwright/test';
-import { FileContext } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
 import type { Document, Filter } from 'mongodb';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { withMongo } from './db';
 import { MOCK_ENDPOINTS, replyPrompt, replyText, selectMockEndpoint, sendMessage } from './helpers';
 import {

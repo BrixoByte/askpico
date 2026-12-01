@@ -7,12 +7,12 @@ import type { ComposerHintState } from '../hint';
 import Hints, { composerHintId } from '../Hints';
 
 /** The hint copy is the app's English, interpolated the way i18next does for these keys. */
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const english: Record<string, string> = jest.requireActual(
     '../../../../../../../client/src/locales/en/translation.json',
   );
   return {
-    ...jest.requireActual('@librechat/client'),
+    ...jest.requireActual('@pico/client'),
     useLocalize: () => (key: string, options?: Record<string, string | number>) => {
       const count = options?.count;
       const plural = count == null ? undefined : english[`${key}_${count === 1 ? 'one' : 'other'}`];

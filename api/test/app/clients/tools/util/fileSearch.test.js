@@ -1,10 +1,9 @@
 const axios = require('axios');
-const { ResourceType } = require('librechat-data-provider');
+const { ResourceType } = require('pico-data-provider');
 
 jest.mock('axios');
-jest.mock('@librechat/api', () => {
-  const { selectFileCitationSources, executeFileSearchQuery } =
-    jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const { selectFileCitationSources, executeFileSearchQuery } = jest.requireActual('@pico/api');
   return {
     generateShortLivedToken: jest.fn(),
     logAxiosError: jest.fn(),
@@ -13,7 +12,7 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     error: jest.fn(),
@@ -30,7 +29,7 @@ jest.mock('~/server/services/Files/permissions', () => ({
 }));
 
 const { createFileSearchTool, primeFiles } = require('~/app/clients/tools/util/fileSearch');
-const { generateShortLivedToken } = require('@librechat/api');
+const { generateShortLivedToken } = require('@pico/api');
 
 describe('fileSearch.js - agent file authorization', () => {
   it('uses the permission resource type established by the calling route', async () => {

@@ -1,7 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
-import { digestMCPAuthorityValue } from '@librechat/data-schemas';
-import type { ToolApprovalAuthKind } from 'librechat-data-provider';
+import { digestMCPAuthorityValue } from '@pico/data-schemas';
 import type { SubagentExecutionContext } from '@librechat/agents';
+import type { ToolApprovalAuthKind } from 'pico-data-provider';
 const invocationKey: unique symbol = Symbol('toolApprovalInvocation');
 const bindingKey: unique symbol = Symbol.for('librechat.toolApprovalBinding');
 const nameKey: unique symbol = Symbol.for('librechat.toolApprovalName');

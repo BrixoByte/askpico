@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const { createSlackWorkspaceRuntime, createProxyAwareFetch } = require('@librechat/api');
-const { createSlackWorkspaceStorage, logger } = require('@librechat/data-schemas');
+const { createSlackWorkspaceRuntime, createProxyAwareFetch } = require('@pico/api');
+const { createSlackWorkspaceStorage, logger } = require('@pico/data-schemas');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const { getAppConfig } = require('~/server/services/Config');
 const db = require('~/models');

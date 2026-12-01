@@ -1,6 +1,6 @@
 import { memo, useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
-import { Shimmer, useLocalize, useLanguage } from '@librechat/client';
+import { Shimmer, useLocalize, useLanguage } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 import { submissionStartFamily } from '../../react/generation';
 import { getElapsedDurationLabels } from './duration';

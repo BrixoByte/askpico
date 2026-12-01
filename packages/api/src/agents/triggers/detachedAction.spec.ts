@@ -1,4 +1,4 @@
-import type { AgentTriggerDeliveryRecord } from '@librechat/data-schemas';
+import type { AgentTriggerDeliveryRecord } from '@pico/data-schemas';
 import type { AgentTriggerEnvelope } from './envelope';
 import {
   createAgentEventActorDetachedActionLifecycle,

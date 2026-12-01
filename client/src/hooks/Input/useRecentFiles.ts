@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { DEFAULT_COMPOSER_RECENT_FILES } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { DEFAULT_COMPOSER_RECENT_FILES } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { AttachExistingContext } from '~/hooks/Files/useAttachExisting';
 import { useGetFiles, useGetRecentFiles, useGetStartupConfig } from '~/data-provider';
 import useAttachExisting from '~/hooks/Files/useAttachExisting';

@@ -3,7 +3,7 @@ import {
   EModelEndpoint,
   CODE_APPROVAL_MODES,
   getAllowedCodeApprovalModes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TConfig,
@@ -12,7 +12,7 @@ import type {
   CodeEnvironmentMode,
   TPublicCodeEnvironment,
   CodeWorkspaceSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReachableAgents } from './routing';
 import { findExecutionEnvironment } from './routing';
 

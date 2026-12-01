@@ -1,5 +1,5 @@
 jest.mock('axios');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
 }));
 jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));

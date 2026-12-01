@@ -1,8 +1,8 @@
 import { createHash } from 'crypto';
-import { FileContext, FileSources } from 'librechat-data-provider';
-import type { TChatProject, TChatProjectFile, TFile } from 'librechat-data-provider';
-import type { IChatProject, ProjectFileRecord } from '@librechat/data-schemas';
-export type { ProjectFileRecord } from '@librechat/data-schemas';
+import { FileContext, FileSources } from 'pico-data-provider';
+import type { TChatProject, TChatProjectFile, TFile } from 'pico-data-provider';
+import type { IChatProject, ProjectFileRecord } from '@pico/data-schemas';
+export type { ProjectFileRecord } from '@pico/data-schemas';
 
 export type CanonicalProjectResource = {
   file_id: string;

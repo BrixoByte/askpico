@@ -1,4 +1,4 @@
-import type { TUserMemory } from 'librechat-data-provider';
+import type { TUserMemory } from 'pico-data-provider';
 import MemoryEmptyState from './MemoryEmptyState';
 import { getMemoryListKey } from './address';
 import MemoryCard from './MemoryCard';

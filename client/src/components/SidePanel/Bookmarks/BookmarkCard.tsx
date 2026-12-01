@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
 import { GripVertical } from 'lucide-react';
 import { useDrag, useDrop } from 'react-dnd';
-import { useToastContext } from '@librechat/client';
-import type { TConversationTag } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import type { TConversationTag } from 'pico-data-provider';
 import { useConversationTagMutation } from '~/data-provider';
 import BookmarkCardActions from './BookmarkCardActions';
 import { NotificationSeverity } from '~/common';

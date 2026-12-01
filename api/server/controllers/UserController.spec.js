@@ -28,8 +28,8 @@ const mockEmailChangeService = {
 };
 const mockCreateEmailChangeService = jest.fn(() => mockEmailChangeService);
 
-jest.mock('@librechat/data-schemas', () => {
-  const actual = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     logger: {
@@ -111,8 +111,8 @@ jest.mock('sharp', () =>
   })),
 );
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   createEmailChangeService: (...args) => mockCreateEmailChangeService(...args),
   needsRefresh: jest.fn(),
   getNewS3URL: jest.fn(),
@@ -210,8 +210,8 @@ const {
 } = require('~/models');
 const { verifyEmail, resendVerificationEmail } = require('~/server/services/AuthService');
 const { updateUserPluginAuth, deleteUserPluginAuth } = require('~/server/services/PluginService');
-const { webSearchSelectionFields } = require('@librechat/data-schemas');
-const { PUBLIC_USER_RESPONSE_FIELDS } = require('@librechat/api');
+const { webSearchSelectionFields } = require('@pico/data-schemas');
+const { PUBLIC_USER_RESPONSE_FIELDS } = require('@pico/api');
 
 describe('updateUserPluginsController', () => {
   const mockRes = {
@@ -344,7 +344,7 @@ describe('emailChangeService dependencies', () => {
 
   it('resolves a tenant-less domain policy outside the cross-tenant system context', async () => {
     const { getAppConfig } = require('~/server/services/Config');
-    const { getTenantId, SYSTEM_TENANT_ID } = require('@librechat/data-schemas');
+    const { getTenantId, SYSTEM_TENANT_ID } = require('@pico/data-schemas');
     let observedTenant = 'unset';
     getAppConfig.mockImplementation(async () => {
       observedTenant = getTenantId();
@@ -362,7 +362,7 @@ describe('emailChangeService dependencies', () => {
 
   it('keeps the domain policy of a tenant user scoped to their own tenant', async () => {
     const { getAppConfig } = require('~/server/services/Config');
-    const { getTenantId } = require('@librechat/data-schemas');
+    const { getTenantId } = require('@pico/data-schemas');
     let observedTenant = 'unset';
     getAppConfig.mockImplementation(async () => {
       observedTenant = getTenantId();
@@ -745,7 +745,7 @@ describe('deleteUserController', () => {
 
   it('normalizes an empty account tenant before checkpoint erasure', async () => {
     const userId = new mongoose.Types.ObjectId();
-    const actual = jest.requireActual('@librechat/api');
+    const actual = jest.requireActual('@pico/api');
     const owner = actual.checkpointOwnerNamespacePrefix(userId.toString());
     for (const name of ['agent_checkpoints', 'agent_checkpoint_writes']) {
       await mongoose.connection.db.collection(name).insertMany([
@@ -799,7 +799,7 @@ describe('deleteUserController', () => {
       .collection('agent_checkpoint_writes')
       .insertMany(checkpointDocuments);
     mockDeleteOwnedAgentCheckpoints.mockImplementationOnce((...args) =>
-      jest.requireActual('@librechat/api').deleteOwnedAgentCheckpoints(...args),
+      jest.requireActual('@pico/api').deleteOwnedAgentCheckpoints(...args),
     );
     deleteConvos.mockResolvedValueOnce({ deletedCount: 1, conversationIds: ['collision-id'] });
     mockGetActiveJobIdsForUser.mockResolvedValueOnce([

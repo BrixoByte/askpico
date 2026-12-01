@@ -8,14 +8,14 @@ import {
   PrincipalModel,
   MCPOptionsSchema,
   TokenExchangeMethodEnum,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ParsedServerConfig } from '~/mcp/types';
 
 type ServerConfigsDBType = import('../db/ServerConfigsDB').ServerConfigsDB;
 type MCPOAuthHandlerType = typeof import('~/mcp/oauth').MCPOAuthHandler;
-type CreateMethodsType = typeof import('@librechat/data-schemas').createMethods;
-type CreateModelsType = typeof import('@librechat/data-schemas').createModels;
-type RoleBitsType = typeof import('@librechat/data-schemas').RoleBits;
+type CreateMethodsType = typeof import('@pico/data-schemas').createMethods;
+type CreateModelsType = typeof import('@pico/data-schemas').createModels;
+type RoleBitsType = typeof import('@pico/data-schemas').RoleBits;
 
 let mongoServer: MongoMemoryServer;
 let serverConfigsDB: ServerConfigsDBType;
@@ -24,7 +24,7 @@ let MCPOAuthHandler: MCPOAuthHandlerType;
 let createModels: CreateModelsType;
 let createMethods: CreateMethodsType;
 let RoleBits: RoleBitsType;
-let encrypt: typeof import('@librechat/data-schemas').encrypt;
+let encrypt: typeof import('@pico/data-schemas').encrypt;
 let getUserMCPAuthMap: typeof import('~/mcp/auth').getUserMCPAuthMap;
 let processMCPEnv: typeof import('~/utils/env').processMCPEnv;
 let getMissingCustomUserVars: typeof import('~/mcp/utils').getMissingCustomUserVars;
@@ -61,7 +61,7 @@ beforeAll(async () => {
   jest.resetModules();
 
   // Dynamic imports after setting env vars
-  const dataSchemas = await import('@librechat/data-schemas');
+  const dataSchemas = await import('@pico/data-schemas');
   createModels = dataSchemas.createModels;
   createMethods = dataSchemas.createMethods;
   RoleBits = dataSchemas.RoleBits;

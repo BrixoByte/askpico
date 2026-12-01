@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 interface DisableTwoFactorToggleProps {

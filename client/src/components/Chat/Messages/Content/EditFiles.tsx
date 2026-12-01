@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { FileContainer, AttachmentImage as Image } from '@librechat/chat/components';
-import type { TFile } from 'librechat-data-provider';
+import { FileContainer, AttachmentImage as Image } from '@pico/chat/components';
+import type { TFile } from 'pico-data-provider';
 import { getCachedPreview } from '~/utils';
 import { useLocalize } from '~/hooks';
 

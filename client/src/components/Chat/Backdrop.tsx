@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { IThemeAppearance } from '@librechat/client';
+import type { IThemeAppearance } from '@pico/client';
 import type { ComponentType } from 'react';
 
 /**

@@ -1,5 +1,5 @@
 import { Trans } from 'react-i18next';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { hasPublishedPolicies, policyUrls } from '~/utils/policies';
 import { useLocalize } from '~/hooks';
 

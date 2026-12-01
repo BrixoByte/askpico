@@ -11,12 +11,12 @@ const mockGetSkillByIdQuery = jest.fn(() => ({
   data: null as { _id: string; name: string } | null,
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   PermissionTypes: { SKILLS: 'skills' },
   Permissions: { USE: 'use', CREATE: 'create' },
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Spinner: () => <div data-testid="spinner" />,
   useMediaQuery: (query: string) => mockUseMediaQuery(query),
   useRemScale: () => 1,

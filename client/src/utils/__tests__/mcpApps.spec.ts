@@ -1,5 +1,5 @@
-import { normalizeMCPAppCspDeclaration, request } from 'librechat-data-provider';
-import type { UIResource } from 'librechat-data-provider';
+import { normalizeMCPAppCspDeclaration, request } from 'pico-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import {
   isAllowedAppLink,
   getMCPSandboxUrl,

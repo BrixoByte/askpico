@@ -16,7 +16,7 @@ const mockCreateAgentTriggerIngressHandlers = jest.fn((dependencies) => {
   };
 });
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createAgentEventBindingHandlers: () => ({
     register: mockRegisterBinding,
     resolve: mockResolveBinding,

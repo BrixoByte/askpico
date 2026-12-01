@@ -1,14 +1,14 @@
 import React from 'react';
 import { Provider, createStore } from 'jotai';
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TUserFavorite } from 'librechat-data-provider';
+import type { TUserFavorite } from 'pico-data-provider';
 import useFavoritesData from '~/components/Nav/Favorites/useFavoritesData';
 import useFavorites from '~/hooks/useFavorites';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -42,8 +42,8 @@ jest.mock('~/hooks/Input/useSelectMention', () => ({
   default: () => ({}),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

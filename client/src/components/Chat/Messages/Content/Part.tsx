@@ -5,13 +5,13 @@ import {
   ToolPreparation,
   Container,
   AskUserQuestionCall,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import {
   isBashProgrammaticToolCall,
   getAskUserQuestionPart,
   getActivityLabelPart,
   getActivityLabelText,
-} from '@librechat/chat';
+} from '@pico/chat';
 import {
   Tools,
   Constants,
@@ -22,14 +22,14 @@ import {
   isImageVisionTool,
   hasToolCallPreview,
   getToolCallPreviewRevision,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ToolRenderer,
   AgentToolCall,
   PartRenderers,
   ToolRenderProps,
-} from '@librechat/chat/components';
-import type { TMessageContentParts, TAttachment, PartMetadata } from 'librechat-data-provider';
+} from '@pico/chat/components';
+import type { TMessageContentParts, TAttachment, PartMetadata } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   ImageGen,

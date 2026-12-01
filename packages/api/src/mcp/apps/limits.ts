@@ -3,10 +3,10 @@ import {
   ViolationTypes,
   resolveMCPAppRateLimits,
   DEFAULT_MCP_APP_ADMISSION_REQUESTS_PER_MINUTE,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AugmentedRequest, Store } from 'express-rate-limit';
 import type { Request, RequestHandler, Response } from 'express';
-import type { TCustomConfig } from 'librechat-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 
 type MCPAppRateLimitKind = 'resource' | 'toolCall';
 
