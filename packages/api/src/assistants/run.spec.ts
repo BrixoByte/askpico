@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { EventEmitter } from 'events';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { logger, createModels, createMethods } from '@librechat/data-schemas';
+import { logger, createModels, createMethods } from '@pico/data-schemas';
 import type { GenerationJobManagerClass } from '~/stream';
 import {
   AssistantRun,

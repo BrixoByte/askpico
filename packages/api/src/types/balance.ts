@@ -1,4 +1,4 @@
-import type { BalanceRefillMode, RefillIntervalUnit } from 'librechat-data-provider';
+import type { BalanceRefillMode, RefillIntervalUnit } from 'pico-data-provider';
 
 export interface BalanceUpdateFields {
   user?: string;

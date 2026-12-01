@@ -1,5 +1,5 @@
 import { trace } from '@opentelemetry/api';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { Server, ServerCredentials } from '@grpc/grpc-js';
 import type { sendUnaryData, ServerUnaryCall, ServiceDefinition } from '@grpc/grpc-js';
 import { initializeTelemetry, resetTelemetryForTests, shutdownTelemetry } from './sdk';

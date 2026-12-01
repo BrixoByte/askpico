@@ -4,11 +4,7 @@
  * Core service for processing Open Responses API requests.
  * Handles input conversion, message formatting, and request validation.
  */
-import {
-  ContentTypes,
-  isCodeEnvironmentMode,
-  isCodeWorkspaceSelections,
-} from 'librechat-data-provider';
+import { ContentTypes, isCodeEnvironmentMode, isCodeWorkspaceSelections } from 'pico-data-provider';
 import type { ProcessedToolCall } from '@librechat/agents';
 import type { Response as ServerResponse } from 'express';
 import type {

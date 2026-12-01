@@ -14,7 +14,7 @@ import {
 import { createIoRedisSubscriber, duplicateIoRedisClient } from '~/cache/redisUtils';
 import { startRespServer, waitFor } from '~/cache/__tests__/resp.helper';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
 }));
 jest.mock('~/utils', () => ({

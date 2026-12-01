@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const { convertImageBuffer } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { convertImageBuffer } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const { resizeImageBuffer } = require('../images/resize');
 const { updateUser, updateFile } = require('~/models');
 const { saveBufferToFirebase } = require('./crud');

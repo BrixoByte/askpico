@@ -17,14 +17,14 @@
  * @module packages/api/src/agents/deferral
  */
 
-import { Constants, AgentCapabilities } from 'librechat-data-provider';
+import { Constants, AgentCapabilities } from 'pico-data-provider';
 import {
   SkillToolDefinition,
   ToolSearchToolDefinition,
   BashProgrammaticToolCallingDefinition,
 } from '@librechat/agents';
 import type { LCTool, LCToolRegistry, Providers } from '@librechat/agents';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { CapabilityToolNames } from './selection';
 import {
   resolveToolOption,

@@ -40,42 +40,41 @@ const mockGenerationJobManager = {
   },
 };
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
-  redactMessage: jest.requireActual('@librechat/data-schemas').redactMessage,
+  redactMessage: jest.requireActual('@pico/data-schemas').redactMessage,
   tenantStorage: {
     run: (...args) => mockTenantStorageRun(...args),
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   getTrustedNewConversationId: (...args) =>
-    jest.requireActual('@librechat/api').getTrustedNewConversationId(...args),
+    jest.requireActual('@pico/api').getTrustedNewConversationId(...args),
   buildGenerationStartedResponse: (...args) =>
-    jest.requireActual('@librechat/api').buildGenerationStartedResponse(...args),
-  describeCreatedTurn: (...args) =>
-    jest.requireActual('@librechat/api').describeCreatedTurn(...args),
+    jest.requireActual('@pico/api').buildGenerationStartedResponse(...args),
+  describeCreatedTurn: (...args) => jest.requireActual('@pico/api').describeCreatedTurn(...args),
   savePrivateTextMessage: (save, _req, ...args) => save(...args),
   savePrivateTextErrorTurn: (...args) =>
-    jest.requireActual('@librechat/api').savePrivateTextErrorTurn(...args),
+    jest.requireActual('@pico/api').savePrivateTextErrorTurn(...args),
   getUserFacingGenerationError: (...args) =>
-    jest.requireActual('@librechat/api').getUserFacingGenerationError(...args),
+    jest.requireActual('@pico/api').getUserFacingGenerationError(...args),
   stampPreliminaryPrivateTextMessage: (_req, message) => message,
   getAgentErrorMetadata: (...args) =>
-    jest.requireActual('@librechat/api').getAgentErrorMetadata(...args),
+    jest.requireActual('@pico/api').getAgentErrorMetadata(...args),
   applyForcedTemporaryRequest: jest.fn(),
-  resolveResumableRetention: jest.requireActual('@librechat/api').resolveResumableRetention,
+  resolveResumableRetention: jest.requireActual('@pico/api').resolveResumableRetention,
   planDisconnectSnapshot: (...args) =>
-    jest.requireActual('@librechat/api').planDisconnectSnapshot(...args),
+    jest.requireActual('@pico/api').planDisconnectSnapshot(...args),
   createDisconnectSnapshotQueue: (...args) =>
-    jest.requireActual('@librechat/api').createDisconnectSnapshotQueue(...args),
+    jest.requireActual('@pico/api').createDisconnectSnapshotQueue(...args),
   announceDisconnectSnapshot: (...args) =>
-    jest.requireActual('@librechat/api').announceDisconnectSnapshot(...args),
+    jest.requireActual('@pico/api').announceDisconnectSnapshot(...args),
   settleExistingRowsBeforeErrorTurn: (...args) =>
-    jest.requireActual('@librechat/api').settleExistingRowsBeforeErrorTurn(...args),
+    jest.requireActual('@pico/api').settleExistingRowsBeforeErrorTurn(...args),
   sendEvent: jest.fn(),
   persistedReasoningOverrideFields:
-    jest.requireActual('@librechat/api').persistedReasoningOverrideFields,
+    jest.requireActual('@pico/api').persistedReasoningOverrideFields,
   isScheduleFireRequest: jest.fn(() => false),
   createScheduleExecutionContext: jest.fn(() => undefined),
   exemptFromConcurrencyLimiter: jest.fn(() => false),
@@ -92,20 +91,20 @@ jest.mock('@librechat/api', () => ({
   })),
   buildMessageFiles: jest.fn(() => []),
   resolveTitleTiming: jest.fn(() => 'immediate'),
-  createConvoPersistenceSignal: jest.requireActual('@librechat/api').createConvoPersistenceSignal,
-  recoverTurnMessageReference: jest.requireActual('@librechat/api').recoverTurnMessageReference,
-  resolveConversationAnchor: jest.requireActual('@librechat/api').resolveConversationAnchor,
-  resolveRunCodeWorkspaces: jest.requireActual('@librechat/api').resolveRunCodeWorkspaces,
+  createConvoPersistenceSignal: jest.requireActual('@pico/api').createConvoPersistenceSignal,
+  recoverTurnMessageReference: jest.requireActual('@pico/api').recoverTurnMessageReference,
+  resolveConversationAnchor: jest.requireActual('@pico/api').resolveConversationAnchor,
+  resolveRunCodeWorkspaces: jest.requireActual('@pico/api').resolveRunCodeWorkspaces,
   shouldPersistCodeWorkspaceInitializationError:
-    jest.requireActual('@librechat/api').shouldPersistCodeWorkspaceInitializationError,
+    jest.requireActual('@pico/api').shouldPersistCodeWorkspaceInitializationError,
   resolvePersistableCodeEnvironmentDecision: (...args) =>
-    jest.requireActual('@librechat/api').resolvePersistableCodeEnvironmentDecision(...args),
-  getSafeErrorMetadata: jest.requireActual('@librechat/api').getSafeErrorMetadata,
-  logGenerationStartFailure: jest.requireActual('@librechat/api').logGenerationStartFailure,
+    jest.requireActual('@pico/api').resolvePersistableCodeEnvironmentDecision(...args),
+  getSafeErrorMetadata: jest.requireActual('@pico/api').getSafeErrorMetadata,
+  logGenerationStartFailure: jest.requireActual('@pico/api').logGenerationStartFailure,
   startAgentProjectContextResolution:
-    jest.requireActual('@librechat/api').startAgentProjectContextResolution,
-  assertChatProjectInstructions: jest.requireActual('@librechat/api').assertChatProjectInstructions,
-  getChatProjectTurnFailure: jest.requireActual('@librechat/api').getChatProjectTurnFailure,
+    jest.requireActual('@pico/api').startAgentProjectContextResolution,
+  assertChatProjectInstructions: jest.requireActual('@pico/api').assertChatProjectInstructions,
+  getChatProjectTurnFailure: jest.requireActual('@pico/api').getChatProjectTurnFailure,
   GenerationJobManager: mockGenerationJobManager,
   getReferencedQuotes: jest.fn(() => null),
   cleanupMCPRequestContext: jest.fn(),

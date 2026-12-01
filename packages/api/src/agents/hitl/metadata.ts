@@ -1,5 +1,5 @@
-import { Constants, normalizeServerName } from 'librechat-data-provider';
-import type { ToolApprovalAuthKind } from 'librechat-data-provider';
+import { Constants, normalizeServerName } from 'pico-data-provider';
+import type { ToolApprovalAuthKind } from 'pico-data-provider';
 import type { MCPToolReviewAuthorityInput } from '~/mcp/approval';
 import type { AgentApprovalDefinition } from './modes';
 import { buildMCPToolReviewAuthority, getMCPToolApprovalAuthKind } from '~/mcp/approval';

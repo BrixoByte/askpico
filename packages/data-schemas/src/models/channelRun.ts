@@ -3,7 +3,7 @@ import type {
   ChannelRunView,
   ChannelRunPrincipal,
   ChannelDeliveryReceipt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import { applyTenantIsolation } from './plugins/tenantIsolation';
 

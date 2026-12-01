@@ -1,4 +1,4 @@
-import { TooltipAnchor, NewChatIcon, Button } from '@librechat/client';
+import { TooltipAnchor, NewChatIcon, Button } from '@pico/client';
 import { useShortcutAriaKey, useShortcutHint } from '~/hooks/useKeyboardShortcuts';
 import useNewChat from '~/hooks/Conversations/useNewChat';
 import { useLocalize } from '~/hooks';

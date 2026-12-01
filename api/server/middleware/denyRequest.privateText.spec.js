@@ -3,8 +3,8 @@ const mockSaveMessage = jest.fn();
 const mockSendEvent = jest.fn();
 const mockSendError = jest.fn().mockResolvedValue(undefined);
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   sendEvent: (...args) => mockSendEvent(...args),
 }));
 jest.mock('~/models', () => ({
@@ -14,7 +14,7 @@ jest.mock('~/server/middleware/error', () => ({
   sendError: (...args) => mockSendError(...args),
 }));
 
-const { createPrivateTextIngress } = require('@librechat/api');
+const { createPrivateTextIngress } = require('@pico/api');
 const denyRequest = require('./denyRequest');
 const original = 'alice@example.com';
 

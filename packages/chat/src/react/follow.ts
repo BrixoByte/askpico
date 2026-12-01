@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import type { TMessage, ChatEvent, ChatFinalFrame } from 'librechat-data-provider';
+import type { TMessage, ChatEvent, ChatFinalFrame } from 'pico-data-provider';
 import type {
   ChatStatus,
   ChatGeneration,

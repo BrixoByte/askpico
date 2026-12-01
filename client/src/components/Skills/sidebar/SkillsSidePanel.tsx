@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useRecoilValue } from 'recoil';
 import { useParams } from 'react-router-dom';
-import type { TSkillListResponse } from 'librechat-data-provider';
+import type { TSkillListResponse } from 'pico-data-provider';
 import { PanelContent, ListLoading } from '~/components/ui';
 import SkillListSkeleton from '../lists/SkillListSkeleton';
 import { useSkillsInfiniteQuery } from '~/data-provider';

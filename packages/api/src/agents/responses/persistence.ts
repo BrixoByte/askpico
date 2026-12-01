@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from 'uuid';
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import type { Agents } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { Response } from './types';
 
 const rootParent = String(Constants.NO_PARENT);

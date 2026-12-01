@@ -1,4 +1,4 @@
-import { ReasoningEffort } from 'librechat-data-provider';
+import { ReasoningEffort } from 'pico-data-provider';
 import {
   persistedReasoningOverrideFields,
   resolvePersistedReasoningOverride,

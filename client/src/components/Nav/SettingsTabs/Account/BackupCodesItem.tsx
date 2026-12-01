@@ -17,13 +17,13 @@ import {
   Spinner,
   TooltipAnchor,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   TRegenerateBackupCodesResponse,
   TRegenerateBackupCodesRequest,
   TBackupCode,
   TUser,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import BackupCodeInput, { isBackupCode } from '~/components/Auth/BackupCodeInput';
 import { useRegenerateBackupCodesMutation } from '~/data-provider';
 import { useAuthContext, useLocalize } from '~/hooks';

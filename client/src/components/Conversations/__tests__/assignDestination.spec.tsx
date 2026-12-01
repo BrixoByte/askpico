@@ -1,4 +1,4 @@
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -13,7 +13,7 @@ jest.mock('~/data-provider/Projects/mutations', () => ({
   getPendingAssignment: () => mockPending,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

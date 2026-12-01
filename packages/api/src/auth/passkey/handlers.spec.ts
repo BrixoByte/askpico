@@ -1,10 +1,10 @@
 import mongoose from 'mongoose';
 import { createHash } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { FileSources, MAX_PASSKEYS_PER_USER } from 'librechat-data-provider';
-import { logger, createMethods, createModels } from '@librechat/data-schemas';
+import { FileSources, MAX_PASSKEYS_PER_USER } from 'pico-data-provider';
+import { logger, createMethods, createModels } from '@pico/data-schemas';
 import type { RegistrationResponseJSON } from '@simplewebauthn/server';
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type {
   PasskeyAccount,

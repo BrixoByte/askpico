@@ -1,5 +1,5 @@
-import { highContrastDarkTheme, highContrastLightTheme } from '@librechat/client';
-import type { IThemeRGB } from '@librechat/client';
+import { highContrastDarkTheme, highContrastLightTheme } from '@pico/client';
+import type { IThemeRGB } from '@pico/client';
 
 const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'mailto:', 'tel:']);
 

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import type { ConversationSeenSource } from '@librechat/chat/react';
+import type { ConversationSeenSource } from '@pico/chat/react';
 import {
   findConvoInAllQueries,
   isConversationUnseen,

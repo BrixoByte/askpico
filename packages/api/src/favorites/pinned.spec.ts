@@ -1,4 +1,4 @@
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { AuthUserDocCacheStore } from '~/auth/userDocCache';
 import type { PinnedOrderHandlersDeps } from './pinned';
@@ -10,8 +10,8 @@ import {
 } from '~/auth/userDocCache';
 import { createPinnedOrderHandlers } from './pinned';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

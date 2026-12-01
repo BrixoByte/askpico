@@ -2,7 +2,7 @@ import type {
   DeleteFilesOptions,
   DeleteFilesResult,
   FileDeletionSnapshot,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { FileDeletionOutcome } from './deletion';
 import { getSafeErrorMetadata } from '../utils/errors';
 

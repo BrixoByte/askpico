@@ -1,5 +1,5 @@
-import { ResourceType } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 
 // ---------------------------------------------------------------------------
 // System Capabilities

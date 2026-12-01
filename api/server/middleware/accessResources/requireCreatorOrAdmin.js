@@ -1,4 +1,4 @@
-const { SystemRoles } = require('librechat-data-provider');
+const { SystemRoles } = require('pico-data-provider');
 
 /**
  * Restricts deletion to the resource's creator or an admin. Runs after an ACL middleware that

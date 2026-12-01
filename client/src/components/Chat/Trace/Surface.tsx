@@ -1,7 +1,7 @@
 import { Suspense, useId, useRef, useState, useEffect } from 'react';
 import { useAtom } from 'jotai';
 import { X } from 'lucide-react';
-import { Button, Spinner } from '@librechat/client';
+import { Button, Spinner } from '@pico/client';
 import type { ReactNode } from 'react';
 import { traceViewerConversationAtom } from './store';
 import { lazyWithRecovery } from '~/lib/assets/lazy';

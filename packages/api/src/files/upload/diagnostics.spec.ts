@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { warnOnUnreachableDeliveryPaths } from './diagnostics';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn() },
 }));
 

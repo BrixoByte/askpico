@@ -1,12 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { Trans } from 'react-i18next';
 import { Link2Off, QrCode, RotateCw, Share, Users } from 'lucide-react';
-import {
-  PermissionTypes,
-  Permissions,
-  PermissionBits,
-  ResourceType,
-} from 'librechat-data-provider';
+import { PermissionTypes, Permissions, PermissionBits, ResourceType } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -20,8 +15,8 @@ import {
   useMediaQuery,
   useToastContext,
   OGDialogContent,
-} from '@librechat/client';
-import type { TSharedLinkGetResponse } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TSharedLinkGetResponse } from 'pico-data-provider';
 import {
   useCreateSharedLinkMutation,
   useUpdateSharedLinkMutation,

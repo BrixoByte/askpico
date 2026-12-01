@@ -3,18 +3,18 @@ import { RecoilRoot } from 'recoil';
 import { DndProvider } from 'react-dnd';
 import { useForm } from 'react-hook-form';
 import { HTML5Backend } from 'react-dnd-html5-backend';
-import { QueryKeys, EModelEndpoint } from 'librechat-data-provider';
+import { QueryKeys, EModelEndpoint } from 'pico-data-provider';
 import { act, render, screen, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useNavigate, useLocation } from 'react-router-dom';
-import { filesFamily, isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
+import { filesFamily, isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
 import { Provider as JotaiProvider, createStore, getDefaultStore, useAtom } from 'jotai';
 import {
   activeGenerationCreatedAtByConvoId,
   activeGenerationProtocolVersionByConvoId,
   showStopButtonByIndex,
-} from '@librechat/chat/react';
-import type { TConversation } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TConversation } from 'pico-data-provider';
 import type { Transport } from '~/hooks/Chat/contract';
 import type { ChatFormValues } from '~/common';
 import { ChatTransportContext, defaultChatTransport } from '~/Providers/ChatTransportContext';

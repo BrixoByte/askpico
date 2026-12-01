@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'librechat-data-provider';
-import type { ISession, OIDCTokens } from '@librechat/data-schemas';
+import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'pico-data-provider';
+import type { ISession, OIDCTokens } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { TokenIssuance, TwoFactorAccount } from './twoFactor';
 import {

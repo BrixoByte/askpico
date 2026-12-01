@@ -1,11 +1,11 @@
 import { renderHook, act } from '@testing-library/react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
-import { pendingReasoningOverrideFamily } from '@librechat/chat/react';
+import { pendingReasoningOverrideFamily } from '@pico/chat/react';
 import {
   revealedQueuedTurnFamily,
   submissionStartFamily,
   showStopButtonByIndex,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   Tools,
   Constants,
@@ -14,7 +14,7 @@ import {
   EModelEndpoint,
   createPayload,
   CODE_ENVIRONMENT_DECISION_VERSION,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TConfig,
@@ -23,8 +23,8 @@ import type {
   TSubmission,
   TReasoningOverride,
   TEphemeralAgent,
-} from 'librechat-data-provider';
-import type { CodeApprovalModeInputs, CodeWorkspaceInputs } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { CodeApprovalModeInputs, CodeWorkspaceInputs } from '@pico/chat';
 import type { ReactNode } from 'react';
 import type { ExtendedFile } from '~/common';
 import {
@@ -402,7 +402,7 @@ describe('useChatFunctions ask', () => {
       );
 
       expect(
-        write.mock.calls.filter(([key]) => key === 'librechat-submitted-paste-file-ids'),
+        write.mock.calls.filter(([key]) => key === 'pico-submitted-paste-file-ids'),
       ).toHaveLength(1);
       expect(setFiles).toHaveBeenCalledTimes(override ? 0 : 1);
       const submission = setSubmission.mock.calls.at(-1)?.[0] as TSubmission;

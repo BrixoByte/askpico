@@ -13,7 +13,7 @@ jest.mock('@ariakit/react', () => ({
   ),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   DropdownPopup: (props: { trigger: React.ReactNode; setIsOpen: (open: boolean) => void }) => {
     mockDropdown.current = props;
     return props.trigger;

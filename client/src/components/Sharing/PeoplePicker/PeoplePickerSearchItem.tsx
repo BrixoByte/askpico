@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import { SeriesLabel } from '@librechat/client';
-import { PrincipalType } from 'librechat-data-provider';
-import type { TPrincipal } from 'librechat-data-provider';
+import { SeriesLabel } from '@pico/client';
+import { PrincipalType } from 'pico-data-provider';
+import type { TPrincipal } from 'pico-data-provider';
 import PrincipalAvatar from '~/components/Sharing/PrincipalAvatar';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

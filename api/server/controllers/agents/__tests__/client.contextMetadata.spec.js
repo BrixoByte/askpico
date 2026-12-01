@@ -2,8 +2,8 @@
  *  which this environment cannot load); here the resolver stands in so the WIRING
  *  is pinned: which content the save path hands it, and where its figure lands. */
 const mockResolveRetainedToolTokens = jest.fn();
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   resolveRetainedToolTokens: (...args) => mockResolveRetainedToolTokens(...args),
 }));
 

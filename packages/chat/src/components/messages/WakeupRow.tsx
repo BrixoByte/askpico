@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import type { ComponentProps, ReactElement } from 'react';
-import type { Agent } from 'librechat-data-provider';
+import type { Agent } from 'pico-data-provider';
 import type { WakeupTask } from '../../core/parts/wakeup';
 import {
   messageAuthor,

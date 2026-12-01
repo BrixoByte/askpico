@@ -1,8 +1,8 @@
 import { memo, useRef, useMemo, useState, useEffect, useLayoutEffect } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { ChevronDown } from 'lucide-react';
-import { Button, TooltipAnchor, useMediaQuery, useLocalize, cn } from '@librechat/client';
-import type { TConversation, SettingDefinition, TReasoningOverride } from 'librechat-data-provider';
+import { Button, TooltipAnchor, useMediaQuery, useLocalize, cn } from '@pico/client';
+import type { TConversation, SettingDefinition, TReasoningOverride } from 'pico-data-provider';
 import type { NamedExoticComponent } from 'react';
 import Effort, { effortRank, resolveEffortLabel } from './Effort';
 

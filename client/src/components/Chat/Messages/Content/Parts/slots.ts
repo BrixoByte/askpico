@@ -1,4 +1,4 @@
-import type { ContentPartsSlotProps } from '@librechat/chat/react';
+import type { ContentPartsSlotProps } from '@pico/chat/react';
 import type { ReactNode } from 'react';
 import type { MessagePartsHost } from '~/hooks/Chat/contract';
 

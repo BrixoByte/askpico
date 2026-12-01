@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 
 /** Reply prefix Redis returns for writes sent to a demoted replica. */
 export const READONLY_ERROR_PREFIX = 'READONLY';

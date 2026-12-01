@@ -1,5 +1,5 @@
-import { MAX_SUBAGENT_GRAPH_NODES } from 'librechat-data-provider';
-import type { Agents } from 'librechat-data-provider';
+import { MAX_SUBAGENT_GRAPH_NODES } from 'pico-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { MCPToolAlias } from '~/tools/classification';
 import type { PendingActionContext } from './policy';
 import { captureRunToolApprovalBindings, describeRememberedToolApprovals } from './modes';

@@ -1,6 +1,6 @@
 import { Feather } from 'lucide-react';
-import { Sparkles } from '@librechat/client';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { Sparkles } from '@pico/client';
+import { EModelEndpoint } from 'pico-data-provider';
 
 export function isEntityEndpoint(endpoint?: string | null): boolean {
   return (

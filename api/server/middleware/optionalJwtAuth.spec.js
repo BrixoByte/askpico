@@ -8,8 +8,8 @@ jest.mock('passport', () => ({
   authenticate: (...args) => mockAuthenticate(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
-  continueAfterOptionalAuth: jest.requireActual('@librechat/api').continueAfterOptionalAuth,
+jest.mock('@pico/api', () => ({
+  continueAfterOptionalAuth: jest.requireActual('@pico/api').continueAfterOptionalAuth,
   isEnabled: jest.fn(() => false),
   clearCloudFrontCookies: (...args) => mockClearCloudFrontCookies(...args),
   isTwoFactorEnrollmentRequired: (...args) => mockIsTwoFactorEnrollmentRequired(...args),

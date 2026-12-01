@@ -1,5 +1,5 @@
 const FormData = require('form-data');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { getCodeBaseURL } = require('@librechat/agents');
 const { clearFileCodeEnvRefs } = require('~/models');
 const {
@@ -17,7 +17,7 @@ const {
   getCodeExecutionBaseUrl,
   createCodeExecutionRouteKey,
   codeExecutionHeaders,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const axios = createAxiosInstance();
 

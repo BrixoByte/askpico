@@ -1,9 +1,9 @@
 import { useRef, useEffect, useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { findRerunParent } from '@librechat/chat';
-import { Container } from '@librechat/chat/components';
-import { Alert, Button, TextareaAutosize } from '@librechat/client';
-import { useUpdateMessageMutation } from 'librechat-data-provider/react-query';
+import { findRerunParent } from '@pico/chat';
+import { Container } from '@pico/chat/components';
+import { Alert, Button, TextareaAutosize } from '@pico/client';
+import { useUpdateMessageMutation } from 'pico-data-provider/react-query';
 import type { TEditProps } from '~/common';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import useGetAddedConvo from '~/hooks/Conversations/useGetAddedConvo';

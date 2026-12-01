@@ -1,5 +1,5 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import type { Agents, TMessageContentParts } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import type { Agents, TMessageContentParts } from 'pico-data-provider';
 
 const OAUTH_TOOL_CALL_PREFIX = `oauth${Constants.mcp_delimiter}`;
 

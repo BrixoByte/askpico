@@ -19,8 +19,8 @@ const mockDeleteAgentCheckpoint = jest.fn();
 const mockSaveMessage = jest.fn();
 const mockLoadPlainAppConfig = jest.fn().mockResolvedValue({});
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     warn: jest.fn(),
@@ -29,8 +29,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: jest.fn().mockReturnValue(false),
   GenerationJobManager: mockGenerationJobManager,
   captureAgentCheckpointGeneration: (...args) => mockCaptureAgentCheckpointGeneration(...args),
@@ -60,7 +60,7 @@ jest.mock('~/server/middleware', () => {
     requireTermsAcceptance: (req, res, next) => next(),
     loadStreamKeepaliveMs: (req) =>
       jest
-        .requireActual('@librechat/api')
+        .requireActual('@pico/api')
         .createStreamKeepaliveLoader((...args) => mockLoadPlainAppConfig(...args))(req),
     messageUserLimiter: (req, res, next) => next(),
   };

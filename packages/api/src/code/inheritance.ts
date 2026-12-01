@@ -5,8 +5,8 @@ import {
   stripAgentIdSuffix,
   isCodeWorkspaceSelections,
   resolveCodeWorkspaceInheritance,
-} from 'librechat-data-provider';
-import type { Agent, CodeWorkspaceRoutingAgent } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, CodeWorkspaceRoutingAgent } from 'pico-data-provider';
 import type { CodeEnvironmentConfig, CodeExecutionContext } from '~/agents/execution';
 import {
   isExecutableAttachedEnvironment,

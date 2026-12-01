@@ -1,12 +1,5 @@
-import { excelMimeTypes } from 'librechat-data-provider';
-import {
-  TextPaths,
-  FilePaths,
-  CodePaths,
-  AudioPaths,
-  VideoPaths,
-  SheetPaths,
-} from '@librechat/client';
+import { excelMimeTypes } from 'pico-data-provider';
+import { TextPaths, FilePaths, CodePaths, AudioPaths, VideoPaths, SheetPaths } from '@pico/client';
 import type { FC } from 'react';
 
 /** How a file renders in an attachment card: the glyph, its fill role, and its kind's name. */

@@ -1,4 +1,4 @@
-import { hasActivePiiFields, type FiltersConfig } from 'librechat-data-provider';
+import { hasActivePiiFields, type FiltersConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import {
   getBlockedUninspectableSkillFileField,

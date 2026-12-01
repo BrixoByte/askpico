@@ -1,7 +1,7 @@
 const express = require('express');
 const request = require('supertest');
 const mongoSanitize = require('express-mongo-sanitize');
-const { createRequestSanitizer } = require('@librechat/api');
+const { createRequestSanitizer } = require('@pico/api');
 
 let hasAdminAccess;
 /** Whether the deployment asks for terms acceptance, which the signed-in admin has not given. */
@@ -12,7 +12,7 @@ const mockRequireJwtAuth = jest.fn((req, res, next) => {
     return res.status(401).json({ message: 'Unauthorized' });
   }
   req.user = { id: 'user-1', _id: 'user-1', role: 'ADMIN', termsAccepted: !mockTermsRequired };
-  const { createTermsAcceptanceGate } = require('@librechat/api');
+  const { createTermsAcceptanceGate } = require('@pico/api');
   const gate = createTermsAcceptanceGate({
     getAppConfig: async () => ({
       interfaceConfig: { termsOfService: { modalAcceptance: mockTermsRequired } },

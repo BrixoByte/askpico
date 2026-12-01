@@ -1,5 +1,5 @@
 import { MemoryRouter } from 'react-router-dom';
-import { ErrorTypes } from 'librechat-data-provider';
+import { ErrorTypes } from 'pico-data-provider';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
 import TwoFactorScreen from '../TwoFactorScreen';
 
@@ -13,8 +13,8 @@ let mockVerifyOptions:
     }
   | undefined;
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

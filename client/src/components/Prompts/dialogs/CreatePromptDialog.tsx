@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { OGDialog, OGDialogContent, OGDialogHeader, OGDialogTitle } from '@librechat/client';
+import { OGDialog, OGDialogContent, OGDialogHeader, OGDialogTitle } from '@pico/client';
 import CreatePromptForm from '../forms/CreatePromptForm';
 import { useLocalize } from '~/hooks';
 

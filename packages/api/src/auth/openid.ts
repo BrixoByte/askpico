@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { ErrorTypes, SystemRoles } from 'librechat-data-provider';
-import type { IUser, AppConfig, UserMethods, UserRecord } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { ErrorTypes, SystemRoles } from 'pico-data-provider';
+import type { IUser, AppConfig, UserMethods, UserRecord } from '@pico/data-schemas';
 import type { FilterQuery } from 'mongoose';
 import type {
   GetAppConfig,

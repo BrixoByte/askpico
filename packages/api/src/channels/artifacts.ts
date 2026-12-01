@@ -1,14 +1,14 @@
 import { basename } from 'node:path';
 import { createHash } from 'node:crypto';
-import { CHANNEL_ARTIFACT_READ_TIMEOUT_HARD_MAX_MS } from 'librechat-data-provider';
+import { CHANNEL_ARTIFACT_READ_TIMEOUT_HARD_MAX_MS } from 'pico-data-provider';
 import type {
   ChannelRunRecord,
   RunArtifactRunScope,
   ResponseArtifactFile,
   ResponseArtifactQuery,
-} from '@librechat/data-schemas';
-import type { ChannelArtifact, ChannelRunSnapshot } from 'librechat-data-provider';
-import type { ChannelConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ChannelArtifact, ChannelRunSnapshot } from 'pico-data-provider';
+import type { ChannelConfig } from 'pico-data-provider';
 import type { Readable } from 'node:stream';
 
 type ArtifactLimits = Pick<

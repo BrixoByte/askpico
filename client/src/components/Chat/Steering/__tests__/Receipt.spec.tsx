@@ -1,9 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { SteerReceipt as Receipt } from '@librechat/chat/components';
+import { SteerReceipt as Receipt } from '@pico/chat/components';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => {
     const english: Record<string, string> = jest.requireActual('~/locales/en/translation.json');
     return english[key] ?? key;

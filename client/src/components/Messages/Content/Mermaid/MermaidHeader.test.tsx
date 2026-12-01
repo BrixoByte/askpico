@@ -10,18 +10,18 @@ jest.mock('~/hooks', () => ({
       key,
 }));
 
-jest.mock('@librechat/chat/components', () => {
+jest.mock('@pico/chat/components', () => {
   const ReactModule = jest.requireActual<typeof import('react')>('react');
   return {
-    ...jest.requireActual('@librechat/chat/components'),
+    ...jest.requireActual('@pico/chat/components'),
     CopyButton: ReactModule.forwardRef<HTMLButtonElement>(() => null),
   };
 });
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const { createMermaidViewMorphIconMock } = jest.requireActual('~/../test/mockMorphIcon');
   return {
-    ...jest.requireActual('@librechat/client'),
+    ...jest.requireActual('@pico/client'),
     MorphIcon: createMermaidViewMorphIconMock(),
   };
 });

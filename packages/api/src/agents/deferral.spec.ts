@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { Providers, SkillToolDefinition, ToolSearchToolDefinition } from '@librechat/agents';
 import type { LCTool, LCToolRegistry } from '@librechat/agents';
 import {

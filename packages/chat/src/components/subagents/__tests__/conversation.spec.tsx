@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import React, { useContext, useState } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import type {
@@ -10,7 +10,7 @@ import type {
   PartMetadata,
   TMessage,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ContentPartsSlotProps, MessagePartsHost } from '../../../react/host';
 import type { ChildConversationTurn } from '../../../react/subagents/adapters';
 import type { ChatSurface } from '../../../react/subagents/surface';
@@ -48,8 +48,8 @@ jest.mock('../../messages/MinimalHoverButtons', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLanguage: () => 'en',
   useLocalize: () => (key: string) => key,
 }));

@@ -2,13 +2,13 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, renderHook, waitFor, cleanup } from '@testing-library/react';
-import { dataService, PermissionBits, QueryKeys, EModelEndpoint } from 'librechat-data-provider';
-import type { AgentListResponse, TStartupConfig } from 'librechat-data-provider';
+import { dataService, PermissionBits, QueryKeys, EModelEndpoint } from 'pico-data-provider';
+import type { AgentListResponse, TStartupConfig } from 'pico-data-provider';
 import { activateCatalog, resetCatalogWarmup } from '~/hooks/useCatalogWarmup';
 import useModelSpecs from '../specs';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, listAgents: jest.fn() } };
 });
 

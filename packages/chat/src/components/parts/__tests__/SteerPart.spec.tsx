@@ -4,7 +4,7 @@
 import React, { useCallback } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { Provider, createStore, useAtomValue, useSetAtom } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type {
   MessagePartsHost,
   MessagePartsUser,
@@ -20,8 +20,8 @@ import SteerPart from '../SteerPart';
 let mockShareContext: { isSharedConvo?: boolean; shareId?: string } = {};
 let mockFileMap: Record<string, { llmDeliveryPath?: 'provider' | 'text' | 'none' }> = {};
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

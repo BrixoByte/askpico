@@ -1,5 +1,5 @@
-const { logger, runAsSystem } = require('@librechat/data-schemas');
-const { CacheKeys, SystemRoles } = require('librechat-data-provider');
+const { logger, runAsSystem } = require('@pico/data-schemas');
+const { CacheKeys, SystemRoles } = require('pico-data-provider');
 const { Strategy: JwtStrategy, ExtractJwt } = require('passport-jwt');
 const {
   loadJwtUser,
@@ -7,7 +7,7 @@ const {
   getAuthUserDocCacheMode,
   AGENT_TRIGGER_SCOPE,
   continueAfterBearerRetirement,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getUserById, updateUser } = require('~/models');
 const getLogStores = require('~/cache/getLogStores');
 
@@ -16,7 +16,10 @@ const AGENT_TRIGGER_ADMISSION_PATHS = ['/api/agents/chat/agents', '/api/agents/c
 /** A trigger-scoped bearer is deliberately useless outside the two internal
  * admission routes that the execution host calls. */
 function isAgentTriggerAdmissionRequest(req) {
-  if (req?.method !== 'POST' || req?.headers?.['x-lc-agent-trigger'] !== '1') {
+  if (
+    req?.method !== 'POST' ||
+    (req?.headers?.['x-pico-agent-trigger'] !== '1' && req?.headers?.['x-lc-agent-trigger'] !== '1')
+  ) {
     return false;
   }
   try {

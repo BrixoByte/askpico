@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Shimmer, Spinner } from '@librechat/client';
+import { Shimmer, Spinner } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 /** The list footer shown while the next page loads: a spinner beside a shimmering "Loading...". */

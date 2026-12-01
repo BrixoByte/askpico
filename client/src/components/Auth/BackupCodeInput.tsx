@@ -1,4 +1,4 @@
-import { Input } from '@librechat/client';
+import { Input } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 export const isBackupCode = (code: string): boolean =>

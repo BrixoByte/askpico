@@ -1,10 +1,10 @@
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import {
   getPreviewKind,
   isExtractedTextPreviewLoading,
   shouldUseExtractedTextPreview,
   shouldUseSharedFileDownload,
-} from '@librechat/chat';
+} from '@pico/chat';
 import { getDownloadFilename } from '~/utils/downloadFile';
 
 describe('FilePreviewDialog text-source behavior', () => {

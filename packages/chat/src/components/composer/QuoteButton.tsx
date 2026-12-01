@@ -2,7 +2,7 @@ import { memo, useRef, useEffect, useCallback, useLayoutEffect } from 'react';
 import { useSetAtom } from 'jotai';
 import { createPortal } from 'react-dom';
 import { TextQuote } from 'lucide-react';
-import { cn, useLocalize } from '@librechat/client';
+import { cn, useLocalize } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 import { pendingQuotesByConvoId } from '../../react/composer';
 import { MAX_QUOTE_COUNT } from '../../core/steer/steer';

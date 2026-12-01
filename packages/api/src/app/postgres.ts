@@ -1,17 +1,17 @@
-import { persistenceConfigSchema } from 'librechat-data-provider';
+import { persistenceConfigSchema } from 'pico-data-provider';
 import {
   migratePostgres,
   importFavorites,
   fingerprintFavorites,
   readPostgresFavorites,
   assertPostgresDataReady,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   FavoriteSnapshotRow,
   MongoFavoriteStore,
   PostgresDatabase,
   PostgresOptions,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { getPersistenceConfig } from './persistence';
 
 export async function runPostgresCommand(deps: {

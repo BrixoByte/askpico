@@ -1,11 +1,11 @@
 import { createHash } from 'crypto';
-import { logger, encryptV2, decryptV2, scopedCacheKey } from '@librechat/data-schemas';
+import { logger, encryptV2, decryptV2, scopedCacheKey } from '@pico/data-schemas';
 import {
   DEFAULT_MCP_APPS_POLICY,
   isProcessMCPServerConfig,
   resolveMCPAppsPolicy,
-} from 'librechat-data-provider';
-import type { TMCPAppsPolicy } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TMCPAppsPolicy } from 'pico-data-provider';
 import type { IServerConfigsRepositoryInterface } from './ServerConfigsRepositoryInterface';
 import type { ReadThroughTransforms, FillToken } from './cache/ReadThroughAllCache';
 import type * as t from '~/mcp/types';

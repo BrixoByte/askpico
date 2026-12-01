@@ -1,4 +1,4 @@
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 
 /**
  * Only a conversation that ran against an attached code workspace can have a pull request: the

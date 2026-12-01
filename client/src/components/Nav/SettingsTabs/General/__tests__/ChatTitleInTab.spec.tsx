@@ -1,9 +1,9 @@
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryKeys, LocalStorageKeys } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { QueryKeys, LocalStorageKeys } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { CHAT_TITLE_IN_TAB_KEY } from '~/utils';
 import ChatTitleInTab from '../ChatTitleInTab';
 import store from '~/store';

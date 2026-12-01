@@ -5,7 +5,7 @@ import type winston from 'winston';
 /**
  * Determine the log directory in a cross-compatible way.
  * Priority:
- * 1. LIBRECHAT_LOG_DIR environment variable
+ * 1. PICO_LOG_DIR environment variable (LIBRECHAT_LOG_DIR still honored)
  * 2. If running within LibreChat monorepo (when cwd ends with /api), use api/logs
  * 3. If api/logs exists relative to cwd, use that (for running from project root)
  * 4. Otherwise, use logs directory relative to process.cwd()
@@ -13,8 +13,9 @@ import type winston from 'winston';
  * This avoids using __dirname which is not available in ESM modules
  */
 export const getLogDirectory = (): string => {
-  if (process.env.LIBRECHAT_LOG_DIR) {
-    return process.env.LIBRECHAT_LOG_DIR;
+  const logDirEnv = process.env.PICO_LOG_DIR || process.env.LIBRECHAT_LOG_DIR;
+  if (logDirEnv) {
+    return logDirEnv;
   }
 
   const cwd = process.cwd();

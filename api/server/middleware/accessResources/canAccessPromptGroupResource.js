@@ -1,5 +1,5 @@
-const { ResourceType } = require('librechat-data-provider');
-const { createPromptAccessResolvers } = require('@librechat/api');
+const { ResourceType } = require('pico-data-provider');
+const { createPromptAccessResolvers } = require('@pico/api');
 const { canAccessResource } = require('./canAccessResource');
 const db = require('~/models');
 

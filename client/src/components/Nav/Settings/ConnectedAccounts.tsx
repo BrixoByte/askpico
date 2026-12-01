@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { apiBaseUrl } from 'librechat-data-provider';
+import { apiBaseUrl } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
 import { ExternalLink, Gitlab, RotateCw } from 'lucide-react';
 import {
@@ -12,8 +12,8 @@ import {
   GithubIcon,
   Skeleton,
   Spinner,
-} from '@librechat/client';
-import type { PullRequestProvider } from 'librechat-data-provider';
+} from '@pico/client';
+import type { PullRequestProvider } from 'pico-data-provider';
 import type { ComponentType } from 'react';
 import type { TranslationKeys } from '~/hooks';
 import {

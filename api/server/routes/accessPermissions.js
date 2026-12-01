@@ -5,8 +5,8 @@ const {
   PrincipalType,
   ResourceType,
   PermissionBits,
-} = require('librechat-data-provider');
-const { createAgentAdminPermissionAccess, isAgentPermissionsAdmin } = require('@librechat/api');
+} = require('pico-data-provider');
+const { createAgentAdminPermissionAccess, isAgentPermissionsAdmin } = require('@pico/api');
 const {
   getUserEffectivePermissions,
   getAllEffectivePermissions,

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Button } from '@librechat/client';
-import { alternateName, getEndpointField } from 'librechat-data-provider';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+import { Button } from '@pico/client';
+import { alternateName, getEndpointField } from 'pico-data-provider';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import { ResolvedProviderIcon } from '~/components/Endpoints/ResolvedProviderIcon';
 import { formatKeyExpiryLabel } from '~/components/Input/SetKeyDialog/utils';
 import { useUserKey, useLocalize, useClockFormat } from '~/hooks';

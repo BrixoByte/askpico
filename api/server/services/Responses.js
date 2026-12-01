@@ -9,8 +9,8 @@ const {
   reportLocatorTraversalFailure,
   GenerationJobManager,
   getSafeErrorMetadata,
-} = require('@librechat/api');
-const { createResponseStorage, logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { createResponseStorage, logger } = require('@pico/data-schemas');
 const { getEffectivePermissions } = require('./PermissionService');
 const { decryptMetadata } = require('./ActionService');
 const { getAppConfig } = require('./Config');

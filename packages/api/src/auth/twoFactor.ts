@@ -1,12 +1,12 @@
 import jwt from 'jsonwebtoken';
 import { createHash, randomBytes } from 'node:crypto';
-import { DEFAULT_REFRESH_TOKEN_EXPIRY, logger } from '@librechat/data-schemas';
-import { SESSION_HINT_COOKIE, isTwoFactorPolicyProvider } from 'librechat-data-provider';
-import type { TwoFactorEnrollmentGuard, TwoFactorEnrollmentUpdate } from '@librechat/data-schemas';
+import { DEFAULT_REFRESH_TOKEN_EXPIRY, logger } from '@pico/data-schemas';
+import { SESSION_HINT_COOKIE, isTwoFactorPolicyProvider } from 'pico-data-provider';
+import type { TwoFactorEnrollmentGuard, TwoFactorEnrollmentUpdate } from '@pico/data-schemas';
 import type { NextFunction, Request, Response } from 'express';
 import type { UserDocumentId } from '~/auth/verification';
-import { isEnabled, math } from '~/utils';
 import { clearAuthCookie } from '~/oauth/csrf';
+import { isEnabled, math } from '~/utils';
 
 const TWO_FACTOR_SETUP_TOKEN_EXPIRY_SECONDS = 10 * 60;
 const TWO_FACTOR_SETUP_ACKNOWLEDGEMENT_TOKEN_EXPIRY = '5m';

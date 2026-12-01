@@ -1,4 +1,4 @@
-import { mcpRefreshDefaults } from 'librechat-data-provider';
+import { mcpRefreshDefaults } from 'pico-data-provider';
 import { useMCPConnectionStatusQuery } from '~/data-provider/Tools/queries';
 import { useGetStartupConfig } from '~/data-provider/Endpoints/queries';
 import { useMCPToolsQuery } from '~/data-provider/MCP/queries';

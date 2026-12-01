@@ -3,8 +3,8 @@ import { RecoilRoot } from 'recoil';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TChatProjectFile, TFile, TFileUpload } from 'librechat-data-provider';
-import type * as ClientModule from '@librechat/client';
+import type { TChatProjectFile, TFile, TFileUpload } from 'pico-data-provider';
+import type * as ClientModule from '@pico/client';
 import type * as ReactModule from 'react';
 import type { ReactNode } from 'react';
 import ProjectResources from './ProjectResources';
@@ -33,9 +33,9 @@ let mockAvailableFilesState = {
   refetch: mockRefetch,
 };
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual<typeof ReactModule>('react');
-  const actual = jest.requireActual<typeof ClientModule>('@librechat/client');
+  const actual = jest.requireActual<typeof ClientModule>('@pico/client');
   return {
     ...actual,
     Spinner: () => React.createElement('span', { 'aria-hidden': true }),

@@ -1,5 +1,5 @@
-import { ResourceType } from 'librechat-data-provider';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import useResourcePermissions from '~/hooks/useResourcePermissions';
 import { getPromptGroupPermissions } from '~/utils/promptGroups';
 

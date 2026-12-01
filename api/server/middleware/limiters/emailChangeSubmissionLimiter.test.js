@@ -2,7 +2,7 @@ const mockRateLimit = jest.fn((options) => options);
 const mockLimiterCache = jest.fn((name) => ({ name }));
 
 jest.mock('express-rate-limit', () => mockRateLimit);
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   limiterCache: mockLimiterCache,
   removePorts: (req) => req.ip,
   /** The key policy lives in packages/api and is covered by its own tests; here it records

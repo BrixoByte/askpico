@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import type { TResolvedLangfusePrompt } from 'librechat-data-provider';
+import type { TResolvedLangfusePrompt } from 'pico-data-provider';
 import { useLocalize } from '~/hooks';
 
 interface LangfusePromptMetaProps {

@@ -1,5 +1,5 @@
 import React, { memo, useRef, useEffect } from 'react';
-import { FADE_HYDRATION_THRESHOLD } from '@librechat/chat/components';
+import { FADE_HYDRATION_THRESHOLD } from '@pico/chat/components';
 import { getRemarkPlugins, getRehypePlugins, getMarkdownComponents } from './markdownConfig';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import MarkdownErrorBoundary from './MarkdownErrorBoundary';

@@ -11,8 +11,8 @@ jest.mock('~/server/services/Config', () => ({
   getAppConfig: mockGetAppConfig,
 }));
 
-jest.mock('@librechat/api', () => {
-  const actualApi = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actualApi = jest.requireActual('@pico/api');
   return {
     createTermsBlockCheck: actualApi.createTermsBlockCheck,
     skipUntilTermsAccepted: actualApi.skipUntilTermsAccepted,
@@ -62,7 +62,7 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   createSkillDeletionPersistenceAdapter: jest.fn(() => ({})),
   logger: {
     error: jest.fn(),
@@ -537,7 +537,7 @@ describe('GitHub skill sync service', () => {
   });
 
   it('does not force manual sync runs into the system tenant context', async () => {
-    const { runAsSystem } = require('@librechat/data-schemas');
+    const { runAsSystem } = require('@pico/data-schemas');
     mockGetAppConfig.mockResolvedValue({ skillSync: undefined, paths: {} });
 
     const service = require('./sync');
@@ -548,7 +548,7 @@ describe('GitHub skill sync service', () => {
   });
 
   it('resolves the access role outside tenant isolation but writes the ACL in context', async () => {
-    const { runAsSystem } = require('@librechat/data-schemas');
+    const { runAsSystem } = require('@pico/data-schemas');
     mockGetAppConfig.mockResolvedValue({ skillSync: undefined, paths: {} });
     mockFindRoleByIdentifier.mockResolvedValue({
       _id: 'role-object-id',

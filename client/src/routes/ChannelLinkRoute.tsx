@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Button, Spinner } from '@librechat/client';
+import { Alert, Button, Spinner } from '@pico/client';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { buildLoginRedirectUrl, channelConfigSchema, dataService } from 'librechat-data-provider';
-import type { ChannelIdentityResult, ChannelLinkView } from 'librechat-data-provider';
+import { buildLoginRedirectUrl, channelConfigSchema, dataService } from 'pico-data-provider';
+import type { ChannelIdentityResult, ChannelLinkView } from 'pico-data-provider';
 import { useOwnerActionPolicy, OwnerTermsModal } from '~/hooks/useOwnerActionPolicy';
 import { useGetAgentByIdQuery } from '~/data-provider/Agents';
 import { AuthContextProvider } from '~/hooks/AuthContext';

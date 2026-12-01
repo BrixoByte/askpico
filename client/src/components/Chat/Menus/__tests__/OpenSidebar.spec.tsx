@@ -9,7 +9,7 @@ jest.mock('~/hooks/useKeyboardShortcuts', () => ({
   useShortcutAriaKey: () => '',
 }));
 jest.mock('~/hooks/Nav/useSidebarToggle', () => ({ __esModule: true, default: jest.fn() }));
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({
     children,
     size: _size,

@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { SkillsScope } from 'librechat-data-provider';
+import { SkillsScope } from 'pico-data-provider';
 import type { IAgent } from '~/types';
 
 const agentSchema: Schema<IAgent> = new Schema<IAgent>(

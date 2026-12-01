@@ -5,7 +5,7 @@ import {
   CHANNEL_FEEDBACK_VOTE_SLOTS_HARD_MAX,
   channelFeedbackReactionIdentity as reactionIdentity,
   isLaterChannelFeedbackEvent as later,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   ChannelFeedbackActor,
   ChannelFeedbackResult,
@@ -14,12 +14,12 @@ import type {
   ChannelReplyMapping,
   ChannelRating,
   ChannelFeedbackVote,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChannelFeedbackStorage,
   ChannelFeedbackLedger,
   ChannelFeedbackEventRecord,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { SendFeedbackScoreParams } from '~/langfuse/feedback';
 
 export interface ChannelFeedbackDependencies {

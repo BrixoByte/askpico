@@ -1,8 +1,8 @@
 import { memo, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { getToolDisplayLabel } from '@librechat/chat';
+import { getToolDisplayLabel } from '@pico/chat';
 import { ArrowUpRight, ChevronDown, Square } from 'lucide-react';
-import { Shimmer, Spinner, IconButton, TooltipAnchor } from '@librechat/client';
+import { Shimmer, Spinner, IconButton, TooltipAnchor } from '@pico/client';
 import type { TaskRow } from './rows';
 import { DELIVERY_CLASSES, DELIVERY_KEYS, STATUS_CLASSES, STATUS_KEYS } from './labels';
 import { getRunStepDurationLabels, cn } from '~/utils';

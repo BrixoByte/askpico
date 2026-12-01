@@ -1,5 +1,5 @@
 import { useMemo, useContext } from 'react';
-import { AskUserQuestion as Question } from '@librechat/chat/components';
+import { AskUserQuestion as Question } from '@pico/chat/components';
 import type { ComponentProps } from 'react';
 import { useApprovalContext, useResumeSubmit } from './ApprovalContext';
 import useAskAnswerMode from '~/hooks/Input/useAskAnswerMode';

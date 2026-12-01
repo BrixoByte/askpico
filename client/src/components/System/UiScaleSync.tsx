@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useAtomValue } from 'jotai';
-import { applyUiScale } from '@librechat/client';
+import { applyUiScale } from '@pico/client';
 import { uiScaleValueAtom } from '~/store/uiScale';
 
 /**

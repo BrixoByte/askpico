@@ -14,8 +14,8 @@ import {
   SecretInput,
   Spinner,
   useToastContext,
-} from '@librechat/client';
-import type { EmailChangeErrorCode } from 'librechat-data-provider';
+} from '@pico/client';
+import type { EmailChangeErrorCode } from 'pico-data-provider';
 import type { FormEvent } from 'react';
 import type { TranslationKeys } from '~/hooks';
 import { useRequestEmailChangeMutation } from '~/data-provider';

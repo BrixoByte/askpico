@@ -1,5 +1,5 @@
-import { PermissionBits, ResourceType } from 'librechat-data-provider';
-import type { IUser, SystemCapability } from '@librechat/data-schemas';
+import { PermissionBits, ResourceType } from 'pico-data-provider';
+import type { IUser, SystemCapability } from '@pico/data-schemas';
 import { hasManageAgentsCapability } from './reads';
 
 /** ACL implementations may return either plain IDs or objects with a string representation. */

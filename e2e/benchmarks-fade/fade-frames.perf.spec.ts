@@ -25,7 +25,7 @@ const LABEL =
 
 /**
  * Adds a sweeping label to the newest row, built as `Shimmer` in
- * `@librechat/client` builds it, so the frames measured are the ones the
+ * `@pico/client` builds it, so the frames measured are the ones the
  * shipped stylesheet produces for the shipped markup.
  */
 async function addLabel(page: Page): Promise<void> {

@@ -1,4 +1,4 @@
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { useAuthContext } from '~/hooks';
 import Links from './Links';
 

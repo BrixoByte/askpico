@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QueryKeys, EModelEndpoint, defaultOrderQuery } from 'librechat-data-provider';
-import type { Assistant, TConversation, DeleteAssistantBody } from 'librechat-data-provider';
+import { QueryKeys, EModelEndpoint, defaultOrderQuery } from 'pico-data-provider';
+import type { Assistant, TConversation, DeleteAssistantBody } from 'pico-data-provider';
 import ContextButton from '../ContextButton';
 
 let mockSuccess: (_data: void, vars: DeleteAssistantBody, context?: unknown) => void;
 const mockToast = jest.fn();
 const mockReset = jest.fn();
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Label: () => null,
   Button: () => null,
   TrashIcon: () => null,

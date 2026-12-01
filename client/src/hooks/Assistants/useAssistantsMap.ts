@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TAssistantsMap, AssistantListResponse } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TAssistantsMap, AssistantListResponse } from 'pico-data-provider';
 import { useCatalogReady } from '~/hooks/useCatalogWarmup';
 import { useListAssistantsQuery } from '~/data-provider';
 import { mapAssistants } from '~/utils';

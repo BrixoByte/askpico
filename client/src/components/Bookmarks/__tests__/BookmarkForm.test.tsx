@@ -1,7 +1,7 @@
 import React, { createRef } from 'react';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import type { TConversationTag } from 'librechat-data-provider';
+import type { TConversationTag } from 'pico-data-provider';
 import BookmarkForm from '../BookmarkForm';
 
 const mockMutate = jest.fn();
@@ -25,7 +25,7 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const ActualReact = jest.requireActual<typeof import('react')>('react');
   return {
     Checkbox: ({

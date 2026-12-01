@@ -1,5 +1,5 @@
-import { useToastContext } from '@librechat/client';
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
 import type { PermissionConfig } from '~/components/ui';
 import { useUpdatePromptPermissionsMutation } from '~/data-provider';
 import { AdminSettingsDialog } from '~/components/ui';

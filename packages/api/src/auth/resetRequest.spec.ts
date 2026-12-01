@@ -1,8 +1,8 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { PasswordResetRequestDeps, PasswordResetRequestInput } from './resetRequest';
 import { issuePasswordReset, PASSWORD_RESET_REQUEST_MESSAGE } from './resetRequest';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn(), error: jest.fn() },
 }));
 

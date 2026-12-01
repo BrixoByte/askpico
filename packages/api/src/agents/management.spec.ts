@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MAX_SUBAGENTS, setMaxSubagents } from 'librechat-data-provider';
+import { MAX_SUBAGENTS, setMaxSubagents } from 'pico-data-provider';
 import {
   agentManagementCreateSchema,
   agentManagementDeleteResponseSchema,

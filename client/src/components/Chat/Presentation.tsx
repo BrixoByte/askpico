@@ -1,6 +1,6 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { useRecoilValue, useSetRecoilState, useResetRecoilState } from 'recoil';
 import {
   sideChatAtom,
@@ -12,8 +12,8 @@ import {
   activeSubagentPanel,
   SideChatHostProvider,
   ParentSubagentsProvider,
-} from '@librechat/chat/react';
-import type { SideChat } from '@librechat/chat/react';
+} from '@pico/chat/react';
+import type { SideChat } from '@pico/chat/react';
 import useArtifactsRegistryLifetime from '~/hooks/Artifacts/useArtifactsRegistryLifetime';
 import { MessageSurfaceContext } from '~/components/Chat/Messages/ui/surface';
 import DragDropWrapper from '~/components/Chat/Input/Files/DragDropWrapper';
@@ -33,14 +33,14 @@ const Artifacts = lazyWithRecovery(() => import('~/components/Artifacts/Artifact
 /** The panel draws message rows, so the app's message hosts load with it. */
 const SubagentThreadPanel = lazyWithRecovery(() =>
   Promise.all([
-    import('@librechat/chat/components').then((module) => module.loadSubagentThreadPanel()),
+    import('@pico/chat/components').then((module) => module.loadSubagentThreadPanel()),
     import('~/components/Chat/Messages/hosts'),
   ]).then(([panel]) => panel),
 );
 
 const SideChatPanel = lazyWithRecovery(() =>
   Promise.all([
-    import('@librechat/chat/components').then((module) => module.loadSideChatPanel()),
+    import('@pico/chat/components').then((module) => module.loadSideChatPanel()),
     import('~/components/Chat/Messages/hosts'),
   ]).then(([panel]) => panel),
 );

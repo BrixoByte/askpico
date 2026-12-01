@@ -1,4 +1,4 @@
-import { ContentTypes, ErrorTypes } from 'librechat-data-provider';
+import { ContentTypes, ErrorTypes } from 'pico-data-provider';
 import { COMPACTION_SEMANTIC_INDEX_LIMITS } from '@librechat/agents';
 import {
   MAX_COMPACTION_SEMANTIC_INDEX_ENTRIES,
@@ -6,10 +6,10 @@ import {
   MAX_COMPACTION_SEMANTIC_INDEX_SOURCE_CONTENT_INDEX,
   MAX_COMPACTION_SEMANTIC_INDEX_TEXT_LENGTH,
   AGENT_EVENT_ACTOR_SUMMARY_VERSION,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { CompactionSemanticIndex, CompactionSemanticIndexSnapshot } from '@librechat/agents';
-import type { SummaryContentPart, TMessageContentParts } from 'librechat-data-provider';
-import type { ICompactionSemanticIndexProjection } from '@librechat/data-schemas';
+import type { SummaryContentPart, TMessageContentParts } from 'pico-data-provider';
+import type { ICompactionSemanticIndexProjection } from '@pico/data-schemas';
 import {
   createCompactionSemanticIndexProjection,
   dropUnusableSummaryParts,

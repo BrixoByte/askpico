@@ -7,7 +7,7 @@ export type {
 } from './provisioning';
 import { runAfterTransaction } from '~/utils/postCommit';
 export type { ResponseTurnWrites } from './responseTurn';
-import type { ChannelStorageConfig } from 'librechat-data-provider';
+import type { ChannelStorageConfig } from 'pico-data-provider';
 import { createSubagentContentMethods, type SubagentContentMethods } from './subagentContent';
 export type {
   SubagentContentScope,
@@ -16,7 +16,7 @@ export type {
   SubagentContentMethods,
   SubagentContentAppendResult,
 } from './subagentContent';
-import type { ToolApprovalGrantStorage } from 'librechat-data-provider';
+import type { ToolApprovalGrantStorage } from 'pico-data-provider';
 import type { ScheduleMCPConsentStorage } from './scheduleConsent';
 import type { ClearFileCodeEnvRefsParams } from '~/types/file';
 import type { FileStorageMethods } from './fileStorage';
@@ -381,9 +381,9 @@ export type AllMethods = PermissionPrincipalStorage &
 export interface CreateMethodsDeps {
   toolFavorites?: ToolFavoriteMethods;
   getChannelStorageConfig?: () => Promise<Partial<ChannelStorageConfig>>;
-  /** Matches a model name to a canonical key. From @librechat/api. */
+  /** Matches a model name to a canonical key. From @pico/api. */
   matchModelName?: (model: string, endpoint?: string) => string | undefined;
-  /** Finds the first key in values whose key is a substring of model. From @librechat/api. */
+  /** Finds the first key in values whose key is a substring of model. From @pico/api. */
   findMatchingPattern?: (
     model: string,
     values: Record<string, number | Record<string, number>>,

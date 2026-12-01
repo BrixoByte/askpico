@@ -2,9 +2,9 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { ComponentTypes, ReasoningEffort } from 'librechat-data-provider';
+import { ComponentTypes, ReasoningEffort } from 'pico-data-provider';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { SettingDefinition } from 'librechat-data-provider';
+import type { SettingDefinition } from 'pico-data-provider';
 import { initEnglish } from '../../../../__fixtures__/i18n';
 import ReasoningControl from '../Reasoning';
 

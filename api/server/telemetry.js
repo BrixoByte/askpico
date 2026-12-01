@@ -15,7 +15,7 @@ if (isTelemetryEnabled()) {
     initializeTelemetry,
     telemetryMiddleware,
     telemetryErrorMiddleware,
-  } = require('@librechat/api/telemetry');
+  } = require('@pico/api/telemetry');
   const controller = initializeTelemetry();
 
   module.exports = {

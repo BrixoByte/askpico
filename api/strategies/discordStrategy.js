@@ -1,5 +1,5 @@
 const { Strategy: DiscordStrategy } = require('passport-discord');
-const { createOAuthStateStore } = require('@librechat/api');
+const { createOAuthStateStore } = require('@pico/api');
 const socialLogin = require('./socialLogin');
 
 const getProfileDetails = ({ profile }) => {
@@ -33,7 +33,7 @@ const getDiscordConfig = (callbackURL) => ({
   authorizationURL: 'https://discord.com/api/oauth2/authorize?prompt=none',
 });
 
-/** @param {Omit<import('@librechat/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
+/** @param {Omit<import('@pico/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
 const discordStrategy = (stateOptions) =>
   new DiscordStrategy(
     {

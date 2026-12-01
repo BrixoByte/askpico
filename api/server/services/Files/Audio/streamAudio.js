@@ -1,5 +1,5 @@
-const { createSpeechChunkProcessor } = require('@librechat/api');
-const { CacheKeys, SEPARATORS } = require('librechat-data-provider');
+const { createSpeechChunkProcessor } = require('@pico/api');
+const { CacheKeys, SEPARATORS } = require('pico-data-provider');
 const { getLogStores } = require('~/cache');
 const { getMessage } = require('~/models');
 

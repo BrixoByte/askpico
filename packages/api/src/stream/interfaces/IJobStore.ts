@@ -1,18 +1,18 @@
 import type {
   IAgentEventActorContextMeta,
   ICompactionSemanticIndexProjection,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   Agents,
   TFile,
   TPendingSteer,
   UserSubmittedMessageFieldPath,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   CodeApprovalMode,
   ScheduleMCPOutcome,
   ScheduledMCPIdentity,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { RunStep, StandardGraph } from '@librechat/agents';
 import type { AgentEventDetachedTerminalEvidence } from '~/agents/triggers/types';
 import type { EarlyBufferOverflowState } from '../../types/earlyBufferRecovery';
@@ -992,7 +992,7 @@ export interface ResumeState {
  * Backward-compatible public job-store contract.
  *
  * This is the pre-v2 extension surface kept for third-party stores compiled
- * against earlier `@librechat/api` releases. The generation manager validates
+ * against earlier `@pico/api` releases. The generation manager validates
  * the additional {@link IJobStoreV2} capabilities before accepting a custom
  * store at runtime.
  */

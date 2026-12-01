@@ -1,6 +1,6 @@
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { QueryClient } from '@tanstack/react-query';
-import type { TPullRequestConnection } from 'librechat-data-provider';
+import type { TPullRequestConnection } from 'pico-data-provider';
 import {
   PULL_REQUEST_CONNECT_POLL_MS,
   PULL_REQUEST_SETTLED_GRACE_MS,
@@ -15,8 +15,8 @@ import { endPullRequestSession, setPullRequestSessionOwner } from './queries';
 
 const mockGetConnection = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

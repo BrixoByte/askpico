@@ -1,5 +1,5 @@
-import { EModelEndpoint, isAgentsEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
-import type { TConfig, TSpecsConfig, TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint, isAgentsEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
+import type { TConfig, TSpecsConfig, TEndpointsConfig } from 'pico-data-provider';
 
 /**
  * Whether an endpoint config requires a user-provided credential — an API key or

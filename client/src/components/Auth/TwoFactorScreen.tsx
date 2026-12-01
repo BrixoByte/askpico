@@ -1,8 +1,8 @@
 import React, { useState, useCallback } from 'react';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
+import { useToastContext } from '@pico/client';
+import { ErrorTypes } from 'pico-data-provider';
 import { useSearchParams } from 'react-router-dom';
-import { useToastContext } from '@librechat/client';
-import { ErrorTypes } from 'librechat-data-provider';
 import { useForm, Controller } from 'react-hook-form';
 import {
   Label,
@@ -11,7 +11,7 @@ import {
   InputOTPSlot,
   InputOTPGroup,
   InputOTPSeparator,
-} from '@librechat/client';
+} from '@pico/client';
 import { useVerifyTwoFactorTempMutation } from '~/data-provider';
 import { useAuthContext } from '~/hooks/AuthContext';
 import BackupCodeInput from './BackupCodeInput';

@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { gfm } from 'micromark-extension-gfm';
 import { gfmFromMarkdown } from 'mdast-util-gfm';
 import { fromMarkdown } from 'mdast-util-from-markdown';
-import { channelStorageConfigSchema } from 'librechat-data-provider';
+import { channelStorageConfigSchema } from 'pico-data-provider';
 import type {
   ChannelArtifact,
   ChannelRunView,
@@ -13,7 +13,7 @@ import type {
   ChannelDeliveryPart,
   ChannelDeliveryPlan,
   ResponseAccounting,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Nodes, Root, Definition } from 'mdast';
 import {
   richSlackBlockSchema,

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createBitbucketPullRequestSource } from './bitbucket';
 import { createGitHubPullRequestSource } from './github';
 import { createGitLabPullRequestSource } from './gitlab';

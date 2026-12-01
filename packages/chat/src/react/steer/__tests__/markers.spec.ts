@@ -1,5 +1,5 @@
 import { createStore } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { DetachedRun } from '../../../core';
 import {
   settleDetachedRun,

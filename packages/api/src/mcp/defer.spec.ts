@@ -1,5 +1,5 @@
-import { Constants, normalizeServerName } from 'librechat-data-provider';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import { Constants, normalizeServerName } from 'pico-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { LCAvailableTools, LCFunctionTool, ParsedServerConfig } from '~/mcp/types';
 import { createMCPOAuthDeferral, shouldDeferMCPOAuthSignIn } from './defer';
 

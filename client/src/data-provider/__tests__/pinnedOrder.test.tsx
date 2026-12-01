@@ -1,8 +1,8 @@
-import { setTokenHeader } from 'librechat-data-provider';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { setTokenHeader } from 'pico-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ConversationListResponse, TUserFavorite } from 'librechat-data-provider';
+import type { ConversationListResponse, TUserFavorite } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   useGetFavoritesQuery,
@@ -12,8 +12,8 @@ import {
 } from '../Favorites';
 import { usePinnedConversationsQuery } from '../queries';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

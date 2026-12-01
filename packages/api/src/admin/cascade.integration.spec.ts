@@ -1,8 +1,8 @@
 import { Keyv } from 'keyv';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalType, PrincipalModel } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { PrincipalType, PrincipalModel } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 
@@ -10,7 +10,7 @@ process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 process.env.CREDS_IV = process.env.CREDS_IV ?? '0123456789abcdef0123456789abcdef';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Methods = ReturnType<DataSchemas['createMethods']>;
 type AdminGroupsDeps = Parameters<typeof import('./groups').createAdminGroupsHandlers>[0];
 type AdminRolesDeps = Parameters<typeof import('./roles').createAdminRolesHandlers>[0];
@@ -42,7 +42,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
 beforeAll(async () => {
   const [schemas, groupsModule, rolesModule, serviceModule, invalidationModule, server] =
     await Promise.all([
-      import('@librechat/data-schemas'),
+      import('@pico/data-schemas'),
       import('./groups'),
       import('./roles'),
       import('~/app/service'),

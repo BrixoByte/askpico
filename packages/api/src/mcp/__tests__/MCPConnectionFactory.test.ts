@@ -1,5 +1,5 @@
-import { logger, getTenantId, tenantStorage } from '@librechat/data-schemas';
-import type { TokenMethods, IUser } from '@librechat/data-schemas';
+import { logger, getTenantId, tenantStorage } from '@pico/data-schemas';
+import type { TokenMethods, IUser } from '@pico/data-schemas';
 import type { FlowStateManager } from '~/flow/manager';
 import type { MCPOAuthTokens } from '~/mcp/oauth';
 import type * as t from '~/mcp/types';
@@ -38,7 +38,7 @@ jest.mock('~/utils', () => {
     processMCPEnv: jest.fn(),
   };
 });
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

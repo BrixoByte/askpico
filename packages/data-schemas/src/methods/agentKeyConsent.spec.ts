@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import type { AgentKeyMCPIdentity, MCPGrantEnrollment } from 'librechat-data-provider';
+import type { AgentKeyMCPIdentity, MCPGrantEnrollment } from 'pico-data-provider';
 import type { MCPConsentStorage } from './scheduleConsent';
 import { createAgentKeyMCPConsentStorage } from './scheduleConsent';
 import { createModels } from '../models';

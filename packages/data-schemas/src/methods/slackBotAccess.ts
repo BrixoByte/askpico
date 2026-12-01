@@ -1,12 +1,7 @@
 import { nanoid } from 'nanoid';
 import { Types } from 'mongoose';
-import {
-  PermissionBits,
-  PrincipalModel,
-  PrincipalType,
-  ResourceType,
-} from 'librechat-data-provider';
-import type { SlackBotManager } from 'librechat-data-provider';
+import { PermissionBits, PrincipalModel, PrincipalType, ResourceType } from 'pico-data-provider';
+import type { SlackBotManager } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type { SlackWorkspaceRecord } from '~/models/slackWorkspace';
 import type { IUser } from '~/types';

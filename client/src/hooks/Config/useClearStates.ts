@@ -1,6 +1,6 @@
 import { useStore } from 'jotai';
 import { useRecoilCallback } from 'recoil';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import {
   getReasoningStateKey,
   clearPendingComposerContext,
@@ -14,7 +14,7 @@ import {
   submissionStartFamily,
   useClearSubmissions,
   showSkillsPopoverFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import { siblingIdxFamily, siblingKey } from '~/components/Chat/Messages/Thread/state';
 import { showFilesDialogAtom, filesDialogTriggerAtom } from '~/store/filesDialog';
 import { clearLocalStorage } from '~/utils/localStorage';

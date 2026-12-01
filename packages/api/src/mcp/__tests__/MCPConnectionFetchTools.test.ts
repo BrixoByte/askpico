@@ -8,13 +8,13 @@
  * cursor guard) while preserving the original single-page and error behavior.
  */
 
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { McpError, ErrorCode } from '@modelcontextprotocol/sdk/types.js';
 import { ScheduledMCPBearerError } from '~/mcp/errors';
 import { MCPConnection } from '~/mcp/connection';
 import { mcpConfig } from '~/mcp/mcpConfig';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

@@ -1,5 +1,5 @@
 import { useRef, useMemo } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { TMessageChatContext } from './types';
 import { useChatContext } from '../chat/context';
 

@@ -1,6 +1,6 @@
 import { useEffect, useId, useState, useRef } from 'react';
-import { MutationKeys, QueryKeys } from 'librechat-data-provider';
-import { Alert, Button, Spinner, ThemeSelector } from '@librechat/client';
+import { MutationKeys, QueryKeys } from 'pico-data-provider';
+import { Alert, Button, Spinner, ThemeSelector } from '@pico/client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Bot, Check, ChevronDown, ExternalLink, ShieldCheck, UserRound } from 'lucide-react';
 import type {
@@ -8,7 +8,7 @@ import type {
   ChannelIdentityError,
   ChannelIdentityResult,
   ChannelLinkView,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { withBasePath } from '~/utils/redirect';
 import { useLocalize } from '~/hooks';

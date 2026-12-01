@@ -1,5 +1,5 @@
 import { useSetRecoilState } from 'recoil';
-import { Switch, InfoHoverCard, ESide } from '@librechat/client';
+import { Switch, InfoHoverCard, ESide } from '@pico/client';
 import { useLocalize, useClientResize } from '~/hooks';
 import store from '~/store';
 

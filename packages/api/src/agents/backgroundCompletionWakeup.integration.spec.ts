@@ -4,8 +4,8 @@ import {
   createMethods,
   createModels,
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_BATCH_V3,
-} from '@librechat/data-schemas';
-import type { IMessage } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { IMessage } from '@pico/data-schemas';
 import type { AgentTriggerFetch } from './triggers/host';
 import {
   createBackgroundToolCompletionWakeupResolver,

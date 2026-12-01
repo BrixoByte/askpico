@@ -2,8 +2,8 @@ import { Keyv } from 'keyv';
 import { FlowStateManager, FlowStateNotFoundError, PENDING_STALE_MS } from './manager';
 import { FlowState } from './types';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

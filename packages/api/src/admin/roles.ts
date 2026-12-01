@@ -1,4 +1,4 @@
-import { PrincipalType, SystemRoles, partialWithoutDefaults } from 'librechat-data-provider';
+import { PrincipalType, SystemRoles, partialWithoutDefaults } from 'pico-data-provider';
 import {
   logger,
   RoleConflictError,
@@ -6,7 +6,7 @@ import {
   RoleDeletionError,
   isValidObjectIdString,
   BASE_CONFIG_PRINCIPAL_ID,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   IRole,
   IUser,
@@ -17,7 +17,7 @@ import type {
   SystemGrantMove,
   RoleDeletion,
   ConfigMoveOptions,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { FilterQuery, Types } from 'mongoose';
 import type { Response } from 'express';
 import type { z } from 'zod';

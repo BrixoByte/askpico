@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { v4 } from 'uuid';
 import { useStore } from 'jotai';
-import type { TMessage, CodeApprovalMode } from 'librechat-data-provider';
+import type { TMessage, CodeApprovalMode } from 'pico-data-provider';
 import type { RevealedQueuedTurn } from '../steer/atoms';
 import type { QueuedTurnReceipts } from './receipts';
 import type { QueuedMessage } from '../../core';

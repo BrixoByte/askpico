@@ -1,5 +1,5 @@
 import { createStore } from 'jotai';
-import type { TPreset } from 'librechat-data-provider';
+import type { TPreset } from 'pico-data-provider';
 import type { ExtendedFile } from '../../../core/files';
 import { presetFamily, filesFamily, optionSettingsFamily } from '../index';
 

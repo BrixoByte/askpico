@@ -1,5 +1,5 @@
 import get from 'lodash/get';
-import { SystemRoles } from 'librechat-data-provider';
+import { SystemRoles } from 'pico-data-provider';
 import type { RecordAuditEntry } from '~/admin/audit';
 import { recordSystemAuditEntry } from '~/admin/audit';
 import { isEnabled } from '~/utils';

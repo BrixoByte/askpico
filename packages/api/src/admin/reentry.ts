@@ -1,4 +1,4 @@
-import { PrincipalType } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
 import {
   getAtPath,
   isPlainRecord,
@@ -8,9 +8,9 @@ import {
   mergeConfigEntries,
   mergeConfigOverrides,
   applyConfigTombstones,
-} from '@librechat/data-schemas';
-import type { AppConfig, ConfigOverrideState } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { AppConfig, ConfigOverrideState } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { CredentialBindingConfig } from '~/mcp/registry/binding';
 import type { SecretBinding } from '~/app/rebinding';
 import type { SecretReentryIssue } from './binding';

@@ -18,8 +18,8 @@ import {
   SPEC_TOOL_TOGGLES,
   resolveSpecToolFlag,
   resolveSpecMcpServers,
-} from 'librechat-data-provider';
-import type { AgentToolOptions, TEphemeralAgent, TModelSpec } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { AgentToolOptions, TEphemeralAgent, TModelSpec } from 'pico-data-provider';
 import type { ChatSelectableLookup } from '~/mcp/utils';
 import { ASK_USER_QUESTION_TOOL_NAME } from '~/agents/hitl/askUserQuestionTool';
 import { synthesizeBackgroundToolOptions } from '~/agents/background';

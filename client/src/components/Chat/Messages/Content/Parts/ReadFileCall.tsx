@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
 import { FileText } from 'lucide-react';
-import { parseJsonField } from '@librechat/chat';
-import { TOOL_ROW_CLASSES, BareStatus } from '@librechat/chat/components';
-import { toolPanelSpacingClassName, useToolCallIntent } from '@librechat/chat/react';
-import type { TAttachment, PartMetadata } from 'librechat-data-provider';
+import { parseJsonField } from '@pico/chat';
+import { TOOL_ROW_CLASSES, BareStatus } from '@pico/chat/components';
+import { toolPanelSpacingClassName, useToolCallIntent } from '@pico/chat/react';
+import type { TAttachment, PartMetadata } from 'pico-data-provider';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import useToolCallState from './useToolCallState';
 import useLazyHighlight from './useLazyHighlight';

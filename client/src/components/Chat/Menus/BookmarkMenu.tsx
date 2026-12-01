@@ -1,8 +1,8 @@
 import { useState, useId } from 'react';
 import { useRecoilValue } from 'recoil';
 import * as Ariakit from '@ariakit/react';
+import { DropdownPopup, TooltipAnchor, Spinner } from '@pico/client';
 import { BookmarkFilledIcon, BookmarkIcon } from '@radix-ui/react-icons';
-import { DropdownPopup, TooltipAnchor, Spinner } from '@librechat/client';
 import type { FC } from 'react';
 import useBookmarkItems from '~/hooks/Sharing/useBookmarkItems';
 import { BookmarkContext } from '~/Providers/BookmarkContext';

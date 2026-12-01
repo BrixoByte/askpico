@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { Label, Radio } from '@librechat/client';
+import { Label, Radio } from '@pico/client';
 import { Controller, useWatch, useFormContext } from 'react-hook-form';
 import type { AgentForm } from '~/common';
 import InstructionsPromptFields, { fieldWrapperClass, LoadError } from './InstructionsPromptFields';

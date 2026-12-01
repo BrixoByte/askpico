@@ -1,5 +1,5 @@
-import { EToolResources } from 'librechat-data-provider';
-import type { FileConfig } from 'librechat-data-provider';
+import { EToolResources } from 'pico-data-provider';
+import type { FileConfig } from 'pico-data-provider';
 import {
   getViableUploadOptions,
   resolvePastedTextFile,

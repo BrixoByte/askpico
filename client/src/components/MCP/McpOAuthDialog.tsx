@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
+import { CopyButton } from '@pico/chat/components';
 import { QrCode, ExternalLink } from 'lucide-react';
-import { CopyButton } from '@librechat/chat/components';
 import {
   Input,
   Button,
@@ -9,7 +9,7 @@ import {
   OGDialogTitle,
   OGDialogContent,
   OGDialogDescription,
-} from '@librechat/client';
+} from '@pico/client';
 import { useLocalize, useCopyToClipboard } from '~/hooks';
 import { cn, openInNewTab } from '~/utils';
 

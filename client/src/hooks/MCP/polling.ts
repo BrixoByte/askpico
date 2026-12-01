@@ -3,7 +3,7 @@ import type {
   MCPServersResponse,
   MCPOAuthStatusResponse,
   MCPReinitializeResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export function applyMCPDiscoveryAuthorizationState(
   connectionStatus: Record<string, MCPServerStatus> | undefined,

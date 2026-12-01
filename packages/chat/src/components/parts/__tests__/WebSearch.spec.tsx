@@ -2,10 +2,10 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { fireEvent, render as renderBare, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import type { SearchResultData, TAttachment, ValidSource } from 'librechat-data-provider';
+import type { SearchResultData, TAttachment, ValidSource } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import { GeneratedToolLabelContext } from '../../../react/parts/disclosure';
 import { createMessagePartsHost } from '../../../__fixtures__/partsHost';
@@ -18,8 +18,8 @@ function render(node: ReactElement) {
   );
 }
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<string, unknown>) => {
     const translations: Record<string, string> = {
       com_ui_web_searching: 'Searching the web',

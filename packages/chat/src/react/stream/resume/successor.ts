@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useStore } from 'jotai';
-import { Constants } from 'librechat-data-provider';
-import type { TAgentQueuedTurnReceipt } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { TAgentQueuedTurnReceipt } from 'pico-data-provider';
 import { revealedQueuedTurnFamily } from '../../steer/atoms';
 import { isQueuedTurnSuccessorOwed } from '../../../core';
 import { useChatHost } from '../../chat/host';

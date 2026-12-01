@@ -1,5 +1,5 @@
 import { rateLimit } from 'express-rate-limit';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Store } from 'express-rate-limit';
 import type { RequestHandler } from 'express';
 import type { ServerRequest } from '~/types/http';

@@ -1,6 +1,6 @@
 import { Keyv } from 'keyv';
 import { randomUUID } from 'crypto';
-import { logger, scopedCacheKey } from '@librechat/data-schemas';
+import { logger, scopedCacheKey } from '@pico/data-schemas';
 import type { ReadThroughTransforms } from './ReadThroughAllCache';
 import { standardCache } from '~/cache';
 

@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Constants } from 'pico-data-provider';
 import { ErrorCode, McpError, type Tool } from '@modelcontextprotocol/sdk/types.js';
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type {
   MCPRecoveryGenerationScope,
   MCPServerCatalogLoaderDeps,
@@ -21,7 +21,7 @@ import { MCP_APPS_CAPABILITY_PROFILE, STANDARD_MCP_CAPABILITY_PROFILE } from '..
 import { prepareMCPAuthorizationMutation } from '../authorization';
 import { MCPTokenRefreshUnavailableError } from '../oauth';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn(), warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
 }));
 

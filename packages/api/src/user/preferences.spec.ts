@@ -1,5 +1,5 @@
-import type { IUser } from '@librechat/data-schemas';
 import type { Request, Response } from 'express';
+import type { IUser } from '@pico/data-schemas';
 import { createUserPreferencesHandler } from './preferences';
 
 interface MockResponse extends Partial<Response> {

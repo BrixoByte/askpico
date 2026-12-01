@@ -1,5 +1,5 @@
-import { Constants, LocalStorageKeys } from 'librechat-data-provider';
-import type { TEphemeralAgent } from 'librechat-data-provider';
+import { Constants, LocalStorageKeys } from 'pico-data-provider';
+import type { TEphemeralAgent } from 'pico-data-provider';
 import type { CapturedComposerDraft } from '~/utils/drafts';
 import {
   getFileSearchChoice,

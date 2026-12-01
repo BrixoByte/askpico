@@ -1,7 +1,7 @@
 import { Plus, X } from 'lucide-react';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { Controller, useFormContext } from 'react-hook-form';
-import { Input, Label, Button, TooltipAnchor } from '@librechat/client';
+import { Input, Label, Button, TooltipAnchor } from '@pico/client';
 import type { AgentForm } from '~/common';
 import { useLocalize } from '~/hooks';
 

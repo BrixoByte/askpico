@@ -1,7 +1,7 @@
 const undici = require('undici');
 const fetch = require('node-fetch');
 const jwtDecode = require('jsonwebtoken/decode');
-const { ErrorTypes, FileSources } = require('librechat-data-provider');
+const { ErrorTypes, FileSources } = require('pico-data-provider');
 const { findUser, updateUser, findRolesByNames, createUserIfAbsent } = require('~/models');
 const {
   getOpenIdProxyDispatcher,
@@ -9,7 +9,7 @@ const {
   isEmailDomainAllowed,
   getOpenIdIssuer,
   isEnabled,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { resizeAvatar } = require('~/server/services/Files/images/avatar');
 const { getAppConfig } = require('~/server/services/Config');
 const { setupOpenId } = require('./openidStrategy');
@@ -33,8 +33,8 @@ jest.mock('~/server/services/Files/images/avatar', () => ({
 jest.mock('~/server/services/Config', () => ({
   getAppConfig: jest.fn().mockResolvedValue({}),
 }));
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   const getStringClaim = (claims, claim) => {
     const value = claims[claim];
     return typeof value === 'string' && value ? value : undefined;
@@ -57,7 +57,7 @@ jest.mock('@librechat/api', () => {
           return value;
         }
 
-        const { logger } = require('@librechat/data-schemas');
+        const { logger } = require('@pico/data-schemas');
         if (value != null) {
           logger.warn(
             `[${strategyName}] OPENID_EMAIL_CLAIM="${claimKey}" resolved to a non-string value (type: ${typeof value}). Falling back to: email -> preferred_username -> upn.`,
@@ -81,14 +81,14 @@ jest.mock('@librechat/api', () => {
     getOpenIdIssuer: jest.fn(() => 'https://fake-issuer.com'),
     getOpenIdProxyDispatcher: jest.fn(() => undefined),
     getAvatarFileStrategy: jest.fn((config, fallbackStrategy) => {
-      const { FileSources } = jest.requireActual('librechat-data-provider');
+      const { FileSources } = jest.requireActual('pico-data-provider');
       if (config?.fileStrategies) {
         return config.fileStrategies.avatar ?? config.fileStrategies.default ?? config.fileStrategy;
       }
       return config?.fileStrategy ?? fallbackStrategy ?? FileSources.local;
     }),
     getAvatarSaveParams: jest.fn((strategy, params) => {
-      const { FileSources } = jest.requireActual('librechat-data-provider');
+      const { FileSources } = jest.requireActual('pico-data-provider');
       return strategy === FileSources.s3 || strategy === mockCloudfrontFileSource
         ? { ...params, basePath: 'avatars' }
         : params;
@@ -104,8 +104,8 @@ jest.mock('~/models', () => ({
   findBalanceByUser: jest.fn(),
   recordAuditEntry: jest.fn(),
 }));
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/api'),
   logger: {
     info: jest.fn(),
     warn: jest.fn(),
@@ -219,7 +219,7 @@ describe('setupOpenId', () => {
   beforeEach(async () => {
     // Clear previous mock calls and reset implementations
     jest.clearAllMocks();
-    isEnabled.mockImplementation(jest.requireActual('@librechat/api').isEnabled);
+    isEnabled.mockImplementation(jest.requireActual('@pico/api').isEnabled);
     isEmailDomainAllowed.mockReset().mockReturnValue(true);
     resolveAppConfigForUser.mockReset().mockResolvedValue({});
     getAppConfig.mockReset().mockResolvedValue({});
@@ -668,7 +668,7 @@ describe('setupOpenId', () => {
 
     it('fails the login while the account it found has no start balance yet', async () => {
       const { findBalanceByUser } = require('~/models');
-      const { getBalanceConfig } = require('@librechat/api');
+      const { getBalanceConfig } = require('@pico/api');
       getBalanceConfig.mockReturnValue({ enabled: true, startBalance: 500 });
       findBalanceByUser.mockResolvedValue(null);
       raceCreateWith({
@@ -832,7 +832,7 @@ describe('setupOpenId', () => {
   });
 
   it('should reject login when required role is missing from userinfo claims', async () => {
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     process.env.OPENID_REQUIRED_ROLE = 'requiredRole';
     process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'roles';
     process.env.OPENID_REQUIRED_ROLE_TOKEN_KIND = 'userinfo';
@@ -855,7 +855,7 @@ describe('setupOpenId', () => {
   });
 
   it('should reject login with invalid required role token kind', async () => {
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     process.env.OPENID_REQUIRED_ROLE = 'requiredRole';
     process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'roles';
     process.env.OPENID_REQUIRED_ROLE_TOKEN_KIND = 'invalid';
@@ -966,7 +966,7 @@ describe('setupOpenId', () => {
       expect(undici.fetch).not.toHaveBeenCalled();
       expect(user).toBe(false);
       expect(details.message).toBe('You must have "group-required" role to log in.');
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const expectedTokenKind = cfg.kind === 'access' ? 'access token' : 'id token';
       expect(logger.error).toHaveBeenCalledWith(
         expect.stringContaining(`Key '${cfg.path}' not found in ${expectedTokenKind}!`),
@@ -980,7 +980,7 @@ describe('setupOpenId', () => {
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'groups';
       process.env.OPENID_REQUIRED_ROLE_TOKEN_KIND = 'id';
 
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
 
       jwtDecode.mockReturnValue({
         hasgroups: true,
@@ -1060,7 +1060,7 @@ describe('setupOpenId', () => {
         process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'groups';
         process.env.OPENID_REQUIRED_ROLE_TOKEN_KIND = 'id';
 
-        const { logger } = require('@librechat/data-schemas');
+        const { logger } = require('@pico/data-schemas');
 
         jwtDecode.mockReturnValue({
           hasgroups: true,
@@ -1124,7 +1124,7 @@ describe('setupOpenId', () => {
         process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'groups';
         process.env.OPENID_REQUIRED_ROLE_TOKEN_KIND = 'id';
 
-        const { logger } = require('@librechat/data-schemas');
+        const { logger } = require('@pico/data-schemas');
 
         jwtDecode.mockReturnValue(decodedTokenValue);
 
@@ -1913,7 +1913,7 @@ describe('setupOpenId', () => {
         tenantId: 'tenant-a',
         role: 'USER',
       };
-      const { tenantStorage } = require('@librechat/data-schemas');
+      const { tenantStorage } = require('@pico/data-schemas');
 
       findUser.mockImplementation(async (query) => {
         if (query.openidId === tokenset.claims().sub || query.email === tokenset.claims().email) {
@@ -1946,7 +1946,7 @@ describe('setupOpenId', () => {
         tenantId: 'tenant-a',
         role: 'USER',
       };
-      const { isEmailDomainAllowed } = require('@librechat/api');
+      const { isEmailDomainAllowed } = require('@pico/api');
 
       findUser.mockImplementation(async (query) => {
         if (query.openidId === tokenset.claims().sub || query.email === tokenset.claims().email) {
@@ -1990,9 +1990,7 @@ describe('setupOpenId', () => {
         roles: ['requiredRole', 'BASIC-USER'],
         permissions: ['not-admin'],
       });
-      isEmailDomainAllowed.mockImplementation(
-        jest.requireActual('@librechat/api').isEmailDomainAllowed,
-      );
+      isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
       resolveAppConfigForUser.mockImplementation(async (_getAppConfig, user) =>
         user.role === 'BASIC-USER' ? { registration: { allowedDomains: ['restricted.com'] } } : {},
       );
@@ -2082,7 +2080,7 @@ describe('setupOpenId', () => {
       permissions: ['not-admin'],
     });
 
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
 
     // Act
     const { user } = await validate(tokenset);
@@ -2189,7 +2187,7 @@ describe('setupOpenId', () => {
     });
 
     it('should log error and reject login when required role path does not exist in token', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_REQUIRED_ROLE = 'app-user';
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'resource_access.nonexistent.roles';
 
@@ -2214,7 +2212,7 @@ describe('setupOpenId', () => {
     });
 
     it('should handle missing intermediate nested path gracefully', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_REQUIRED_ROLE = 'user';
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'org.team.roles';
 
@@ -2440,7 +2438,7 @@ describe('setupOpenId', () => {
     });
 
     it('should handle empty object at nested path', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_REQUIRED_ROLE = 'user';
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'access.roles';
 
@@ -2460,7 +2458,7 @@ describe('setupOpenId', () => {
     });
 
     it('should handle null value at intermediate path', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_REQUIRED_ROLE = 'user';
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'data.roles';
 
@@ -2484,7 +2482,7 @@ describe('setupOpenId', () => {
       process.env.OPENID_ADMIN_ROLE_PARAMETER_PATH = 'roles';
       process.env.OPENID_ADMIN_ROLE_TOKEN_KIND = 'invalid';
 
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
 
       jwtDecode.mockReturnValue({
         roles: ['requiredRole', 'admin'],
@@ -2503,7 +2501,7 @@ describe('setupOpenId', () => {
     });
 
     it('should reject login when roles path returns invalid type (object)', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_REQUIRED_ROLE = 'app-user';
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'roles';
 
@@ -2524,7 +2522,7 @@ describe('setupOpenId', () => {
     });
 
     it('should reject login when roles path returns invalid type (number)', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_REQUIRED_ROLE = 'user';
       process.env.OPENID_REQUIRED_ROLE_PARAMETER_PATH = 'roleCount';
 
@@ -2608,7 +2606,7 @@ describe('setupOpenId', () => {
     });
 
     it('should fall back to default chain with warning when configured claim is missing from userinfo', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       process.env.OPENID_EMAIL_CLAIM = 'nonexistent_claim';
 
       const { user } = await validate(tokenset);
@@ -2656,7 +2654,7 @@ describe('setupOpenId', () => {
 
       /** Resolves configs and email domains for real over `getAppConfig`; `refusedRole`'s list excludes the email. */
       const refuseDomainIn = (refusedRole) => {
-        const actual = jest.requireActual('@librechat/api');
+        const actual = jest.requireActual('@pico/api');
         isEmailDomainAllowed.mockImplementation(actual.isEmailDomainAllowed);
         resolveAppConfigForUser.mockImplementation(actual.resolveAppConfigForUser);
         getAppConfig.mockImplementation(async (options) =>
@@ -2774,9 +2772,7 @@ describe('setupOpenId', () => {
         role: 'USER',
       };
       findUser.mockResolvedValue(existingUser);
-      isEmailDomainAllowed.mockImplementation(
-        jest.requireActual('@librechat/api').isEmailDomainAllowed,
-      );
+      isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
       resolveAppConfigForUser.mockImplementation(async (_getAppConfig, user) =>
         user.role === 'ADMIN' ? { registration: { allowedDomains: ['restricted.com'] } } : {},
       );
@@ -2802,9 +2798,7 @@ describe('setupOpenId', () => {
       };
       findUser.mockResolvedValue(existingUser);
       jwtDecode.mockReturnValue({ roles: ['requiredRole'], permissions: ['not-admin'] });
-      isEmailDomainAllowed.mockImplementation(
-        jest.requireActual('@librechat/api').isEmailDomainAllowed,
-      );
+      isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
       resolveAppConfigForUser.mockImplementation(async (_getAppConfig, user) =>
         user.role === 'USER' ? { registration: { allowedDomains: ['restricted.com'] } } : {},
       );
@@ -2871,9 +2865,7 @@ describe('setupOpenId', () => {
     });
 
     it('should reject before the user lookup when the __base__ override excludes the domain', async () => {
-      isEmailDomainAllowed.mockImplementation(
-        jest.requireActual('@librechat/api').isEmailDomainAllowed,
-      );
+      isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
       getAppConfig.mockImplementation(async (options) =>
         options?.baseOnly ? {} : { registration: { allowedDomains: ['corp.example'] } },
       );
@@ -2887,7 +2879,7 @@ describe('setupOpenId', () => {
     });
 
     it('should block login when tenant config restricts the domain', async () => {
-      const { isEmailDomainAllowed } = require('@librechat/api');
+      const { isEmailDomainAllowed } = require('@pico/api');
       const existingUser = {
         _id: 'openid-tenant-blocked',
         provider: 'openid',
@@ -2911,7 +2903,7 @@ describe('setupOpenId', () => {
 
 describe('getRoleSource', () => {
   const { getRoleSource } = require('./openidStrategy');
-  const { logger } = require('@librechat/data-schemas');
+  const { logger } = require('@pico/data-schemas');
 
   const accessClaims = { roles: ['from-access'] };
   const idClaims = { roles: ['from-id'] };

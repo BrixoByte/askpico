@@ -1,11 +1,6 @@
-import { firstErrorLine } from '@librechat/chat';
-import { boundIntentLabel, getToolCallIntent } from '@librechat/chat/react';
-import {
-  Constants,
-  ContentTypes,
-  isOpaqueReasoning,
-  readableReasoning,
-} from 'librechat-data-provider';
+import { firstErrorLine } from '@pico/chat';
+import { boundIntentLabel, getToolCallIntent } from '@pico/chat/react';
+import { Constants, ContentTypes, isOpaqueReasoning, readableReasoning } from 'pico-data-provider';
 import {
   hasPendingApprovalInPart,
   ASK_USER_QUESTION,
@@ -17,14 +12,9 @@ import {
   summarizeSpan,
   getBatchActivityLabelPart,
   getActivityLabelText,
-} from '@librechat/chat';
-import type {
-  Agents,
-  TAttachment,
-  PartMetadata,
-  TMessageContentParts,
-} from 'librechat-data-provider';
-import type { SpanOutcome, SpanSummary } from '@librechat/chat';
+} from '@pico/chat';
+import type { Agents, TAttachment, PartMetadata, TMessageContentParts } from 'pico-data-provider';
+import type { SpanOutcome, SpanSummary } from '@pico/chat';
 import type { TOptions } from 'i18next';
 import type { TranslationKeys } from '~/hooks';
 import { hasPendingAuthInPart } from '~/utils/groupToolCalls';

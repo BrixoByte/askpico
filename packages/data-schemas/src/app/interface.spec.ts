@@ -1,5 +1,5 @@
-import { getConfigDefaults, RetentionMode } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { getConfigDefaults, RetentionMode } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { AppConfig } from '~/types';
 import { loadDefaultInterface, deriveSpecInterface } from './interface';
 

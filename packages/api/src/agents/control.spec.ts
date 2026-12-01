@@ -1,4 +1,4 @@
-import type { IConversation } from '@librechat/data-schemas';
+import type { IConversation } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import {

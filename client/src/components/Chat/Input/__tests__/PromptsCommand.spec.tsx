@@ -11,7 +11,7 @@ import { Cloud } from 'lucide-react';
 import { getDefaultStore } from 'jotai';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import type { PromptOption } from '~/common';
 import { navigationGenerationAtom } from '~/store/navigation';
 
@@ -72,8 +72,8 @@ jest.mock('~/components/Prompts', () => ({
 }));
 
 const mockShowToast = jest.fn();
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     useToastContext: () => ({ showToast: mockShowToast }),

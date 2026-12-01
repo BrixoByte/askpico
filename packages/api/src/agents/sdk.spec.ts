@@ -1,7 +1,7 @@
-import { agentsEndpointSchema } from 'librechat-data-provider';
+import { agentsEndpointSchema } from 'pico-data-provider';
 import { HumanMessage } from '@librechat/agents/langchain/messages';
 import { Run, Providers, GraphEvents, FakeChatModel } from '@librechat/agents';
-import type { AppConfig, IUser } from '@librechat/data-schemas';
+import type { AppConfig, IUser } from '@pico/data-schemas';
 import type { RunConfig } from '@librechat/agents';
 import { createSdkAgentRun, resolveSdkAgentBinding, applySdkAgentBindingWrite } from './sdk';
 import { agentManagementCreateSchema, projectAgentManagementResponse } from './management';

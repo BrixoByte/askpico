@@ -28,13 +28,13 @@ const mockSyncAccess = {
   requirePlatformManageSkills: jest.fn((req, res, next) => next()),
 };
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   SystemCapabilities: {
     ACCESS_ADMIN: 'access:admin',
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createAdminSkillsSyncAccess: jest.fn(() => mockSyncAccess),
   createAdminSkillsSyncHandlers: jest.fn(() => mockHandlers),
 }));
@@ -83,10 +83,7 @@ describe('admin skills sync routes', () => {
 
     await request(app).get('/api/admin/skills/sync/status').expect(200);
 
-    const {
-      createAdminSkillsSyncAccess,
-      createAdminSkillsSyncHandlers,
-    } = require('@librechat/api');
+    const { createAdminSkillsSyncAccess, createAdminSkillsSyncHandlers } = require('@pico/api');
     expect(mockRequireCapability).toHaveBeenCalledWith('access:admin');
     expect(createAdminSkillsSyncAccess).toHaveBeenCalledWith({
       getAppConfig: mockGetAppConfig,

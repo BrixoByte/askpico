@@ -25,7 +25,7 @@ jest.mock('~/server/services/Config/app', () => ({
   getAppConfig: (...args) => mockGetAppConfig(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   loadRumConfig: (getAppConfig) => async (req, _res, next) => {
     try {
       req.config = await getAppConfig({ baseOnly: true });

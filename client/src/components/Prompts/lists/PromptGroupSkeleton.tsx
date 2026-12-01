@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Mirrors the stacked name and one-liner of a prompt group row */
 export default function PromptGroupSkeleton({ count = 5 }: { count?: number }) {

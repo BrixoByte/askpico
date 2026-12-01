@@ -1,12 +1,12 @@
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import type { ComponentProps } from 'react';
 import UIResourceCarousel from '~/components/Chat/Messages/Content/UIResourceCarousel';
 import { handleUIAction } from '~/utils';
 
 jest.mock(
-  '@librechat/client',
+  '@pico/client',
   () => ({
     Button: ({
       variant: _variant,

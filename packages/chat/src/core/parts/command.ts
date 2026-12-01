@@ -1,4 +1,4 @@
-import { COMMAND_RESULT_TRAILER } from 'librechat-data-provider';
+import { COMMAND_RESULT_TRAILER } from 'pico-data-provider';
 
 /**
  * Reads the verdict the attached-workspace `bash_tool` writes into its output

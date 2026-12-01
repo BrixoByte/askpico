@@ -1,7 +1,7 @@
 import React, { createContext, useContext, ReactNode, useCallback, useMemo, useState } from 'react';
 import { Cloud } from 'lucide-react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import type { PromptOption } from '~/common';
 import {
   usePromptGroupsNav,

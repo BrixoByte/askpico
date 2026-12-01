@@ -1,7 +1,7 @@
 import express from 'express';
 import request from 'supertest';
-import { TERMS_NOT_ACCEPTED_CODE } from 'librechat-data-provider';
-import { getTenantId, tenantStorage } from '@librechat/data-schemas';
+import { TERMS_NOT_ACCEPTED_CODE } from 'pico-data-provider';
+import { getTenantId, tenantStorage } from '@pico/data-schemas';
 import type { Request, RequestHandler, Response } from 'express';
 import type { PullRequestOAuth, PullRequestOAuthState } from './oauth';
 import type { ServerRequest } from '~/types';

@@ -1,5 +1,5 @@
 const FacebookStrategy = require('passport-facebook').Strategy;
-const { createOAuthStateStore } = require('@librechat/api');
+const { createOAuthStateStore } = require('@pico/api');
 const socialLogin = require('./socialLogin');
 
 const getProfileDetails = ({ profile }) => ({
@@ -23,7 +23,7 @@ const getFacebookConfig = (callbackURL) => ({
   profileFields: ['id', 'email', 'name'],
 });
 
-/** @param {Omit<import('@librechat/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
+/** @param {Omit<import('@pico/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
 const facebookStrategy = (stateOptions) =>
   new FacebookStrategy(
     {

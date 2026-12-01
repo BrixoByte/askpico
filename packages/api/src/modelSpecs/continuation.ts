@@ -1,5 +1,5 @@
-import { EModelEndpoint, resolveModelSpecEndpoint } from 'librechat-data-provider';
-import type { TSpecsConfig } from 'librechat-data-provider';
+import { EModelEndpoint, resolveModelSpecEndpoint } from 'pico-data-provider';
+import type { TSpecsConfig } from 'pico-data-provider';
 
 interface AgentTriggerModelSpecRequest {
   _isAgentTrigger?: boolean;

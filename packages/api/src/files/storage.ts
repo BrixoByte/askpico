@@ -1,6 +1,6 @@
-import { FileSources, getCodeEnvRefs } from 'librechat-data-provider';
-import type { ClearFileEmbeddingsParams, FileStorageCleanupParams } from '@librechat/data-schemas';
-import type { CodeEnvReferenceSet } from 'librechat-data-provider';
+import { FileSources, getCodeEnvRefs } from 'pico-data-provider';
+import type { ClearFileEmbeddingsParams, FileStorageCleanupParams } from '@pico/data-schemas';
+import type { CodeEnvReferenceSet } from 'pico-data-provider';
 import type { FileStorageDeletionObserver } from './dispatch';
 import type { FileDeleteStorage } from './operations';
 import { withFileDeletion, isDefinitiveFileStorageFailure } from './operations';

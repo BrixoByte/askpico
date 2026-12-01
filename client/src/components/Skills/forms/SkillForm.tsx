@@ -2,21 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Info, AlertTriangle } from 'lucide-react';
 import { useForm, Controller, FormProvider } from 'react-hook-form';
-import {
-  Label,
-  Input,
-  Button,
-  Skeleton,
-  TextareaAutosize,
-  useToastContext,
-} from '@librechat/client';
+import { Label, Input, Button, Skeleton, TextareaAutosize, useToastContext } from '@pico/client';
 import {
   InvocationMode,
   SKILL_NAME_PATTERN,
   SKILL_NAME_MAX_LENGTH,
   SKILL_DESCRIPTION_MAX_LENGTH,
-} from 'librechat-data-provider';
-import type { TSkill, TSkillWarning, TUpdateSkillPayload } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TSkill, TSkillWarning, TUpdateSkillPayload } from 'pico-data-provider';
 import { useGetSkillQuery, useUpdateSkillMutation } from '~/data-provider';
 import { useLocalize, useSkillPermissions } from '~/hooks';
 import SkillContentEditor from './SkillContentEditor';

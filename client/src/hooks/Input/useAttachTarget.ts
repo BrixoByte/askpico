@@ -9,8 +9,8 @@ import {
   resolveEndpointType,
   resolveUseResponsesApi,
   getEndpointFileConfig,
-} from 'librechat-data-provider';
-import type { TConversation, EModelEndpoint, EndpointFileConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation, EModelEndpoint, EndpointFileConfig } from 'pico-data-provider';
 import { useGetFileConfig, useGetEndpointsQuery, useGetAgentByIdQuery } from '~/data-provider';
 import { useAgentsMapContext } from '~/Providers';
 

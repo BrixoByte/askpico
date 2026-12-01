@@ -1,6 +1,6 @@
 import * as reactRouter from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { getByTestId, render, waitFor } from 'test/layout-test-utils';
 import * as endpointQueries from '~/data-provider/Endpoints/queries';
 import * as miscDataProvider from '~/data-provider/Misc/queries';
@@ -9,12 +9,12 @@ import * as authQueries from '~/data-provider/Auth/queries';
 import AuthLayout from '~/components/Auth/AuthLayout';
 import Login from '~/components/Auth/Login';
 
-jest.mock('librechat-data-provider/react-query');
+jest.mock('pico-data-provider/react-query');
 
 const mockShowToast = jest.fn();
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

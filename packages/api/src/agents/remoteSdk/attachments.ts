@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { Readable, addAbortSignal } from 'node:stream';
 import { HostFileAdmission, HostFileServiceError, createHostFileService } from '@librechat/agents';
-import type { TAgentsEndpoint, TFile } from 'librechat-data-provider';
+import type { TAgentsEndpoint, TFile } from 'pico-data-provider';
 import type { HostFileDescriptor } from '@librechat/agents';
 import type { RunArtifactDescriptor } from '~/files/code/publication';
 import type { TFilterFilesByAgentAccess } from '~/agents/resources';

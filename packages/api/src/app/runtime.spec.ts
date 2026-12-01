@@ -1,9 +1,9 @@
 import { Keyv } from 'keyv';
 import KeyvRedis from '@keyv/redis';
 import { createClient } from '@redis/client';
-import { PrincipalType } from 'librechat-data-provider';
-import { logger, AppService } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
+import { logger, AppService } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { AppConfigServiceDeps } from './service';
 import { applyLoadedConfig, recordLoadedConfig, applyStackTraceLimit } from './runtime';
 import { getConfigDigest, resetConfigDigestForTests } from '~/telemetry/digest';

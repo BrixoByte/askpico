@@ -6,8 +6,8 @@ const mockMutate = jest.fn();
 const mockShowToast = jest.fn();
 let mockAllowedEnvironments: Array<'user' | 'agent-user' | 'conversation'> | undefined;
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

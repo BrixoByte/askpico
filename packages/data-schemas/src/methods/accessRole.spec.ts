@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { AccessRoleIds, ResourceType, PermissionBits } from 'librechat-data-provider';
+import { AccessRoleIds, ResourceType, PermissionBits } from 'pico-data-provider';
 import type * as t from '~/types';
 import { createAccessRoleMethods } from './accessRole';
 import accessRoleSchema from '~/schema/accessRole';

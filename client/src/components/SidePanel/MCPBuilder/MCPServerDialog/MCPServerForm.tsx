@@ -1,5 +1,5 @@
 import { FormProvider, useWatch } from 'react-hook-form';
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
 import type { useMCPServerForm, MCPServerFormData } from './hooks/useMCPServerForm';
 import ConnectionSection from './sections/ConnectionSection';
 import BasicInfoSection from './sections/BasicInfoSection';

@@ -1,11 +1,11 @@
 import pick from 'lodash/pick';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { Permissions, PermissionTypes, DEFAULT_MCP_APPS_POLICY } from 'pico-data-provider';
 import { CallToolResultSchema, ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
-import { Permissions, PermissionTypes, DEFAULT_MCP_APPS_POLICY } from 'librechat-data-provider';
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js';
-import type { TokenMethods, IUser } from '@librechat/data-schemas';
-import type { MCPGrantIdentity } from 'librechat-data-provider';
-import type { TMCPAppsPolicy } from 'librechat-data-provider';
+import type { TokenMethods, IUser } from '@pico/data-schemas';
+import type { MCPGrantIdentity } from 'pico-data-provider';
+import type { TMCPAppsPolicy } from 'pico-data-provider';
 import type {
   OboTokenResolver,
   OboTrustChecker,

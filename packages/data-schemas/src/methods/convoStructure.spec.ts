@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
-import { buildTree } from 'librechat-data-provider';
+import { buildTree } from 'pico-data-provider';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { IMessage } from '..';
 import { createMessageMethods } from './message';
 import { createModels } from '~/models';

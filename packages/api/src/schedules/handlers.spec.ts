@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { ISchedule, IScheduleRun } from '@librechat/data-schemas';
+import type { ISchedule, IScheduleRun } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { SchedulesHandlersDeps } from './handlers';
 import type { ServerRequest } from '~/types';

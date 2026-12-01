@@ -1,5 +1,5 @@
-import { channelStorageConfigSchema } from 'librechat-data-provider';
-import type { ChannelStorageConfig } from 'librechat-data-provider';
+import { channelStorageConfigSchema } from 'pico-data-provider';
+import type { ChannelStorageConfig } from 'pico-data-provider';
 import { getTenantId, SYSTEM_TENANT_ID } from '~/config/tenantContext';
 import { createChannelIdentityModel } from '~/models/channelIdentity';
 import { createSlackThreadRouteModel } from '~/models/slackRoute';

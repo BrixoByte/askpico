@@ -1,5 +1,5 @@
 import { Constants, executeHooks, createToolPolicyHook } from '@librechat/agents';
-import type { Agents, TToolApprovalPolicy } from 'librechat-data-provider';
+import type { Agents, TToolApprovalPolicy } from 'pico-data-provider';
 import type { HookRegistry } from '@librechat/agents';
 import {
   isToolAllowAlwaysEligible,

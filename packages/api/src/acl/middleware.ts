@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import { ResourceType, SystemRoles } from 'librechat-data-provider';
-import type { AllMethods } from '@librechat/data-schemas';
+import { ResourceType, SystemRoles } from 'pico-data-provider';
 import type { NextFunction, Response } from 'express';
+import type { AllMethods } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 
 export type AgentPermissionsRequest = ServerRequest & {

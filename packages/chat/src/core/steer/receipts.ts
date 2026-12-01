@@ -1,9 +1,9 @@
-import { MAX_FILE_TEXT_PREVIEW_LENGTH, getPromotedSteerRequestId } from 'librechat-data-provider';
+import { MAX_FILE_TEXT_PREVIEW_LENGTH, getPromotedSteerRequestId } from 'pico-data-provider';
 import type {
   TMessage,
   TAgentQueuedTurnReceipt,
   TAgentQueuedTurnFileRef,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { PendingSteer, QueuedMessage, SettledQueuedTurnReceipt } from './types';
 import { hydrateFileDeliveryMetadata } from '../files';
 import { heldSteerClientIds } from './chips';

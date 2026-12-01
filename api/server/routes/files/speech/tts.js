@@ -5,9 +5,9 @@ const {
   extractStoredMessageContent,
   contentFilterBlockResponse,
   restoreTenantContextFromReq,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys, hasActivePiiFields } = require('librechat-data-provider');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys, hasActivePiiFields } = require('pico-data-provider');
 const { getVoices, streamAudio, textToSpeech } = require('~/server/services/Files/Audio');
 const { getLogStores } = require('~/cache');
 

@@ -1,13 +1,13 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalModel, PrincipalType } from 'librechat-data-provider';
+import { PrincipalModel, PrincipalType } from 'pico-data-provider';
 import type {
   AppConfig,
   SystemCapability,
   AdminResolvedConfigResponse,
   AdminEffectiveConfigResponse,
-} from '@librechat/data-schemas';
-import type { DeepPartial, TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { DeepPartial, TCustomConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 
@@ -15,7 +15,7 @@ process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 process.env.CREDS_IV = process.env.CREDS_IV ?? '0123456789abcdef0123456789abcdef';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Methods = ReturnType<DataSchemas['createMethods']>;
 type ReadDeps = Parameters<typeof import('./resolved').createAdminConfigReadHandlers>[0];
 type AppConfigService = ReturnType<typeof import('~/app/service').createAppConfigService>;
@@ -169,7 +169,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
 
 beforeAll(async () => {
   const [schemas, readHandlersModule, handlersModule, serviceModule, server] = await Promise.all([
-    import('@librechat/data-schemas'),
+    import('@pico/data-schemas'),
     import('./resolved'),
     import('./config'),
     import('~/app/service'),

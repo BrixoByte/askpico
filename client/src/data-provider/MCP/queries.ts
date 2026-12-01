@@ -1,6 +1,6 @@
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { useQuery, UseQueryOptions, QueryObserverResult } from '@tanstack/react-query';
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 
 /**
  * Hook for fetching all accessible MCP servers with permission metadata

@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { ShareContentPreflightMessage } from '../shared-links/protection';
 import { assertModelBoundContent } from '../middleware/modelBoundContent';
 import { createShareContentPreflight } from '../shared-links/protection';
 import { ContentFilterError } from '../middleware/contentFilter';
 import { inspectContent } from './runtime';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

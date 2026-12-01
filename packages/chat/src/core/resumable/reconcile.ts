@@ -1,5 +1,5 @@
-import { Constants } from 'librechat-data-provider';
-import type { TMessage, ChatFinalFrame } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { TMessage, ChatFinalFrame } from 'pico-data-provider';
 import type { StreamStatusResponse } from './host';
 import type { TerminalContext } from './terminal';
 import {

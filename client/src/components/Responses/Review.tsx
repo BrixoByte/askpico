@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Provider } from 'jotai';
 import { isAxiosError } from 'axios';
-import { Button } from '@librechat/client';
-import type { ResponseReviewDecision, ResponseReviewView } from 'librechat-data-provider';
+import { Button } from '@pico/client';
+import type { ResponseReviewDecision, ResponseReviewView } from 'pico-data-provider';
 import type { ResumeSubmitTransport } from '~/components/Chat/Messages/Content/ApprovalContext';
 import ApprovalProvider, {
   ResumeSubmitContext,

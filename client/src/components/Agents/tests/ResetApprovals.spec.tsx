@@ -8,10 +8,10 @@ import ResetApprovals from '../ResetApprovals';
 const mockReset = jest.fn();
 const mockToast = jest.fn();
 let mockEnabled = true;
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: {
-    ...jest.requireActual('librechat-data-provider').dataService,
+    ...jest.requireActual('pico-data-provider').dataService,
     resetToolApprovalGrants: (params: { agentId: string; toolName?: string }) => mockReset(params),
   },
 }));
@@ -19,8 +19,8 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
   useGetAgentsConfig: () => ({ agentsConfig: { toolApproval: { agentModes: mockEnabled } } }),
 }));
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockToast }),
 }));
 const renderReset = (disabled = false) =>

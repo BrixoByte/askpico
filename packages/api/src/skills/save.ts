@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import type { UpsertSkillFileInput } from '@librechat/data-schemas';
-import type { TSkillFile } from 'librechat-data-provider';
+import type { UpsertSkillFileInput } from '@pico/data-schemas';
+import type { TSkillFile } from 'pico-data-provider';
 import type { ServerRequest, StrategyFunctions } from '~/types';
 import type { SaveBufferParams } from '~/storage/types';
 import type { SkillUploadIntentDeps } from './intent';

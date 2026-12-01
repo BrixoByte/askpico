@@ -1,6 +1,6 @@
 jest.mock('uuid', () => ({ v4: jest.fn(() => 'mock-uuid') }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), debug: jest.fn(), error: jest.fn() },
 }));
 
@@ -17,13 +17,13 @@ const mockAxios = jest.fn().mockResolvedValue({
 });
 mockAxios.post = jest.fn();
 
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   const http = require('http');
   const https = require('https');
   return {
-    processCodeOutput: jest.requireActual('@librechat/api').processCodeOutput,
-    createFileProvisionRecovery: jest.requireActual('@librechat/api').createFileProvisionRecovery,
-    createSandboxTextReader: jest.requireActual('@librechat/api').createSandboxTextReader,
+    processCodeOutput: jest.requireActual('@pico/api').processCodeOutput,
+    createFileProvisionRecovery: jest.requireActual('@pico/api').createFileProvisionRecovery,
+    createSandboxTextReader: jest.requireActual('@pico/api').createSandboxTextReader,
     resolveDownloadPath: (file) => file.storageKey || file.filepath,
     logAxiosError: jest.fn(),
     getBasePath: jest.fn(() => ''),
@@ -67,8 +67,8 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   mergeFileConfig: jest.fn(() => ({ serverFileSizeLimit: 100 * 1024 * 1024 })),
   getEndpointFileConfig: jest.fn(() => ({
     fileSizeLimit: 100 * 1024 * 1024,

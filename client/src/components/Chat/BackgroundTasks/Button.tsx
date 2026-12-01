@@ -1,12 +1,12 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
-import { Button, IconButton, TooltipAnchor } from '@librechat/client';
+import { Button, IconButton, TooltipAnchor } from '@pico/client';
 import { ListTodo, Maximize2, Minimize2, Square, X } from 'lucide-react';
 import {
   useOpenSubagentPanel,
   durableSubagentSelection,
   useParentSubagents,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type { TaskRow } from './rows';
 import { findTaskTarget, focusTaskTarget, scrollToTaskTarget } from './jump';
 import useBackgroundTasks from './useTasks';

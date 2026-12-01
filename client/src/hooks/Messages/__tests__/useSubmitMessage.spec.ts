@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import type { TReasoningOverride } from 'librechat-data-provider';
+import type { TReasoningOverride } from 'pico-data-provider';
 import { useChatContext, useChatFormContext, useAddedChatContext } from '~/Providers';
 import { useGetLatestMessage } from '~/hooks/Messages/useLatestMessage';
 import { useAuthContext } from '~/hooks/AuthContext';
@@ -13,7 +13,7 @@ jest.mock('recoil', () => ({
   useSetRecoilState: jest.fn(),
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   replaceSpecialVars: jest.fn(({ text }) => text),
 }));
 

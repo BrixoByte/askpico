@@ -5,8 +5,8 @@ import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import DialogImage from '../DialogImage';
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual<typeof import('@librechat/client')>('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual<typeof import('@pico/client')>('@pico/client');
   return {
     ...actual,
     useLocalize: () => (key: string) => key,

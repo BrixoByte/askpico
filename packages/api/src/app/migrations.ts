@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { PromptMigrationCheckResult } from '~/prompts/migration';
 import type { MigrationCheckResult } from '~/agents/migration';
 import { logPromptMigrationWarning } from '~/prompts/migration';

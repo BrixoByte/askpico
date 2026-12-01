@@ -1,9 +1,9 @@
 import { memo, useEffect, useMemo, useRef } from 'react';
 import { useAtom, useAtomValue } from 'jotai';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import { ChevronDown, ChevronUp, ShieldQuestion, TriangleAlert } from 'lucide-react';
 import type { MemoExoticComponent, ReactElement, ReactNode, RefObject } from 'react';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import { approvalPanelOpenFamily, pendingApprovalActionFamily } from '../../react/approval';
 import { buildApprovalPreview, buildApprovalPreviews } from '../../core/parts/approval';
 import { useApprovalContext, useResumeSubmit } from './context';

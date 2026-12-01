@@ -1,4 +1,4 @@
-import { DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS } from 'librechat-data-provider';
+import { DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS } from 'pico-data-provider';
 import { acquireQueueSendLock, releaseQueueSendLock } from '../intent';
 
 describe('acquireQueueSendLock', () => {

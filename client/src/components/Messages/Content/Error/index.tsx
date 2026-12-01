@@ -1,5 +1,5 @@
 // file deepcode ignore HardcodedNonCryptoSecret: No hardcoded secrets
-import { parseLangChainErrorCode } from 'librechat-data-provider';
+import { parseLangChainErrorCode } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import type { ErrorSource } from './source';
 import type { ErrorPayload } from './parts';

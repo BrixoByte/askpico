@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { channelLinkMessage, isSlackReplyURL } from 'librechat-data-provider';
-import type { ChannelLinkView, ChannelLinkTicket } from 'librechat-data-provider';
+import { channelLinkMessage, isSlackReplyURL } from 'pico-data-provider';
+import type { ChannelLinkView, ChannelLinkTicket } from 'pico-data-provider';
 import type { SlackClient, SlackBlocks } from './slack';
 import type { ChannelClient } from './client';
 import type { ChannelBundle } from './types';

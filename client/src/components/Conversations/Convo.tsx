@@ -3,13 +3,13 @@ import { useDrag } from 'react-dnd';
 import { Link2 } from 'lucide-react';
 import { useRecoilValue } from 'recoil';
 import { useParams } from 'react-router-dom';
-import { Spinner, useToastContext, useMediaQuery } from '@librechat/client';
+import { Spinner, useToastContext, useMediaQuery } from '@pico/client';
 import {
   Constants,
   PULL_REQUEST_BATCH_VERSION,
   supportsConversationTitleOwnership,
-} from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ConversationDragItem } from './dnd';
 import {
   useGetStartupConfig,

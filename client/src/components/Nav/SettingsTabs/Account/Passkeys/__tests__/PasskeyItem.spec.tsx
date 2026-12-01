@@ -1,6 +1,6 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import type { TPasskey } from 'librechat-data-provider';
+import type { TPasskey } from 'pico-data-provider';
 import type { PasskeyRemovalResult } from '../PasskeyItem';
 import { fireEvent, render, screen, waitFor } from 'test/layout-test-utils';
 import PasskeyItem from '../PasskeyItem';

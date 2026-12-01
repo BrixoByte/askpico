@@ -3,7 +3,7 @@ import type {
   AgentSubagentGraph,
   AgentSubagentGraphEdge,
   AgentSubagentsConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { agentCreateSchema, agentUpdateSchema, toolOptionsSchema } from './validation';
 
 const MAX_LIST_LIMIT = 100;

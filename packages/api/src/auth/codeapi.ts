@@ -1,4 +1,4 @@
-import { SYSTEM_TENANT_ID, getTenantId } from '@librechat/data-schemas';
+import { SYSTEM_TENANT_ID, getTenantId } from '@pico/data-schemas';
 import { createHash, createPrivateKey, randomUUID, sign as cryptoSign } from 'crypto';
 import type { KeyObject, JsonWebKey } from 'crypto';
 import type { ServerRequest } from '~/types';

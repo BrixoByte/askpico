@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useQueries } from '@tanstack/react-query';
-import { QueryKeys, EModelEndpoint, dataService } from 'librechat-data-provider';
-import type { Agent, TEndpointsConfig, TModelSpec } from 'librechat-data-provider';
+import { QueryKeys, EModelEndpoint, dataService } from 'pico-data-provider';
+import type { Agent, TEndpointsConfig, TModelSpec } from 'pico-data-provider';
 import type { Favorite } from '~/store/favorites';
 import { useGetEndpointsQuery, useGetStartupConfig } from '~/data-provider';
 import { useAssistantsMapContext, useAgentsMapContext } from '~/Providers';

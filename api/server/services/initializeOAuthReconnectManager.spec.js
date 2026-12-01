@@ -2,17 +2,17 @@ const mockCreateOAuthReconnectionManager = jest.fn();
 const mockGetAppConfig = jest.fn();
 const mockPrepareMCPAuthorizationMutation = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn(), error: jest.fn() },
   getTenantId: jest.fn(() => 'tenant-a'),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createOAuthReconnectionTracker: (config) => ({ type: 'tracker', config }),
   prepareMCPAuthorizationMutation: (...args) => mockPrepareMCPAuthorizationMutation(...args),
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   CacheKeys: { FLOWS: 'flows' },
 }));
 

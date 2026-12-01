@@ -1,6 +1,6 @@
 import { getProxyForUrl } from 'proxy-from-env';
-import { ScraperProviders } from 'librechat-data-provider';
-import type { TWebSearchConfig } from 'librechat-data-provider';
+import { ScraperProviders } from 'pico-data-provider';
+import type { TWebSearchConfig } from 'pico-data-provider';
 import type https from 'node:https';
 import type http from 'node:http';
 import { createSSRFSafeAgents } from '../auth';

@@ -1,5 +1,5 @@
-import { EModelEndpoint, getResponseSender, encodeEphemeralAgentId } from 'librechat-data-provider';
-import type { TEndpointOption } from 'librechat-data-provider';
+import { EModelEndpoint, getResponseSender, encodeEphemeralAgentId } from 'pico-data-provider';
+import type { TEndpointOption } from 'pico-data-provider';
 import { resolveSender } from './sender';
 
 /** Custom endpoints carry their configured name (e.g. "Together AI") in

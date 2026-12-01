@@ -1,6 +1,6 @@
 import React, { memo } from 'react';
-import { pxToRem, ProviderIcon } from '@librechat/client';
-import type { TModelSpec, TEndpointsConfig } from 'librechat-data-provider';
+import { pxToRem, ProviderIcon } from '@pico/client';
+import type { TModelSpec, TEndpointsConfig } from 'pico-data-provider';
 import { EntityEndpointMark, isEntityEndpoint } from '~/components/Endpoints/EntityEndpointMark';
 import { URLIcon } from '~/components/Endpoints/URLIcon';
 import { useProviderIcon } from '~/hooks/Endpoint';

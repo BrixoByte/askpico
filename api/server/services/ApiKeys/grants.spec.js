@@ -19,7 +19,7 @@ const {
   getMCPRequestContext,
   bindScheduledMCPInvocation,
   createRemoteExecutionContext,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getAppConfig } = require('~/server/services/Config/app');
 
 describe('API key grant wiring', () => {

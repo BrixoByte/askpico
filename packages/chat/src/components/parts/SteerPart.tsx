@@ -1,6 +1,6 @@
 import { memo, useMemo, useState, useEffect } from 'react';
-import { cn, useLocalize } from '@librechat/client';
-import type { TMessage } from 'librechat-data-provider';
+import { cn, useLocalize } from '@pico/client';
+import type { TMessage } from 'pico-data-provider';
 import type { NamedExoticComponent } from 'react';
 import type { SteerReceiptState } from '../composer/steering/Receipt';
 import MessageTimestamp from '../messages/MessageTimestamp';

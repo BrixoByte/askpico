@@ -1,4 +1,4 @@
-import type { TCheckpointerType } from 'librechat-data-provider';
+import type { TCheckpointerType } from 'pico-data-provider';
 import type { AgentTriggerExpectedAction } from './triggers/types';
 
 export type AgentTurnOrigin = 'user' | 'subagent' | 'completion' | 'schedule' | 'event' | 'resume';

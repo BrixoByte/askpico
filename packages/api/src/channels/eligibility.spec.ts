@@ -1,15 +1,15 @@
 import mongoose from 'mongoose';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { Permissions, PermissionTypes, PermissionBits } from 'librechat-data-provider';
+import { Permissions, PermissionTypes, PermissionBits } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   createChannelIdentityStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
-import type { IUser, AgentChannelRecord } from '@librechat/data-schemas';
-import type { ChannelIdentityResult } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { IUser, AgentChannelRecord } from '@pico/data-schemas';
+import type { ChannelIdentityResult } from 'pico-data-provider';
 import { createChannelAuthority, channelExternalIdentity } from './authority';
 
 let mongo: MongoMemoryReplSet;

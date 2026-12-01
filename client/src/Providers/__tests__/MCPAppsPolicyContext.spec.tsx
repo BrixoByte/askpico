@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { useQuery, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { MCPAppsPolicyProvider, useMCPAppsHost, useMCPAppsPolicy } from '../MCPAppsPolicyContext';
 
 function PolicyProbe() {

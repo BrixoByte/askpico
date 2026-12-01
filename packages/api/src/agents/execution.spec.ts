@@ -1,7 +1,7 @@
 import winston from 'winston';
 import { Writable } from 'node:stream';
-import { logger } from '@librechat/data-schemas';
-import type { Agent, TConversation } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { Agent, TConversation } from 'pico-data-provider';
 import type { CodeExecutionContext } from './execution';
 import {
   assertCodeExecutionApprovalBinding,
@@ -301,7 +301,7 @@ describe('resolveCodeExecutionContext', () => {
     delete process.env.LIBRECHAT_CODE_BASEURL_STATEFUL;
 
     expect(() => resolveCodeExecutionContext({ statefulSessions: true, userId: 'user-1' })).toThrow(
-      'LIBRECHAT_CODE_BASEURL_STATEFUL is not configured',
+      'PICO_CODE_BASEURL_STATEFUL is not configured',
     );
   });
 
@@ -456,6 +456,7 @@ describe('resolveCodeExecutionContext', () => {
 
     expect(context.bridgeWorkerId).toBe('deployment-worker');
     expect(codeExecutionHeaders(context)).toMatchObject({
+      'X-Pico-Code-Worker-ID': 'deployment-worker',
       'X-LibreChat-Code-Worker-ID': 'deployment-worker',
     });
   });
@@ -515,6 +516,7 @@ describe('resolveCodeExecutionContext', () => {
 
     expect(codeExecutionHeaders(context)).toEqual({
       'X-CodeAPI-Expected-Profile': 'stateful',
+      'X-Pico-Code-Worker-ID': 'opaque-worker-id',
       'X-LibreChat-Code-Worker-ID': 'opaque-worker-id',
     });
     const authHeaders = jest.fn(async (workerId?: string) => ({
@@ -523,6 +525,7 @@ describe('resolveCodeExecutionContext', () => {
     await expect(codeExecutionAuthHeaders(authHeaders, context)).resolves.toEqual({
       Authorization: 'Bearer user-token-for-opaque-worker-id',
       'X-CodeAPI-Expected-Profile': 'stateful',
+      'X-Pico-Code-Worker-ID': 'opaque-worker-id',
       'X-LibreChat-Code-Worker-ID': 'opaque-worker-id',
     });
     expect(authHeaders).toHaveBeenCalledWith('opaque-worker-id');

@@ -2,7 +2,7 @@ import { Schema } from 'mongoose';
 import {
   MAX_CHAT_PROJECT_DESCRIPTION_LENGTH_CEILING,
   MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH_CEILING,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { IChatProjectDocument } from '~/types';
 
 const chatProjectSchema: Schema<IChatProjectDocument> = new Schema<IChatProjectDocument>(

@@ -1,1 +1,1 @@
-export { MessageSurfaceContext } from '@librechat/chat/react';
+export { MessageSurfaceContext } from '@pico/chat/react';

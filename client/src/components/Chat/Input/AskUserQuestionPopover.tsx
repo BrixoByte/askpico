@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useWatch } from 'react-hook-form';
-import { AskPopover } from '@librechat/chat/components';
-import type { AskPopoverProps } from '@librechat/chat/components';
+import { AskPopover } from '@pico/chat/components';
+import type { AskPopoverProps } from '@pico/chat/components';
 import AskUserQuestions from '~/components/Chat/Messages/Content/AskUserQuestions';
 import useAskAnswerMode from '~/hooks/Input/useAskAnswerMode';
 import { useChatFormContext } from '~/Providers';

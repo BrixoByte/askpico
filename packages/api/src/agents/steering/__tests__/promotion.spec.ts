@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { getPromotedSteerRequestId } from 'librechat-data-provider';
+import { getPromotedSteerRequestId } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   AGENT_TRIGGER_WORKER_CAPABILITY_QUEUED_TURN_V3,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { AgentContinueTriggerEnvelope } from '~/agents/triggers/envelope';
 import type { AgentTriggerContinuePreparation } from '~/agents/triggers/host';
 import type { AgentQueuedTurnLifecycle } from '~/agents/queuedTurns';

@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useRef } from 'react';
-import { Label, Input, HoverCard, HoverCardTrigger, Tag, useToastContext } from '@librechat/client';
-import type { DynamicSettingProps } from 'librechat-data-provider';
+import { Label, Input, HoverCard, HoverCardTrigger, Tag, useToastContext } from '@pico/client';
+import type { DynamicSettingProps } from 'pico-data-provider';
 import { TranslationKeys, useLocalize, useParameterEffects } from '~/hooks';
 import { useChatContext } from '~/Providers';
 import OptionHover from './OptionHover';

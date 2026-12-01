@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import { hasEditablePart, isEditablePart } from '../editableParts';
 
 const artifactText = ':::artifact{identifier="demo" type="text/html" title="Demo"}\n<div />\n:::';

@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { SetterOrUpdater } from 'recoil';
 import AddedConvo from './AddedConvo';
 

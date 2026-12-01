@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 /** Parameter overrides belong to configured Azure groups. Native OpenAI and
  * endpoints.all do not declare add/drop parameters in their schema. Sharing

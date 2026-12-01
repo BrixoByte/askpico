@@ -1,7 +1,7 @@
 const path = require('path');
 const mongoose = require('mongoose');
-const { checkEmailConfig, createInvite } = require('@librechat/api');
-const { User } = require('@librechat/data-schemas').createModels(mongoose);
+const { checkEmailConfig, createInvite } = require('@pico/api');
+const { User } = require('@pico/data-schemas').createModels(mongoose);
 require('module-alias')({ base: path.resolve(__dirname, '..', 'api') });
 const { askQuestion, silentExit, coloredConsole } = require('./helpers');
 const { createToken, findToken } = require('../api/models');

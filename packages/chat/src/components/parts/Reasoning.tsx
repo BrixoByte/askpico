@@ -2,8 +2,8 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from '
 import { useAtom } from 'jotai';
 import copy from 'copy-to-clipboard';
 import { ChevronDown, Lightbulb } from 'lucide-react';
-import { ContentTypes, readableReasoning } from 'librechat-data-provider';
-import { Button, disclosureChevronVariants, useLocalize } from '@librechat/client';
+import { ContentTypes, readableReasoning } from 'pico-data-provider';
+import { Button, disclosureChevronVariants, useLocalize } from '@pico/client';
 import type { FocusEvent, MouseEvent, NamedExoticComponent } from 'react';
 import {
   FloatingThinkingBar,

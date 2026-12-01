@@ -1,6 +1,6 @@
 const { sleep } = require('@librechat/agents');
-const { sendEvent, getAssistantRun } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { sendEvent, getAssistantRun } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const {
   Constants,
   StepTypes,
@@ -8,7 +8,7 @@ const {
   ToolCallTypes,
   MessageContentTypes,
   AssistantStreamEvents,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { retrieveAndProcessFile } = require('~/server/services/Files/process');
 const { processRequiredActions } = require('~/server/services/ToolService');
 const { processMessages } = require('~/server/services/Threads');

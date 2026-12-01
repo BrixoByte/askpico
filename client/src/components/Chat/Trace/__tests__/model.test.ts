@@ -1,4 +1,4 @@
-import type { TTraceRecord } from 'librechat-data-provider';
+import type { TTraceRecord } from 'pico-data-provider';
 import type { TraceFilter } from '../model';
 import {
   spanOf,

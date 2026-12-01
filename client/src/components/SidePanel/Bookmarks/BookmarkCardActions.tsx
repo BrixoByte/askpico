@@ -7,8 +7,8 @@ import {
   OGDialogTemplate,
   TooltipAnchor,
   useToastContext,
-} from '@librechat/client';
-import type { TConversationTag } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TConversationTag } from 'pico-data-provider';
 import { useDeleteConversationTagMutation } from '~/data-provider';
 import { BookmarkEditDialog } from '~/components/Bookmarks';
 import { NotificationSeverity } from '~/common';

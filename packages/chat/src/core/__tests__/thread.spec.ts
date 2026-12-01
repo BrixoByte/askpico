@@ -1,4 +1,4 @@
-import type { TFile, TMessage } from 'librechat-data-provider';
+import type { TFile, TMessage } from 'pico-data-provider';
 import {
   ROOT_KEY,
   buildThreadIndex,

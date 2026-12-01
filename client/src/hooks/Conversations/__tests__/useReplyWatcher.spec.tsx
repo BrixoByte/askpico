@@ -1,15 +1,15 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { Provider as JotaiProvider, createStore } from 'jotai';
+import { EModelEndpoint, QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { EModelEndpoint, QueryKeys } from 'librechat-data-provider';
 import {
   QueryClient,
   QueryObserver,
   InfiniteQueryObserver,
   QueryClientProvider,
 } from '@tanstack/react-query';
-import type { ConversationListParams } from 'librechat-data-provider';
+import type { ConversationListParams } from 'pico-data-provider';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ConversationCursorData } from '~/utils/convos';
 import {
@@ -24,8 +24,8 @@ import { isConversationUnseen } from '~/utils';
 
 const mockGetConversationById = jest.fn();
 const mockListConversations = jest.fn();
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: {
     getConversationById: (...args: unknown[]) => mockGetConversationById(...args),
     listConversations: (...args: unknown[]) => mockListConversations(...args),

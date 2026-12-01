@@ -1,7 +1,7 @@
 import { randomUUID } from 'crypto';
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { withMongo } from './db';
 import { MOCK_ENDPOINTS } from './helpers';
 import {

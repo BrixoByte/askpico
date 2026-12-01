@@ -1,5 +1,5 @@
 import { getDefaultStore } from 'jotai';
-import { filesFamily } from '@librechat/chat/react';
+import { filesFamily } from '@pico/chat/react';
 import { renderHook, act } from '@testing-library/react';
 import type { MouseEvent } from 'react';
 import type { ExtendedFile } from '~/common';
@@ -239,7 +239,7 @@ jest.mock('~/store', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   QueryKeys: { messages: 'messages', files: 'files' },
   fileConfig: { deletionRetryLimit: 5 },
 }));

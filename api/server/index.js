@@ -12,8 +12,8 @@ const passport = require('passport');
 const compression = require('compression');
 const cookieParser = require('cookie-parser');
 const mongoSanitize = require('express-mongo-sanitize');
-const { logger, runAsSystem, createRoleChangeSource } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+const { logger, runAsSystem, createRoleChangeSource } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const getLogStores = require('~/cache/getLogStores');
 const {
   isEnabled,
@@ -32,6 +32,7 @@ const {
   excludeRumBodyParser,
   GenerationJobManager,
   QUERY_DEVTOOLS_HEADER,
+  LEGACY_QUERY_DEVTOOLS_HEADER,
   createStreamServices,
   agentStartupIngressMiddleware,
   agentStartupTelemetryMiddleware,
@@ -81,7 +82,7 @@ const {
   createCorsOptions,
   injectApiOrigin,
   rootStatusHandler,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { connectDb, indexSync } = require('~/db');
 const {
   updateAccessPermissions,
@@ -145,7 +146,7 @@ const app = express();
 app.disable('x-powered-by');
 app.locals.codeApiUploadRegistry = createCodeApiUploadRegistry();
 let serverReady = false;
-/** @type {import('@librechat/api').ScheduleEngineState} */
+/** @type {import('@pico/api').ScheduleEngineState} */
 let scheduleEngineState = 'starting';
 
 const SERVER_NOT_READY_CODE = 'SERVER_NOT_READY';
@@ -383,6 +384,7 @@ const startServer = async () => {
     sendIndexHtml = (req, res) => {
       res.set(shellCache);
       res.vary(QUERY_DEVTOOLS_HEADER);
+      res.vary(LEGACY_QUERY_DEVTOOLS_HEADER);
 
       const lang = req.cookies.lang || req.headers['accept-language']?.split(',')[0] || 'en-US';
       const saneLang = escapeHtmlAttribute(lang);

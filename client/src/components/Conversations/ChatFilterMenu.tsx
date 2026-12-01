@@ -2,8 +2,8 @@ import { memo, useCallback, useId, useMemo, useRef, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { useAtom, useAtomValue, useSetAtom } from 'jotai';
 import { BookmarkFilledIcon, BookmarkIcon } from '@radix-ui/react-icons';
-import { TooltipAnchor, buttonVariants, usePopoverZIndex } from '@librechat/client';
-import { alternateName, PermissionTypes, Permissions } from 'librechat-data-provider';
+import { TooltipAnchor, buttonVariants, usePopoverZIndex } from '@pico/client';
+import { alternateName, PermissionTypes, Permissions } from 'pico-data-provider';
 import {
   Archive,
   ArrowDownAZ,

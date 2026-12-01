@@ -1,4 +1,4 @@
-import { getTenantId, tenantStorage, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { getTenantId, tenantStorage, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import { runInPartition } from './partition';
 
 /** The tenant context a read runs in. */

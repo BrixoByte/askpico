@@ -1,11 +1,7 @@
 import { useState, useRef, useMemo, useEffect, useContext, useCallback } from 'react';
-import { Tools, Constants, ContentTypes } from 'librechat-data-provider';
+import { Tools, Constants, ContentTypes } from 'pico-data-provider';
 import { ListChecks, MessageCircleQuestion, TriangleAlert, Users } from 'lucide-react';
-import {
-  LoneGroupContext,
-  SoleToolContext,
-  GeneratedToolLabelContext,
-} from '@librechat/chat/react';
+import { LoneGroupContext, SoleToolContext, GeneratedToolLabelContext } from '@pico/chat/react';
 import {
   hasPendingApprovalInPart,
   ASK_USER_QUESTION,
@@ -16,7 +12,7 @@ import {
   summarizeSpan,
   getBatchActivityLabelPart,
   getActivityLabelText,
-} from '@librechat/chat';
+} from '@pico/chat';
 import {
   FOLD_RAIL_CLASSES,
   ROW_GLYPH_SLOT,
@@ -33,9 +29,9 @@ import {
   useExpandCollapse,
   ToolGroupHeader,
   ToolGroupBody,
-} from '@librechat/chat/components';
-import type { TAttachment, TMessageContentParts } from 'librechat-data-provider';
-import type { ToolMeta } from '@librechat/chat';
+} from '@pico/chat/components';
+import type { TAttachment, TMessageContentParts } from 'pico-data-provider';
+import type { ToolMeta } from '@pico/chat';
 import type { PartWithIndex } from './ParallelContent';
 import { useLocalize, scheduleMessageContentLayoutReconcile } from '~/hooks';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';

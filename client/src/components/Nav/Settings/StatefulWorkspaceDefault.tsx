@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Dropdown, useToastContext } from '@librechat/client';
+import { Dropdown, useToastContext } from '@pico/client';
 import {
   STATEFUL_CODE_ENVIRONMENTS,
   resolveAllowedStatefulCodeEnvironments,
   resolveStatefulCodeEnvironment,
-} from 'librechat-data-provider';
-import type { StatefulCodeEnvironment } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { StatefulCodeEnvironment } from 'pico-data-provider';
 import { useGetUserQuery, useUpdateUserPreferencesMutation } from '~/data-provider';
 import { useGetAgentsConfig, useLocalize } from '~/hooks';
 

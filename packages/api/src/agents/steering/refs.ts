@@ -1,5 +1,5 @@
-import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 
 export interface SteerRequestUser {
   id?: string;

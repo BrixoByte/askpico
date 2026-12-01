@@ -35,7 +35,7 @@ type LookupCallback = (
   family?: number,
 ) => void;
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

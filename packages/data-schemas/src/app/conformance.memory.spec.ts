@@ -1,4 +1,4 @@
-import { PrincipalType, PrincipalModel } from 'librechat-data-provider';
+import { PrincipalType, PrincipalModel } from 'pico-data-provider';
 import type { ConfigStore, ConfigRecord, ConfigPrincipal } from './store';
 import type { ConfigStoreHarness } from './conformance';
 import {

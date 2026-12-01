@@ -1,14 +1,10 @@
-import {
-  EModelEndpoint,
-  validateAzureGroups,
-  mapModelToAzureConfig,
-} from 'librechat-data-provider';
+import { EModelEndpoint, validateAzureGroups, mapModelToAzureConfig } from 'pico-data-provider';
 import type {
   TAzureConfig,
   TCustomConfig,
   TValidatedAzureConfig,
   TAzureConfigValidationResult,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import logger from '~/config/winston';
 
 /** What Azure `groups` resolve to: the fields the Azure clients read instead of the groups. */

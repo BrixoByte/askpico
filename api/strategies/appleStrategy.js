@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { Strategy: AppleStrategy } = require('passport-apple');
-const { createOAuthStateStore, deferStateToStore } = require('@librechat/api');
+const { createOAuthStateStore, deferStateToStore } = require('@pico/api');
 const socialLogin = require('./socialLogin');
 
 /**
@@ -48,7 +48,7 @@ const getAppleConfig = (callbackURL) => ({
 
 /**
  * Apple returns with a cross-site form POST, so its state cookie must be `SameSite=None`.
- * @param {Omit<import('@librechat/api').OAuthStateStoreOptions, 'provider'>} stateOptions
+ * @param {Omit<import('@pico/api').OAuthStateStoreOptions, 'provider'>} stateOptions
  */
 const appleStrategy = (stateOptions) => {
   const strategy = new AppleStrategy(

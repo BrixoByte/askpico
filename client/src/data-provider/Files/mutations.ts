@@ -1,5 +1,5 @@
-import { useToastContext } from '@librechat/client';
-import { EToolResources } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import { EToolResources } from 'pico-data-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   QueryKeys,
@@ -9,9 +9,9 @@ import {
   MutationKeys,
   defaultOrderQuery,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseMutationResult } from '@tanstack/react-query';
-import type * as t from 'librechat-data-provider';
+import type * as t from 'pico-data-provider';
 import { invalidateAssistantDetails } from '../Assistants/cache';
 import { invalidateRecentFiles } from '~/utils/files';
 import { useGetStartupConfig } from '../Endpoints';

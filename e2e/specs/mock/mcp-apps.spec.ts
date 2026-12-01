@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { encodeEphemeralAgentId } from 'librechat-data-provider';
+import { encodeEphemeralAgentId } from 'pico-data-provider';
 import type { FrameLocator, Page, Response, Route } from '@playwright/test';
 import {
   MOCK_ENDPOINTS,

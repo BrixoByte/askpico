@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import { createTwoFactorManagementLimiter } from './twoFactor';
 
 describe('createTwoFactorManagementLimiter', () => {

@@ -1,4 +1,4 @@
-const { limiterCache, createMCPAppRateLimiter } = require('@librechat/api');
+const { limiterCache, createMCPAppRateLimiter } = require('@pico/api');
 const logViolation = require('~/cache/logViolation');
 
 module.exports = createMCPAppRateLimiter('toolCall', {

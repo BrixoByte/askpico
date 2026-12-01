@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { Input, Label, SecretInput } from '@librechat/client';
+import { Input, Label, SecretInput } from '@pico/client';
 import type { ChangeEvent, FC, Ref } from 'react';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils/';

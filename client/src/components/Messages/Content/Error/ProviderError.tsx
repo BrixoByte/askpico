@@ -1,4 +1,4 @@
-import { ErrorTypes, stripLangChainTroubleshootingUrl } from 'librechat-data-provider';
+import { ErrorTypes, stripLangChainTroubleshootingUrl } from 'pico-data-provider';
 import type { ErrorPayload, ErrorRendererProps, UnclassifiedErrorProps } from './parts';
 import type { TranslationKeys } from '~/hooks';
 import {

@@ -4,10 +4,10 @@ const {
   isSteeringSupported,
   isSteerPreemptSupported,
   isSteerTerminalContinuationSupported,
-} = require('@librechat/api');
+} = require('@pico/api');
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isSteeringSupported: jest.fn(() => true),
   isSteerPreemptSupported: jest.fn(() => true),
   isSteerTerminalContinuationSupported: jest.fn(() => true),

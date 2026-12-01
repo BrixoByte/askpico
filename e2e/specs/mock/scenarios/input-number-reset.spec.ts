@@ -4,7 +4,7 @@ import { NEW_CHAT_PATH } from '../helpers';
 
 /**
  * The `option` InputNumber variant resets the input rc-input-number nests in its wrapper. The reset
- * ships with the component's own stylesheet, so any consumer of `@librechat/client` gets it, and
+ * ships with the component's own stylesheet, so any consumer of `@pico/client` gets it, and
  * the app renders the nested input exactly as it did when the rule lived in the app stylesheet.
  */
 

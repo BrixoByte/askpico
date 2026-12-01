@@ -1,16 +1,12 @@
 import { useCallback, useContext, useMemo, useState } from 'react';
-import { Spinner } from '@librechat/client';
-import {
-  ContentTypes,
-  hasToolCallPreview,
-  getToolCallPreviewRevision,
-} from 'librechat-data-provider';
+import { Spinner } from '@pico/client';
+import { ContentTypes, hasToolCallPreview, getToolCallPreviewRevision } from 'pico-data-provider';
 import {
   ToolContentRequestContext,
   ToolContentPendingContext,
   ToolContentQueryContext,
-} from '@librechat/chat/react';
-import type { FullToolCall, TMessageContentParts } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { FullToolCall, TMessageContentParts } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import { useToolCallPartQuery } from '~/data-provider';

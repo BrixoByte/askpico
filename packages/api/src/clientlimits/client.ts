@@ -1,5 +1,5 @@
-import { clientLimitsSchema } from 'librechat-data-provider';
-import type { TClientLimits } from 'librechat-data-provider';
+import { clientLimitsSchema } from 'pico-data-provider';
+import type { TClientLimits } from 'pico-data-provider';
 
 /** Publishes the operator's client request deadlines; invalid input is dropped so defaults apply. */
 export function getClientLimits(raw?: unknown): TClientLimits | undefined {

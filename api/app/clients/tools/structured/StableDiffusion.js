@@ -4,14 +4,10 @@ const path = require('path');
 const axios = require('axios');
 const sharp = require('sharp');
 const { v4: uuidv4 } = require('uuid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { Tool } = require('@librechat/agents/langchain/tools');
-const { FileContext, ContentTypes } = require('librechat-data-provider');
-const {
-  getBasePath,
-  configuredRequestBudget,
-  applySSRFSafeAgentIfDirect,
-} = require('@librechat/api');
+const { FileContext, ContentTypes } = require('pico-data-provider');
+const { getBasePath, configuredRequestBudget, applySSRFSafeAgentIfDirect } = require('@pico/api');
 const paths = require('~/config/paths');
 
 const stableDiffusionJsonSchema = {

@@ -2,7 +2,7 @@
 import React from 'react';
 import { AxiosError } from 'axios';
 import { RecoilRoot } from 'recoil';
-import { ToastProvider } from '@librechat/client';
+import { ToastProvider } from '@pico/client';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
@@ -11,8 +11,8 @@ import {
   DynamicQueryKeys,
   QueryKeys,
   TERMS_NOT_ACCEPTED_CODE,
-} from 'librechat-data-provider';
-import type { CodeSetupAttempt } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeSetupAttempt } from 'pico-data-provider';
 import type { AxiosResponse } from 'axios';
 import mockTranslations from '~/locales/en/translation.json';
 import { codeSetupRoute } from '~/routes/CodeSetup';
@@ -36,8 +36,8 @@ jest.mock(
   () =>
     ({ content }: { content: string }) => <p>{content}</p>,
 );
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

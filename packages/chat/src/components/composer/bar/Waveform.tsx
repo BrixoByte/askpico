@@ -1,5 +1,5 @@
 import { memo, useRef, useEffect } from 'react';
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 import useReducedMotion from '../../../react/motion';
 import useAudioLevels from '../../../react/levels';

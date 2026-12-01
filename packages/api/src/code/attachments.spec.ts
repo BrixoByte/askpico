@@ -1,8 +1,8 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
-import { Tools, FileContext } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Tools, FileContext } from 'pico-data-provider';
 import { Constants as AgentConstants } from '@librechat/agents';
-import type { TFile, TurnFileConsumers, CodeWorkspaceOperation } from 'librechat-data-provider';
+import type { TFile, TurnFileConsumers, CodeWorkspaceOperation } from 'pico-data-provider';
 import type { CodeEnvFile } from '@librechat/agents';
 import type { WorkspaceAttachmentAgent, WorkspaceImportRecord } from './attachments';
 import type { CodeExecutionContext } from '~/agents/execution';

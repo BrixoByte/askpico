@@ -1,5 +1,5 @@
-import { imageExtRegex } from 'librechat-data-provider';
-import type { TAttachment, TAttachmentMetadata, TFile } from 'librechat-data-provider';
+import { imageExtRegex } from 'pico-data-provider';
+import type { TAttachment, TAttachmentMetadata, TFile } from 'pico-data-provider';
 
 /**
  * Empty-folder placeholders the bash executor drops in the stateless

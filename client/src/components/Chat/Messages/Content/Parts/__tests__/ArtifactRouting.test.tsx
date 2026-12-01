@@ -1,12 +1,12 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
 import { RecoilRoot, useRecoilValue } from 'recoil';
-import { FilesHostProvider } from '@librechat/chat/react';
-import { isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
+import { FilesHostProvider } from '@pico/chat/react';
+import { isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
 import { render as renderRtl, screen, fireEvent, act } from '@testing-library/react';
 import type { RenderOptions } from '@testing-library/react';
-import type { TAttachment } from 'librechat-data-provider';
-import type { FilesHost } from '@librechat/chat/react';
+import type { TAttachment } from 'pico-data-provider';
+import type { FilesHost } from '@pico/chat/react';
 import type { MutableSnapshot } from 'recoil';
 import { classifyAttachment, renderAttachmentArtifact } from '../attachmentHost';
 import Attachment, { AttachmentGroup } from '../Attachment';
@@ -55,8 +55,8 @@ jest.mock('../LogLink', () => ({
   useAttachmentLink: () => ({ handleDownload: jest.fn() }),
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: (isExpanded: boolean) => ({
     style: { display: 'grid', gridTemplateRows: isExpanded ? '1fr' : '0fr' },
     ref: { current: null },

@@ -1,6 +1,6 @@
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { QueryClient } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { ReactQueryChatState } from '../state';
 import { Chat } from '../../core';
 

@@ -4,9 +4,9 @@ import {
   PrincipalType,
   PermissionBits,
   normalizeServerName,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model, RootFilterQuery, Types } from 'mongoose';
-import type { MCPOptions } from 'librechat-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import type { MCPServerDocument } from '../types';
 import { runAsSystem } from '~/config/tenantContext';
 import { permissionBitSupersets } from './aclEntry';

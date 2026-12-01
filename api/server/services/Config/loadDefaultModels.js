@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { EModelEndpoint } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { EModelEndpoint } = require('pico-data-provider');
 const {
   mergeHeaders,
   getAnthropicModels,
@@ -8,7 +8,7 @@ const {
   getOpenAIModels,
   getGoogleModels,
   configuredModelList,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getAppConfig } = require('./app');
 
 /**

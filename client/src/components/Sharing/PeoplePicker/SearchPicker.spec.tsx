@@ -1,7 +1,7 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor } from '@testing-library/react';
-import { OGDialog, OGDialogContent, OGDialogTitle } from '@librechat/client';
+import { OGDialog, OGDialogContent, OGDialogTitle } from '@pico/client';
 import { SearchPicker } from './SearchPicker';
 
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));

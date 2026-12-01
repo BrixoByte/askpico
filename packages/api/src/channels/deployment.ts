@@ -1,6 +1,6 @@
 import { isIP } from 'node:net';
-import { agentsEndpointSchema, channelConfigSchema } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { agentsEndpointSchema, channelConfigSchema } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import { slackPublicURL } from './workspaces';
 import { isPrivateIP } from '~/auth/ip';
 import { isEnabled } from '~/utils';

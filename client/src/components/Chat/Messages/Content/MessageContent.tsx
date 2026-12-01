@@ -1,14 +1,9 @@
 import { memo, Suspense, useMemo } from 'react';
-import { Thinking } from '@librechat/chat/components';
-import { Alert, DelayedRender } from '@librechat/client';
-import { Constants, parseThinkingContent } from 'librechat-data-provider';
-import {
-  EmptyText,
-  CollapsibleText,
-  ToolCallLimitNotice,
-  Container,
-} from '@librechat/chat/components';
-import type { TMessage } from 'librechat-data-provider';
+import { Thinking } from '@pico/chat/components';
+import { Alert, DelayedRender } from '@pico/client';
+import { Constants, parseThinkingContent } from 'pico-data-provider';
+import { EmptyText, CollapsibleText, ToolCallLimitNotice, Container } from '@pico/chat/components';
+import type { TMessage } from 'pico-data-provider';
 import type { TMessageContentProps, TDisplayProps } from '~/common';
 import AttachmentRecoveryActions from '~/components/Messages/Content/Error/recovery';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';

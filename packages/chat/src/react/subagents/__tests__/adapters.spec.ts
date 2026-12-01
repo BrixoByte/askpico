@@ -1,10 +1,10 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import type {
   SubagentThreadView,
   SubagentUpdateEvent,
   TMessageContentParts,
   FullToolCall,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChildConversationTurn } from '../adapters';
 import {
   adaptDurableThreadActivity,

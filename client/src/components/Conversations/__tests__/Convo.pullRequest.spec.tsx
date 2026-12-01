@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { render, screen } from '@testing-library/react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 
 const mockStartup: {
   current: {
@@ -16,7 +16,7 @@ const mockMarkProps: Array<Record<string, unknown>> = [];
 /** What the mock mark reports to the row, as the real one does once it has text to show. */
 const mockMarkState = { described: true };
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useMediaQuery: () => false,
   useRemScale: () => 1,
   useToastContext: () => ({ showToast: jest.fn() }),

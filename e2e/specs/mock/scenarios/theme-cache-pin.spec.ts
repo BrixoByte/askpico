@@ -49,8 +49,8 @@ module.exports = {
   testResultsProcessor: undefined,
   moduleNameMapper: {
     ...base.moduleNameMapper,
-    '^@librechat/client$': ${JSON.stringify(bundles.client)},
-    '^librechat-data-provider$': ${JSON.stringify(bundles.provider)},
+    '^@pico/client$': ${JSON.stringify(bundles.client)},
+    '^pico-data-provider$': ${JSON.stringify(bundles.provider)},
   },
 };
 `,

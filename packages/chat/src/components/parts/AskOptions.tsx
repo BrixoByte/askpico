@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { cn, Button } from '@librechat/client';
+import { cn, Button } from '@pico/client';
 import type { ReactNode } from 'react';
 
 export interface AskOption {

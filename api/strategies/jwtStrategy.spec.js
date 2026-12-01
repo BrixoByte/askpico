@@ -1,4 +1,4 @@
-const { SystemRoles } = require('librechat-data-provider');
+const { SystemRoles } = require('pico-data-provider');
 
 let capturedVerifyCallback;
 let capturedStrategyOptions;
@@ -14,17 +14,17 @@ jest.mock('passport-jwt', () => ({
   },
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn(), warn: jest.fn(), debug: jest.fn(), error: jest.fn() },
   runAsSystem: mockRunAsSystem,
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   AGENT_TRIGGER_SCOPE: 'agent_trigger',
-  loadJwtUser: jest.requireActual('@librechat/api').loadJwtUser,
+  loadJwtUser: jest.requireActual('@pico/api').loadJwtUser,
   getAuthUserDocCacheMode: () => 'off',
-  isTokenRetired: jest.requireActual('@librechat/api').isTokenRetired,
-  continueAfterBearerRetirement: jest.requireActual('@librechat/api').continueAfterBearerRetirement,
+  isTokenRetired: jest.requireActual('@pico/api').isTokenRetired,
+  continueAfterBearerRetirement: jest.requireActual('@pico/api').continueAfterBearerRetirement,
 }));
 
 jest.mock('~/models', () => ({

@@ -8,8 +8,8 @@ import {
   readTwoFactorSetupToken,
   clearTwoFactorSetupToken,
   persistTwoFactorSetupToken,
-} from 'librechat-data-provider';
-import type { TUser } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TUser } from 'pico-data-provider';
 import TwoFactorSetupScreen from '../TwoFactorSetupScreen';
 import StartupLayout from '~/routes/Layouts/Startup';
 import { getPostLoginRedirect } from '~/utils';
@@ -68,8 +68,8 @@ jest.mock('~/data-provider', () => ({
   useGetStartupConfig: () => ({ data: null, isFetching: false, error: null }),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

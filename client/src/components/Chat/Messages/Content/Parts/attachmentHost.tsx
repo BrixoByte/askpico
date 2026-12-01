@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
-import type { TAttachment, TFile, TAttachmentMetadata } from 'librechat-data-provider';
-import type { AttachmentArtifact } from '@librechat/chat/react';
+import type { TAttachment, TFile, TAttachmentMetadata } from 'pico-data-provider';
+import type { AttachmentArtifact } from '@pico/chat/react';
 import type { ReactNode } from 'react';
 import { fileToArtifact, isToolArtifactType, TOOL_ARTIFACT_TYPES } from '~/utils/artifacts';
 import { artifactTypeForAttachment } from './attachmentTypes';

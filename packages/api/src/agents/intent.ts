@@ -23,15 +23,15 @@
  * @module packages/api/src/agents/intent
  */
 
-import { logger } from '@librechat/data-schemas';
-import { Tools, Constants } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Tools, Constants } from 'pico-data-provider';
 import {
   Constants as AgentConstants,
   INTENT_LABEL_MARKER,
   INTENT_DESCRIPTION,
 } from '@librechat/agents';
 import type { LCTool, LCToolRegistry, JsonSchemaType } from '@librechat/agents';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { CapabilityToolNames } from './selection';
 import {
   resolveToolOption,

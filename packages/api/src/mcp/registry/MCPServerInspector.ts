@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants, normalizeServerName, stripServerNamePrefixes } from 'librechat-data-provider';
-import type { JsonSchemaType } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { Constants, normalizeServerName, stripServerNamePrefixes } from 'pico-data-provider';
+import type { JsonSchemaType } from '@pico/data-schemas';
 import type { MCPConnection } from '~/mcp/connection';
 import type * as t from '~/mcp/types';
 import {

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { tmpdir } from 'node:os';
 import { read, utils, write } from 'xlsx';
 import { performance } from 'node:perf_hooks';
-import { spreadsheetParsingSchema } from 'librechat-data-provider';
+import { spreadsheetParsingSchema } from 'pico-data-provider';
 import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
 import type { ServerRequest } from '~/types';
 import { SpreadsheetBusyError } from '../upload/errors';
@@ -234,7 +234,7 @@ describe('spreadsheet parser regressions', () => {
     await expect(parse(buffer, 'oversize.xlsx')).rejects.toThrow('document parser limit');
     const parser = createSpreadsheetParser(
       path.join(
-        path.dirname(require.resolve('@librechat/api')),
+        path.dirname(require.resolve('@pico/api')),
         'files/documents/spreadsheet-worker.cjs',
       ),
     );

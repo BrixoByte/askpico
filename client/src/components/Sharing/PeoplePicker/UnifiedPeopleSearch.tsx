@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { useSearchPrincipalsQuery } from 'librechat-data-provider/react-query';
-import type { TPrincipal, PrincipalType, PrincipalSearchParams } from 'librechat-data-provider';
+import { useSearchPrincipalsQuery } from 'pico-data-provider/react-query';
+import type { TPrincipal, PrincipalType, PrincipalSearchParams } from 'pico-data-provider';
 import PeoplePickerSearchItem from './PeoplePickerSearchItem';
 import { SearchPicker } from './SearchPicker';
 import { useLocalize } from '~/hooks';

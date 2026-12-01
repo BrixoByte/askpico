@@ -6,7 +6,7 @@ export type {
   CurrencyConfig,
   TokenEntry,
   ToolTokenGroups,
-} from '@librechat/chat';
+} from '@pico/chat';
 export {
   EMPTY_BRANCH,
   EMPTY_TOOL_GROUPS,
@@ -44,4 +44,4 @@ export {
   toolCallLengths,
   upsertEntries,
   usageHistory,
-} from '@librechat/chat';
+} from '@pico/chat';

@@ -1,7 +1,7 @@
 /** @jest-environment jsdom */
 import { render } from '@testing-library/react';
-import { MessagePartsHostProvider } from '@librechat/chat/react';
-import { AnimatedText, ThinkingContent } from '@librechat/chat/components';
+import { MessagePartsHostProvider } from '@pico/chat/react';
+import { AnimatedText, ThinkingContent } from '@pico/chat/components';
 import { createMessagePartsHost } from '../src/__fixtures__/partsHost';
 
 test('a consumer supplies the canonical effect and settles without fade wrappers', () => {

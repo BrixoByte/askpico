@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   ResourceType,
   PermissionBits,
   hasPermissions,
   TWO_FACTOR_ENROLLMENT_REQUIRED_CODE,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response, NextFunction, RequestHandler } from 'express';
-import type { IUser, AgentApiKeyBinding } from '@librechat/data-schemas';
+import type { IUser, AgentApiKeyBinding } from '@pico/data-schemas';
 import type { Types } from 'mongoose';
 import { isTwoFactorEnrollmentRequired } from '~/auth/twoFactor';
 import { getRemoteAgentPermissions } from './service';

@@ -1,5 +1,5 @@
 const express = require('express');
-const { requireAdmin } = require('@librechat/api');
+const { requireAdmin } = require('@pico/api');
 const { updateUserKey, deleteUserKey, getUserKeyExpiry } = require('~/models');
 const { configMiddleware, requireJwtAuth } = require('~/server/middleware');
 

@@ -1,5 +1,5 @@
-import { getConfigDefaults } from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
+import { getConfigDefaults } from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { useGetStartupConfig } from '~/data-provider';
 
 const defaultInterface = getConfigDefaults().interface;

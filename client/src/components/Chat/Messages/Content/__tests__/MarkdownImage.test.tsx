@@ -1,12 +1,12 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import { img as MarkdownImage } from '../MarkdownComponents';
 import { MediaContext } from '~/Providers/MediaContext';
 import { buildAttachmentsByName } from '~/utils/media';
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   apiBaseUrl: () => 'https://chat.example.com',
 }));
 

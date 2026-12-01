@@ -1,8 +1,8 @@
 /** @jest-environment jsdom */
 import { useEffect } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import type { ToolGroupBodyProps } from '../Body';
 import { createMessagePartsHost } from '../../../../__fixtures__/partsHost';
 import { MessagePartsHostProvider } from '../../../../react/host';

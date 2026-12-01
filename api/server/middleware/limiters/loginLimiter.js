@@ -1,6 +1,6 @@
 const rateLimit = require('express-rate-limit');
-const { ErrorTypes, ViolationTypes } = require('librechat-data-provider');
-const { limiterCache, removePorts } = require('@librechat/api');
+const { ErrorTypes, ViolationTypes } = require('pico-data-provider');
+const { limiterCache, removePorts } = require('@pico/api');
 const { isOAuthNavigation, redirectOAuthFailure } = require('~/server/middleware/oauthNavigation');
 const { logViolation } = require('~/cache');
 

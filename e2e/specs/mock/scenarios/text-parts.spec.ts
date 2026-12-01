@@ -3,7 +3,7 @@ import type { Page, Route } from '@playwright/test';
 import { messagesView } from '../helpers';
 
 /**
- * The text-like parts render from `@librechat/chat/components` and draw markdown through the
+ * The text-like parts render from `@pico/chat/components` and draw markdown through the
  * app's host slot. Each scenario loads a stored conversation and checks what the reader sees.
  */
 

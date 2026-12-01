@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { PermissionBits } from 'librechat-data-provider';
-import type { TAgentsMap, AgentListResponse } from 'librechat-data-provider';
+import { PermissionBits } from 'pico-data-provider';
+import type { TAgentsMap, AgentListResponse } from 'pico-data-provider';
 import { useCatalogReady } from '~/hooks/useCatalogWarmup';
 import { useListAgentsQuery } from '~/data-provider';
 import { mapAgents } from '~/utils';

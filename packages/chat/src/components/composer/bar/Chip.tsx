@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Chip as SharedChip } from '@librechat/client';
+import { Chip as SharedChip } from '@pico/client';
 import type { ReactNode, NamedExoticComponent } from 'react';
 
 export interface ChipProps {

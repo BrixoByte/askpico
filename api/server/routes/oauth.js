@@ -2,8 +2,8 @@
 const express = require('express');
 const passport = require('passport');
 const { randomState } = require('openid-client');
-const { logger } = require('@librechat/data-schemas');
-const { ErrorTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { ErrorTypes } = require('pico-data-provider');
 const {
   TENANT_CONTEXT_REQUIRED,
   createOAuthErrorHandler,
@@ -11,7 +11,7 @@ const {
   requirePreAuthTenantContext,
   createOpenIDCallbackAuthenticator,
   createSetBalanceConfig,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   checkDomainAllowed,
   loginLimiter,

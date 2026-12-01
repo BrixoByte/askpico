@@ -1,10 +1,10 @@
 import { createElement } from 'react';
 import { AxiosError } from 'axios';
 import { Provider, createStore } from 'jotai';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { AxiosResponse } from 'axios';
 import type { ReactNode } from 'react';
 import {
@@ -14,8 +14,8 @@ import {
   useReconcileConversationCodeEnvironmentMutation,
 } from '../CodeEnvironments';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

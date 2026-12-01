@@ -1,4 +1,4 @@
-import type { TPlugin } from 'librechat-data-provider';
+import type { TPlugin } from 'pico-data-provider';
 
 /** A tool requires auth when it declares credential fields and isn't authenticated yet. */
 export function pluginNeedsAuth(plugin: TPlugin): boolean {

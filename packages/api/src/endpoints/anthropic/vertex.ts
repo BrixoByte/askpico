@@ -1,6 +1,6 @@
 import path from 'path';
+import { AuthKeys } from 'pico-data-provider';
 import { GoogleAuth } from 'google-auth-library';
-import { AuthKeys } from 'librechat-data-provider';
 import { AnthropicVertex } from '@anthropic-ai/vertex-sdk';
 import type { ClientOptions } from '@anthropic-ai/sdk';
 import type { AnthropicCredentials, VertexAIClientOptions } from '~/types/anthropic';
@@ -20,7 +20,7 @@ export interface VertexCredentialOptions {
 
 /**
  * Interface for Vertex AI configuration from YAML config.
- * This matches the TVertexAISchema from librechat-data-provider.
+ * This matches the TVertexAISchema from pico-data-provider.
  */
 export interface VertexAIConfigInput {
   enabled?: boolean;
@@ -125,7 +125,7 @@ function filterVertexHeaders(headers?: Record<string, string>): Record<string, s
   return Object.keys(filteredHeaders).length > 0 ? filteredHeaders : undefined;
 }
 
-export { getVertexDeploymentName } from 'librechat-data-provider';
+export { getVertexDeploymentName } from 'pico-data-provider';
 
 /**
  * Creates and configures a Vertex AI client for Anthropic.

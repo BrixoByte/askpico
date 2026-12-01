@@ -1,4 +1,4 @@
-const { CacheKeys, Time } = require('librechat-data-provider');
+const { CacheKeys, Time } = require('pico-data-provider');
 
 jest.mock('~/cache/getLogStores');
 const getLogStores = require('~/cache/getLogStores');

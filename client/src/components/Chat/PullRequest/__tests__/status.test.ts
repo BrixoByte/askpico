@@ -1,4 +1,4 @@
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import { presentPullRequest } from '../status';
 
 const base: TConversationPullRequest = {

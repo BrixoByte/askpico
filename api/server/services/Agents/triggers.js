@@ -12,7 +12,7 @@ const {
   completePromotedSteerHandoff,
   AGENT_QUEUED_TURN_SOURCE,
   GenerationJobManager,
-} = require('@librechat/api');
+} = require('@pico/api');
 const methods = require('~/models');
 
 const getGenerationAdmissionEvidence = (userId, clientRequestId, streamId, conversationId) =>

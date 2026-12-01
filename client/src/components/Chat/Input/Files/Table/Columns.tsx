@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/rules-of-hooks */
-import { FileSources, FileContext } from 'librechat-data-provider';
+import { FileSources, FileContext } from 'pico-data-provider';
 import { ArrowUpDown, ArrowUp, ArrowDown, Database } from 'lucide-react';
-import { ImagePreview, FilePreview, getFileType } from '@librechat/chat/components';
+import { ImagePreview, FilePreview, getFileType } from '@pico/chat/components';
 import {
   Button,
   Checkbox,
@@ -9,9 +9,9 @@ import {
   TooltipAnchor,
   AzureMinimalIcon,
   OpenAIMinimalIcon,
-} from '@librechat/client';
+} from '@pico/client';
 import type { ColumnDef } from '@tanstack/react-table';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import { TranslationKeys, useLocalize } from '~/hooks';
 import { SortFilterHeader } from './SortFilterHeader';
 import { formatDate } from '~/utils';

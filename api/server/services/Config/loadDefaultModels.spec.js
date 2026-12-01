@@ -1,5 +1,5 @@
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   getAnthropicModels: jest.fn(),
   getAppConfigOptionsFromUser: jest.fn(),
   getBedrockModels: jest.fn(),
@@ -8,19 +8,19 @@ jest.mock('@librechat/api', () => ({
   mergeHeaders: jest.fn(),
 }));
 jest.mock('./app');
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn() },
 }));
 
-const { logger } = require('@librechat/data-schemas');
-const { EModelEndpoint, Providers } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { EModelEndpoint, Providers } = require('pico-data-provider');
 const {
   getAnthropicModels,
   getBedrockModels,
   getGoogleModels,
   getOpenAIModels,
-} = require('@librechat/api');
+} = require('@pico/api');
 const loadDefaultModels = require('./loadDefaultModels');
 
 describe('loadDefaultModels', () => {

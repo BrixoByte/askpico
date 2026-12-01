@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { useRecoilValue } from 'recoil';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Pen, Pin, Trash, Archive, CopyPlus, ArchiveRestore } from 'lucide-react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type * as t from '~/common';
 import {

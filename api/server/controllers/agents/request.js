@@ -1,4 +1,4 @@
-const { logger, tenantStorage, createChatExpirationDate } = require('@librechat/data-schemas');
+const { logger, tenantStorage, createChatExpirationDate } = require('@pico/data-schemas');
 const { v5: uuidv5 } = require('uuid');
 const {
   Constants,
@@ -6,7 +6,7 @@ const {
   ErrorTypes,
   ViolationTypes,
   isEphemeralAgentId,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   persistedReasoningOverrideFields,
   getViolationInfo,
@@ -73,7 +73,7 @@ const {
   isTemporaryTurn,
   getPreliminaryResponseMessageId,
   describeCreatedTurn,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { disposeClient } = require('~/server/cleanup');
 const {
   getMCPRequestContext,
@@ -470,7 +470,7 @@ async function saveErrorTurn(
       interfaceConfig: req?.config?.interfaceConfig,
     };
     /** The existing-row settlement (which row a failed turn settles, and
-     *  whether its error row may be written at all) lives in @librechat/api;
+     *  whether its error row may be written at all) lives in @pico/api;
      *  this supplies the caller's reads and write. */
     const settlement = await settleExistingRowsBeforeErrorTurn(req.body, {
       userId,
@@ -1933,7 +1933,7 @@ const ResumableAgentController = async (req, res, next, initializeClient, addTit
         return;
       }
 
-      /** Whether and how this snapshot persists is planned in @librechat/api,
+      /** Whether and how this snapshot persists is planned in @pico/api,
        *  inside the request's tenant context like the write below. */
       const responseMessageId =
         resumeState.responseMessageId || `${resumeState.userMessage.messageId}_`;

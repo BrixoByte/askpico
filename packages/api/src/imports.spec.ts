@@ -1,4 +1,4 @@
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { ModelBoundContentInput } from './middleware/modelBoundContent';
 import type { GetCanonicalFilesForInspection } from './protection/files';
 import { ContentTraversalLimitError } from './protection/adapters/nested';

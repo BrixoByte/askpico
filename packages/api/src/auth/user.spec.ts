@@ -1,4 +1,4 @@
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import { PUBLIC_USER_RESPONSE_FIELDS, sanitizeUserForResponse } from './user';
 
 describe('sanitizeUserForResponse', () => {

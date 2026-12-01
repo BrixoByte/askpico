@@ -4,8 +4,8 @@ import {
   EModelEndpoint,
   getEndpointFileConfig,
   isBedrockDocumentType,
-} from 'librechat-data-provider';
-import type { FileConfig, EndpointFileConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FileConfig, EndpointFileConfig } from 'pico-data-provider';
 
 /**
  * Mirrors the categorization logic from BaseClient.processAttachments.

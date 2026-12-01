@@ -4,7 +4,7 @@
 import { useMemo, useState } from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen, act } from '@testing-library/react';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { MessagePartsHost, ContentPartsSlotProps } from '../../../react/host';
 import type { MessageBodySlotProps } from '../../../react/messages/host';
 import type { ChatContract } from '../../../react/chat/contract';
@@ -31,8 +31,8 @@ jest.mock('../HoverButtons', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

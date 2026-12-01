@@ -10,7 +10,7 @@ jest.mock('mongoose', () => ({
   connection: { readyState: 1 },
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     error: jest.fn(),
@@ -25,7 +25,7 @@ const mockSetHandler = jest.fn();
 
 jest.mock('~/models', () => ({ listConfigTombstones: jest.fn() }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createMCPAppBindingCodec: jest.fn(() => ({ create: jest.fn(), verify: jest.fn() })),
   createMCPPolicyResolver: jest.fn(() => jest.fn()),
   reportStoredMCPTombstones: jest.fn().mockResolvedValue(undefined),
@@ -93,7 +93,7 @@ jest.mock('~/config', () => ({
   },
 }));
 
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const initializeMCPs = require('./initializeMCPs');
 
 const pluginServer = { type: 'streamable-http', url: 'https://plugin.example.com/mcp' };

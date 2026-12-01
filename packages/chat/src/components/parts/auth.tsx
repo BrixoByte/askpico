@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import { TriangleAlert } from 'lucide-react';
-import { cn, useLocalize } from '@librechat/client';
+import { cn, useLocalize } from '@pico/client';
 
 export const ToolAuthWarningContext: React.Context<boolean> = createContext(false);
 

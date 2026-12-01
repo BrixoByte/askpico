@@ -3,8 +3,8 @@ import type {
   ChannelRunStorage,
   ResponseStorage,
   ResponseOwner,
-} from '@librechat/data-schemas';
-import type { ChannelRunSnapshot } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ChannelRunSnapshot } from 'pico-data-provider';
 import type { BackgroundResponseResult } from '~/agents/responses/background';
 import type { Response } from '~/agents/responses/types';
 import { ChannelExecutionError } from './errors';

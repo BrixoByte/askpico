@@ -1,8 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 const passport = require('passport');
-const { ErrorTypes } = require('librechat-data-provider');
-const { hashToken, logger } = require('@librechat/data-schemas');
+const { ErrorTypes } = require('pico-data-provider');
+const { hashToken, logger } = require('@pico/data-schemas');
 const { Strategy: SamlStrategy } = require('@node-saml/passport-saml');
 const {
   findSamlUser,
@@ -15,7 +15,7 @@ const {
   resolvePreAuthAppConfig,
   resolveSamlSubject,
   TRANSIENT_SAML_NAME_ID_FORMAT,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { resizeAvatar } = require('~/server/services/Files/images/avatar');
 const {

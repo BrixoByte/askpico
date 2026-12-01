@@ -1,17 +1,12 @@
 import { createHash } from 'crypto';
-import { EModelEndpoint, envVarRegex } from 'librechat-data-provider';
-import {
-  getAtPath,
-  setAtPath,
-  foldConfigMergeKey,
-  webSearchUrlApiKeys,
-} from '@librechat/data-schemas';
+import { EModelEndpoint, envVarRegex } from 'pico-data-provider';
+import { getAtPath, setAtPath, foldConfigMergeKey, webSearchUrlApiKeys } from '@pico/data-schemas';
 import type {
   AppConfig,
   ConfigMergeStep,
   ConfigOverrideLayer,
   AdminConfigIgnoredSecret,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { CredentialBindingConfig } from '~/mcp/registry/binding';
 import {
   diffApiKeyBinding,

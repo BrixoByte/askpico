@@ -1,5 +1,5 @@
-import { tenantStorage } from '@librechat/data-schemas';
-import { PermissionBits, Permissions, PermissionTypes } from 'librechat-data-provider';
+import { tenantStorage } from '@pico/data-schemas';
+import { PermissionBits, Permissions, PermissionTypes } from 'pico-data-provider';
 import type { BackgroundResponseAuthorityDependencies } from './authority';
 import { createBackgroundResponseAuthority } from './authority';
 

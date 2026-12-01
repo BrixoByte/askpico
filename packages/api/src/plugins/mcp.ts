@@ -1,5 +1,5 @@
 import path from 'path';
-import { normalizeServerName } from 'librechat-data-provider';
+import { normalizeServerName } from 'pico-data-provider';
 import type { PluginDiagnostic, PluginMcpOptions, PluginMcpServer } from './types';
 import {
   PLUGIN_MCP_FILE,

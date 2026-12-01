@@ -1,4 +1,4 @@
-import { PrincipalType } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
 import type { ConfigPrecedenceKey } from './precedence';
 import {
   BASE_CONFIG_PRIORITY,

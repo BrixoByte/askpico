@@ -1,14 +1,14 @@
 import { memo } from 'react';
-import { Spinner } from '@librechat/client';
+import { Spinner } from '@pico/client';
 import { useAtom, useAtomValue } from 'jotai';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import {
   CompactAction,
   ContextBreakdown as Breakdown,
   ContextGauge as Gauge,
   ContextUsagePopover as UsagePopover,
-} from '@librechat/chat/components';
-import type { TConversation } from 'librechat-data-provider';
+} from '@pico/chat/components';
+import type { TConversation } from 'pico-data-provider';
 import type { TokenUsageView } from '~/hooks/Chat/useTokenUsage';
 import type { CurrencyConfig } from '~/utils';
 import useCompactConversation, { supportsCompaction } from '~/hooks/Chat/useCompactConversation';

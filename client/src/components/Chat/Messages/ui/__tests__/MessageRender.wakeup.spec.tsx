@@ -1,11 +1,11 @@
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
+import { MessageRender } from '@pico/chat/components';
 import { render, screen } from '@testing-library/react';
-import { MessageRender } from '@librechat/chat/components';
-import { ContentTypes, QueryKeys } from 'librechat-data-provider';
+import { ContentTypes, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ParentSubagentsProvider, StreamHostProvider } from '@librechat/chat/react';
-import type { ParentSubagentSummary, TMessage } from 'librechat-data-provider';
+import { ParentSubagentsProvider, StreamHostProvider } from '@pico/chat/react';
+import type { ParentSubagentSummary, TMessage } from 'pico-data-provider';
 import type { TMessageChatContext } from '~/common';
 import { ShareMessagesProvider } from '~/components/Share/ShareMessagesProvider';
 import { ShareContext } from '~/Providers/ShareContext';
@@ -26,8 +26,8 @@ jest.mock('~/Providers/AgentsMapContext', () => ({
 }));
 
 /** Keys echo back, except the generic subagent name, which the spec asserts as the English word. */
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => (key === 'com_ui_subagent_actor' ? 'Agent' : key),
 }));
 
@@ -46,8 +46,8 @@ jest.mock('~/components/Chat/Messages/Content/MessageContent', () => ({
   __esModule: true,
   default: () => <div data-testid="message-content" />,
 }));
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   HoverButtons: () => null,
 }));
 

@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 import type { AgentItem, ItemFilter, ItemStatus } from './items/types';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import { itemKey } from './items/selectors';

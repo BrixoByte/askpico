@@ -1,7 +1,7 @@
 # Native BYOM acceptance
 
 Run one deterministic, opt-in acceptance test through the real LibreChat UI →
-authenticated Code API → outbound paired `@librechat/code` CLI → native SRT path.
+authenticated Code API → outbound paired `@pico/code` CLI → native SRT path.
 Only the model is a fixture. No paid model credentials are needed.
 
 ## Prerequisites

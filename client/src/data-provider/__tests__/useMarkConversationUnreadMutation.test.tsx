@@ -1,6 +1,6 @@
 import React from 'react';
+import { EModelEndpoint, QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { EModelEndpoint, QueryKeys } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ConversationCursorData } from '~/utils/convos';
@@ -13,8 +13,8 @@ import { applyServerReplyStamp, isConversationUnseen, updateConvoInAllQueries } 
 
 const mockMarkUnread = jest.fn();
 const mockMarkSeen = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

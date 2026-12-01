@@ -1,7 +1,7 @@
 import { Schema } from 'mongoose';
-import { SCHEDULE_CRON_MAX_LENGTH } from 'librechat-data-provider';
-import { scheduledMCPEnrollmentSchema } from 'librechat-data-provider';
-import { scheduledMCPFailureReasonSchema } from 'librechat-data-provider';
+import { SCHEDULE_CRON_MAX_LENGTH } from 'pico-data-provider';
+import { scheduledMCPEnrollmentSchema } from 'pico-data-provider';
+import { scheduledMCPFailureReasonSchema } from 'pico-data-provider';
 import type { IScheduleDocument } from '~/types/schedule';
 
 /** `cadence` is a nested path rather than a subdocument, so a validator on
@@ -109,7 +109,7 @@ const scheduleSchema: Schema<IScheduleDocument> = new Schema(
     mcpConsent: {
       type: Schema.Types.Mixed,
       default: undefined,
-      validate: (value: import('librechat-data-provider').ScheduledMCPEnrollment) =>
+      validate: (value: import('pico-data-provider').ScheduledMCPEnrollment) =>
         scheduledMCPEnrollmentSchema.safeParse(value).success,
     },
     mcpConsentRequired: {

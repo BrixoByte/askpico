@@ -1,4 +1,4 @@
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { GetAppConfigOptions } from '~/app/service';
 import type { MCPOAuthFlowMetadata } from './types';
 import type * as t from '~/mcp/types';

@@ -1,5 +1,5 @@
-import { resolveMCPAppsPolicy } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { resolveMCPAppsPolicy } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { MCPAllowlistResolver } from './MCPServersRegistry';
 import type { GetAppConfigOptions } from '~/app/service';
 

@@ -1,4 +1,4 @@
-import type { SubagentThreadView } from 'librechat-data-provider';
+import type { SubagentThreadView } from 'pico-data-provider';
 
 /** How often a live child thread is re-read while the reader watches it. */
 export const ACTIVE_THREAD_REFRESH_MS = 2_000;

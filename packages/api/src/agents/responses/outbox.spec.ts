@@ -6,8 +6,8 @@ import {
   runAsSystem,
   getTenantId,
   SYSTEM_TENANT_ID,
-} from '@librechat/data-schemas';
-import type { ResponseOwner, StoredResponseRecord, ResponseStorage } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ResponseOwner, StoredResponseRecord, ResponseStorage } from '@pico/data-schemas';
 import { createResponseDispatchOutbox } from './outbox';
 import { backgroundResponseDeliveryKey } from './queue';
 

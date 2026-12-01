@@ -1,6 +1,6 @@
 import { atomFamily } from 'jotai/utils';
 import { atom, useAtomValue } from 'jotai';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import type { Atom, PrimitiveAtom } from 'jotai';
 import type { Family } from '../steer/family';
 

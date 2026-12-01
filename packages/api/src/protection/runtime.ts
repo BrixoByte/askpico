@@ -4,12 +4,8 @@ import {
   MAX_PII_CUSTOM_REGEX_INSTRUCTIONS,
   MAX_PII_PATTERN_ID_LENGTH,
   MAX_PII_PATTERNS_PER_SOURCE,
-} from 'librechat-data-provider';
-import type {
-  FilterPiiAction,
-  FiltersConfig,
-  MessageFilterPiiConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FilterPiiAction, FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type {
   PatternContentInspector,
   PatternContentInspectorConfig,

@@ -5,9 +5,9 @@ import {
   EModelEndpoint,
   FetchTokenConfig,
   extractEnvVariable,
-} from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type {
   InitializeResultBase,
   EndpointTokenConfig,

@@ -1,14 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AGENT_STYLE_TOOLS } from '.';
-import { PixelCard } from '@librechat/client';
-import { useToolCallIntent, useProgress } from '@librechat/chat/react';
-import { ROW_GLYPH_SLOT, useToolPreparation } from '@librechat/chat/components';
-import type {
-  TAttachment,
-  TFile,
-  TAttachmentMetadata,
-  PartMetadata,
-} from 'librechat-data-provider';
+import { PixelCard } from '@pico/client';
+import { useToolCallIntent, useProgress } from '@pico/chat/react';
+import { ROW_GLYPH_SLOT, useToolPreparation } from '@pico/chat/components';
+import type { TAttachment, TFile, TAttachmentMetadata, PartMetadata } from 'pico-data-provider';
 import { ToolIcon, isError } from '~/components/Chat/Messages/Content/ToolOutput';
 import Image from '~/components/Chat/Messages/Content/Image';
 import ProgressText from './ProgressText';

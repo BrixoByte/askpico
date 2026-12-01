@@ -10,7 +10,7 @@ import {
 
 /**
  * The icon sizes, the status row type and the label sweep ship in
- * `@librechat/client/style.css` so a package consumer gets them; the app must
+ * `@pico/client/style.css` so a package consumer gets them; the app must
  * read exactly as it did when they lived in its own stylesheet. A probe element
  * measures the classes that no route of the mock harness renders on demand.
  */

@@ -3,5 +3,5 @@ export {
   defaultTheme,
   highContrastDarkTheme,
   highContrastLightTheme,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 export { clickHouseDarkTheme, clickHouseLightTheme, clickHouseTheme } from './clickhouse';

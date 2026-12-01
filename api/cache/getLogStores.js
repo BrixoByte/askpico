@@ -1,6 +1,6 @@
 const { Keyv } = require('keyv');
-const { logger } = require('@librechat/data-schemas');
-const { Time, CacheKeys, ViolationTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { Time, CacheKeys, ViolationTypes } = require('pico-data-provider');
 const {
   logFile,
   keyvMongo,
@@ -17,7 +17,7 @@ const {
   reportRoleCacheError,
   shouldSweepMemoryCaches,
   selectExpiringMemoryStores,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 /** No-op store for cache namespaces that are deliberately disabled. */
 const disabledCache = {

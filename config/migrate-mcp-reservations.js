@@ -2,7 +2,7 @@ require('dotenv').config();
 process.env.MONGO_AUTO_INDEX = 'false';
 process.env.MONGO_AUTO_CREATE = 'false';
 const mongoose = require('mongoose');
-const { migrateMCPReservationIndex } = require('@librechat/data-schemas');
+const { migrateMCPReservationIndex } = require('@pico/data-schemas');
 
 (async () => {
   const dryRun = process.argv.includes('--dry-run');

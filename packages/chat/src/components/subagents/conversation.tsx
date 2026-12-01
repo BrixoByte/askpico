@@ -1,6 +1,6 @@
 import { useContext, useMemo, useState } from 'react';
 import { Radio } from 'lucide-react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import {
   cn,
   Alert,
@@ -9,8 +9,8 @@ import {
   useLocalize,
   CollapsibleContent,
   CollapsibleTrigger,
-} from '@librechat/client';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ChildConversationTurn } from '../../react/subagents/adapters';
 import type { ToolContentQuery } from '../../react/parts/disclosure';

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Slider, InputNumber } from '@librechat/client';
+import { Slider, InputNumber } from '@pico/client';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { useLocalize } from '~/hooks';
 import store from '~/store';

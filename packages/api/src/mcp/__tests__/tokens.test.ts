@@ -1,10 +1,10 @@
 import { Types } from 'mongoose';
-import { decryptV2 } from '@librechat/data-schemas';
-import type { TokenMethods, IToken } from '@librechat/data-schemas';
+import { decryptV2 } from '@pico/data-schemas';
+import type { TokenMethods, IToken } from '@pico/data-schemas';
 import { MCPTokenStorage } from '~/mcp/oauth/tokens';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   decryptV2: jest.fn(),
 }));
 

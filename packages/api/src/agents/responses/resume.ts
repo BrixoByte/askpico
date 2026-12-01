@@ -3,15 +3,15 @@ import {
   messageFilterSchema,
   responseReviewDecisionSchema,
   MAX_SUBAGENT_GRAPH_NODES,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AppConfig,
   IUser,
   ResponseStorage,
   StoredResponseRecord,
   ResponseOwner,
-} from '@librechat/data-schemas';
-import type { Agents, Agent } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { Agents, Agent } from 'pico-data-provider';
 import type { GenerationJobManagerClass } from '~/stream/GenerationJobManager';
 import type { ResumeContentProtectionDependencies } from '../hitl/protection';
 import type { ResolveChatProjectContextDeps } from '~/projects/context';

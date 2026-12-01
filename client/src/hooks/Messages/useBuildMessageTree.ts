@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useStore } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { siblingIdxFamily, siblingKey } from '~/components/Chat/Messages/Thread/state';
 
 export default function useBuildMessageTree() {

@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo } from 'react';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import type { Context } from 'react';
 
 /** Files rendered beside the activity tree rather than inside its changing folds. */

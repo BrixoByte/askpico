@@ -1,5 +1,5 @@
-import { ErrorTypes, ViolationTypes } from 'librechat-data-provider';
-import type { ChatEvent, ChatErrorData } from 'librechat-data-provider';
+import { ErrorTypes, ViolationTypes } from 'pico-data-provider';
+import type { ChatEvent, ChatErrorData } from 'pico-data-provider';
 import type { TerminalContext } from './terminal';
 import {
   handoffToReplacement,

@@ -1,11 +1,11 @@
-import { StepTypes, StepEvents, ContentTypes } from 'librechat-data-provider';
+import { StepTypes, StepEvents, ContentTypes } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
   TSteerAppliedEvent,
   TActivityLabelEvent,
   TReasoningLabelEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   placeSteer,
   oauthPromptSteps,

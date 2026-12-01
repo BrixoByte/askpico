@@ -1,5 +1,5 @@
-import { PrincipalType } from 'librechat-data-provider';
-import type { PrincipalModel, TCustomConfig } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
+import type { PrincipalModel, TCustomConfig } from 'pico-data-provider';
 import type { ConfigLocation, ConfigPathSegments } from './paths';
 import type { ConfigOverrideState } from './mutations';
 import {

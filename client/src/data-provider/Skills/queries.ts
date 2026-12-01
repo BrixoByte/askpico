@@ -1,4 +1,4 @@
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { useQuery, useMutation, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   TSkill,
@@ -7,7 +7,7 @@ import type {
   TSkillStatesResponse,
   TListSkillFilesResponse,
   TSkillFileContentResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   QueryObserverResult,
   UseQueryOptions,

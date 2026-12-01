@@ -4,11 +4,10 @@ const mockGetJob = jest.fn();
 const mockFollowingMiddleware = jest.fn((_req, _res, next) => next());
 const mockResume = jest.fn(async (req, res) => res.json(req.body));
 const mockPass = (_req, _res, next) => next();
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createChatResumeContext: (...args) =>
-    jest.requireActual('@librechat/api').createChatResumeContext(...args),
-  getSafeErrorMetadata: (...args) =>
-    jest.requireActual('@librechat/api').getSafeErrorMetadata(...args),
+    jest.requireActual('@pico/api').createChatResumeContext(...args),
+  getSafeErrorMetadata: (...args) => jest.requireActual('@pico/api').getSafeErrorMetadata(...args),
   GenerationJobManager: { getJob: (...args) => mockGetJob(...args) },
   validateChatMessageIds: (...args) => mockPass(...args),
   generateCheckAccess: () => mockPass,

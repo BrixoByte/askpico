@@ -1,9 +1,9 @@
 import { memo, useMemo, useRef, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { Clock, TextQuote, X } from 'lucide-react';
-import { Button, TooltipAnchor, useLocalize } from '@librechat/client';
+import { Button, TooltipAnchor, useLocalize } from '@pico/client';
 import type { ReactElement, NamedExoticComponent } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { SteerReceiptState } from '../composer/steering/Receipt';
 import useSteerCancel, {
   useSteerMoveToQueue,

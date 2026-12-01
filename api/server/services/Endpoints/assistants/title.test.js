@@ -5,13 +5,13 @@ const mockSaveConvo = jest.fn();
 const mockGetConvo = jest.fn();
 const mockInitializeClient = jest.fn();
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: (value) => value === true || value === 'true',
   sanitizeTitle: (title) => title,
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 
@@ -141,7 +141,7 @@ describe('assistants addTitle content policy', () => {
         },
       ),
     ).resolves.toBeUndefined();
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     expect(logger.error).toHaveBeenCalledWith('[addTitle] Fallback publication failed', {
       type: 'Error',
     });

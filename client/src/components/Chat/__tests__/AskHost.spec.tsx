@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { AskUserQuestionProgress } from '@librechat/chat/components';
+import { AskUserQuestionProgress } from '@pico/chat/components';
 import { ChatContext } from '~/Providers/ChatContext';
 import AskHost from '../AskHost';
 

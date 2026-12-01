@@ -1,4 +1,4 @@
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   formatMCPServerTools,
   getUserMCPAuthMap,
@@ -12,8 +12,8 @@ const {
   resolveMCPClientCapabilityProfile,
   recordScheduledMCPToolAuthFailure,
   getScheduledMCPBearerIdentity,
-} = require('@librechat/api');
-const { CacheKeys, Constants } = require('librechat-data-provider');
+} = require('@pico/api');
+const { CacheKeys, Constants } = require('pico-data-provider');
 const { getMCPManager, getMCPServersRegistry, getFlowStateManager } = require('~/config');
 const {
   findToken,
@@ -48,12 +48,12 @@ const MCP_REINITIALIZE_FAILURE_REASONS = {
  * @param {Object} params
  * @param {IUser} params.user
  * @param {Array<{ serverName: string, serverConfig: object }>} params.servers
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO discovery, built at the request boundary so this layer never receives the raw Express request.
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
- * @param {import('@librechat/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO discovery, built at the request boundary so this layer never receives the raw Express request.
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
  * @param {AbortSignal} [params.signal] - Cancels queued and in-flight catalog reads when the request ends.
- * @param {import('@librechat/api').MCPServerCatalogRecoveryPolicy} [params.recoveryPolicy]
- * @param {import('librechat-data-provider').TMCPAppsPolicy} [params.mcpApps]
+ * @param {import('@pico/api').MCPServerCatalogRecoveryPolicy} [params.recoveryPolicy]
+ * @param {import('pico-data-provider').TMCPAppsPolicy} [params.mcpApps]
  */
 async function loadMCPServerCatalogs({
   user,
@@ -123,9 +123,9 @@ async function loadMCPServerCatalogs({
  * (per MCP spec, tool listing should be possible without auth).
  * @param {Object} params
  * @param {IUser} params.user - The user from the request object.
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO connection establishment, built at the request boundary so this layer never receives the raw Express request.
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
- * @param {import('@librechat/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider] - Live upstream-token closure for OBO connection establishment, built at the request boundary so this layer never receives the raw Express request.
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').AuthIdentityContext} [params.oboIdentityContext] - Non-template-visible OBO identity context built from the real request user.
  * @param {string} params.serverName - The name of the MCP server
  * @param {boolean} params.returnOnOAuth - Whether to initiate OAuth and return, or wait for OAuth flow to finish
  * @param {AbortSignal} [params.signal] - The abort signal to handle cancellation.
@@ -134,10 +134,10 @@ async function loadMCPServerCatalogs({
  * @param {FlowStateManager<any>} [params.flowManager]
  * @param {(authURL: string, options?: { expiresAt?: number }) => Promise<void>} [params.oauthStart]
  * @param {() => Promise<void>} [params.oauthEnd]
- * @param {import('@librechat/api').RequestBody} [params.requestBody]
- * @param {import('@librechat/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
+ * @param {import('@pico/api').RequestBody} [params.requestBody]
+ * @param {import('@pico/api').RequestScopedMCPConnectionStore} [params.requestScopedConnections]
  * @param {Record<string, Record<string, string>>} [params.userMCPAuthMap]
- * @param {import('@librechat/api').MCPServerCatalogRecoveryPolicy} [params.recoveryPolicy]
+ * @param {import('@pico/api').MCPServerCatalogRecoveryPolicy} [params.recoveryPolicy]
  * @param {string | null} [params.streamId] - Owning generation's stream ID, if resumable.
  * @param {number} [params.jobCreatedAt] - Owning generation epoch.
  */

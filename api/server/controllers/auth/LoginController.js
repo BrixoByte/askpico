@@ -1,4 +1,4 @@
-const { createLoginController, clearCloudFrontCookies } = require('@librechat/api');
+const { createLoginController, clearCloudFrontCookies } = require('@pico/api');
 const { generate2FATempToken } = require('~/server/services/twoFactorService');
 const { getUserById, deleteAllUserSessions } = require('~/models');
 const { setAuthTokens } = require('~/server/services/AuthService');

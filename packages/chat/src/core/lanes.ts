@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 
 /** Column key for a lane part that carries no agent id of its own. */
 export const UNATTRIBUTED_LANE = 'unknown';

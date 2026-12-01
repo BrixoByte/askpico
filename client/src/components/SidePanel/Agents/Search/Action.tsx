@@ -1,14 +1,14 @@
 import { useRef } from 'react';
 import { KeyRound, CircleCheck } from 'lucide';
 import { useFormContext } from 'react-hook-form';
-import { Button, MorphIcon } from '@librechat/client';
+import { Button, MorphIcon } from '@pico/client';
 import {
   AuthType,
   RerankerTypes,
   SearchProviders,
   ScraperProviders,
   AgentCapabilities,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AgentForm } from '~/common';
 import { useLocalize, useSearchApiKeyForm } from '~/hooks';
 import ApiKeyDialog from './ApiKeyDialog';

@@ -1,4 +1,4 @@
-import type { SubagentIdentity, SubagentUpdateEvent } from 'librechat-data-provider';
+import type { SubagentIdentity, SubagentUpdateEvent } from 'pico-data-provider';
 import { captureSubagentIdentity } from './subagentIdentity';
 
 const event = (overrides: Partial<SubagentUpdateEvent> = {}): SubagentUpdateEvent => ({

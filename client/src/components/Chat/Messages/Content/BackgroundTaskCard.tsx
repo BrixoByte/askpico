@@ -1,9 +1,9 @@
 import { useMemo } from 'react';
-import { Button } from '@librechat/client';
-import { useSubagentTaskPanel } from '@librechat/chat/react';
-import { backgroundTaskMessageKey, backgroundTaskNoteKey } from '@librechat/chat/components';
-import { formatBackgroundCodeOutput, parseToolName, getToolDisplayLabel } from '@librechat/chat';
-import type { BackgroundTaskStatus, BackgroundTaskView } from '@librechat/chat';
+import { Button } from '@pico/client';
+import { useSubagentTaskPanel } from '@pico/chat/react';
+import { backgroundTaskMessageKey, backgroundTaskNoteKey } from '@pico/chat/components';
+import { formatBackgroundCodeOutput, parseToolName, getToolDisplayLabel } from '@pico/chat';
+import type { BackgroundTaskStatus, BackgroundTaskView } from '@pico/chat';
 import type { TranslationKeys } from '~/hooks';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import { ToolIcon, getToolIconType, OutputRenderer } from './ToolOutput';

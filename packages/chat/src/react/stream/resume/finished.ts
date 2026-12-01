@@ -1,4 +1,4 @@
-import type { TMessage, TPendingSteer, TAgentQueuedTurnReceipt } from 'librechat-data-provider';
+import type { TMessage, TPendingSteer, TAgentQueuedTurnReceipt } from 'pico-data-provider';
 import type { useStore } from 'jotai';
 import type { StreamStatusResponse, GenerationProtocolVersion } from '../../../core';
 import type useSteerConvert from '../../steering/useSteerConvert';

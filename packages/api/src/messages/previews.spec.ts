@@ -1,5 +1,5 @@
-import { ContentTypes, toolCallPreviewsConfigSchema } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { ContentTypes, toolCallPreviewsConfigSchema } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   previewToolCall,
   previewOutputText,

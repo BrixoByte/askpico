@@ -6,8 +6,8 @@ import {
   SettingTypes,
   bedrockInputParser,
   bedrockOutputParser,
-} from 'librechat-data-provider';
-import type { Agent, TEndpoint } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, TEndpoint } from 'pico-data-provider';
 import type { OpenAIConfigOptions, OpenAIConfiguration } from '~/types';
 import {
   resolveAgentInferenceParameters,

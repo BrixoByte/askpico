@@ -1,6 +1,6 @@
-import { EToolResources, getCodeEnvRefs } from 'librechat-data-provider';
+import { EToolResources, getCodeEnvRefs } from 'pico-data-provider';
 import type { CodeEnvFile, SubagentExecutionContext } from '@librechat/agents';
-import type { Agent, TFile } from 'librechat-data-provider';
+import type { Agent, TFile } from 'pico-data-provider';
 import type {
   THasEntityEmbeddings,
   TFilterFilesByAgentAccess,

@@ -3,8 +3,8 @@ import { RecoilRoot } from 'recoil';
 import copy from 'copy-to-clipboard';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ContentTypes, dataService, EModelEndpoint } from 'librechat-data-provider';
-import type { TMessage, TAgentsMap } from 'librechat-data-provider';
+import { ContentTypes, dataService, EModelEndpoint } from 'pico-data-provider';
+import type { TMessage, TAgentsMap } from 'pico-data-provider';
 import { ShareMessagesProvider } from './ShareMessagesProvider';
 import { AgentsMapContext } from '~/Providers/AgentsMapContext';
 import { ShareContext } from '~/Providers/ShareContext';
@@ -13,8 +13,8 @@ import MessagesView from './MessagesView';
 import '~/Providers/MessagePartsHostContext';
 import '~/Providers/MessagesHostContext';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { ...actual.dataService, getAIEndpoints: jest.fn().mockResolvedValue({}) },

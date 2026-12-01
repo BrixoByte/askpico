@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { SubagentUpdateEvent } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { SubagentUpdateEvent } from 'pico-data-provider';
 import { aggregateSubagentContent, buildSubagentTickerLines } from '../../__fixtures__/subagents';
 import { tailOverflowDirection, textDirection } from '../content';
 

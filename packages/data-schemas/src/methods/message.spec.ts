@@ -7,7 +7,7 @@ import {
   RetentionMode,
   Tools,
   MCP_APP_MIME_TYPE,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AppConfig, IMessage } from '..';
 import {
   createMessageMethods,

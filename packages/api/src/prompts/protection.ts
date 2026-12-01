@@ -2,8 +2,8 @@ import {
   PROMPT_FILTER_FIELDS,
   MODEL_PARAMETER_FILTER_FIELDS,
   hasActivePiiFields,
-} from 'librechat-data-provider';
-import type { FiltersConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type {
   PresetContentInput,
   PromptContentInput,

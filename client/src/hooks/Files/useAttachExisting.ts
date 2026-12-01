@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useSetRecoilState } from 'recoil';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import {
   megabyte,
   Constants,
@@ -12,13 +12,8 @@ import {
   getEndpointFileConfig,
   defaultAgentCapabilities,
   fileConfig as defaultFileConfig,
-} from 'librechat-data-provider';
-import type {
-  TFile,
-  TConversation,
-  EModelEndpoint,
-  EndpointFileConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TFile, TConversation, EModelEndpoint, EndpointFileConfig } from 'pico-data-provider';
 import type { ExtendedFile, FileSetter } from '~/common';
 import { useAgentCapabilities, useGetAgentsConfig } from '~/hooks/Agents';
 import { useGetFileConfig } from '~/data-provider';

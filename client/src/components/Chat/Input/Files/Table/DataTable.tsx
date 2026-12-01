@@ -1,7 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { useSetAtom } from 'jotai';
-import { filesFamily } from '@librechat/chat/react';
-import { FileContext } from 'librechat-data-provider';
+import { filesFamily } from '@pico/chat/react';
+import { FileContext } from 'pico-data-provider';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import {
   flexRender,
@@ -22,14 +22,14 @@ import {
   FilterInput,
   TableHeader,
   useMediaQuery,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   ColumnDef,
   SortingState,
   VisibilityState,
   ColumnFiltersState,
 } from '@tanstack/react-table';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import { ColumnVisibilityDropdown } from './ColumnVisibilityDropdown';
 import { useDeleteFilesFromTable } from '~/hooks/Files';
 import { useLocalize, TranslationKeys } from '~/hooks';

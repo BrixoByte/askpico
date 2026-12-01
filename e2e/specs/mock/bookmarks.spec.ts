@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { UNSEEN_REPLY_WATERMARK } from 'librechat-data-provider';
+import { UNSEEN_REPLY_WATERMARK } from 'pico-data-provider';
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
 import {

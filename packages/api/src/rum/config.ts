@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { TRumConfig, TTelemetryConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { TRumConfig, TTelemetryConfig } from 'pico-data-provider';
 import { getRumProxyClientUrl, isRumProxyEnabled, isRumClientLogsEnabled } from './proxy';
 import { resolveRumPolicy } from './policy';
 import { isEnabled } from '~/utils';

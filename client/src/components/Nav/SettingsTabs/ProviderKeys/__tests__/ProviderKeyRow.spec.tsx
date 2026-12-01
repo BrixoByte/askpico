@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import { changeLanguageSafely, initializeI18n } from '~/locales/i18n';
 import { render, screen } from 'test/layout-test-utils';
 import ProviderKeyRow from '../ProviderKeyRow';

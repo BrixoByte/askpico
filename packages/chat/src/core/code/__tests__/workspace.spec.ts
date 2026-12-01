@@ -3,7 +3,7 @@ import {
   EModelEndpoint,
   CODE_ENVIRONMENT_DECISION_VERSION,
   CODE_WORKSPACE_INHERITANCE_VERSION,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TConfig,
@@ -11,7 +11,7 @@ import type {
   TConversation,
   TStartupConfig,
   CodeWorkspaceSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   CodeWorkspaceInputs,
   CodeEnvironmentStatusSnapshot,

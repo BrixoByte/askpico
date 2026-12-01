@@ -1,5 +1,5 @@
 import { memo, useCallback, useState } from 'react';
-import { cn, Shimmer } from '@librechat/client';
+import { cn, Shimmer } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 
 /** Matches `EXPAND_TRANSITION` so the panel and ticker follow the same curve.

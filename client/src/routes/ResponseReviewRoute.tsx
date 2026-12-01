@@ -1,5 +1,5 @@
-import { Button, Spinner } from '@librechat/client';
-import { buildLoginRedirectUrl } from 'librechat-data-provider';
+import { Button, Spinner } from '@pico/client';
+import { buildLoginRedirectUrl } from 'pico-data-provider';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { useOwnerActionPolicy, OwnerTermsModal } from '~/hooks/useOwnerActionPolicy';
 import { useResponseReview } from '~/data-provider/Responses';

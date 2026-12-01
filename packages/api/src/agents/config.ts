@@ -1,9 +1,9 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   DEFAULT_AGENT_MODEL_RESPONSE_BODY_TIMEOUT_MS,
   DEFAULT_AGENT_MODEL_RESPONSE_HEADERS_TIMEOUT_MS,
-} from 'librechat-data-provider';
-import type { TAgentsEndpoint } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 import { CREATE_FILE_TOOL_NAME } from '~/agents/tools';
 
 const DEFAULT_RECURSION_LIMIT = 50;

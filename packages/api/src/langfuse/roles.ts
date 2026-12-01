@@ -7,7 +7,7 @@ import {
   MULTI_AGENT_GRAPH_RUN_NAME,
   ACTIVITY_PHASE_LABEL_RUN_NAME,
 } from '@librechat/agents';
-import type { TTraceRecord, TTraceRecordRole } from 'librechat-data-provider';
+import type { TTraceRecord, TTraceRecordRole } from 'pico-data-provider';
 
 /** Span names the agents SDK assigns while shaping a trace for export, which it does not export. */
 const AGENT_NODE_NAME = 'agent';

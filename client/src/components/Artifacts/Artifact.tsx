@@ -3,7 +3,7 @@ import throttle from 'lodash/throttle';
 import { visit } from 'unist-util-visit';
 import { useSetRecoilState } from 'recoil';
 import { useLocation } from 'react-router-dom';
-import { useIsPartsPreview } from '@librechat/chat/react';
+import { useIsPartsPreview } from '@pico/chat/react';
 import type { Pluggable } from 'unified';
 import type { Artifact } from '~/common';
 import { useMessageContext, useArtifactContext } from '~/Providers';

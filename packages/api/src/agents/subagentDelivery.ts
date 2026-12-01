@@ -1,7 +1,7 @@
 import { Constants } from '@librechat/agents';
-import { isEphemeralAgentId } from 'librechat-data-provider';
+import { isEphemeralAgentId } from 'pico-data-provider';
 import type { HookCallback, PostToolUseHookOutput, SubagentTaskConfig } from '@librechat/agents';
-import type { TAgentsEndpoint } from 'librechat-data-provider';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 
 export const SUBAGENT_COMPLETION_DELIVERY = 'wakeup';
 

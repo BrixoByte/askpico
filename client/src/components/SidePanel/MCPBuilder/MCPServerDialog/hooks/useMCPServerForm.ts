@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useCallback, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { useToastContext } from '@librechat/client';
-import type { MCPServerCreateParams, TokenExchangeMethodEnum } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import type { MCPServerCreateParams, TokenExchangeMethodEnum } from 'pico-data-provider';
 import type { MCPServerDefinition } from '~/hooks';
 import {
   useCreateMCPServerMutation,

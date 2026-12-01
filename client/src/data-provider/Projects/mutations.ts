@@ -1,5 +1,5 @@
 import { useRecoilCallback } from 'recoil';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type {
   TChatProject,
@@ -9,7 +9,7 @@ import type {
   TUpdateChatProjectRequest,
   TAssignConversationToProjectRequest,
   TAssignConversationToProjectResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { QueryClient, UseMutationResult } from '@tanstack/react-query';
 import { enqueue, updateConvoInAllQueries, invalidateConversationLists } from '~/utils';
 import { getSessionPrincipal } from '~/utils/session';

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { UserDocumentId } from './verification';
 import { getSafeErrorMetadata } from '../utils/errors';
 

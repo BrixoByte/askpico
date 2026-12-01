@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TModelsConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TModelsConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 import {
   getOpenAIModels,

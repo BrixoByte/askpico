@@ -1,4 +1,4 @@
-const { CacheKeys } = require('librechat-data-provider');
+const { CacheKeys } = require('pico-data-provider');
 const {
   cacheConfig,
   evalKeyvRedisScript,
@@ -8,7 +8,7 @@ const {
   mcpConfig,
   ToolCacheKeys,
   createMCPCatalogStore,
-} = require('@librechat/api');
+} = require('@pico/api');
 const getLogStores = require('~/cache/getLogStores');
 
 const store = createMCPCatalogStore({

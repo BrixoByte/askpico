@@ -1,7 +1,7 @@
 import { useId, useContext, useEffect, useMemo } from 'react';
-import { Button, TextareaAutosize } from '@librechat/client';
-import { SCHEDULE_APPROVAL_REASON } from 'librechat-data-provider';
-import { useComposerPresentsApproval, useOptionalChatSurface } from '@librechat/chat/react';
+import { Button, TextareaAutosize } from '@pico/client';
+import { SCHEDULE_APPROVAL_REASON } from 'pico-data-provider';
+import { useComposerPresentsApproval, useOptionalChatSurface } from '@pico/chat/react';
 import {
   X,
   Check,
@@ -18,8 +18,8 @@ import {
   bindingsMatch,
   bindingHash,
   boundApprovalLabel,
-} from '@librechat/chat';
-import type { Agents } from 'librechat-data-provider';
+} from '@pico/chat';
+import type { Agents } from 'pico-data-provider';
 import type { KeyboardEvent } from 'react';
 import type { TranslationKeys } from '~/hooks';
 import { useApprovalContext, useResumeSubmit } from './ApprovalContext';

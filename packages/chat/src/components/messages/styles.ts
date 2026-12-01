@@ -1,5 +1,5 @@
 /** The shared reveal recipe; its reasoning is documented where it is defined. */
-export { revealOnRowHoverClasses } from '@librechat/client';
+export { revealOnRowHoverClasses } from '@pico/client';
 
 /**
  * The message footer, holding the height of its action row.

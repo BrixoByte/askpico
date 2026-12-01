@@ -20,7 +20,7 @@ envelope and calls `enqueueAgentTrigger`; the adapter does not invoke an agent r
   Without an override, ordering is scoped to the user, source, mode, agent, and conversation.
 
 ```js
-const { createAgentTriggerEnvelope } = require('@librechat/api');
+const { createAgentTriggerEnvelope } = require('@pico/api');
 const { enqueueAgentTrigger } = require('~/server/services/Agents/triggers');
 
 await enqueueAgentTrigger(

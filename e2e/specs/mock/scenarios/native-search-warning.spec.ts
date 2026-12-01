@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { logger } from '@librechat/data-schemas';
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
-import type { IRole, AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
+import type { IRole, AppConfig } from '@pico/data-schemas';
 import { updateInterfacePermissions } from '../../../../packages/api/src/app/permissions';
 
 /**

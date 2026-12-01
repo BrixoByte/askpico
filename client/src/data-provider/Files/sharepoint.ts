@@ -1,5 +1,5 @@
 import { useMutation } from '@tanstack/react-query';
-import { getClientLimit } from 'librechat-data-provider';
+import { getClientLimit } from 'pico-data-provider';
 import type { UseMutationResult } from '@tanstack/react-query';
 
 export interface SharePointFile {

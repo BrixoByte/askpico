@@ -1,7 +1,7 @@
 import { z } from 'zod';
-import { normalizeEndpointName, extractEnvVariable } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
-import type { TEndpoint } from 'librechat-data-provider';
+import { normalizeEndpointName, extractEnvVariable } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
+import type { TEndpoint } from 'pico-data-provider';
 import { resolveCustomEndpointParameters } from '../endpoints/custom/config';
 import { resolveAgentInferenceParameters } from './inference';
 

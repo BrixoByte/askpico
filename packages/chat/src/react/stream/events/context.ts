@@ -1,4 +1,4 @@
-import type { TMessage, TConversation, EventSubmission } from 'librechat-data-provider';
+import type { TMessage, TConversation, EventSubmission } from 'pico-data-provider';
 import type { Dispatch, SetStateAction, MutableRefObject } from 'react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { NewConversationParams } from '../../chat/contract';

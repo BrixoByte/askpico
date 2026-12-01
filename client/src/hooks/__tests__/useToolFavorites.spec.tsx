@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TToolFavorite } from 'librechat-data-provider';
+import type { TToolFavorite } from 'pico-data-provider';
 import useToolFavorites from '../useToolFavorites';
 
 const mockShowToast = jest.fn();
@@ -9,8 +9,8 @@ const mockGetToolFavorites = jest.fn();
 const mockAddToolFavorite = jest.fn();
 const mockRemoveToolFavorite = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -22,7 +22,7 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

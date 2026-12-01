@@ -1,10 +1,10 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
 import userEvent from '@testing-library/user-event';
-import { PermissionBits } from 'librechat-data-provider';
+import { PermissionBits } from 'pico-data-provider';
 import { MemoryRouter, useNavigate } from 'react-router-dom';
 import { render, screen, waitFor } from '@testing-library/react';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import { navigationGenerationAtom } from '~/store/navigation';
 import ChatGroupItem from '../ChatGroupItem';
 
@@ -53,8 +53,8 @@ jest.mock('~/utils', () => ({
 
 /** Keeps the real DropdownPopup/Ariakit menu behavior; only the tooltip
  *  popup (framer-motion driven) is stubbed to a plain pass-through. */
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     TooltipAnchor: ({ render: content }: { render: React.ReactNode }) => content,

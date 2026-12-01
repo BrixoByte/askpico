@@ -1,5 +1,5 @@
-import { SettingTypes } from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
+import { SettingTypes } from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
 import { resolveAgentInferenceParameters } from './inference';
 
 type CustomParams = NonNullable<TEndpoint['customParams']>;

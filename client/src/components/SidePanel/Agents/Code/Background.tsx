@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { useFormContext, useWatch } from 'react-hook-form';
 import {
   Switch,
@@ -8,7 +8,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
   CircleHelpIcon,
-} from '@librechat/client';
+} from '@pico/client';
 import type { AgentForm } from '~/common';
 import { useAgentCapabilities, useGetAgentsConfig, useLocalize } from '~/hooks';
 import { withNativeBooleanOptOut } from '~/hooks/Agents/useMCPToolOptions';

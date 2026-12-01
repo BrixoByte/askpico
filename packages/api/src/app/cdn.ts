@@ -1,10 +1,10 @@
-import { logger } from '@librechat/data-schemas';
-import { FileSources } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { FileSources } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { initializeAzureBlobService } from '~/cdn/azure';
+import { initializeCloudFront } from '~/cdn/cloudfront';
 import { initializeFirebase } from '~/cdn/firebase';
 import { initializeS3 } from '~/cdn/s3';
-import { initializeCloudFront } from '~/cdn/cloudfront';
 
 function initializeStrategy(strategy: FileSources, appConfig: AppConfig): void {
   if (strategy === FileSources.firebase) {

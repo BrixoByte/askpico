@@ -1,9 +1,9 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import type {
   SubagentThreadMessage,
   SubagentThreadStatus,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 type TextPart = Extract<TMessageContentParts, { type: ContentTypes.TEXT }>;
 

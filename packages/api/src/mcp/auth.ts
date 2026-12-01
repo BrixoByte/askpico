@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants, buildServerNameAliases } from 'librechat-data-provider';
-import type { PluginAuthMethods } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { Constants, buildServerNameAliases } from 'pico-data-provider';
+import type { PluginAuthMethods } from '@pico/data-schemas';
 import type { GenericTool } from '@librechat/agents';
 import { getPluginAuthMap } from '~/agents/auth';
 import { splitMCPToolKey } from './utils';

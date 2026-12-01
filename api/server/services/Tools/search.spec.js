@@ -4,7 +4,7 @@ jest.mock('nanoid', () => ({
   nanoid: jest.fn(() => 'search-attachment'),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   writeGuarded: (res, chunk) => {
     if (res.writableEnded === true || res.destroyed === true) {
       return false;

@@ -1,6 +1,6 @@
 import { useRecoilValue } from 'recoil';
-import { getEndpointField, SettingsViews } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { getEndpointField, SettingsViews } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { TSettingsProps } from '~/common';
 import { useModelCatalog } from '~/data-provider/Endpoints/models';
 import { useGetEndpointsQuery } from '~/data-provider';

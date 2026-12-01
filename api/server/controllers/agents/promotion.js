@@ -1,4 +1,4 @@
-const { promoteDrainedSteers, GenerationJobManager } = require('@librechat/api');
+const { promoteDrainedSteers, GenerationJobManager } = require('@pico/api');
 const db = require('~/models');
 
 /** Trigger-service composition stays lazy: it is only needed once a steer is promoted. */

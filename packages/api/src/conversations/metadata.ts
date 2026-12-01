@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type {
   ConversationMetadata,
   ConversationMetadataBoundary,
   ConversationMetadataMethods,
   ConversationMetadataScope,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 import { mapAgentManagementError } from '../agents/management';

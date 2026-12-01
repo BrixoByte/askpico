@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Card height (`min-h-[17.5rem]` on AgentCard), resolved against the root font size. */
 const CARD_REM = 17.5;

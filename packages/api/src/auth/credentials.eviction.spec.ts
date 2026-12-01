@@ -1,13 +1,13 @@
 import { Keyv } from 'keyv';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
 import {
   CacheKeys,
   AUTH_USER_DOC_MAX_AGE_MS,
   AUTH_USER_DOC_BY_ID_PREFIX,
-} from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import {
   getCachedAuthUserDoc,
   setCachedAuthUserDoc,

@@ -12,7 +12,7 @@ import {
   resolveUploadLLMDeliveryPath,
   isSpeechProviderConfigured,
   getCustomEndpointProvider,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 import { UnsupportedProviderAudioError } from './errors';
 import { getAudioFormat } from '~/files/encode/utils';

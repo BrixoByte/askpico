@@ -1,9 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 const { Calculator } = require('@librechat/agents');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { Tool } = require('@librechat/agents/langchain/tools');
-const { Tools, ImageVisionTool } = require('librechat-data-provider');
+const { Tools, ImageVisionTool } = require('pico-data-provider');
 const {
   getToolkitKey,
   getGitHubCompareCatalogTools,
@@ -12,7 +12,7 @@ const {
   geminiToolkit,
   createAskUserQuestionTool,
   toToolParameters,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { toolkits } = require('~/app/clients/tools/manifest');
 
 /**

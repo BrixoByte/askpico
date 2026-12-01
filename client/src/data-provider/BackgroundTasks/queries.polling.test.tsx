@@ -1,14 +1,14 @@
 import React from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { BackgroundTaskIndex } from 'librechat-data-provider';
+import type { BackgroundTaskIndex } from 'pico-data-provider';
 import { backgroundTasksRefetchInterval, useBackgroundTasksQuery } from './queries';
 
 const mockGetBackgroundTasks = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

@@ -1,5 +1,5 @@
 import { RefObject } from 'react';
-import { isEphemeralAgentId } from 'librechat-data-provider';
+import { isEphemeralAgentId } from 'pico-data-provider';
 import type {
   TOptions,
   TAskProps,
@@ -7,13 +7,13 @@ import type {
   PaneOptionSettings,
   MessageAudioProps,
   NewConversationParams,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type { UseMutationResult } from '@tanstack/react-query';
-import type { MessageIconData } from '@librechat/chat/react';
-import type { ExtendedFile } from '@librechat/chat';
-import type * as t from 'librechat-data-provider';
+import type { MessageIconData } from '@pico/chat/react';
+import type { ExtendedFile } from '@pico/chat';
 import type { LucideIcon } from 'lucide-react';
 import type { SetterOrUpdater } from 'recoil';
+import type * as t from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { MCPServerDefinition } from '~/hooks/MCP/useMCPServerManager';
 
@@ -70,7 +70,7 @@ export type LocalizeFunction = (
 
 export type ChatFormValues = { text: string };
 
-export { mainTextareaId, composerTextareaId } from '@librechat/chat';
+export { mainTextareaId, composerTextareaId } from '@pico/chat';
 export const globalAudioId = 'global-audio';
 
 export type NavLink = {
@@ -270,8 +270,8 @@ export type TGenButtonProps = {
   onClick: TOnClick;
 };
 
-export type { TMessageChatContext } from '@librechat/chat/react';
-export type { TMessageProps } from '@librechat/chat/react';
+export type { TMessageChatContext } from '@pico/chat/react';
+export type { TMessageProps } from '@pico/chat/react';
 
 export type TMessageIcon = MessageIconData;
 
@@ -410,23 +410,26 @@ export type TLoginLayoutContext = {
 
 export type ConvoGenerator = (params: NewConversationParams) => void | t.TConversation;
 
-export type { TResData, TBaseResData, TFinalResData } from '@librechat/chat';
+export type { TResData, TBaseResData, TFinalResData } from '@pico/chat';
 
 declare global {
+  /** Answers the server emits with the document, ahead of the app's own
+   *  scripts, for questions the first render must not guess at. The server
+   *  writes the same object to both global names. */
+  interface WindowBootstrapConfig {
+    enableQueryDevtools?: boolean;
+    /** Whether this deployment configured footer content of its own, so the
+     *  composer reserves the footer bar's band on its first frame. */
+    hasConfiguredFooter?: boolean;
+    /** The deployment's `interface.landingFooter`, so the welcome screen does
+     *  not paint a footer the config is about to remove or move. */
+    landingFooter?: boolean | 'composer';
+  }
   interface Window {
     google_tag_manager?: unknown;
     /** Google Tag Manager's command queue, present once the container has loaded. */
     dataLayer?: unknown[];
-    /** Answers the server emits with the document, ahead of the app's own
-     *  scripts, for questions the first render must not guess at. */
-    __LIBRECHAT_CONFIG__?: {
-      enableQueryDevtools?: boolean;
-      /** Whether this deployment configured footer content of its own, so the
-       *  composer reserves the footer bar's band on its first frame. */
-      hasConfiguredFooter?: boolean;
-      /** The deployment's `interface.landingFooter`, so the welcome screen does
-       *  not paint a footer the config is about to remove or move. */
-      landingFooter?: boolean | 'composer';
-    };
+    __PICO_CONFIG__?: WindowBootstrapConfig;
+    __LIBRECHAT_CONFIG__?: WindowBootstrapConfig;
   }
 }

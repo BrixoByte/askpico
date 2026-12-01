@@ -1,6 +1,6 @@
-import type { TTelemetryConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { TTelemetryConfig } from 'pico-data-provider';
 import type { Request, RequestHandler } from 'express';
+import type { AppConfig } from '@pico/data-schemas';
 import { isEnabled } from '~/utils';
 
 export type RumRequest = Request & {

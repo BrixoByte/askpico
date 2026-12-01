@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
-import { Button, Input } from '@librechat/client';
+import { Button, Input } from '@pico/client';
 import type { KeyboardEvent } from 'react';
 import { cn } from '~/utils';
 

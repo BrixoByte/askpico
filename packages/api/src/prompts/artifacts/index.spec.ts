@@ -1,4 +1,4 @@
-import { ArtifactModes, EModelEndpoint, artifactUIComponents } from 'librechat-data-provider';
+import { ArtifactModes, EModelEndpoint, artifactUIComponents } from 'pico-data-provider';
 import { generateArtifactsPrompt } from './index';
 
 const mountedComponents = new Set(Object.keys(artifactUIComponents));

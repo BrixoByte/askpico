@@ -1,10 +1,10 @@
 const express = require('express');
-const { CacheKeys } = require('librechat-data-provider');
+const { CacheKeys } = require('pico-data-provider');
 const {
   createToolFavoritesHandlers,
   createPinnedOrderHandlers,
   invalidateCachedAuthUserDoc,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   updateFavoritesController,
   getFavoritesController,

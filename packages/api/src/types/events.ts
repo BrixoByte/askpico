@@ -1,4 +1,4 @@
-import type { TPendingSteer, TPromotedSteer, ChatCreatedTurn } from 'librechat-data-provider';
+import type { TPendingSteer, TPromotedSteer, ChatCreatedTurn } from 'pico-data-provider';
 
 /** SSE streaming event (on_run_step, on_message_delta, etc.) */
 export type StreamEvent = {

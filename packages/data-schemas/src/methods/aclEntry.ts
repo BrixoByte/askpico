@@ -6,7 +6,7 @@ import {
   PrincipalModel,
   PermissionBits,
   permissionWriteAttemptsSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AnyBulkWriteOperation,
   ClientSession,

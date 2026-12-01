@@ -1,4 +1,4 @@
-import type { CodeWorkerEnrollmentPolicy } from 'librechat-data-provider';
+import type { CodeWorkerEnrollmentPolicy } from 'pico-data-provider';
 
 /** A principal override can restrict enrollment, never expand deployment authority.
  * Missing effective fields inherit the deployment policy. Invalid programmatic

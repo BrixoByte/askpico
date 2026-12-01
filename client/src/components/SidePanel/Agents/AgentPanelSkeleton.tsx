@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 export default function AgentPanelSkeleton() {
   return (

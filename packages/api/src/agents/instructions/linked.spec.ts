@@ -1,4 +1,4 @@
-import type { FiltersConfig, AgentInstructionsPrompt } from 'librechat-data-provider';
+import type { FiltersConfig, AgentInstructionsPrompt } from 'pico-data-provider';
 import type { PromptService, NativeResolvedPrompt, LangfuseResolvedPrompt } from '~/prompts';
 import type { LinkedInstructionsCache, LinkedInstructionsLogger } from './linked';
 import { createLinkedInstructionsResolver, invalidateLinkedPrompt } from './linked';
@@ -913,7 +913,7 @@ describe('createLinkedInstructionsResolver', () => {
 
   describe('tenant scoping', () => {
     it('scopes the cache key by tenant so two tenants never share an entry', async () => {
-      const { tenantStorage } = await import('@librechat/data-schemas');
+      const { tenantStorage } = await import('@pico/data-schemas');
       const cache = new FakeCache();
       const promptService = makePromptService();
       const logger = makeLogger();
@@ -931,7 +931,7 @@ describe('createLinkedInstructionsResolver', () => {
     });
 
     it('reuses the same key across calls within one tenant', async () => {
-      const { tenantStorage } = await import('@librechat/data-schemas');
+      const { tenantStorage } = await import('@pico/data-schemas');
       const cache = new FakeCache();
       const promptService = makePromptService();
       const logger = makeLogger();
@@ -1029,7 +1029,7 @@ describe('createLinkedInstructionsResolver', () => {
 
     describe('tenant scoping', () => {
       it('clears only the calling tenant entry when two tenants cached the same group', async () => {
-        const { tenantStorage } = await import('@librechat/data-schemas');
+        const { tenantStorage } = await import('@pico/data-schemas');
         const cache = new FakeCache();
         await tenantStorage.run({ tenantId: 'tenant-a' }, () =>
           cache.set(`native:${groupId}:production:tenant-a`, 'cached'),

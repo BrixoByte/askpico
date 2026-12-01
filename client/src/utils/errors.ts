@@ -1,6 +1,6 @@
 import axios from 'axios';
-import { isCodeWorkspaceSelectionErrorReason } from 'librechat-data-provider';
-import type { CodeWorkspaceSelectionErrorReason } from 'librechat-data-provider';
+import { isCodeWorkspaceSelectionErrorReason } from 'pico-data-provider';
+import type { CodeWorkspaceSelectionErrorReason } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 
 /**

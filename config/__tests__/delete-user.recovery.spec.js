@@ -4,8 +4,8 @@ const vm = require('node:vm');
 const { randomUUID } = require('node:crypto');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const schemas = require('@librechat/data-schemas');
-const api = require('@librechat/api');
+const schemas = require('@pico/data-schemas');
+const api = require('@pico/api');
 
 const realPostgres = process.env.PG_TEST_URL ? describe : describe.skip;
 realPostgres('delete-user CLI durable erasure recovery', () => {
@@ -91,8 +91,8 @@ realPostgres('delete-user CLI durable erasure recovery', () => {
       const modules = {
         mongoose,
         'module-alias': () => undefined,
-        '@librechat/data-schemas': schemas,
-        '@librechat/api': {
+        '@pico/data-schemas': schemas,
+        '@pico/api': {
           ...api,
           createStreamServices: () => ({ isRedis: false }),
           waitForKeyvRedisClient: async () => undefined,

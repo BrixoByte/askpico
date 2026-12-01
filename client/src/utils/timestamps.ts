@@ -1,4 +1,4 @@
-import { LocalStorageKeys } from 'librechat-data-provider';
+import { LocalStorageKeys } from 'pico-data-provider';
 import { FILE_SEARCH_UPLOAD_PREFIX } from './localStorage';
 import { FILE_SEARCH_CHOICE_PREFIX } from './choices';
 

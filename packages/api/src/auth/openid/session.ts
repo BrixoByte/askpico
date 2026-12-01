@@ -1,4 +1,4 @@
-import { SESSION_HINT_COOKIE } from 'librechat-data-provider';
+import { SESSION_HINT_COOKIE } from 'pico-data-provider';
 import type {
   AuthIdentityContext,
   AuthIdentitySource,
@@ -252,7 +252,7 @@ export function createOpenIDSessionRefreshService(
    * (`api/server/services/AuthService.js`) on login/refresh, mutated in place by
    * this module on inline refresh, and consumed by `refreshController` and
    * `LogoutController`. Distinct from the snake_case `OIDCTokens` type in
-   * `@librechat/data-schemas` (which describes `IUser.federatedTokens` /
+   * `@pico/data-schemas` (which describes `IUser.federatedTokens` /
    * `IUser.openidTokens` — model fields, not the express-session field).
    *
    * Express-session's SessionData is open by design, so this contract lives in
@@ -1906,7 +1906,7 @@ export function createOpenIDSessionRefreshService(
    * @param {import('express').Request} req
    * @param {import('express').Response} [res] — when present and writable, the
    *   rotated refresh token is mirrored to the `refreshToken` cookie.
-   * @param {import('@librechat/data-schemas').IUser} user
+   * @param {import('@pico/data-schemas').IUser} user
    * @param {'access_token' | 'id_token'} tokenPreference — required; selects
    *   which token's `exp` gates the live-vs-refresh decision and populates the
    *   returned `expires_at`. OBO callers pass 'access_token'.
@@ -2123,10 +2123,10 @@ export function createOpenIDSessionRefreshService(
    * @param {import('express').Response} [args.res] — forwarded so a rotated
    *   refresh token can be mirrored to the `refreshToken` cookie when the
    *   response is still writable (no-op on the streaming tool-call path).
-   * @param {import('@librechat/data-schemas').IUser} [args.user]
-   * @param {import('@librechat/api').AuthIdentityContext} [args.identityContext]
+   * @param {import('@pico/data-schemas').IUser} [args.user]
+   * @param {import('@pico/api').AuthIdentityContext} [args.identityContext]
    * @param {'access_token' | 'id_token'} args.tokenPreference
-   * @returns {(options?: { forceRefresh?: boolean, signal?: AbortSignal }) => Promise<import('@librechat/data-schemas').OIDCTokens | null>}
+   * @returns {(options?: { forceRefresh?: boolean, signal?: AbortSignal }) => Promise<import('@pico/data-schemas').OIDCTokens | null>}
    */
   function createOpenIDSessionTokenProvider({
     req,

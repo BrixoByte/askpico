@@ -1,4 +1,4 @@
-import { apiBaseUrl } from 'librechat-data-provider';
+import { apiBaseUrl } from 'pico-data-provider';
 import { markdownToHtml } from './richtext';
 
 describe('markdownToHtml', () => {

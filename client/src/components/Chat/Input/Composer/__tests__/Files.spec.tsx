@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import FileGrid from '../Files';
 
 const file = (over: Partial<TFile> & Pick<TFile, 'file_id' | 'filename'>): TFile =>
@@ -28,8 +28,8 @@ jest.mock('~/data-provider', () => ({
 }));
 
 const mockShowToast = jest.fn();
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

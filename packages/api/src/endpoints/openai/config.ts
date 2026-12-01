@@ -1,6 +1,6 @@
 import { Providers } from '@librechat/agents';
 import { Agent, fetch as undiciFetch } from 'undici';
-import { KnownEndpoints, EModelEndpoint, ReasoningParameterFormat } from 'librechat-data-provider';
+import { KnownEndpoints, EModelEndpoint, ReasoningParameterFormat } from 'pico-data-provider';
 import type { Dispatcher } from 'undici';
 import type * as t from '~/types';
 import { getOpenAILLMConfig, extractDefaultParams, removeReasoningPayload } from './llm';

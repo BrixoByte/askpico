@@ -1,6 +1,6 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { SoleToolContext } from '@librechat/chat/react';
+import { SoleToolContext } from '@pico/chat/react';
 import { act, render, screen } from '@testing-library/react';
 import BashCall from '../BashCall';
 
@@ -8,16 +8,16 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: (isExpanded: boolean) => ({
     style: { display: 'grid', gridTemplateRows: isExpanded ? '1fr' : '0fr' },
     ref: { current: null },
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initialProgress: number) => initialProgress,
 }));
 

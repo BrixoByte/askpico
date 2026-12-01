@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
-const { logger } = require('@librechat/data-schemas');
-const { getStorageMetadata, convertImageBuffer } = require('@librechat/api');
+const { logger } = require('@pico/data-schemas');
+const { getStorageMetadata, convertImageBuffer } = require('@pico/api');
 const { getStrategyFunctions } = require('../strategies');
 const { resizeImageBuffer } = require('./resize');
 

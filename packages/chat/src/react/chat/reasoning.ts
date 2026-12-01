@@ -7,14 +7,14 @@ import {
   isReasoningOverrideSupported,
   getReasoningParamDefinitions,
   resolveReasoningSettingForTarget,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TMessage,
   TConversation,
   TEndpointsConfig,
   TReasoningCapabilitiesResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 import { usesReasoningCapabilities, resolveAgentTarget } from '../../core';
 

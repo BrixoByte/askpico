@@ -2,8 +2,8 @@ import { useRef, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { Trans } from 'react-i18next';
 import { BookCopy } from 'lucide-react';
-import { presetFamily } from '@librechat/chat/react';
-import { tConvoUpdateSchema } from 'librechat-data-provider';
+import { presetFamily } from '@pico/chat/react';
+import { tConvoUpdateSchema } from 'pico-data-provider';
 import { Content, Portal, Root, Trigger } from '@radix-ui/react-popover';
 import {
   Button,
@@ -12,8 +12,8 @@ import {
   OGDialogTitle,
   OGDialogHeader,
   OGDialogContent,
-} from '@librechat/client';
-import type { TPreset } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TPreset } from 'pico-data-provider';
 import type { FC } from 'react';
 import { SaveAsPresetDialog } from '~/components/Endpoints';
 import { EditPresetDialog, PresetItems } from './Presets';

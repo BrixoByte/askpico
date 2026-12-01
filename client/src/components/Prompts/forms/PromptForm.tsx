@@ -4,14 +4,9 @@ import { useRecoilValue } from 'recoil';
 import { useParams } from 'react-router-dom';
 import { Menu, Rocket, Info, X } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
-import { Button, Skeleton, useToastContext } from '@librechat/client';
-import {
-  Permissions,
-  PermissionTypes,
-  SystemRoles,
-  replaceSpecialVars,
-} from 'librechat-data-provider';
-import type { TCreatePrompt, TPrompt, TPromptGroup } from 'librechat-data-provider';
+import { Button, Skeleton, useToastContext } from '@pico/client';
+import { Permissions, PermissionTypes, SystemRoles, replaceSpecialVars } from 'pico-data-provider';
+import type { TCreatePrompt, TPrompt, TPromptGroup } from 'pico-data-provider';
 import {
   useGetPrompts,
   useGetPromptGroup,

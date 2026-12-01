@@ -1,13 +1,13 @@
 import React from 'react';
-import { QueryKeys, FileSources } from 'librechat-data-provider';
+import { QueryKeys, FileSources } from 'pico-data-provider';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TFile, TFileUpload } from 'librechat-data-provider';
+import type { TFile, TFileUpload } from 'pico-data-provider';
 
 const mockUploadFile = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

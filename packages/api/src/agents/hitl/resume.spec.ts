@@ -5,7 +5,7 @@ import {
   createContentAggregator,
   type RunStep,
 } from '@librechat/agents';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import {
   mapToolApprovalResolutions,
   mapAskUserAnswer,

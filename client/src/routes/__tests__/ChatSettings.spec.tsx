@@ -1,9 +1,9 @@
 import React from 'react';
+import { RetentionMode } from 'pico-data-provider';
 import { useAtomValue, getDefaultStore } from 'jotai';
-import { RetentionMode } from 'librechat-data-provider';
 import { act, renderHook } from '@testing-library/react';
 import { RecoilRoot, useRecoilValue, type MutableSnapshot } from 'recoil';
-import type { TStartupConfig, TUser } from 'librechat-data-provider';
+import type { TStartupConfig, TUser } from 'pico-data-provider';
 import { defaultChatSettings, useChatSettings } from '~/Providers/ChatSettingsContext';
 import { duringRunActionAtom } from '~/store/duringRun';
 import ChatSettingsProvider from '../ChatSettings';

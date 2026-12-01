@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TPreset, TModelSpec, TConversation, TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TPreset, TModelSpec, TConversation, TEndpointsConfig } from 'pico-data-provider';
 import type { MentionOption } from '~/common';
 import useSelectMention, { mentionEndpoint } from '../useSelectMention';
 

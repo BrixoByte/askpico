@@ -1,15 +1,6 @@
 import { useCallback, useMemo } from 'react';
-import {
-  isAssistantsEndpoint,
-  isAgentsEndpoint,
-  isConfiguredSender,
-} from 'librechat-data-provider';
-import type {
-  AgentDisplay,
-  Assistant,
-  TConversation,
-  SearchResultData,
-} from 'librechat-data-provider';
+import { isAssistantsEndpoint, isAgentsEndpoint, isConfiguredSender } from 'pico-data-provider';
+import type { AgentDisplay, Assistant, TConversation, SearchResultData } from 'pico-data-provider';
 import type { TMessageProps } from '../../react/messages/types';
 import type { MessageCopy } from '../../react/messages/host';
 import type { TAskFunction } from '../../core';

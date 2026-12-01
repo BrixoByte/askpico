@@ -1,12 +1,12 @@
 import express from 'express';
-import { logger, getTenantId, tenantStorage } from '@librechat/data-schemas';
+import { logger, getTenantId, tenantStorage } from '@pico/data-schemas';
 import type {
   PullRequestProvider,
   TPullRequestConnection,
   TPullRequestConnectStart,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response, Router, RequestHandler } from 'express';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { AppConfigUserLike, GetAppConfigOptions } from '~/app/service';
 import type { PullRequestOAuth, PullRequestOAuthStore } from './oauth';
 import type { PullRequestOAuthConfig } from './settings';

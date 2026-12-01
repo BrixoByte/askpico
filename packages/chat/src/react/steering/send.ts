@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useStore } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { QueueSendLock, QueuedMessage, QueuedMessageContext } from '../../core';
 import type { QueuedRecovery } from './recovery';
 import type { SubmitSteer } from './submit';

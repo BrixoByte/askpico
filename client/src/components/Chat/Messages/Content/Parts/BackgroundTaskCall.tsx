@@ -1,17 +1,17 @@
 import { useMemo, useState, useCallback } from 'react';
-import { backgroundTaskOutcome, parseBackgroundTaskOutput } from '@librechat/chat';
+import { backgroundTaskOutcome, parseBackgroundTaskOutput } from '@pico/chat';
 import {
   toolPanelSpacingClassName,
   useToolCallIntent,
   useLazyCollapseBody,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   TOOL_ROW_CLASSES,
   backgroundListGuidanceKeys,
   backgroundTaskNoticeKey,
   useToolPreparation,
-} from '@librechat/chat/components';
-import type { PartMetadata, TAttachment } from 'librechat-data-provider';
+} from '@pico/chat/components';
+import type { PartMetadata, TAttachment } from 'pico-data-provider';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import { useMCPIconMap, useMCPServerNames } from '~/hooks/MCP';
 import { ToolIcon, OutputRenderer } from '../ToolOutput';

@@ -13,7 +13,7 @@ import * as http from 'http';
 import type { Socket } from 'net';
 import { MCPOAuthHandler } from '~/mcp/oauth';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

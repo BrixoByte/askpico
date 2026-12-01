@@ -1,7 +1,7 @@
 import React from 'react';
-import { ReasoningEffort } from 'librechat-data-provider';
+import { ReasoningEffort } from 'pico-data-provider';
 import { render, screen, act, fireEvent, waitFor } from '@testing-library/react';
-import type { TSetOption, SettingRange } from 'librechat-data-provider';
+import type { TSetOption, SettingRange } from 'pico-data-provider';
 import DynamicSlider from '../DynamicSlider';
 import { ChatContext } from '~/Providers';
 

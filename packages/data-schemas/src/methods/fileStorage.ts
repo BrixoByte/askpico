@@ -1,4 +1,4 @@
-import { FileContext } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
 import type { FilterQuery, Model } from 'mongoose';
 import type {
   FileStorageClaim,

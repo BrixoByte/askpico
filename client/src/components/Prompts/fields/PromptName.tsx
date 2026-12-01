@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
+import { Input, TooltipAnchor } from '@pico/client';
 import { Pencil, Check, Loader2, X } from 'lucide-react';
-import { Input, TooltipAnchor } from '@librechat/client';
 import { useLocalize } from '~/hooks';
 
 type Props = {

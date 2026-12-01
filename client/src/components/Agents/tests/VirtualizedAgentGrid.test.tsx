@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import userEvent from '@testing-library/user-event';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import type { VirtualLayout } from './layout';
 import { installVirtualLayout, makeAgents } from './layout';
 import VirtualizedAgentGrid from '../VirtualizedAgentGrid';
@@ -26,7 +26,7 @@ jest.mock('~/data-provider/Agents', () => ({
   })),
 }));
 jest.mock('../AgentDetailContent', () => {
-  const { OGDialogContent, OGDialogTitle, OGDialogClose } = jest.requireActual('@librechat/client');
+  const { OGDialogContent, OGDialogTitle, OGDialogClose } = jest.requireActual('@pico/client');
   const close = 'Close preview';
   return {
     __esModule: true,

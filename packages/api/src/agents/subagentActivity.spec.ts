@@ -1,6 +1,6 @@
 import { EventEmitter } from 'node:events';
 import { createServer, get } from 'node:http';
-import type { IConversation, IMessage } from '@librechat/data-schemas';
+import type { IConversation, IMessage } from '@pico/data-schemas';
 import type { SubagentUpdateEvent } from '@librechat/agents';
 import type { AddressInfo } from 'node:net';
 import type { Response } from 'express';

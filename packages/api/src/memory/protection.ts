@@ -1,5 +1,5 @@
-import { MEMORY_FILTER_FIELDS, hasActivePiiPatterns } from 'librechat-data-provider';
-import type { FiltersConfig, MemoryFilterField } from 'librechat-data-provider';
+import { MEMORY_FILTER_FIELDS, hasActivePiiPatterns } from 'pico-data-provider';
+import type { FiltersConfig, MemoryFilterField } from 'pico-data-provider';
 import type { ContentTraversalLimitError } from '../protection/adapters/nested';
 import type { MemoryContentInput } from '../protection/adapters/submissions';
 import type { TextContentFragment } from '../protection/types';

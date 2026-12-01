@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { checkEmailConfig, handleEmailError } from '../email';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn() },
 }));
 

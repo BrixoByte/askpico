@@ -10,17 +10,17 @@
  * boundary (404 vs 403).
  */
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), debug: jest.fn(), error: jest.fn(), info: jest.fn() },
   SystemCapabilities: {},
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   refreshS3FileUrls: jest.fn(),
   resolveUploadErrorMessage: jest.fn(),
   verifyAgentUploadPermission: jest.fn(),
   hasAgentBasedFileAccess: (...args) =>
-    jest.requireActual('@librechat/api').hasAgentBasedFileAccess(...args),
+    jest.requireActual('@pico/api').hasAgentBasedFileAccess(...args),
 }));
 
 const mockFindFileById = jest.fn();

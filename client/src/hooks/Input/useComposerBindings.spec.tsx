@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { renderHook } from '@testing-library/react';
-import { resolveComposerKeyDown } from '@librechat/chat';
+import { resolveComposerKeyDown } from '@pico/chat';
 import type { MutableSnapshot } from 'recoil';
 import type { ReactNode } from 'react';
 import useComposerBindings from './useComposerBindings';

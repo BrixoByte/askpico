@@ -1,4 +1,4 @@
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import { filterAttachmentsForPart, mapAttachments } from '../map';
 
 const att = (overrides: Record<string, unknown>): TAttachment =>

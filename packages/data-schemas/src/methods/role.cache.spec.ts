@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PermissionTypes, Permissions, SystemRoles } from 'librechat-data-provider';
+import { PermissionTypes, Permissions, SystemRoles } from 'pico-data-provider';
 import type { IRole } from '..';
 import { runAsSystem, tenantStorage } from '../config/tenantContext';
 import { createRoleMethods } from './role';

@@ -1,5 +1,5 @@
 const axios = require('axios');
-const { encodeAndFormatImages } = require('@librechat/api');
+const { encodeAndFormatImages } = require('@pico/api');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 
 const dependencies = { getStrategyFunctions, httpClient: axios };

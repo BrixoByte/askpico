@@ -5,7 +5,7 @@ import {
   type FiltersConfig,
   type MessageFilterPiiConfig,
   type UserSubmittedMessageFieldPath,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   CanonicalFileInspectionUser,
   GetCanonicalFilesForInspection,

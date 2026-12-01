@@ -1,4 +1,4 @@
-import type { ChannelReplyMapping, ChannelFeedbackVote } from 'librechat-data-provider';
+import type { ChannelReplyMapping, ChannelFeedbackVote } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type { ChannelFeedbackLedger, ChannelFeedbackEventRecord } from '~/models/channelFeedback';
 import {

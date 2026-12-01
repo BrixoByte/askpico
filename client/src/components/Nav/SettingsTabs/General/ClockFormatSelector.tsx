@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Dropdown } from '@librechat/client';
+import { Dropdown } from '@pico/client';
 import type { ClockFormatPreference } from '~/store/clockFormat';
 import { clockFormatAtom } from '~/store/clockFormat';
 import { useLocalize } from '~/hooks';

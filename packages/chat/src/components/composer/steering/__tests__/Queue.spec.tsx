@@ -4,8 +4,8 @@
 import React from 'react';
 import { DndProvider } from 'react-dnd';
 import { getDefaultStore, useSetAtom } from 'jotai';
+import { ReasoningEffort } from 'pico-data-provider';
 import { HTML5Backend } from 'react-dnd-html5-backend';
-import { ReasoningEffort } from 'librechat-data-provider';
 import { act, render, screen, within, waitFor, fireEvent } from '@testing-library/react';
 import type { SteeringControls } from '../../../../react/steering/useSteering';
 import type { QueuedMessage } from '../../../../core/steer/types';
@@ -24,7 +24,7 @@ function SeedStore({ init, children }: { init?: () => void; children: React.Reac
   return <>{children}</>;
 }
 const mockShowToast = jest.fn();
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const ReactActual = jest.requireActual('react') as typeof React;
   const AriakitActual = jest.requireActual('@ariakit/react') as typeof import('@ariakit/react');
   const IconButton = ReactActual.forwardRef(
@@ -44,7 +44,7 @@ jest.mock('@librechat/client', () => {
   );
   IconButton.displayName = 'IconButton';
   return {
-    ...jest.requireActual('@librechat/client'),
+    ...jest.requireActual('@pico/client'),
     Button: ({ children, ...props }: { children?: React.ReactNode } & Record<string, unknown>) =>
       ReactActual.createElement('button', { type: 'button', ...props }, children),
     IconButton,

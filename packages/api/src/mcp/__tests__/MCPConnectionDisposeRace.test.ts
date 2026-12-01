@@ -18,7 +18,7 @@ import { MCPConnection } from '~/mcp/connection';
 
 jest.setTimeout(10_000);
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

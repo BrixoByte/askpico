@@ -348,7 +348,7 @@ test.describe('persisted context usage', () => {
   });
 
   /** The roll is defined in the shared Tailwind preset because the breakdown now ships from
-   *  @librechat/chat, so an animation name of `none` here means the keyframes never reached
+   *  @pico/chat, so an animation name of `none` here means the keyframes never reached
    *  the app's stylesheet and the panel snaps open. The expanded choice is the host's: the
    *  package only reads it through props, so a reload proves the app still persists it. */
   test('rolls the breakdown open and keeps the choice across a reload @scenario:context-breakdown-rolls-open-and-remembers', async ({

@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import useAnalytics from '~/hooks/Config/useAnalytics';
 import { useLocalize } from '~/hooks';
 

@@ -6,7 +6,7 @@ import {
   AGENT_TRIGGER_WORKER_CAPABILITY_QUEUED_TURN_V3,
   logger,
   runAsSystem,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AgentQueuedTurnClaim,
   AgentQueuedTurnMethods,
@@ -14,7 +14,7 @@ import type {
   ConversationMethods,
   IMessage,
   MessageMethods,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AgentContinuationAdmissionSource,
   AgentTriggerExecutionHostDeps,

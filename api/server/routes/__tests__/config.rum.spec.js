@@ -13,13 +13,13 @@ jest.mock('~/server/middleware/roles/capabilities', () => ({
   hasCapability: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   getTenantId: jest.fn(() => undefined),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   getCloudFrontConfig: jest.fn(() => null),
 }));
 

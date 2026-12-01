@@ -1,5 +1,5 @@
-const { generateArtifactsPrompt } = require('@librechat/api');
-const { removeNullishValues } = require('librechat-data-provider');
+const { generateArtifactsPrompt } = require('@pico/api');
+const { removeNullishValues } = require('pico-data-provider');
 const { getAssistant } = require('~/models');
 
 const buildOptions = async (endpoint, parsedBody) => {

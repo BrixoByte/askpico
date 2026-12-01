@@ -1,4 +1,4 @@
-import { Constants, StepEvents } from 'librechat-data-provider';
+import { Constants, StepEvents } from 'pico-data-provider';
 import type {
   TMessage,
   ChatEvent,
@@ -6,7 +6,7 @@ import type {
   ChatFinalFrame,
   EventSubmission,
   ChatCreatedFrame,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { StreamContext } from './terminal';
 import type { StepEvent } from '../reducer';
 import {

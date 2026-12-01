@@ -3,7 +3,7 @@ const {
   ResourceType,
   Permissions,
   PermissionTypes,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 const mockCreateResponseResumeValidation = jest.fn(() => ({
   validateResume: jest.fn(),
@@ -24,12 +24,12 @@ jest.mock('../../../packages/api/src/agents/responses/authority', () => ({
 jest.mock('../../../packages/api/src/agents/responses/host', () => ({
   createBackgroundResponsesHost: jest.fn(() => ({ initialize: jest.fn() })),
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createInteractiveResponsesHost: jest.requireActual(
     '../../../packages/api/src/agents/responses/interactive',
   ).createInteractiveResponsesHost,
   createAgentTriggerProducerBinding:
-    jest.requireActual('@librechat/api').createAgentTriggerProducerBinding,
+    jest.requireActual('@pico/api').createAgentTriggerProducerBinding,
   getRemoteAgentPermissions: jest.requireActual('../../../packages/api/src/apiKeys/service')
     .getRemoteAgentPermissions,
   createBackgroundResponseAuthority: jest.requireMock(
@@ -39,8 +39,8 @@ jest.mock('@librechat/api', () => ({
     .createBackgroundResponsesHost,
   GenerationJobManager: {},
 }));
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   createResponseStorage: jest.fn(),
   logger: {},
 }));
@@ -118,13 +118,12 @@ describe('Responses resume permission composition', () => {
   });
 
   it('delegates bound-key authority to Channels and still denies unknown bindings', async () => {
-    const { tenantStorage } = jest.requireActual('@librechat/data-schemas');
+    const { tenantStorage } = jest.requireActual('@pico/data-schemas');
     return tenantStorage.run({ tenantId: 'tenant' }, async () => {
-      const { createBackgroundResponseAuthority } = require('@librechat/api');
+      const { createBackgroundResponseAuthority } = require('@pico/api');
       const dependencies = createBackgroundResponseAuthority.mock.calls[0][0];
       expect(dependencies.authorizeBinding).toEqual(expect.any(Function));
-      const createAuthority =
-        jest.requireActual('@librechat/api').createBackgroundResponseAuthority;
+      const createAuthority = jest.requireActual('@pico/api').createBackgroundResponseAuthority;
       const key = { binding: { kind: 'uninstalled-source', id: 'source' } };
       const authorize = createAuthority({
         ...dependencies,
@@ -155,7 +154,7 @@ describe('Responses resume permission composition', () => {
   });
 
   it('binds the canonical producer before listening and tracks its live readiness', async () => {
-    const { createBackgroundResponsesHost } = require('@librechat/api');
+    const { createBackgroundResponsesHost } = require('@pico/api');
     const options = createBackgroundResponsesHost.mock.calls[0][0];
     const {
       initializeBackgroundResponses,
@@ -185,7 +184,7 @@ it('installs browser discovery and resume with the owning review page', () => {
     jest.resetModules();
     jest.clearAllMocks();
     require('./Responses');
-    const { createBackgroundResponsesHost } = require('@librechat/api');
+    const { createBackgroundResponsesHost } = require('@pico/api');
     const options = createBackgroundResponsesHost.mock.calls[0][0];
     expect(options.publicBaseURL).toBe('https://chat.example.test');
     expect(options.interactive.validate).toEqual(expect.any(Function));

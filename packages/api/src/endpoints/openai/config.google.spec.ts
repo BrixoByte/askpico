@@ -1,4 +1,4 @@
-import { ReasoningParameterFormat } from 'librechat-data-provider';
+import { ReasoningParameterFormat } from 'pico-data-provider';
 import { getOpenAIConfig } from './config';
 
 describe('getOpenAIConfig - Google Compatibility', () => {

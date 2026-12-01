@@ -1,5 +1,5 @@
-import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { SteerFileFetcher } from '../request';
 import type { SteerMediaClient } from '../media';
 import { buildSteerMedia, collectSteerStampTargets, stampSteerPartMedia } from '../media';

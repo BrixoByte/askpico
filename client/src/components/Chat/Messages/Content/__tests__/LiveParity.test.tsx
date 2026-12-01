@@ -2,16 +2,16 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { Provider, useSetAtom } from 'jotai';
 import { MemoryRouter } from 'react-router-dom';
-import { resolveAskUserQuestionPart } from '@librechat/chat';
+import { resolveAskUserQuestionPart } from '@pico/chat';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { ContentTypes, Tools, Constants, ToolCallTypes } from 'librechat-data-provider';
+import { ContentTypes, Tools, Constants, ToolCallTypes } from 'pico-data-provider';
 import type {
   TAttachment,
   TMessage,
   TMessageContentParts,
   SearchResultData,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { sandboxStartingByToolCallId } from '~/hooks/SSE/sandbox';
 import ContentParts from '../ContentParts';
 import { getLiveActivity } from '../live';

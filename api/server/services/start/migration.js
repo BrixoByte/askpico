@@ -1,10 +1,10 @@
 const mongoose = require('mongoose');
-const { runAsSystem, warnOnMissingSearchTokens } = require('@librechat/data-schemas');
+const { runAsSystem, warnOnMissingSearchTokens } = require('@pico/data-schemas');
 const {
   checkStartupMigrations,
   checkAgentPermissionsMigration,
   checkPromptPermissionsMigration,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { findRoleByIdentifier } = require('~/models');
 
 /**

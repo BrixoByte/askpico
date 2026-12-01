@@ -20,9 +20,9 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from '@librechat/client';
-import type { MenuItemProps } from '@librechat/client';
-import type { TPreset } from 'librechat-data-provider';
+} from '@pico/client';
+import type { MenuItemProps } from '@pico/client';
+import type { TPreset } from 'pico-data-provider';
 import type { ChangeEvent, FC } from 'react';
 import { ResolvedProviderIcon } from '~/components/Endpoints/ResolvedProviderIcon';
 import { resolveProviderIcon } from '~/hooks/Endpoint';

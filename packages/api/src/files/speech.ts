@@ -1,6 +1,6 @@
-import { logger, scopedCacheKey } from '@librechat/data-schemas';
-import { Time, getSpeechText, findLastSeparatorIndex } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { logger, scopedCacheKey } from '@pico/data-schemas';
+import { Time, getSpeechText, findLastSeparatorIndex } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 
 const MAX_NOT_FOUND_COUNT = 6;
 const MAX_NO_CHANGE_COUNT = 10;

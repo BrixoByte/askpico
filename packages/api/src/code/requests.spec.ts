@@ -1,6 +1,6 @@
 import { trace } from '@opentelemetry/api';
-import { logger } from '@librechat/data-schemas';
-import { codeEnvironmentAdmissionSchema } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { codeEnvironmentAdmissionSchema } from 'pico-data-provider';
 import { executeWorkspaceTool } from './workspace';
 
 const request = {

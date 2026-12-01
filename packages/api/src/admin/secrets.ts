@@ -1,5 +1,5 @@
 import isPlainObject from 'lodash/isPlainObject';
-import { envVarRegex, extractEnvVariable } from 'librechat-data-provider';
+import { envVarRegex, extractEnvVariable } from 'pico-data-provider';
 import {
   logger,
   encryptV3,
@@ -10,8 +10,8 @@ import {
   foldConfigMergeKey,
   getConfigArrayMergeKey,
   combineFoldedConfigItems,
-} from '@librechat/data-schemas';
-import type { AdminConfigRules, ConfigFieldWrite, ConfigLocation } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AdminConfigRules, ConfigFieldWrite, ConfigLocation } from '@pico/data-schemas';
 import { isUserProvided } from '~/utils/common';
 
 const ENCRYPTED_PREFIX = 'v3:';

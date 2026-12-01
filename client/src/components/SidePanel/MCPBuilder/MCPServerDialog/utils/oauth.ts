@@ -1,4 +1,4 @@
-import type { MCPOptions, TokenExchangeMethodEnum } from 'librechat-data-provider';
+import type { MCPOptions, TokenExchangeMethodEnum } from 'pico-data-provider';
 
 interface OAuthFormConfig {
   auth_type: string;

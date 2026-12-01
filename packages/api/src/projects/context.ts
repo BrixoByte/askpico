@@ -1,5 +1,5 @@
-import type { IChatProject, IConversation } from '@librechat/data-schemas';
-import type { TEndpointOption } from 'librechat-data-provider';
+import type { IChatProject, IConversation } from '@pico/data-schemas';
+import type { TEndpointOption } from 'pico-data-provider';
 import type { CanonicalProjectResource, GetProjectFiles } from './resources';
 import { PARTIAL_RESOLVED_CONVERSATION } from '../agents/conversationSymbols';
 import { resolveChatProjectResources } from './resources';

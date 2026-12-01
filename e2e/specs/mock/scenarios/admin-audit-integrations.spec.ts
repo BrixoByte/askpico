@@ -6,12 +6,12 @@ import { run, repoRoot, inOneProject } from './lint.helpers';
  * Admin integration changes (MCP servers, Langfuse, audit log reads and
  * exports, group deletion) leave an audit trail that never carries secrets or
  * searched-for text, and a group is only removed once its permissions are.
- * Each probe drives the real handlers from the built @librechat/api with an
+ * Each probe drives the real handlers from the built @pico/api with an
  * in-memory recorder and prints the result as JSON.
  */
 
 const PREAMBLE = `
-const api = require('@librechat/api');
+const api = require('@pico/api');
 const { Types } = require('mongoose');
 const out = (value) => { process.stdout.write('RESULT' + JSON.stringify(value)); process.exit(0); };
 const makeRes = () => {

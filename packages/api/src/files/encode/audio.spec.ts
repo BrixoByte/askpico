@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import type { IMongoFile } from '@librechat/data-schemas';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 import { encodeAndFormatAudios } from './audio';
 

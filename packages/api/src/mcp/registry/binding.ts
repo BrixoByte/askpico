@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import type { MCPOptions } from 'librechat-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import { isGeneratedUserApiKeyVariable } from '~/mcp/headers';
 
 /**

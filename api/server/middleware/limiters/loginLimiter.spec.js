@@ -12,8 +12,8 @@ const createApp = () => {
     LOGIN_WINDOW: '5',
   };
 
-  jest.doMock('@librechat/api', () => ({
-    ...jest.requireActual('@librechat/api'),
+  jest.doMock('@pico/api', () => ({
+    ...jest.requireActual('@pico/api'),
     limiterCache: jest.fn(() => undefined),
     removePorts: (req) => req?.['ip'],
   }));
@@ -37,7 +37,7 @@ const createApp = () => {
 
 describe('loginLimiter', () => {
   afterEach(() => {
-    jest.dontMock('@librechat/api');
+    jest.dontMock('@pico/api');
     jest.dontMock('~/cache');
     process.env = originalEnv;
   });

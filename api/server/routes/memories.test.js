@@ -15,7 +15,7 @@ const mockOpaqueUpdateById = jest.fn((_req, res) => res.status(202).json({ deleg
 const mockOpaqueDeleteById = jest.fn((_req, res) => res.status(202).json({ delegated: 'delete' }));
 let mockFilters;
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   countTokens: jest.fn(async () => 1),
   generateCheckAccess: jest.fn(() => (_req, _res, next) => next()),
   inspectContent: jest.fn(() => null),

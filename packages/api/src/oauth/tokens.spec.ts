@@ -1,13 +1,13 @@
 import axios from 'axios';
 import { inspect } from 'util';
-import { logger, decryptV2 } from '@librechat/data-schemas';
-import { TokenExchangeMethodEnum } from 'librechat-data-provider';
+import { logger, decryptV2 } from '@pico/data-schemas';
+import { TokenExchangeMethodEnum } from 'pico-data-provider';
 import type { AxiosRequestConfig } from 'axios';
 import { getAccessToken, refreshAccessToken } from './tokens';
 
 jest.mock('axios');
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     error: jest.fn(),

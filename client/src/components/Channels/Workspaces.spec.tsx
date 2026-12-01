@@ -1,13 +1,13 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
-import type { SlackWorkspaceStatus, SlackWorkspaceConnect } from 'librechat-data-provider';
+import type { SlackWorkspaceStatus, SlackWorkspaceConnect } from 'pico-data-provider';
 import Workspaces from './Workspaces';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -339,7 +339,7 @@ test('observes only its callback storage notice when BroadcastChannel is unavail
     act(() =>
       window.dispatchEvent(
         new StorageEvent('storage', {
-          key: 'librechat:oauth-settled',
+          key: 'pico:oauth-settled',
           newValue: JSON.stringify({ flowId, outcome }),
         }),
       ),

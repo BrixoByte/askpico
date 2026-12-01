@@ -1,8 +1,8 @@
 import v8 from 'v8';
 import vm from 'vm';
 import { EventEmitter } from 'events';
-import { logger } from '@librechat/data-schemas';
-import { DEFAULT_STREAM_KEEPALIVE_INTERVAL_MS } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { DEFAULT_STREAM_KEEPALIVE_INTERVAL_MS } from 'pico-data-provider';
 import type { SseKeepaliveResponse } from '../keepalive';
 import {
   SSE_KEEPALIVE_FRAME,

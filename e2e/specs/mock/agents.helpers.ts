@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test';
-import type { AgentSubagentsConfig, GraphEdge } from 'librechat-data-provider';
+import type { AgentSubagentsConfig, GraphEdge } from 'pico-data-provider';
 import type { Page } from '@playwright/test';
 import { MOCK_ENDPOINTS, NEW_CHAT_PATH, fetchJson, getAccessToken, requestJson } from './helpers';
 

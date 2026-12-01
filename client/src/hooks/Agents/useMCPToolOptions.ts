@@ -6,7 +6,7 @@ import type {
   AllowedCaller,
   AgentToolType,
   AgentToolApprovalMode,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseFormGetValues, UseFormSetValue } from 'react-hook-form';
 import type { AgentForm } from '~/common';
 

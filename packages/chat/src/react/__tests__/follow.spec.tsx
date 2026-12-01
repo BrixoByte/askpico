@@ -3,8 +3,8 @@
  */
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Constants, StepTypes, StepEvents, ContentTypes, QueryKeys } from 'librechat-data-provider';
-import type { TMessage, ChatEvent } from 'librechat-data-provider';
+import { Constants, StepTypes, StepEvents, ContentTypes, QueryKeys } from 'pico-data-provider';
+import type { TMessage, ChatEvent } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ChatStream, ChatTransport, ChatStreamStatus } from '../../core';
 import type { FollowChatOptions } from '../follow';

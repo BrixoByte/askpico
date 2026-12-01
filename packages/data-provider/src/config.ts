@@ -295,7 +295,7 @@ export enum SettingsViews {
  *  - Hostnames pass through; their resolved IP is checked at runtime by
  *    `resolveHostnameSSRF` and only a private resolved IP is meaningful.
  *
- * Mirrors a minimal subset of `isPrivateIP` from `@librechat/api` to avoid a
+ * Mirrors a minimal subset of `isPrivateIP` from `@pico/api` to avoid a
  * circular package dependency. The runtime helper is the authoritative check;
  * this refinement is a UX guardrail.
  */
@@ -317,7 +317,7 @@ function isPrivateIPv4Literal(value: string): boolean {
 }
 
 /**
- * Mirrors `hasPrivateEmbeddedIPv4` in `@librechat/api`'s ip helpers: 6to4, NAT64, and Teredo
+ * Mirrors `hasPrivateEmbeddedIPv4` in `@pico/api`'s ip helpers: 6to4, NAT64, and Teredo
  * carry an IPv4 address inside the IPv6 one, and the runtime guard blocks those when the
  * embedded address is private. Kept in sync so an operator can exempt what the runtime blocks.
  */
@@ -379,9 +379,9 @@ function isPrivateIPv6Literal(value: string): boolean {
 }
 
 /**
- * Mirrors the allowedAddresses parser in `@librechat/api`'s auth helpers.
+ * Mirrors the allowedAddresses parser in `@pico/api`'s auth helpers.
  * Kept as a local copy because the data-provider package cannot import from
- * `@librechat/api` without creating a circular dependency. Keep the two
+ * `@pico/api` without creating a circular dependency. Keep the two
  * implementations in sync.
  */
 function normalizePort(port: unknown): string {
@@ -1455,7 +1455,7 @@ export const toolApprovalModeSchema = z.enum(['default', 'dontAsk', 'bypass']);
  * A programmatic tool-approval hook loaded from a module at startup.
  *
  * The referenced module's default export must be a builder
- * `(options?) => ToolApprovalHookFactory` (see `@librechat/api`'s `registerToolApprovalHook`).
+ * `(options?) => ToolApprovalHookFactory` (see `@pico/api`'s `registerToolApprovalHook`).
  * Hooks compose with the static `allow`/`deny`/`ask` policy above and can only TIGHTEN it
  * (the SDK folds decisions `deny → ask → allow`). This is admin-level config — the module is
  * dynamically imported and executed in-process, so only reference trusted code.
@@ -3063,7 +3063,7 @@ export const mcpAppRateLimitSchema = z
 export type TMCPAppRateLimits = z.infer<typeof mcpAppRateLimitSchema>;
 
 /** Per-integration budgets, in milliseconds, for outbound calls that run inside a request.
- *  Omitted keys use the server defaults (`DEFAULT_OUTBOUND_TIMEOUTS_MS` in `@librechat/api`). */
+ *  Omitted keys use the server defaults (`DEFAULT_OUTBOUND_TIMEOUTS_MS` in `@pico/api`). */
 /** Node clamps a timer delay above 2^31 - 1 ms to 1 ms, so larger budgets would fail at once. */
 const outboundTimeoutMs = z.number().int().positive().max(2_147_483_647).optional();
 
@@ -3101,7 +3101,7 @@ export type TOutboundTimeouts = z.infer<typeof outboundTimeoutsSchema>;
 const lookupConcurrency = z.number().int().min(1).max(32).optional();
 
 /** Upper bounds on independent lookups a request runs at once. Omitted keys use the server
- *  defaults (`DEFAULT_LOOKUP_CONCURRENCY` in `@librechat/api`); `1` restores serial lookups. */
+ *  defaults (`DEFAULT_LOOKUP_CONCURRENCY` in `@pico/api`); `1` restores serial lookups. */
 export const lookupConcurrencySchema = z.object({
   /** Principal verification and provisioning during permission updates. */
   permissionPrincipalLookups: lookupConcurrency,
@@ -3910,7 +3910,8 @@ export const turnstileSchema = z.object({
 export type TTurnstileConfig = z.infer<typeof turnstileSchema>;
 
 /** Distinguishes collector acceptance from the proxy's silent 204 authentication drop. */
-export const RUM_COLLECTOR_ACK_HEADER = 'x-librechat-rum-accepted';
+export const RUM_COLLECTOR_ACK_HEADER = 'x-pico-rum-accepted';
+export const LEGACY_RUM_COLLECTOR_ACK_HEADER = 'x-librechat-rum-accepted';
 
 export const telemetrySchema = z
   .object({

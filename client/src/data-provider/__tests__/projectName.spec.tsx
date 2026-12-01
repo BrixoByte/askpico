@@ -1,14 +1,14 @@
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ProjectListResponse, TChatProject } from 'librechat-data-provider';
+import type { ProjectListResponse, TChatProject } from 'pico-data-provider';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useProjectName, useProjectsInfiniteQuery } from '../Projects';
 import ProjectNamesProvider from '~/Providers/ProjectNamesContext';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { ...actual.dataService, getProjectById: jest.fn(), listProjects: jest.fn() },

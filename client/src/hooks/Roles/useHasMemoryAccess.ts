@@ -1,4 +1,4 @@
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
 import useHasAccess from './useHasAccess';
 
 /**

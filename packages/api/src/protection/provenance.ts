@@ -1,5 +1,5 @@
-import { HITL_MESSAGE_FILTER_FIELDS } from 'librechat-data-provider';
-import type { UserSubmittedMessageFieldPath } from 'librechat-data-provider';
+import { HITL_MESSAGE_FILTER_FIELDS } from 'pico-data-provider';
+import type { UserSubmittedMessageFieldPath } from 'pico-data-provider';
 import type { JsonPointer } from './types';
 import { CONTENT_TRAVERSAL_MAX_NODES } from './adapters/nested';
 

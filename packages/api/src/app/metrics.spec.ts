@@ -3,7 +3,7 @@ import { omitResolvedCanonicalFileLocators } from '../protection/files';
 import express from 'express';
 import request from 'supertest';
 import { EventEmitter } from 'events';
-import { recordAgentEventActorReceiptMetric } from '@librechat/data-schemas';
+import { recordAgentEventActorReceiptMetric } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import {
   createMetrics,

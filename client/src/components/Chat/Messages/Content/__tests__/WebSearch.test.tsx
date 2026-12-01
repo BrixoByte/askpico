@@ -1,16 +1,11 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { Tools } from 'librechat-data-provider';
-import { GeneratedToolLabelContext } from '@librechat/chat/react';
-import { ToolContentRequestContext } from '@librechat/chat/react';
+import { Tools } from 'pico-data-provider';
+import { GeneratedToolLabelContext } from '@pico/chat/react';
+import { ToolContentRequestContext } from '@pico/chat/react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { ROW_GLYPH_SLOT, FailedRevealContext } from '@librechat/chat/components';
-import type {
-  TAttachment,
-  SearchResultData,
-  ValidSource,
-  PartMetadata,
-} from 'librechat-data-provider';
+import { ROW_GLYPH_SLOT, FailedRevealContext } from '@pico/chat/components';
+import type { TAttachment, SearchResultData, ValidSource, PartMetadata } from 'pico-data-provider';
 import { HeaderActionSlotContext } from '../slot';
 import { SearchContext } from '~/Providers';
 import '~/Providers/MessagePartsHostContext';
@@ -33,8 +28,8 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<string, unknown>) => {
     const translations: Record<string, string> = {
       com_ui_web_searching: 'Searching the web',

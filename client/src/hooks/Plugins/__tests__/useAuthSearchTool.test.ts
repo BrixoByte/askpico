@@ -1,4 +1,4 @@
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { act, renderHook } from '@testing-library/react';
 import useAuthSearchTool, { type SearchApiKeyFormData } from '../useAuthSearchTool';
 
@@ -13,7 +13,7 @@ jest.mock('@tanstack/react-query', () => ({
   }),
 }));
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useUpdateUserPluginsMutation: () => ({ mutate: mockMutate }),
 }));
 

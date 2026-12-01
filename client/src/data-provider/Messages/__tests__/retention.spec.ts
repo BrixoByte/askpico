@@ -1,6 +1,6 @@
 import { QueryClient, QueryObserver } from '@tanstack/react-query';
-import { Constants, QueryKeys, DEFAULT_HISTORY_CACHE_TTL_MS } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { Constants, QueryKeys, DEFAULT_HISTORY_CACHE_TTL_MS } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { retainMessages, PIN_RECHECK_MS, RELEASE_SETTLE_MS } from '../retention';
 
 const TTL = DEFAULT_HISTORY_CACHE_TTL_MS;

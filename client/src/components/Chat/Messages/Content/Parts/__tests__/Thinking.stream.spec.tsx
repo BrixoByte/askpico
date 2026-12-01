@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { ThinkingContent } from '@librechat/chat/components';
+import { ThinkingContent } from '@pico/chat/components';
 import '~/Providers/MessagePartsHostContext';
 
 /** The app host, registered by importing it, is what fades a live reasoning stream. */

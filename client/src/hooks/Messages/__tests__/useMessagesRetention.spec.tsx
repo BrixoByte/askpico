@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { RecoilRoot } from 'recoil';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -11,14 +11,14 @@ import {
   MemoryRouter,
   useSearchParams,
 } from 'react-router-dom';
-import type { TMessage, TStartupConfig } from 'librechat-data-provider';
+import type { TMessage, TStartupConfig } from 'pico-data-provider';
 import type { NavigateFunction } from 'react-router-dom';
 import { useGetMessagesByConvoId } from '~/data-provider/Messages/queries';
 import { RELEASE_SETTLE_MS } from '~/data-provider/Messages/retention';
 import useMessagesRetention from '../useMessagesRetention';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

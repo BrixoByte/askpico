@@ -36,8 +36,14 @@ export function createCodeWorkerSetupCommand(
   const run = ['librechat-code run', ...runArgs].join(' ');
 
   if (shell === 'powershell') {
-    return `${pair}\n$env:LIBRECHAT_CODE_WORKER_ID = ${quote(pairing.workerId)}\n${run}`;
+    return (
+      `${pair}\n$env:PICO_CODE_WORKER_ID = ${quote(pairing.workerId)}` +
+      `\n$env:LIBRECHAT_CODE_WORKER_ID = ${quote(pairing.workerId)}\n${run}`
+    );
   }
 
-  return `${pair}\nLIBRECHAT_CODE_WORKER_ID=${quote(pairing.workerId)} ${run}`;
+  return (
+    `${pair}\nPICO_CODE_WORKER_ID=${quote(pairing.workerId)}` +
+    ` LIBRECHAT_CODE_WORKER_ID=${quote(pairing.workerId)} ${run}`
+  );
 }

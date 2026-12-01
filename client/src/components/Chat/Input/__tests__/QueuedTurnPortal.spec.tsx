@@ -1,17 +1,13 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import { revealedQueuedTurnFamily } from '@pico/chat/react';
+import { MessagePartsHostProvider } from '@pico/chat/react';
 import { act, render, screen } from '@testing-library/react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
-import { revealedQueuedTurnFamily } from '@librechat/chat/react';
-import { MessagePartsHostProvider } from '@librechat/chat/react';
-import {
-  QueuedTurnPortalProvider,
-  PendingTurn,
-  useQueuedTurnPortal,
-} from '@librechat/chat/components';
-import type { MessagePartsHost } from '@librechat/chat/react';
-import type { TConversation } from 'librechat-data-provider';
+import { QueuedTurnPortalProvider, PendingTurn, useQueuedTurnPortal } from '@pico/chat/components';
+import type { MessagePartsHost } from '@pico/chat/react';
+import type { TConversation } from 'pico-data-provider';
 import { ChatContext } from '~/Providers';
 
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));
@@ -20,8 +16,8 @@ jest.mock('~/components/Chat/Messages/MessageIcon', () => ({
   __esModule: true,
   default: () => <span data-testid="message-icon" />,
 }));
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }));
 const partsHost = {

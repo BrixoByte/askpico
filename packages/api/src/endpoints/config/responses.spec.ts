@@ -2,10 +2,10 @@ import {
   EModelEndpoint,
   resolveEffectiveUseResponsesApi,
   validateAzureGroups,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { OpenAIClientOptions } from '@librechat/agents';
-import type { TAzureGroup } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { TAzureGroup } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { createEndpointsConfigService } from './endpoints';
 import { initializeOpenAI } from '../openai/initialize';
 import { getResponsesApiRouting } from './responses';

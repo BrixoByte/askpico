@@ -1,7 +1,7 @@
 import React from 'react';
 import { join } from 'node:path';
 import { readFileSync } from 'node:fs';
-import { Spinner } from '@librechat/client';
+import { Spinner } from '@pico/client';
 import { render } from '@testing-library/react';
 
 /** The shell paints before the bundle runs, so it copies the shared Spinner's markup instead of

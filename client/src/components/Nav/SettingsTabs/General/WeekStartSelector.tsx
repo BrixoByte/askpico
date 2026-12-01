@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Dropdown } from '@librechat/client';
+import { Dropdown } from '@pico/client';
 import type { WeekStartPreference } from '~/store/weekStart';
 import { weekStartAtom } from '~/store/weekStart';
 import { useLocalize } from '~/hooks';

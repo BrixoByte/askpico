@@ -1,18 +1,18 @@
 import { useRef, useMemo, useEffect, useCallback } from 'react';
 import {
+  useQuery,
+  useInfiniteQuery,
+  useQueryClient,
+  replaceEqualDeep,
+} from '@tanstack/react-query';
+import {
   QueryKeys,
   dataService,
   EModelEndpoint,
   PermissionBits,
   PermissionTypes,
   Permissions,
-} from 'librechat-data-provider';
-import {
-  useQuery,
-  useInfiniteQuery,
-  useQueryClient,
-  replaceEqualDeep,
-} from '@tanstack/react-query';
+} from 'pico-data-provider';
 import type {
   QueryObserverResult,
   UseQueryOptions,
@@ -22,10 +22,10 @@ import type {
   QueryClient,
   QueryKey,
 } from '@tanstack/react-query';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
+import useHasAccess from '~/hooks/Roles/useHasAccess';
 import { retryTransientQuery } from '../retry';
 import { isEphemeralAgent } from '~/common';
-import useHasAccess from '~/hooks/Roles/useHasAccess';
 
 /**
  * AGENTS

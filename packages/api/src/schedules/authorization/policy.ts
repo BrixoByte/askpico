@@ -1,11 +1,11 @@
 import { createHash } from 'node:crypto';
 import { Constants as AgentConstants } from '@librechat/agents';
-import { Constants, isActionTool, normalizeServerName } from 'librechat-data-provider';
+import { Constants, isActionTool, normalizeServerName } from 'pico-data-provider';
 import type {
   ScheduledMCPToolSelection,
   ScheduledMCPFailureReason,
   ScheduleMCPOutcome,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { ScheduledMCPFailure } from './contract';
 import { failureFixtures } from './failures';

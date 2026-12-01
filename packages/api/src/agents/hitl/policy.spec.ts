@@ -1,6 +1,6 @@
+import { ReasoningEffort } from 'pico-data-provider';
 import { createToolPolicyHook } from '@librechat/agents';
-import { ReasoningEffort } from 'librechat-data-provider';
-import type { Agents, TToolApprovalPolicy } from 'librechat-data-provider';
+import type { Agents, TToolApprovalPolicy } from 'pico-data-provider';
 import {
   resolveToolApprovalPolicy,
   isHITLEnabled,

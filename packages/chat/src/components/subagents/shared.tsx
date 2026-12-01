@@ -5,8 +5,8 @@ import {
   OGDialogTitle,
   OGDialogHeader,
   OGDialogContent,
-} from '@librechat/client';
-import type { TMessage } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ActiveSubagentPanel } from '../../react/subagents/state';
 import {

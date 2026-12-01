@@ -10,8 +10,8 @@ const {
   PrincipalType,
   PrincipalModel,
   PermissionBits,
-} = require('librechat-data-provider');
-const { SystemCapabilities, BASE_CONFIG_PRINCIPAL_ID } = require('@librechat/data-schemas');
+} = require('pico-data-provider');
+const { SystemCapabilities, BASE_CONFIG_PRINCIPAL_ID } = require('@pico/data-schemas');
 
 let mockAppConfig = {};
 
@@ -23,7 +23,7 @@ jest.mock('~/server/services/Config', () => ({
 
 jest.mock('~/models', () => {
   const mongoose = require('mongoose');
-  const { createMethods } = require('@librechat/data-schemas');
+  const { createMethods } = require('@pico/data-schemas');
   const methods = createMethods(mongoose, {
     removeAllPermissions: async ({ resourceType, resourceId }) => {
       const AclEntry = mongoose.models.AclEntry;

@@ -1,16 +1,16 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import request from 'supertest';
+import { channelConfigSchema } from 'pico-data-provider';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { channelConfigSchema } from 'librechat-data-provider';
 import {
   createModels,
   createMethods,
   createChannelFeedbackStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ChannelFeedbackRuntimeDependencies } from './feedbackRuntime';
 import { createChannelFeedbackRuntime } from './feedbackRuntime';
 import * as feedbackWorkers from './feedbackWorker';

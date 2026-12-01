@@ -7,7 +7,7 @@ import { createServerToolResults } from './results';
  * streaming format (SSE with chat.completion.chunk objects).
  */
 import { createOpenAIToolCallStream as createAcceptedToolCallStream } from '@librechat/agents/openai';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { Graph } from '@librechat/agents';
 import type {
   ChatCompletionChunkChoice,
@@ -206,7 +206,7 @@ export const GraphEvents = {
 } as const;
 
 /**
- * Step types from librechat-data-provider
+ * Step types from pico-data-provider
  */
 export const StepTypes = {
   MESSAGE_CREATION: 'message_creation',

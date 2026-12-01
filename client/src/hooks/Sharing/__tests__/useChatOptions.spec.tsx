@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { render, screen, renderHook, act } from '@testing-library/react';
 import type { QueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
@@ -44,7 +44,7 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
   useParams: () => ({ conversationId: mockState.route }),
 }));
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Spinner: () => null,
   useToastContext: () => ({ showToast: jest.fn() }),
 }));

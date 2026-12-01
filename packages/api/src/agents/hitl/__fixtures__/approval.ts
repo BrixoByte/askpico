@@ -1,4 +1,4 @@
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 
 const DEFAULT_REVIEW_DECISIONS: Agents.ToolApprovalDecisionType[] = ['approve', 'reject', 'edit'];
 

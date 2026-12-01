@@ -3,7 +3,7 @@ import {
   composerSurfaceClasses,
   composerSurfaceShadow,
   composerPlacementTransition,
-} from '@librechat/client';
+} from '@pico/client';
 import type { FormEventHandler, MouseEvent, ReactNode, RefObject } from 'react';
 
 /** Marks an element inside the composer surface that keeps focus when clicked, so the surface

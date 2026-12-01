@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { TFile, TPendingSteer } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { TFile, TPendingSteer } from 'pico-data-provider';
 import { getReferencedQuotes } from '../utils/quotes';
 
 /** Immutable user-visible payload a parked steer recovery is allowed to submit. */

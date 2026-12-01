@@ -1,12 +1,9 @@
 import path from 'node:path';
 import { hashSync } from 'bcryptjs';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createHashPool } from './hashing';
 
-const workerPath = path.join(
-  path.dirname(require.resolve('@librechat/api')),
-  'auth/hash-worker.cjs',
-);
+const workerPath = path.join(path.dirname(require.resolve('@pico/api')), 'auth/hash-worker.cjs');
 
 describe('bcrypt hash pool', () => {
   const pool = createHashPool(workerPath, 2);

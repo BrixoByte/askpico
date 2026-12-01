@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 const { nanoid } = require('nanoid');
 const { GraphEvents, sleep } = require('@librechat/agents');
 const { tool } = require('@librechat/agents/langchain/tools');
-const { logger, decryptV2 } = require('@librechat/data-schemas');
+const { logger, decryptV2 } = require('@pico/data-schemas');
 const {
   sendEvent,
   isAbortError,
@@ -18,7 +18,7 @@ const {
   decryptSensitiveValue,
   validateActionOAuthMetadata,
   assertActionSignInAttended,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Time,
   CacheKeys,
@@ -28,7 +28,7 @@ const {
   actionDelimiter,
   isImageVisionTool,
   actionDomainSeparator,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   findToken,
   updateToken,
@@ -160,7 +160,7 @@ async function domainParser(domain, inverse = false) {
 /**
  * Loads action sets based on the user and assistant ID.
  *
- * @param {import('@librechat/data-schemas').ActionQuery} query - The criteria for loading action sets.
+ * @param {import('@pico/data-schemas').ActionQuery} query - The criteria for loading action sets.
  * @returns {Promise<Action[] | null>} A promise that resolves to an array of actions or `null` if no match.
  */
 async function loadActionSets(query) {
@@ -207,7 +207,7 @@ async function createActionTool({
   /** @type {(toolInput: Object | string, config: GraphRunnableConfig) => Promise<unknown>} */
   const _call = async (toolInput, config) => {
     try {
-      /** @type {import('librechat-data-provider').ActionMetadataRuntime} */
+      /** @type {import('pico-data-provider').ActionMetadataRuntime} */
       const metadata = action.metadata;
       const executor = requestBuilder.createExecutor();
       const preparedExecutor = executor.setParams(toolInput ?? {});

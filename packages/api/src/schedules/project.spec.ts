@@ -1,4 +1,4 @@
-import type { ISchedule, IScheduleRun } from '@librechat/data-schemas';
+import type { ISchedule, IScheduleRun } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ScheduleEngineDeps, ScheduleLimits, ScheduleUserContext } from './types';
 import type { SchedulesHandlersDeps } from './handlers';

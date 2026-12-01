@@ -1,7 +1,7 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { MAX_PASSKEYS_PER_USER } from 'librechat-data-provider';
+import { MAX_PASSKEYS_PER_USER } from 'pico-data-provider';
 import {
   Button,
   Label,
@@ -18,7 +18,7 @@ import {
   Skeleton,
   Spinner,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type { PasskeyRemovalResult } from './PasskeyItem';
 import {
   useDeletePasskeyMutation,

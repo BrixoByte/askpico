@@ -1,8 +1,8 @@
 import React from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TSkill, TSkillListResponse } from 'librechat-data-provider';
+import type { TSkill, TSkillListResponse } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   useCreateSkillMutation,
@@ -19,8 +19,8 @@ const mockListSkills = jest.fn();
 const mockUploadSkillFile = jest.fn();
 const mockListSkillFiles = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

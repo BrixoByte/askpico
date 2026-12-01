@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { McpError, ErrorCode } from '@modelcontextprotocol/sdk/types.js';
-import { logger, createModels, createMethods } from '@librechat/data-schemas';
+import { logger, createModels, createMethods } from '@pico/data-schemas';
 import type { SchedulesServiceDeps } from './service';
 import {
   createSchedulesService,

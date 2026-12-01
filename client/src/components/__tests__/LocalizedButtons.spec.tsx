@@ -1,12 +1,12 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { createInstance } from 'i18next';
+import { ToastProvider } from '@pico/client';
 import { MemoryRouter } from 'react-router-dom';
-import { ToastProvider } from '@librechat/client';
 import { render, screen } from '@testing-library/react';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TUser } from 'librechat-data-provider';
+import type { TUser } from 'pico-data-provider';
 import BackupCodesItem from '~/components/Nav/SettingsTabs/Account/BackupCodesItem';
 import DeleteButton from '~/components/Conversations/ConvoOptions/DeleteButton';
 import frenchTranslation from '~/locales/fr/translation.json';

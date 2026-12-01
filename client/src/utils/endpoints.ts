@@ -12,8 +12,8 @@ import {
   resolveModelSpecEndpoint,
   resolveSpecSkillsEnabled,
   specOverridesUserToggle,
-} from 'librechat-data-provider';
-import type * as t from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type * as t from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 import { getTimestampedValue } from './timestamps';
 import { getAgentAvatarUrl } from './agents';

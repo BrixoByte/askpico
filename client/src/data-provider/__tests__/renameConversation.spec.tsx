@@ -1,13 +1,13 @@
 import { RecoilRoot } from 'recoil';
 import { renderHook, act } from '@testing-library/react';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider, isCancelledError } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useUpdateConversationMutation } from '../mutations';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { ...actual.dataService, updateConversation: jest.fn() },

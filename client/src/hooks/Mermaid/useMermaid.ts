@@ -1,7 +1,7 @@
 import { useContext, useMemo, useState } from 'react';
 import useSWR from 'swr';
 import { Md5 } from 'ts-md5';
-import { ThemeContext } from '@librechat/client';
+import { ThemeContext } from '@pico/client';
 import type { MermaidConfig } from 'mermaid';
 import {
   contrastMermaidVariables,

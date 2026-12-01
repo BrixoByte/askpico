@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { EToolResources, FileContext, FileSources } from 'librechat-data-provider';
-import type { CodeEnvRef } from 'librechat-data-provider';
+import { EToolResources, FileContext, FileSources } from 'pico-data-provider';
+import type { CodeEnvRef } from 'pico-data-provider';
 import type { IChatProject, IMongoFile } from '~/types';
 import { _resetStrictCache } from '~/models/plugins/tenantIsolation';
 import { createFileMethods, FileStorageConflictError } from './file';
@@ -1570,7 +1570,7 @@ describe('File Methods', () => {
       expect(second.nextCursor).toBeNull();
       expect(first.files[0]).not.toHaveProperty('text');
       expect(second.files[0]).not.toHaveProperty('storageKey');
-      /** The picker's rows reach `@librechat/api` and the client, so the identifiers must
+      /** The picker's rows reach `@pico/api` and the client, so the identifiers must
        *  already be plain strings rather than driver objects. */
       expect(first.files[0]).toMatchObject({ _id: expect.any(String), user: userId });
       const literalMatch = await fileMethods.getAvailableProjectFiles({

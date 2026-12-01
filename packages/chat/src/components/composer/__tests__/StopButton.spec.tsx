@@ -4,8 +4,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import StopButton from '../StopButton';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

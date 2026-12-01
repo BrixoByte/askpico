@@ -1,5 +1,5 @@
-import { AgentCapabilities, Permissions, PermissionTypes } from 'librechat-data-provider';
-import type { IUser, IRole, AppConfig, AgentGraphNode } from '@librechat/data-schemas';
+import { AgentCapabilities, Permissions, PermissionTypes } from 'pico-data-provider';
+import type { IUser, IRole, AppConfig, AgentGraphNode } from '@pico/data-schemas';
 import type { UpstreamTokenProvider } from '../mcp/oauth/obo';
 import type { ParsedServerConfig } from '../mcp/types';
 import {

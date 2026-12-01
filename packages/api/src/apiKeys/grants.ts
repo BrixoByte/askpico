@@ -3,9 +3,9 @@ import {
   EModelEndpoint,
   PermissionTypes,
   DEFAULT_SCHEDULE_MCP_CONSENT_LIFETIME_HOURS,
-} from 'librechat-data-provider';
-import type { AgentKeyMCPIdentity, ScheduledMCPResourceBinding } from 'librechat-data-provider';
-import type { MCPConsentStorage, AppConfig, IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AgentKeyMCPIdentity, ScheduledMCPResourceBinding } from 'pico-data-provider';
+import type { MCPConsentStorage, AppConfig, IUser } from '@pico/data-schemas';
 import type {
   ScheduleMCPConsentHandlers,
   ScheduleMCPConsentService,

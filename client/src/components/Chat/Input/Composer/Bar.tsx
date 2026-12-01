@@ -1,10 +1,10 @@
 import React, { memo, useMemo, useState, useCallback } from 'react';
 import * as Ariakit from '@ariakit/react';
-import { ComposerChip as Chip } from '@librechat/chat/components';
+import { ComposerChip as Chip } from '@pico/chat/components';
+import { IconButton, TooltipAnchor, SendIcon } from '@pico/client';
 import { Mic, Plus, Check, Square, ChevronDown } from 'lucide-react';
-import { IconButton, TooltipAnchor, SendIcon } from '@librechat/client';
-import { useElementSize, useElementSizeSelect } from '@librechat/chat/react';
-import type { TConversation, EModelEndpoint, EndpointFileConfig } from 'librechat-data-provider';
+import { useElementSize, useElementSizeSelect } from '@pico/chat/react';
+import type { TConversation, EModelEndpoint, EndpointFileConfig } from 'pico-data-provider';
 import type { PaletteEntry, PaletteMode } from '~/hooks/Input/usePaletteEntries';
 import type { Dictation } from '~/hooks/Input/useDictation';
 import type { ExtendedFile, FileSetter } from '~/common';

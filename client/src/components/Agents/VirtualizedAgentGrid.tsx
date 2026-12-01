@@ -1,10 +1,10 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { DIALOG_SCRIM_CLASS, OGDialog } from '@librechat/client';
+import { DIALOG_SCRIM_CLASS, OGDialog } from '@pico/client';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual';
 import type { Range } from '@tanstack/react-virtual';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import {
   BACKDROP_ENTER_TRANSITION,
   BACKDROP_EXIT_TRANSITION,

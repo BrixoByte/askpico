@@ -1,7 +1,7 @@
 import type { PostToolBatchHookInput, PostToolBatchHookOutput } from '@librechat/agents';
 import { createStepBudgetHook, remainingToolRounds, buildBudgetNotice } from './stepBudget';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), warn: jest.fn(), error: jest.fn(), info: jest.fn() },
 }));
 

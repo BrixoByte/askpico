@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { isEphemeralAgentId } from 'librechat-data-provider';
-import type { ConversationMethods, IMessage, MessageMethods } from '@librechat/data-schemas';
+import { isEphemeralAgentId } from 'pico-data-provider';
+import type { ConversationMethods, IMessage, MessageMethods } from '@pico/data-schemas';
 import type {
   AgentTriggerContinuePreparation,
   AgentTriggerExecutionHostDeps,

@@ -1,6 +1,6 @@
 import React from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { Agent, TModelSpec, TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { Agent, TModelSpec, TEndpointsConfig } from 'pico-data-provider';
 import type { FavoriteModel } from '~/store/favorites';
 import SpecIcon from '~/components/Chat/Menus/Endpoints/components/SpecIcon';
 import UnpinButton from '~/components/Conversations/UnpinButton';

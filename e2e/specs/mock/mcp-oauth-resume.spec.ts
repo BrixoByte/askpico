@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { AgentDetail } from './agents.helpers';
 import { openAgentBuilder, uniqueAgentName } from './agents.helpers';
 import {

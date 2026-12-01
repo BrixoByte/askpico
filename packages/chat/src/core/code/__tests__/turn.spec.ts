@@ -1,10 +1,5 @@
-import { Tools, EModelEndpoint, CODE_ENVIRONMENT_DECISION_VERSION } from 'librechat-data-provider';
-import type {
-  Agent,
-  TConfig,
-  TConversation,
-  CodeWorkspaceSelection,
-} from 'librechat-data-provider';
+import { Tools, EModelEndpoint, CODE_ENVIRONMENT_DECISION_VERSION } from 'pico-data-provider';
+import type { Agent, TConfig, TConversation, CodeWorkspaceSelection } from 'pico-data-provider';
 import type { TurnCodeInputs } from '../turn';
 import { resolveTurnCode } from '../turn';
 

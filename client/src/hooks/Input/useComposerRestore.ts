@@ -5,9 +5,9 @@ import {
   pendingQuotesByConvoId,
   pendingManualSkillsByConvoId,
   pendingReasoningOverrideFamily,
-} from '@librechat/chat/react';
-import type { QueuedMessageContext } from '@librechat/chat';
-import type { TMessage } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { QueuedMessageContext } from '@pico/chat';
+import type { TMessage } from 'pico-data-provider';
 import type { ExtendedFile, FileSetter } from '~/common';
 import type { useChatFormContext } from '~/Providers';
 

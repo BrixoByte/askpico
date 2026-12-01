@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createHash, randomUUID } from 'node:crypto';
-import { ContentTypes, FileContext } from 'librechat-data-provider';
-import type { Agents, TFile, TMessage } from 'librechat-data-provider';
+import { ContentTypes, FileContext } from 'pico-data-provider';
+import type { Agents, TFile, TMessage } from 'pico-data-provider';
 import type { Page } from '@playwright/test';
 import type { AgentDetail } from './agents.helpers';
 import {

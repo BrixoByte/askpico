@@ -5,8 +5,8 @@ const {
   allowBeforeTermsAcceptance,
   createAdminConfigReadHandlers,
   createAdminConfigCatalogHandlers,
-} = require('@librechat/api');
-const { SystemCapabilities } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { SystemCapabilities } = require('@pico/data-schemas');
 const {
   hasCapability,
   requireCapability,

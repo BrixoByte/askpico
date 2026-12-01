@@ -10,13 +10,13 @@ const mockHasCapability = jest.fn();
 const mockGetAgent = jest.fn();
 const mockLogger = { warn: jest.fn(), error: jest.fn(), debug: jest.fn(), info: jest.fn() };
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: mockLogger,
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   GenerationJobManager: { isRedis: false },
   handleSteerRequest: (...args) => mockHandleSteerRequest(...args),
   handleSteerCancel: (...args) => mockHandleSteerCancel(...args),
@@ -39,7 +39,7 @@ jest.mock('~/models', () => ({
   updateFilesUsage: jest.fn(),
 }));
 
-const { Permissions, PermissionTypes, PermissionBits } = require('librechat-data-provider');
+const { Permissions, PermissionTypes, PermissionBits } = require('pico-data-provider');
 const SteerController = require('~/server/controllers/agents/steer');
 const { SteerDeliveryController, SteerCancelController, SteerArmController } = SteerController;
 
@@ -47,7 +47,7 @@ const GENERATION_PROTOCOL_HEADER = 'x-librechat-generation-protocol';
 
 /**
  * The guard ladder itself (validation, file sanitization, ownership, enqueue
- * codes) is typed logic in `@librechat/api` and is covered against the REAL
+ * codes) is typed logic in `@pico/api` and is covered against the REAL
  * in-memory job manager by `packages/api/src/agents/steering/__tests__/request.spec.ts`.
  * This spec only pins the thin wrapper contract: pass-through of user/body,
  * verbatim status/body serialization, and the 500 failure envelope.

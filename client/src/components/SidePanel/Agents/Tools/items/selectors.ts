@@ -3,8 +3,8 @@ import {
   splitMCPToolKey,
   normalizeServerName,
   buildServerNameAliases,
-} from 'librechat-data-provider';
-import type { Action, AgentSubagentsConfig, GraphEdge } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Action, AgentSubagentsConfig, GraphEdge } from 'pico-data-provider';
 import type { AgentItem, AgentItemKind } from './types';
 import { isFileBackedCapabilityEnabled } from './capabilities';
 import { isHandoffEdge } from './orchestration';

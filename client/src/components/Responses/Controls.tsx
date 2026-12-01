@@ -1,5 +1,5 @@
 import { createContext, useContext, useRef, useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import type { ReactNode } from 'react';
 import { useResponseCancel } from '~/data-provider/Responses';
 import { useLocalize } from '~/hooks';

@@ -20,8 +20,8 @@ jest.mock('~/config', () => ({
   getOAuthReconnectionManager: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   getTenantId: jest.fn(() => 'tenant-1'),
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
@@ -35,10 +35,10 @@ jest.mock('~/server/services/Config', () => ({
   loadCustomConfig: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   /** Pure helpers (normalizeServerName, splitMCPToolKey, schema utils, ...)
    *  stay REAL so key-normalization paths are exercised, not mirrored. */
-  ...jest.requireActual('@librechat/api'),
+  ...jest.requireActual('@pico/api'),
   sendEvent: jest.fn(),
   MCPOAuthHandler: jest.fn(),
   isMCPDomainAllowed: jest.fn(),
@@ -90,7 +90,7 @@ jest.mock('~/server/services/Tools/mcp', () => ({
   reinitMCPServer: jest.fn(),
 }));
 
-const { Constants } = require('librechat-data-provider');
+const { Constants } = require('pico-data-provider');
 
 const {
   getAppConfig,
@@ -99,7 +99,7 @@ const {
   cacheMCPServerTools,
 } = require('~/server/services/Config');
 const { reinitMCPServer } = require('~/server/services/Tools/mcp');
-const { getUserMCPAuthMap, STANDARD_MCP_CAPABILITY_PROFILE } = require('@librechat/api');
+const { getUserMCPAuthMap, STANDARD_MCP_CAPABILITY_PROFILE } = require('@pico/api');
 const {
   createMCPTool,
   healMcpToolNames,
@@ -779,7 +779,7 @@ describe('createMCPTool', () => {
       authorizationFenceTimeoutMs: 750,
     };
     getAppConfig.mockResolvedValue({ mcpSettings: { catalogRecovery: recoveryPolicy } });
-    require('@librechat/api').isMCPDomainAllowed.mockResolvedValue(true);
+    require('@pico/api').isMCPDomainAllowed.mockResolvedValue(true);
     require('~/config').getFlowStateManager.mockReturnValue({});
     require('~/cache').getLogStores.mockReturnValue({});
     reinitMCPServer.mockResolvedValue({

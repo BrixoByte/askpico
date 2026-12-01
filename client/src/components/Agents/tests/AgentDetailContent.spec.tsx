@@ -5,8 +5,8 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { OGDialog, OGDialogTrigger, useToastContext } from '@librechat/client';
-import type t from 'librechat-data-provider';
+import { OGDialog, OGDialogTrigger, useToastContext } from '@pico/client';
+import type t from 'pico-data-provider';
 import '@testing-library/jest-dom';
 import { MarketplaceHostContext } from '../MarketplaceContext';
 import AgentDetailContent from '../AgentDetailContent';
@@ -17,8 +17,8 @@ let mockIsUpdating = false;
 const mockOpenerLabel = 'Marketplace opener';
 const queryClients = new Set<QueryClient>();
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: jest.fn(),
 }));
 

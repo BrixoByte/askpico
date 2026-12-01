@@ -2,9 +2,9 @@
  * @jest-environment jsdom
  */
 import { render, screen } from '@testing-library/react';
-import { ContentTypes, EModelEndpoint } from 'librechat-data-provider';
+import { ContentTypes, EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { Agent, ParentSubagentSummary, TMessage } from 'librechat-data-provider';
+import type { Agent, ParentSubagentSummary, TMessage } from 'pico-data-provider';
 import type { MessagePartsHost, MessagePartsShare } from '../../../react/host';
 import { emptyToolCallChrome, MessagePartsHostProvider } from '../../../react/host';
 import { createMessagesHost } from '../../../__fixtures__/messagesHost';

@@ -47,7 +47,7 @@ const rateLimitOverrides = {
 
 const mockOverrides = {
   CONFIG_PATH: configPath,
-  /** Loaded in-process by `@librechat/api`'s `createRun` to swap in a fake model. */
+  /** Loaded in-process by `@pico/api`'s `createRun` to swap in a fake model. */
   LIBRECHAT_TEST_RUN_HOOK: fakeModelHookPath,
   OPENAI_API_KEY: 'user_provided',
   TENANT_ISOLATION_STRICT: 'false',

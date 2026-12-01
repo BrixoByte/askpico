@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { EModelEndpoint, ProviderId } from 'librechat-data-provider';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint, ProviderId } from 'pico-data-provider';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import { useProviderIcon } from '../useProviderIcon';
 
 const config: TEndpointsConfig = {

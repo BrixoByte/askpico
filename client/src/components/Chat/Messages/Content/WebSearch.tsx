@@ -1,6 +1,6 @@
 import { useContext } from 'react';
-import { ToolCall, WebSearch as WebSearchPart } from '@librechat/chat/components';
-import type { PartMetadata, TAttachment } from 'librechat-data-provider';
+import { ToolCall, WebSearch as WebSearchPart } from '@pico/chat/components';
+import type { PartMetadata, TAttachment } from 'pico-data-provider';
 import { FaviconImage } from '~/components/Web/SourceHovercard';
 import { StackedFavicons } from '~/components/Web/Sources';
 import { HeaderActionSlotContext } from './slot';

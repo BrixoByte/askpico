@@ -1,5 +1,5 @@
-import { tenantStorage } from '@librechat/data-schemas';
-import type { StoredResponseRecord, ResponseTerminalReceipt } from '@librechat/data-schemas';
+import { tenantStorage } from '@pico/data-schemas';
+import type { StoredResponseRecord, ResponseTerminalReceipt } from '@pico/data-schemas';
 import { createResponseExecutionRelease, createResponseExecutionConfirmation } from './completion';
 import { InMemoryEventTransport } from '~/stream/implementations/InMemoryEventTransport';
 import { InMemoryJobStore } from '~/stream/implementations/InMemoryJobStore';

@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { DEFAULT_SKILL_DELETION_CLEANUP_CONCURRENCY } from 'librechat-data-provider';
+import { DEFAULT_SKILL_DELETION_CLEANUP_CONCURRENCY } from 'pico-data-provider';
 import type {
   AppConfig,
   DeleteSkillResult,
   SkillDeletionRecord,
   SkillUploadIntentRecord,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { SkillDeletionDeps, SkillDeletionProgress } from './deletion';
 import type { ServerRequest, StrategyFunctions } from '~/types';
 import { runSkillDeletion, SkillDeletionClaimLostError } from './deletion';

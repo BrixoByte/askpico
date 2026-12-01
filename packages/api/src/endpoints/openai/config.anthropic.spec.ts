@@ -1,4 +1,4 @@
-import { AnthropicEffort } from 'librechat-data-provider';
+import { AnthropicEffort } from 'pico-data-provider';
 import { FINE_GRAINED_TOOL_STREAMING_BETA } from '../anthropic/helpers';
 import { getOpenAIConfig } from './config';
 

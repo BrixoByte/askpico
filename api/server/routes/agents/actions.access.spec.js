@@ -3,25 +3,25 @@ const mongoose = require('mongoose');
 const request = require('supertest');
 const mongoSanitize = require('express-mongo-sanitize');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { encryptV2 } = require('@librechat/data-schemas');
-const { AccessControlService, MCPServersRegistry } = require('@librechat/api');
+const { encryptV2 } = require('@pico/data-schemas');
+const { AccessControlService, MCPServersRegistry } = require('@pico/api');
 const {
   PermissionBits,
   PrincipalType,
   PrincipalModel,
   ResourceType,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 jest.mock('~/models', () => {
   const mongoose = require('mongoose');
-  const { createModels, createMethods } = require('@librechat/data-schemas');
+  const { createModels, createMethods } = require('@pico/data-schemas');
   createModels(mongoose);
   return createMethods(mongoose);
 });
 
 jest.mock('~/server/services/PermissionService', () => {
   const mongoose = require('mongoose');
-  const { AccessControlService } = require('@librechat/api');
+  const { AccessControlService } = require('@pico/api');
   const acl = new AccessControlService(mongoose);
   return {
     checkPermission: (args) => acl.checkPermission(args),

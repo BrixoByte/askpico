@@ -1,6 +1,6 @@
-import { tenantStorage } from '@librechat/data-schemas';
-import type { StoredResponseRecord } from '@librechat/data-schemas';
-import type { Agents } from 'librechat-data-provider';
+import { tenantStorage } from '@pico/data-schemas';
+import type { StoredResponseRecord } from '@pico/data-schemas';
+import type { Agents } from 'pico-data-provider';
 import type { AgentExecutionEnrollment } from '../remote/lifecycle';
 import { InMemoryEventTransport } from '~/stream/implementations/InMemoryEventTransport';
 import { InMemoryJobStore } from '~/stream/implementations/InMemoryJobStore';

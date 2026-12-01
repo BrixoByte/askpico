@@ -1,4 +1,4 @@
-import { DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS } from 'librechat-data-provider';
+import { DEFAULT_QUEUED_SEND_LOCK_TIMEOUT_MS } from 'pico-data-provider';
 
 /**
  * Cross-hook arbitration for the client-side message queue, deliberately held

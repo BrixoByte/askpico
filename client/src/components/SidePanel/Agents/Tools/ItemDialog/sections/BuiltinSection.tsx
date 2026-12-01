@@ -1,8 +1,8 @@
 import { useId } from 'react';
 import { Bot, Layers } from 'lucide-react';
-import { Radio, ChoiceCards } from '@librechat/client';
+import { Radio, ChoiceCards } from '@pico/client';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { Tools, MemoryScope, ArtifactModes, AgentCapabilities } from 'librechat-data-provider';
+import { Tools, MemoryScope, ArtifactModes, AgentCapabilities } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { AgentForm, ExtendedFile } from '~/common';
 import type { BuiltinId } from '../../items/types';

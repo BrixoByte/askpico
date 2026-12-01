@@ -9,15 +9,15 @@ import {
   normalizeMCPToolKey,
   normalizeServerName,
   stripServerNamePrefix,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   IUser,
   AppConfig,
   PluginAuthMethods,
   AgentGraphNode,
   AgentGraphAccessContext,
-} from '@librechat/data-schemas';
-import type { TModelsConfig, ScheduleMCPStatus, ScheduleMCPOutcome } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TModelsConfig, ScheduleMCPStatus, ScheduleMCPOutcome } from 'pico-data-provider';
 import type {
   UpstreamTokenProvider,
   UpstreamTokenProviderResolver,

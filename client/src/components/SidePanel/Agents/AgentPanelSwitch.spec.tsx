@@ -1,8 +1,8 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { render } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import store from '~/store';
 
 const mockObserveToolAuthorization = jest.fn();

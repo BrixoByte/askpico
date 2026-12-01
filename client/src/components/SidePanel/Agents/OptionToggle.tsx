@@ -1,4 +1,4 @@
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import type { LucideIcon } from 'lucide-react';
 import { cn } from '~/utils';
 

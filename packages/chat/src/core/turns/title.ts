@@ -1,4 +1,4 @@
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 
 /** The title fields a conversation carries and a stream reconciles. */
 export type ConvoTitleState = Pick<TConversation, 'title' | 'titleSetByUser' | 'titleRevision'>;

@@ -1,12 +1,12 @@
 const express = require('express');
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   isActionDomainAllowed,
   blockFilteredActionProjection,
   validateActionOAuthMetadata,
-} = require('@librechat/api');
-const { actionDelimiter, EModelEndpoint, removeNullishValues } = require('librechat-data-provider');
+} = require('@pico/api');
+const { actionDelimiter, EModelEndpoint, removeNullishValues } = require('pico-data-provider');
 const {
   legacyDomainEncode,
   decryptMetadata,

@@ -1,5 +1,5 @@
-import { isAssistantsEndpoint } from 'librechat-data-provider';
-import type { TSubmission } from 'librechat-data-provider';
+import { isAssistantsEndpoint } from 'pico-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { StreamChat } from './host';
 import { useLegacyStream } from './legacy';
 import useResumableSSE from './resumable';

@@ -1,5 +1,5 @@
-import { isGeminiHydrogen, getGeminiHydrogenRates } from 'librechat-data-provider';
-import type { TGoogleTokenConfig } from 'librechat-data-provider';
+import { isGeminiHydrogen, getGeminiHydrogenRates } from 'pico-data-provider';
+import type { TGoogleTokenConfig } from 'pico-data-provider';
 import type { EndpointTokenConfig } from '~/types';
 
 /** Resolve operator rates identically for usage billing and the context-cost display. */

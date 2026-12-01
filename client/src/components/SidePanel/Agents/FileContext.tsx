@@ -1,8 +1,8 @@
 import { memo, useMemo, useRef, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { Folder, Plus, Info } from 'lucide-react';
-import { EModelEndpoint, EToolResources } from 'librechat-data-provider';
-import { Button, DropdownPopup, SharePointIcon, TooltipAnchor } from '@librechat/client';
+import { EModelEndpoint, EToolResources } from 'pico-data-provider';
+import { Button, DropdownPopup, SharePointIcon, TooltipAnchor } from '@pico/client';
 import type { ExtendedFile } from '~/common';
 import { useSharePointFileHandlingNoChatContext } from '~/hooks/Files/useSharePointFileHandling';
 import { useFileHandlingNoChatContext } from '~/hooks/Files/useFileHandling';

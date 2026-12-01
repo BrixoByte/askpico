@@ -1,4 +1,4 @@
-import type { OIDCTokens } from '@librechat/data-schemas';
+import type { OIDCTokens } from '@pico/data-schemas';
 import type {
   AuthIdentityContext,
   AuthIdentitySource,

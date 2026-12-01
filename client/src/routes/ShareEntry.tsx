@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Spinner } from '@librechat/client';
+import { Spinner } from '@pico/client';
 import { useDeploymentThemeOverride } from '~/Providers/DeploymentTheme';
 import { lazyWithRecovery } from '~/lib/assets/lazy';
 

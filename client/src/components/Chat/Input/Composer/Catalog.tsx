@@ -7,8 +7,8 @@ import {
   OGDialogTitle,
   OGDialogContent,
   OGDialogDescription,
-} from '@librechat/client';
-import type { TFile } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TFile } from 'pico-data-provider';
 import type { AgentItem, ItemFilter } from '~/components/SidePanel/Agents/Tools/items/types';
 import type { PaletteEntry } from '~/hooks/Input/usePaletteEntries';
 import type { TranslationKeys } from '~/hooks';

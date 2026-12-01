@@ -1,6 +1,6 @@
 import { memo, useId, useLayoutEffect, useMemo, useState } from 'react';
 import { Download } from 'lucide-react';
-import type { TAttachment, TFile, TAttachmentMetadata } from 'librechat-data-provider';
+import type { TAttachment, TFile, TAttachmentMetadata } from 'pico-data-provider';
 import { fileToArtifact, TOOL_ARTIFACT_TYPES, toolArtifactKey } from '~/utils/artifacts';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import Mermaid from '~/components/Messages/Content/Mermaid/Mermaid';

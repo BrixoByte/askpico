@@ -1,6 +1,6 @@
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { createToolPolicyHook } from '@librechat/agents';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { GenericTool } from '@librechat/agents';
 import type { PluginHookSource } from '~/agents/hooks/source';
 import type { ToolApprovalAdmissionAgent } from './admission';

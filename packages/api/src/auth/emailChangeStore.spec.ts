@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { EmailChangeRuntime, EmailChangeStore } from './emailChangeStore';
 import { createEmailChangeDeps } from './emailChangeStore';
 import { resolveEmailChangeSettings } from './email';

@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useRecoilValue } from 'recoil';
-import { useIsSubmitting } from '@librechat/chat/react';
-import { Constants, isForcedTemporaryRetention } from 'librechat-data-provider';
+import { useIsSubmitting } from '@pico/chat/react';
+import { Constants, isForcedTemporaryRetention } from 'pico-data-provider';
 import { useChatSettings } from '~/Providers/ChatSettingsContext';
 import store from '~/store';
 

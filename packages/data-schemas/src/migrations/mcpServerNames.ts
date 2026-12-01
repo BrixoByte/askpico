@@ -1,4 +1,4 @@
-import { normalizeServerName } from 'librechat-data-provider';
+import { normalizeServerName } from 'pico-data-provider';
 import type { Connection, Types } from 'mongoose';
 import { buildIndexWithRetry } from '~/utils/retry';
 

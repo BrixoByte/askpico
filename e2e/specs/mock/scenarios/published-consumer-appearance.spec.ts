@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { repoRoot, run } from './lint.helpers';
 
 /**
- * The SPA is not the only consumer of `@librechat/client`, and three of Tailwind
+ * The SPA is not the only consumer of `@pico/client`, and three of Tailwind
  * 4's changes land on the published components rather than on this app:
  *
  *   - `button` lost its pointer cursor from preflight. The SPA restores it in
@@ -42,8 +42,8 @@ test.describe('the published package appearance', () => {
     test.setTimeout(300_000);
     mkdirSync(PROBE_DIR, { recursive: true });
 
-    /** What the consumer imports as `@librechat/client/style.css` and
-     *  `@librechat/client/theme.css`. Both are build artifacts, so the mock lane
+    /** What the consumer imports as `@pico/client/style.css` and
+     *  `@pico/client/theme.css`. Both are build artifacts, so the mock lane
      *  and the verify runner build the packages first; building here as well
      *  keeps the scenario runnable on its own. */
     const manifest = JSON.parse(
@@ -74,11 +74,11 @@ test.describe('the published package appearance', () => {
     const readme = readFileSync(resolve(PACKAGE_ROOT, 'src/theme/README.md'), 'utf8');
     const documentedStylesheet = [...readme.matchAll(/```css\n([\s\S]*?)```/g)]
       .map((match) => match[1])
-      .find((stylesheet) => stylesheet.includes("@import '@librechat/client/style.css';"));
+      .find((stylesheet) => stylesheet.includes("@import '@pico/client/style.css';"));
     expect(documentedStylesheet, 'the complete consumer stylesheet is documented').toBeDefined();
     const documentedConfig = [...readme.matchAll(/```js\n([\s\S]*?)```/g)]
       .map((match) => match[1])
-      .find((config) => config.includes("require('@librechat/client/tailwind-preset')"));
+      .find((config) => config.includes("require('@pico/client/tailwind-preset')"));
     expect(documentedConfig, 'the consumer preset configuration is documented').toBeDefined();
     const consumerConfig = join(PROBE_DIR, 'tailwind.config.cjs');
     writeFileSync(consumerConfig, documentedConfig!);
@@ -87,8 +87,8 @@ test.describe('the published package appearance', () => {
       entry,
       [
         documentedStylesheet!
-          .replace("@import '@librechat/client/theme.css';", `@import '${tokenStylesheet}';`)
-          .replace("@import '@librechat/client/style.css';", `@import '${DIST_STYLESHEET}';`)
+          .replace("@import '@pico/client/theme.css';", `@import '${tokenStylesheet}';`)
+          .replace("@import '@pico/client/style.css';", `@import '${DIST_STYLESHEET}';`)
           .replace(/@config '[^']+';/, `@config '${consumerConfig}';`),
         `@source '${probeMarkup}';`,
         '',

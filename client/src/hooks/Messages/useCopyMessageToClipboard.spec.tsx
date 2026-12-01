@@ -1,7 +1,7 @@
 import { RecoilRoot } from 'recoil';
 import copy from 'copy-to-clipboard';
 import { renderHook, act } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { MutableSnapshot } from 'recoil';
 import type { ReactNode } from 'react';
 import type { MarkdownVariant } from '~/utils/richtext';

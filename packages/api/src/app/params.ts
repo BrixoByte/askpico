@@ -1,10 +1,6 @@
 import { Providers } from '@librechat/agents';
-import {
-  paramSettings,
-  agentParamSettings,
-  validateSettingDefinitions,
-} from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
+import { paramSettings, agentParamSettings, validateSettingDefinitions } from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
 import { isAgentInferenceExtension } from '~/agents/inference';
 
 type CustomParams = NonNullable<TEndpoint['customParams']>;

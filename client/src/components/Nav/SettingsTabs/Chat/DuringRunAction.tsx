@@ -1,5 +1,5 @@
 import { useAtom } from 'jotai';
-import { Dropdown, InfoHoverCard, ESide } from '@librechat/client';
+import { Dropdown, InfoHoverCard, ESide } from '@pico/client';
 import { duringRunActionAtom } from '~/store/duringRun';
 import { useLocalize } from '~/hooks';
 

@@ -7,9 +7,9 @@ import {
   logger,
   SYSTEM_TENANT_ID,
   isReservedTenantId,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Response, NextFunction, RequestHandler } from 'express';
-import type { TenantContext } from '@librechat/data-schemas';
+import type { TenantContext } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types/http';
 import { buildSafeRequestLogContext } from './auth';
 

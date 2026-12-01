@@ -1,6 +1,6 @@
-import { runAsSystem, tenantStorage } from '@librechat/data-schemas';
-import { normalizeBrowserEnrollmentInstance } from '@librechat/code/browser-enrollment';
-import type { AppConfig, BrowserSetupSession, BrowserSetupUser } from '@librechat/data-schemas';
+import { runAsSystem, tenantStorage } from '@pico/data-schemas';
+import { normalizeBrowserEnrollmentInstance } from '@pico/code/browser-enrollment';
+import type { AppConfig, BrowserSetupSession, BrowserSetupUser } from '@pico/data-schemas';
 import type { GetAppConfigOptions } from '~/app/service';
 import { resolveCodeWorkerEnrollmentLimit } from '../enrollment';
 import { isTwoFactorEnrollmentRequired } from '~/auth/twoFactor';

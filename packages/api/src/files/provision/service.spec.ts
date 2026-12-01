@@ -1,8 +1,8 @@
 import { Readable } from 'node:stream';
 import { AxiosError, AxiosHeaders } from 'axios';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { createHash, generateKeyPairSync } from 'node:crypto';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 
 const mockAxios = jest.fn();

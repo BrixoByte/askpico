@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import { useAtom, useStore } from 'jotai';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { Context, ReactNode } from 'react';
 import type { ApprovalResumeHost } from '../../react/approval';
 import type { AskAnswerStatus } from '../../react/parts/ask';

@@ -1,4 +1,4 @@
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
 import type { RequestScopedMCPConnectionStore } from '~/mcp/types';
 import type { ExecutionContext } from '~/agents/authority/context';
 import type { ScheduleMCPCompletionLookup } from './continuation';

@@ -1,5 +1,5 @@
 import { useAtomValue } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { submissionByIndex, useIsSubmitting } from '../submission';
 import useQueuedTurnReveal from '../steering/useQueuedTurnReveal';

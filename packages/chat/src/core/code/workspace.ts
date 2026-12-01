@@ -11,7 +11,7 @@ import {
   isCodeWorkspaceCheckoutAvailable,
   CODE_WORKSPACE_INHERITANCE_VERSION,
   CODE_ENVIRONMENT_TRANSITION_VERSION,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TConfig,
@@ -23,7 +23,7 @@ import type {
   CodeWorkspaceSelection,
   CodeWorkspaceDescriptor,
   TCodeEnvironmentStatusResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReachableAgents } from './routing';
 import {
   findExecutionEnvironment,

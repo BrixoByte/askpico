@@ -8,7 +8,7 @@ import {
   OGDialogTitle,
   OGDialogHeader,
   OGDialogContent,
-} from '@librechat/client';
+} from '@pico/client';
 import type { ExtendedFile } from '../../../core/files';
 
 /** The attachment being edited, with its text already resolved so the dialog stays controlled. */

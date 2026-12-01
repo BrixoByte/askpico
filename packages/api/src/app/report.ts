@@ -1,4 +1,4 @@
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import {
   logger,
   getAtPath,
@@ -10,9 +10,9 @@ import {
   isBaseConfigPrincipal,
   applyConfigTombstones,
   resolveServedAzureGroups,
-} from '@librechat/data-schemas';
-import type { ConfigOverrideLayer } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ConfigOverrideLayer } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 
 const ENDPOINTS = 'endpoints';
 const AZURE_GROUPS = [ENDPOINTS, EModelEndpoint.azureOpenAI, 'groups'];

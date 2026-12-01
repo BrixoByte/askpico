@@ -1,12 +1,7 @@
-import { bundledThemeNames, themeRoleFingerprint } from 'librechat-data-provider';
-import {
-  resolveTheme,
-  clickHouseTheme,
-  libreChatTheme,
-  describeResolvedTheme,
-} from '@librechat/client';
-import type { BundledThemeBoot, BundledThemeName } from 'librechat-data-provider';
-import type { ThemeDefinition } from '@librechat/client';
+import { bundledThemeNames, themeRoleFingerprint } from 'pico-data-provider';
+import { resolveTheme, clickHouseTheme, libreChatTheme, describeResolvedTheme } from '@pico/client';
+import type { BundledThemeBoot, BundledThemeName } from 'pico-data-provider';
+import type { ThemeDefinition } from '@pico/client';
 
 export const THEME_CACHE_VERSION_PLACEHOLDER = '__THEME_CACHE_VERSION__';
 
@@ -15,6 +10,7 @@ export const injectThemeCacheVersion = (html: string): string =>
   html.replace(THEME_CACHE_VERSION_PLACEHOLDER, themeRoleFingerprint());
 
 export const bundledThemes: Readonly<Record<BundledThemeName, ThemeDefinition>> = {
+  pico: libreChatTheme,
   librechat: libreChatTheme,
   clickhouse: clickHouseTheme,
 };

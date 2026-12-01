@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import * as Ariakit from '@ariakit/react';
-import { useRemScale } from '@librechat/client';
+import { useRemScale } from '@pico/client';
 import { AutoSizer, List } from 'react-virtualized';
 import type { ListRowProps } from 'react-virtualized';
 import type { Endpoint } from '~/common';

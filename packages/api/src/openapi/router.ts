@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import express from 'express';
-import { logger, type AppConfig } from '@librechat/data-schemas';
+import { logger, type AppConfig } from '@pico/data-schemas';
 import type { Request, Response, Router, NextFunction } from 'express';
 import type { GetAppConfigOptions } from '~/app/service';
 

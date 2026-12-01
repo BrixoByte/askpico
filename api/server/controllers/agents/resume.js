@@ -1,13 +1,13 @@
 const { randomUUID } = require('crypto');
 const { isDeepStrictEqual } = require('util');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   Constants,
   ResourceType,
   EModelEndpoint,
   ViolationTypes,
   PermissionBits,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   checkAccess,
   GenerationJobManager,
@@ -60,7 +60,7 @@ const {
   applyForcedTemporaryRequest,
   persistForcedTemporaryMetadata,
   announceReply,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { disposeClient } = require('~/server/cleanup');
 const { decryptMetadata } = require('~/server/services/ActionService');
 const { checkPermission } = require('~/server/services/PermissionService');

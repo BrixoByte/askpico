@@ -1,5 +1,5 @@
-import { Constants } from 'librechat-data-provider';
-import type { ConversationMethods, MessageMethods } from '@librechat/data-schemas';
+import { Constants } from 'pico-data-provider';
+import type { ConversationMethods, MessageMethods } from '@pico/data-schemas';
 import type { AgentTriggerContinuePreparation, AgentTriggerExecutionHostDeps } from './host';
 import type { AgentContinueTriggerEnvelope } from './envelope';
 import type { AgentTriggerDispatchContext } from './dispatch';

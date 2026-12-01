@@ -27,8 +27,8 @@ let resolveRuntimeConfigSecrets: typeof import('./secrets').resolveRuntimeConfig
 let carryRenamedConfigSecrets: typeof import('./secrets').carryRenamedConfigSecrets;
 let isConfigSecretPreservablePatch: typeof import('./secrets').isConfigSecretPreservablePatch;
 let UNPREVIEWED_SECRET_MASK: string;
-let decryptV3: typeof import('@librechat/data-schemas').decryptV3;
-let encryptV3: typeof import('@librechat/data-schemas').encryptV3;
+let decryptV3: typeof import('@pico/data-schemas').decryptV3;
+let encryptV3: typeof import('@pico/data-schemas').encryptV3;
 
 beforeAll(async () => {
   ({
@@ -57,7 +57,7 @@ beforeAll(async () => {
     isConfigSecretPreservablePatch,
     UNPREVIEWED_SECRET_MASK,
   } = await import('./secrets'));
-  ({ decryptV3, encryptV3 } = await import('@librechat/data-schemas'));
+  ({ decryptV3, encryptV3 } = await import('@pico/data-schemas'));
 });
 
 describe('Langfuse config secrets', () => {
@@ -1806,8 +1806,8 @@ describe('resolveRuntimeConfigSecrets', () => {
      */
     const warn = jest.fn();
     jest.isolateModules(() => {
-      jest.doMock('@librechat/data-schemas', () => ({
-        ...jest.requireActual('@librechat/data-schemas'),
+      jest.doMock('@pico/data-schemas', () => ({
+        ...jest.requireActual('@pico/data-schemas'),
         logger: { warn, error: jest.fn(), info: jest.fn(), debug: jest.fn() },
         decryptV3: () => {
           throw new Error('Invalid key length');

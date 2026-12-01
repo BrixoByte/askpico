@@ -1,5 +1,5 @@
 const express = require('express');
-const { PermissionBits } = require('librechat-data-provider');
+const { PermissionBits } = require('pico-data-provider');
 const { canAccessAgentResource, requireSameOrigin } = require('~/server/middleware');
 const handlers = require('~/server/services/Channels');
 const workspaceBindings = require('~/server/services/SlackWorkspaceBindings');

@@ -4,8 +4,8 @@ import {
   parseEphemeralAgentId,
   ReasoningParameterFormat,
   hasExplicitReasoningEffort,
-} from 'librechat-data-provider';
-import type { Agent, TEndpointsConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, TEndpointsConfig } from 'pico-data-provider';
 
 /**
  * Whether the endpoint's efforts come from a per-model catalog: an OpenRouter parameter set

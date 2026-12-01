@@ -1,6 +1,6 @@
-import { Tools, Permissions, EToolResources, PermissionTypes } from 'librechat-data-provider';
+import { Tools, Permissions, EToolResources, PermissionTypes } from 'pico-data-provider';
 import type { Request as ServerRequest } from 'express';
-import type { IRole } from '@librechat/data-schemas';
+import type { IRole } from '@pico/data-schemas';
 import {
   toolRolePermissions,
   checkToolRolePermission,

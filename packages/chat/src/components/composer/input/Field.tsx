@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { cn, TextareaAutosize, useRemScale } from '@librechat/client';
+import { cn, TextareaAutosize, useRemScale } from '@pico/client';
 import type { FocusEvent, MouseEvent, MutableRefObject, TextareaHTMLAttributes } from 'react';
 import ComposerWaveform from '../bar/Waveform';
 import CollapseChat from '../CollapseChat';

@@ -4,7 +4,7 @@ import {
   getTransactionSupport,
   logger,
   runAfterTransaction,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   CacheKeys,
   AccessRoleIds,
@@ -12,10 +12,10 @@ import {
   PrincipalModel,
   PrincipalType,
   ResourceType,
-} from 'librechat-data-provider';
-import type { AllMethods, IAclEntry } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AllMethods, IAclEntry } from '@pico/data-schemas';
 import type { ClientSession, DeleteResult } from 'mongoose';
-import type { TPrincipal } from 'librechat-data-provider';
+import type { TPrincipal } from 'pico-data-provider';
 import type { PermissionChange, PermissionSnapshot } from './types';
 import type { ResolvedPrincipal } from '~/types/principal';
 import type { PermissionPlan } from './audit';

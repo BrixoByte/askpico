@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { SendIcon, IconButton, useLocalize, TooltipAnchor } from '@librechat/client';
+import { SendIcon, IconButton, useLocalize, TooltipAnchor } from '@pico/client';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
 import { isSubmittableMessage } from '../../core/turns/draft';
 

@@ -11,20 +11,20 @@ import {
   useMediaQuery,
   ControlCombobox,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   TMessage,
   ParentSubagentTaskSummary,
   SubagentControlAction,
   SubagentControlReceipt,
   SubagentControlRequest,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SendAction,
   OptionWithIcon,
   ComposerStopProps,
   ComposerKeyVerdict,
-} from '@librechat/client';
+} from '@pico/client';
 import type { KeyboardEvent as ReactKeyboardEvent, ReactNode } from 'react';
 import type { ActiveSubagentPanel } from '../../react/subagents/state';
 import type { ComposerKeyAction } from '../../core/shortcuts';

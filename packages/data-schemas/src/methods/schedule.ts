@@ -5,9 +5,9 @@ import {
   scheduledMCPFailureReasonSchema,
   projectScheduleMCPReceipt,
   mergeScheduleMCPReceipts,
-} from 'librechat-data-provider';
-import type { ScheduleRunStatus, ScheduleDisabledReason } from 'librechat-data-provider';
-import type { ScheduleMCPOutcome, ScheduledMCPIdentity } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ScheduleRunStatus, ScheduleDisabledReason } from 'pico-data-provider';
+import type { ScheduleMCPOutcome, ScheduledMCPIdentity } from 'pico-data-provider';
 import type { Model, Types, AnyBulkWriteOperation } from 'mongoose';
 import type {
   ISchedule,

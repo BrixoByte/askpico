@@ -1,4 +1,4 @@
-import type { SubagentActivityItem, TSteerAppliedEvent } from 'librechat-data-provider';
+import type { SubagentActivityItem, TSteerAppliedEvent } from 'pico-data-provider';
 import type { SubagentUpdateEvent } from '@librechat/agents';
 
 const MAX_ACTIVITY_ITEMS = 100;

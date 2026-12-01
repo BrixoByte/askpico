@@ -5,7 +5,7 @@ import type {
   TModelsConfig,
   TConversation,
   UIMappingOptions,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SetStateAction, Dispatch, MouseEvent } from 'react';
 import type { TOptions, TAskProps, ExtendedFile, TAskFunction, RegenerateTarget } from '../../core';
 import type { PaneOptionSettings } from '../pane';

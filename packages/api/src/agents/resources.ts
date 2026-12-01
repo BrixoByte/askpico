@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   EModelEndpoint,
   EToolResources,
@@ -7,16 +7,16 @@ import {
   FileSources,
   getCodeEnvRefs,
   canToolResourceConsume,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentToolResources,
   CodeEnvReferenceSet,
   AgentBaseResource,
   CodeEnvRef,
   TFile,
-} from 'librechat-data-provider';
-import type { IMongoFile, AppConfig, IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
 import type { FilterQuery, QueryOptions, ProjectionType } from 'mongoose';
+import type { IMongoFile, AppConfig, IUser } from '@pico/data-schemas';
 import type { CodeExecutionContext } from './execution';
 import type { ServerRequest } from '~/types';
 import {

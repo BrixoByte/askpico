@@ -1,12 +1,7 @@
 import React from 'react';
 import { Bot } from 'lucide-react';
-import { isAgentsEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
-import type {
-  TModelSpec,
-  TAgentsMap,
-  TAssistantsMap,
-  TEndpointsConfig,
-} from 'librechat-data-provider';
+import { isAgentsEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
+import type { TModelSpec, TAgentsMap, TAssistantsMap, TEndpointsConfig } from 'pico-data-provider';
 import type { useLocalize } from '~/hooks';
 import SpecIcon from '~/components/Chat/Menus/Endpoints/components/SpecIcon';
 import { resolveProviderIcon } from '~/hooks/Endpoint/useProviderIcon';

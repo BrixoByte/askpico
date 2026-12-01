@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
-import type { PluginAuthMethods } from '@librechat/data-schemas';
+import type { PluginAuthMethods } from '@pico/data-schemas';
 import type { MCPAppRequestContext, MCPAppsProxyManager, ToolWithMeta } from '../apps';
 import {
   buildAppProxyErrorResponse,
@@ -19,8 +19,8 @@ import { createMCPAppBindingCodec, projectMCPAppRuntimeTarget } from '../apps/bi
 import { OpenIDReauthRequiredError } from '~/utils/oidc';
 import { getPluginAuthMap } from '~/agents/auth';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), debug: jest.fn(), info: jest.fn() },
 }));
 

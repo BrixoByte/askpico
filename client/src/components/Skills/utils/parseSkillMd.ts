@@ -1,4 +1,4 @@
-import { InvocationMode } from 'librechat-data-provider';
+import { InvocationMode } from 'pico-data-provider';
 import { parseFrontmatter } from './frontmatter';
 
 export interface ParsedSkillMd {

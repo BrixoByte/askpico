@@ -1,5 +1,5 @@
-import { InstructionsPromptErrorCode } from 'librechat-data-provider';
-import type { AgentInstructionsPrompt } from 'librechat-data-provider';
+import { InstructionsPromptErrorCode } from 'pico-data-provider';
+import type { AgentInstructionsPrompt } from 'pico-data-provider';
 import {
   checkInstructionsPromptWrite,
   applyInstructionsPromptUnset,

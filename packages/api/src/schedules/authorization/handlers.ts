@@ -1,8 +1,8 @@
 import {
   confirmScheduleMCPConsentSchema,
   revokeScheduleMCPConsentSchema,
-} from 'librechat-data-provider';
-import type { MCPGrantIdentity, ScheduledMCPIdentity } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { MCPGrantIdentity, ScheduledMCPIdentity } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ScheduleMCPConsentService } from './service';
 import type { ServerRequest } from '~/types';

@@ -25,7 +25,7 @@ const {
   createSkillStorageResolver,
   isDeploymentSkillFileSource,
   getDeploymentSkillDownloadStream,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Permissions,
   ResourceType,
@@ -35,7 +35,7 @@ const {
   PermissionTypes,
   AgentCapabilities,
   isEphemeralAgentId,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { checkPermission, grantPermission } = require('~/server/services/PermissionService');
 const { getFileStrategy } = require('~/server/utils/getFileStrategy');
 const db = require('~/models');
@@ -228,8 +228,8 @@ function buildSkillPrimedIdsByName(manualSkillPrimes, alwaysApplySkillPrimes) {
  * @param {object} params
  * @param {object} params.agent
  * @param {object} params.config
- * @param {Record<string, import('@librechat/api').LCAvailableTools>} [params.config.mcpAvailableTools]
- * @param {import('@librechat/api').RequestScopedMCPConnectionStore} [params.config.requestScopedConnections]
+ * @param {Record<string, import('@pico/api').LCAvailableTools>} [params.config.mcpAvailableTools]
+ * @param {import('@pico/api').RequestScopedMCPConnectionStore} [params.config.requestScopedConnections]
  * @returns {object}
  */
 function buildAgentToolContext({ agent, config }) {

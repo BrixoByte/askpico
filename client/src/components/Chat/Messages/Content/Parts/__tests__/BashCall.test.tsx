@@ -2,11 +2,7 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import copy from 'copy-to-clipboard';
 import { render, screen, fireEvent } from '@testing-library/react';
-import {
-  LoneGroupContext,
-  SoleToolContext,
-  ToolContentRequestContext,
-} from '@librechat/chat/react';
+import { LoneGroupContext, SoleToolContext, ToolContentRequestContext } from '@pico/chat/react';
 import BashCall from '../BashCall';
 import store from '~/store';
 
@@ -35,8 +31,8 @@ jest.mock('~/hooks', () => ({
     },
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   CopyButton: ({ label, onClick }: { label?: string; onClick?: () => void }) => (
     <button type="button" onClick={onClick}>
       {label}
@@ -53,8 +49,8 @@ jest.mock('@librechat/chat/components', () => ({
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initialProgress: number) => initialProgress,
 }));
 

@@ -1,5 +1,5 @@
 import type { StructuredToolInterface } from '@librechat/agents/langchain/tools';
-import type { PtcToolCallEvent } from 'librechat-data-provider';
+import type { PtcToolCallEvent } from 'pico-data-provider';
 import type { ToolExecutionIdentity } from '~/telemetry/tools';
 import { observeToolExecution } from '~/telemetry/tools';
 

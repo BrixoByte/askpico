@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 import { repoRoot, run } from './lint.helpers';
 
 /**
- * `@librechat/client` now emits utilities only Tailwind 4 generates —
+ * `@pico/client` now emits utilities only Tailwind 4 generates —
  * `outline-hidden`, `shadow-xs`, `origin-(--radix-…)`. A host on Tailwind 3
  * installs the package without complaint and silently loses focus suppression
  * and popup transform origins, which is a styling bug with no error attached to

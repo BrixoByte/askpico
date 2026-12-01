@@ -1,10 +1,10 @@
-import { ContentTypes } from 'librechat-data-provider';
-import { logger, CLIENT_MESSAGE_SELECT } from '@librechat/data-schemas';
+import { ContentTypes } from 'pico-data-provider';
+import { logger, CLIENT_MESSAGE_SELECT } from '@pico/data-schemas';
 import type {
   FullToolCall,
   ToolCallPartResponse,
   SubagentAttachmentCallsResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type {
   MessageRequestValidation,

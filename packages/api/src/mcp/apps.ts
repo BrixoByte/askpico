@@ -1,13 +1,13 @@
 /**
- * Reimplemented here so `@librechat/api` (emitted as CommonJS) never statically
+ * Reimplemented here so `@pico/api` (emitted as CommonJS) never statically
  * imports the ESM-only `@modelcontextprotocol/ext-apps` package.
  */
 
-import { logger } from '@librechat/data-schemas';
-import { MCP_APP_MIME_TYPE } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { MCP_APP_MIME_TYPE } from 'pico-data-provider';
 import { McpError, ErrorCode } from '@modelcontextprotocol/sdk/types.js';
-import type { PluginAuthMethods, TokenMethods, IUser } from '@librechat/data-schemas';
-import type { TMCPAppOperationLimits } from 'librechat-data-provider';
+import type { PluginAuthMethods, TokenMethods, IUser } from '@pico/data-schemas';
+import type { TMCPAppOperationLimits } from 'pico-data-provider';
 import type { UpstreamTokenProvider } from './oauth/obo';
 import type { FlowStateManager } from '~/flow/manager';
 import type { MCPOAuthTokens } from './oauth';

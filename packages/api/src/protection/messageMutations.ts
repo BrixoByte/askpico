@@ -1,5 +1,5 @@
-import { hasActivePiiPatterns } from 'librechat-data-provider';
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import { hasActivePiiPatterns } from 'pico-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { CanonicalFileInspectionUser, GetCanonicalFilesForInspection } from './files';
 import type { ModelBoundContentInput } from '../middleware/modelBoundContent';
 import type { StoredMessageContentInput } from './adapters/submissions';

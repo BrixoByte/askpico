@@ -4,7 +4,7 @@
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { SESSION_KEY } from '~/utils/redirect';
 import SocialButton from '../SocialButton';
 import Login from '../Login';
@@ -16,8 +16,8 @@ jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useOutletContext: () => ({ startupConfig: mockConfig }),
 }));
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));

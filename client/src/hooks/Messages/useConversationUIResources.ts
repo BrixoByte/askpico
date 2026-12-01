@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useAtomValue } from 'jotai';
-import { Tools } from 'librechat-data-provider';
-import type { TAttachment, UIResource } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import type { TAttachment, UIResource } from 'pico-data-provider';
 import { conversationAttachmentsFamily } from '~/hooks/SSE/atoms';
 import { useOptionalMessagesOperations } from '~/Providers';
 

@@ -1,13 +1,13 @@
-const { logger } = require('@librechat/data-schemas');
-const { ErrorTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { ErrorTypes } = require('pico-data-provider');
 const { createSocialUser, handleExistingUser } = require('./process');
 const socialLogin = require('./socialLogin');
 const { findUser } = require('~/models');
-const { isEmailDomainAllowed, resolveAppConfigForUser } = require('@librechat/api');
+const { isEmailDomainAllowed, resolveAppConfigForUser } = require('@pico/api');
 const { getAppConfig } = require('~/server/services/Config');
 
-jest.mock('@librechat/data-schemas', () => {
-  const actualModule = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actualModule = jest.requireActual('@pico/data-schemas');
   return {
     ...actualModule,
     logger: {
@@ -23,8 +23,8 @@ jest.mock('./process', () => ({
   handleExistingUser: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: jest.fn().mockReturnValue(true),
   isEmailDomainAllowed: jest.fn().mockReturnValue(true),
   resolveAppConfigForUser: jest.fn().mockResolvedValue({
@@ -496,9 +496,7 @@ describe('socialLogin', () => {
     });
 
     it('should reject before the user lookup when the __base__ override excludes the domain', async () => {
-      isEmailDomainAllowed.mockImplementation(
-        jest.requireActual('@librechat/api').isEmailDomainAllowed,
-      );
+      isEmailDomainAllowed.mockImplementation(jest.requireActual('@pico/api').isEmailDomainAllowed);
       getAppConfig.mockImplementation(async (options) =>
         options?.baseOnly ? {} : { registration: { allowedDomains: ['corp.example'] } },
       );

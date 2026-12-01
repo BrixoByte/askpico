@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
-import { logger } from '@librechat/data-schemas';
-import { PrincipalType } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { PrincipalType } from 'pico-data-provider';
 import {
   ResourcePermissionsBusyError,
   ResourcePermissionsUnavailableError,

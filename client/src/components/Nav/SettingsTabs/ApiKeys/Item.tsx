@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { Plug, Trash2 } from 'lucide-react';
-import type { TAgentApiKeyListItem } from 'librechat-data-provider';
+import type { TAgentApiKeyListItem } from 'pico-data-provider';
 import { formatDate, formatRelativeTime, getExpiryStatus } from './utils';
 import DeleteKeyDialog from './DeleteKeyDialog';
 import { useLocalize } from '~/hooks';

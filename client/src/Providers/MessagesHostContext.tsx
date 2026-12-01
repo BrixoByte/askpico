@@ -1,13 +1,13 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useAtomValue } from 'jotai';
 import { useRecoilState, useRecoilValue } from 'recoil';
-import { EventSubagentActivityGroup } from '@librechat/chat/components';
-import { useUpdateFeedbackMutation } from 'librechat-data-provider/react-query';
+import { EventSubagentActivityGroup } from '@pico/chat/components';
+import { useUpdateFeedbackMutation } from 'pico-data-provider/react-query';
 import {
   setDefaultMessagesHost,
   useStreamedAttachments,
   revealedQueuedTurnFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   ForkEvents,
   MessageFeedbackWrite,
@@ -17,8 +17,8 @@ import type {
   ForkPreferences,
   ForkConversation,
   MessageAudioProps,
-} from '@librechat/chat/react';
-import type { Assistant, TMessage } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { Assistant, TMessage } from 'pico-data-provider';
 import {
   hasCopyableText,
   useNavigateToConvo,

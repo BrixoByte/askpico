@@ -18,8 +18,8 @@ jest.mock('react-router-dom', () => ({
 jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => ({ getQueryData: jest.fn() }),
 }));
-jest.mock('librechat-data-provider', () => ({ QueryKeys: { messages: 'messages' } }));
-jest.mock('@librechat/client', () => {
+jest.mock('pico-data-provider', () => ({ QueryKeys: { messages: 'messages' } }));
+jest.mock('@pico/client', () => {
   const Box = ({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
     <div {...props}>{children}</div>
   );

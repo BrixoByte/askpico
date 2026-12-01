@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { matchesQuery } from '@librechat/agents';
 import type { HookRegistry, HookOutput } from '@librechat/agents';
 import type {

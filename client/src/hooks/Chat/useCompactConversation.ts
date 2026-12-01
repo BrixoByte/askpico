@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { atom, useAtom } from 'jotai';
-import { useChatActions } from '@librechat/chat/react';
-import { Constants, isCompactedLeaf, isAssistantsEndpoint } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { useChatActions } from '@pico/chat/react';
+import { Constants, isCompactedLeaf, isAssistantsEndpoint } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { useLatestMessageSelect } from '~/hooks/Messages/useLatestMessage';
 import { useChatContext } from '~/Providers/ChatContext';
 

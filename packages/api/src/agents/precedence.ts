@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { AgentQueuedTurnMethods } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { AgentQueuedTurnMethods } from '@pico/data-schemas';
 import type { AgentContinueTriggerEnvelope } from './triggers/envelope';
 import { AgentTriggerExecutionError } from './triggers/host';
 

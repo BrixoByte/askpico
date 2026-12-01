@@ -1,5 +1,5 @@
-import { AuthTypeEnum, validateAndParseOpenAPISpec } from 'librechat-data-provider';
-import type { ActionAuth, ActionMetadata } from 'librechat-data-provider';
+import { AuthTypeEnum, validateAndParseOpenAPISpec } from 'pico-data-provider';
+import type { ActionAuth, ActionMetadata } from 'pico-data-provider';
 
 const authBoundaryFields: Array<keyof ActionAuth> = [
   'type',

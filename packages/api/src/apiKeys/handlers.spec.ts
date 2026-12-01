@@ -1,5 +1,5 @@
-import { ResourceType, PermissionBits } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { ResourceType, PermissionBits } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ApiKeyHandlerDependencies } from './handlers';
 import { createApiKeyHandlers } from './handlers';

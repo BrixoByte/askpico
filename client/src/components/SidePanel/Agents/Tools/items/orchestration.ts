@@ -1,4 +1,4 @@
-import type { AgentSubagentsConfig, GraphEdge } from 'librechat-data-provider';
+import type { AgentSubagentsConfig, GraphEdge } from 'pico-data-provider';
 
 /** Match the SDK: untyped, unconditional one-to-many edges default to direct. */
 export function isHandoffEdge(edge: GraphEdge): boolean {

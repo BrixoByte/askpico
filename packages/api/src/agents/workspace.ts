@@ -1,7 +1,7 @@
 import {
   DEFAULT_AGENT_CODE_ENVIRONMENT_CHOICES,
   resolveAllowedStatefulCodeEnvironments,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 

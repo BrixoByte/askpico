@@ -1,11 +1,11 @@
-import type { ResponseReviewView } from 'librechat-data-provider';
-export type { ChannelServiceBundle as ChannelBundle } from 'librechat-data-provider';
+import type { ResponseReviewView } from 'pico-data-provider';
+export type { ChannelServiceBundle as ChannelBundle } from 'pico-data-provider';
 export type {
   ChannelRunLease as Lease,
   ChannelRunLeaseRenewal as LeaseRenewal,
   ChannelResponseGrant as ResponseGrant,
   ChannelResponsePreparation as ResponsePreparation,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 export interface Review {
   url: string;
   actionId: string;

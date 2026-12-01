@@ -1,8 +1,8 @@
 import React from 'react';
+import { Constants } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { Constants } from 'librechat-data-provider';
 import { render, screen, waitFor } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import EditMessage from '../EditMessage';
 
 const mockMutateAsync = jest.fn();
@@ -18,7 +18,7 @@ jest.mock('~/store', () => ({
   default: { chatDirection: {} },
 }));
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useUpdateMessageMutation: () => ({
     mutateAsync: mockMutateAsync,
     isLoading: false,
@@ -44,8 +44,8 @@ jest.mock('~/hooks/Conversations/useGetAddedConvo', () => ({
   default: () => () => null,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 const message = {

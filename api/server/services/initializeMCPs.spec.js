@@ -16,7 +16,7 @@ jest.mock('mongoose', () => ({
   connection: { readyState: 1 },
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     error: jest.fn(),
@@ -93,7 +93,7 @@ jest.mock('~/models', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createMCPAppBindingCodec: jest.fn(() => mockAppBindingCodec),
   get createMCPPolicyResolver() {
     return mockCreateMCPPolicyResolver;
@@ -136,7 +136,7 @@ jest.mock('./Config/mcp', () => ({
   },
 }));
 
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const initializeMCPs = require('./initializeMCPs');
 
 describe('initializeMCPs', () => {

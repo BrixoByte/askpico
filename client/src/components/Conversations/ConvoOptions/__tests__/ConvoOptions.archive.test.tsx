@@ -32,12 +32,12 @@ jest.mock('~/utils', () => ({
   cn: (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' '),
   rowActionClasses: () => 'row-action',
 }));
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   QueryKeys: { messages: 'messages' },
   PermissionTypes: { SHARED_LINKS: 'shared_links' },
   Permissions: { CREATE: 'create' },
 }));
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   DropdownPopup: ({
     trigger,
     items,

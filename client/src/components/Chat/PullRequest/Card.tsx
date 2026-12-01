@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { ExternalLink, Gitlab } from 'lucide-react';
-import { Button, Chip, GithubIcon, TooltipAnchor } from '@librechat/client';
-import type { PullRequestProvider, TConversationPullRequest } from 'librechat-data-provider';
+import { Button, Chip, GithubIcon, TooltipAnchor } from '@pico/client';
+import type { PullRequestProvider, TConversationPullRequest } from 'pico-data-provider';
 import type { ComponentType } from 'react';
 import { presentPullRequest } from './status';
 import { useLocalize } from '~/hooks';

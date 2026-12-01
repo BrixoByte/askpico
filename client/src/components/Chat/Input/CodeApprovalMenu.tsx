@@ -1,9 +1,9 @@
 import * as Ariakit from '@ariakit/react';
-import { TooltipAnchor } from '@librechat/client';
+import { TooltipAnchor } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, Constants } from 'librechat-data-provider';
+import { QueryKeys, Constants } from 'pico-data-provider';
 import { Check, ChevronDown, FilePen, FileQuestionMark, FileTerminal } from 'lucide-react';
-import type { TConversation, CodeApprovalMode, CodeEnvironmentMode } from 'librechat-data-provider';
+import type { TConversation, CodeApprovalMode, CodeEnvironmentMode } from 'pico-data-provider';
 import type { LucideIcon } from 'lucide-react';
 import type { SetterOrUpdater } from 'recoil';
 import type { TranslationKeys } from '~/hooks';

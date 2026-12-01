@@ -1,7 +1,7 @@
 const axios = require('axios');
 const fetch = require('node-fetch');
 const { v4: uuidv4 } = require('uuid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { Tool } = require('@librechat/agents/langchain/tools');
 const {
   applyAxiosProxyConfig,
@@ -10,8 +10,8 @@ const {
   getHttpsProxyAgent,
   resolveFluxResultRequest,
   createImageToolArtifact,
-} = require('@librechat/api');
-const { FileContext, ContentTypes } = require('librechat-data-provider');
+} = require('@pico/api');
+const { FileContext, ContentTypes } = require('pico-data-provider');
 
 const fluxApiJsonSchema = {
   type: 'object',

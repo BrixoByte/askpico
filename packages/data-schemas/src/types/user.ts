@@ -3,7 +3,7 @@ import type {
   RefillIntervalUnit,
   BalanceRefillMode,
   StatefulCodeEnvironment,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 
 export interface IUser extends Document {

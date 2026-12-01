@@ -20,7 +20,7 @@ import type {
   TToolCallPreviewsConfig,
   SkillSyncConfig,
   FiltersConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type JsonSchemaType = {
   type: 'string' | 'number' | 'integer' | 'float' | 'boolean' | 'array' | 'object';

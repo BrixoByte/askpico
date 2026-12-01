@@ -8,7 +8,7 @@
  */
 const { installRecorder } = require('./model-replay');
 
-/** @type {import('@librechat/api').TestRunHook} */
+/** @type {import('@pico/api').TestRunHook} */
 module.exports = function recordModelHook(run, context) {
   const graph = run?.Graph;
   if (!graph) {

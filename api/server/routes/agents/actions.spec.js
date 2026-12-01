@@ -1,14 +1,14 @@
 const express = require('express');
 const request = require('supertest');
-const { PermissionBits } = require('librechat-data-provider');
+const { PermissionBits } = require('pico-data-provider');
 
 const mockEncryptMetadata = jest.fn();
 const mockDecryptMetadata = jest.fn();
 const mockDomainParser = jest.fn();
 const mockGetResourcePermissionsMap = jest.fn().mockResolvedValue(new Map());
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   generateCheckAccess: jest.fn(() => (_req, _res, next) => next()),
   isActionDomainAllowed: jest.fn().mockResolvedValue(true),
 }));

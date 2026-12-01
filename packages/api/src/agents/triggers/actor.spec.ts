@@ -2,7 +2,7 @@ import type {
   IAgentEventActorReconciliation,
   IAgentEventActorState,
   IAgentEventActorSuspension,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { EventActorInterrupt } from '@librechat/agents';
 import {
   captureAgentEventCheckpoint,

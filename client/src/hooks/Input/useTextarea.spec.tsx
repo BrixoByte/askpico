@@ -1,5 +1,5 @@
+import { Constants, EToolResources } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { Constants, EToolResources } from 'librechat-data-provider';
 import type { UploadLifecycleCallbacks } from '~/hooks/Files/useFileHandling';
 import type { PasteAsFileContext } from '~/utils/files';
 import {
@@ -55,7 +55,7 @@ jest.mock('recoil', () => ({
   ),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: jest.fn(() => ({ showToast: mockShowToast })),
 }));
 
@@ -126,8 +126,8 @@ jest.mock('~/Providers', () => ({
   useUploadModalContext: jest.fn(() => ({ openModal: mockOpenModal })),
 }));
 
-jest.mock('@librechat/chat', () => ({
-  ...jest.requireActual('@librechat/chat'),
+jest.mock('@pico/chat', () => ({
+  ...jest.requireActual('@pico/chat'),
   resolveComposerKeyDown: jest.fn(),
 }));
 
@@ -475,7 +475,7 @@ describe('useTextarea long-paste fallback', () => {
   it('reinserts a failed paste at its anchor when another tab owns the draft', async () => {
     /** The ownership guard skips the only durable copy of the paste, so this callback is all that
      * is left holding it: refusing because the composer moved on would lose the text outright. */
-    localStorage.setItem('librechat-live-tab:other-tab', JSON.stringify({ seenAt: Date.now() }));
+    localStorage.setItem('pico-live-tab:other-tab', JSON.stringify({ seenAt: Date.now() }));
     localStorage.setItem(
       'filesDraft_convo-1',
       JSON.stringify({ fileIds: ['other-tab-file'], pendingPastes: {}, tabId: 'other-tab' }),

@@ -1,8 +1,8 @@
 import React from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
 import { QueryClient, QueryObserver, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { applyServerReplyStamp, updateConvoInAllQueries } from '~/utils';
 import useUnseenConversations from '../useUnseenConversations';
 

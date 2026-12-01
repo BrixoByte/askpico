@@ -1,5 +1,5 @@
-import { Constants } from 'librechat-data-provider';
-import type { Agents, TPendingSteer } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { Agents, TPendingSteer } from 'pico-data-provider';
 import type { ResumableHost, StreamStatusResponse } from './host';
 import type { GenerationProtocolVersion } from '../protocol';
 import type { ResumableSubscription } from './subscription';

@@ -1,16 +1,10 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
+import { resolveAskUserQuestionPart } from '@pico/chat';
 import { renderHook, act } from '@testing-library/react';
-import { resolveAskUserQuestionPart } from '@librechat/chat';
-import { useStepHandler, phaseReceipts } from '@librechat/chat/react';
+import { useStepHandler, phaseReceipts } from '@pico/chat/react';
 import { useStore, useAtomValue, createStore, Provider as JotaiProvider } from 'jotai';
-import {
-  Constants,
-  StepTypes,
-  StepEvents,
-  ContentTypes,
-  ToolCallTypes,
-} from 'librechat-data-provider';
+import { Constants, StepTypes, StepEvents, ContentTypes, ToolCallTypes } from 'pico-data-provider';
 import {
   activeSubagentPanel,
   listRegisteredSubagentProgressKeys,
@@ -19,7 +13,7 @@ import {
   subagentParentStreamOpenByToolCallId,
   subagentProgressByToolCallId,
   subagentProgressKey,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   TMessageContentParts,
   SummaryContentPart,
@@ -30,8 +24,8 @@ import type {
   SubagentUpdateEvent,
   PtcToolCallEvent,
   Agents,
-} from 'librechat-data-provider';
-import type { ActiveSubagentPanel } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { ActiveSubagentPanel } from '@pico/chat/react';
 import type { PtcTrace, PtcTraceEntry } from '~/common';
 import { ptcTraceByToolCallId, ptcTraceKey, PTC_TRACE_MAX_ENTRIES } from '~/hooks/SSE/ptc';
 import { sandboxStartingByToolCallId } from '~/hooks/SSE/sandbox';

@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { MCPIcon, OpenAIMinimalIcon } from '@librechat/client';
+import { MCPIcon, OpenAIMinimalIcon } from '@pico/client';
 import {
   Bot,
   Brain,
@@ -18,8 +18,8 @@ import {
   isParamEndpoint,
   isAgentsEndpoint,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
-import type { TInterfaceConfig, TEndpointsConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TInterfaceConfig, TEndpointsConfig } from 'pico-data-provider';
 import type { NavLink } from '~/common';
 import {
   useAgentCapabilities,

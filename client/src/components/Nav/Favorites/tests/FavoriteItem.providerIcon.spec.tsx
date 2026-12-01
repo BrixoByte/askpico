@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import type { TEndpointsConfig } from 'librechat-data-provider';
+import type { TEndpointsConfig } from 'pico-data-provider';
 import type { FavoriteModel } from '~/store/favorites';
 import FavoriteItem from '../FavoriteItem';
 

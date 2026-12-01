@@ -12,10 +12,10 @@
  */
 import React from 'react';
 import { act } from '@testing-library/react';
+import { SkillsScope } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { SkillsScope } from 'librechat-data-provider';
 import { render, screen } from '@testing-library/react';
-import type { TSkillSummary } from 'librechat-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 
 const CONVO_ID = 'convo-1';
 
@@ -40,8 +40,8 @@ jest.mock('jotai', () => ({
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   pendingManualSkillsByConvoId: () => 'pending-manual-skills',
   showSkillsPopoverFamily: () => 'show-skills-popover',
 }));
@@ -87,8 +87,8 @@ jest.mock('~/hooks', () => ({
   useSkillActiveState: () => ({ isActive: mockIsActive }),
 }));
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     Spinner: () => null,

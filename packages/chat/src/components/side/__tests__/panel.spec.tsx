@@ -3,9 +3,9 @@
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { atom, useAtom, useAtomValue, Provider, createStore } from 'jotai';
+import { Constants, ContentTypes, EModelEndpoint } from 'pico-data-provider';
 import { act, render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { Constants, ContentTypes, EModelEndpoint } from 'librechat-data-provider';
-import type { TMessage, ChatEvent, TConversation } from 'librechat-data-provider';
+import type { TMessage, ChatEvent, TConversation } from 'pico-data-provider';
 import type { ChatStream, ChatTransport, QueuedMessage, ChatSendRequest } from '../../../core';
 import type { SideChatHost, SideChatSurfaceProps } from '../../../react/side/host';
 import type { SideChat } from '../../../react/side/state';

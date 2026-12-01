@@ -28,14 +28,14 @@ const {
   resolvePullRequestCapabilities,
   resolvePreLoginAppConfig,
   withSafePolicyLinks,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   DEFAULT_MCP_APP_CSP_LIMITS,
   EModelEndpoint,
   defaultSocialLogins,
   resolveMCPAppsPolicy,
-} = require('librechat-data-provider');
-const { logger, SystemCapabilities, configCapability } = require('@librechat/data-schemas');
+} = require('pico-data-provider');
+const { logger, SystemCapabilities, configCapability } = require('@pico/data-schemas');
 const { hasCapability, getHeldCapabilities } = require('~/server/middleware/roles/capabilities');
 const { getLdapConfig } = require('~/server/services/Config/ldap');
 const { getRumConfig } = require('~/server/services/Config/rum');

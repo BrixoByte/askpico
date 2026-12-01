@@ -1,4 +1,4 @@
-import type { IThemeAppearance, ThemeDefinition, IThemeRGB } from 'librechat-data-provider';
+import type { IThemeAppearance, ThemeDefinition, IThemeRGB } from 'pico-data-provider';
 
 /**
  * ClickHouse reference theme, built from Click UI's design tokens

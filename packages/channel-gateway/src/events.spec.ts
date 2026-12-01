@@ -1,5 +1,5 @@
 import { createHmac } from 'node:crypto';
-import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'pico-data-provider';
 import type { ChannelBundle } from './types';
 import {
   eventTimestampUs,

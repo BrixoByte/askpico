@@ -1,5 +1,5 @@
-import type { ScheduleMCPConsentStorage, ScheduleConsentSnapshot } from '@librechat/data-schemas';
-import type { ScheduledMCPIdentity, ScheduledMCPTarget } from 'librechat-data-provider';
+import type { ScheduleMCPConsentStorage, ScheduleConsentSnapshot } from '@pico/data-schemas';
+import type { ScheduledMCPIdentity, ScheduledMCPTarget } from 'pico-data-provider';
 import { pinStorage, untouchedSince, admitsDefinitions } from './execution.helper';
 import { createScheduleMCPConsentHandlers } from './handlers';
 import { createScheduleMCPConsentService } from './service';

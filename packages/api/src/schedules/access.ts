@@ -1,11 +1,6 @@
-import { logger, ResourceCapabilityMap } from '@librechat/data-schemas';
-import {
-  ResourceType,
-  Permissions,
-  PermissionBits,
-  PermissionTypes,
-} from 'librechat-data-provider';
-import type { SystemCapability } from '@librechat/data-schemas';
+import { logger, ResourceCapabilityMap } from '@pico/data-schemas';
+import { ResourceType, Permissions, PermissionBits, PermissionTypes } from 'pico-data-provider';
+import type { SystemCapability } from '@pico/data-schemas';
 import type { ScheduleUserContext } from './types';
 
 type AgentAccess = 'ok' | 'missing' | 'forbidden';

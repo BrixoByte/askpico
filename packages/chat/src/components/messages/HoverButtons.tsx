@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback, useContext, memo } from 'react';
 import { Copy, Check } from 'lucide';
-import { getSpeechText, findMessageById, isUserInitiatedCompaction } from 'librechat-data-provider';
+import { getSpeechText, findMessageById, isUserInitiatedCompaction } from 'pico-data-provider';
 import {
   Button,
   EditIcon,
@@ -9,8 +9,8 @@ import {
   ContinueIcon,
   TooltipAnchor,
   RegenerateIcon,
-} from '@librechat/client';
-import type { TConversation, TMessage, TFeedback } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TConversation, TMessage, TFeedback } from 'pico-data-provider';
 import type { NamedExoticComponent, ReactNode } from 'react';
 import { MessageAudioSlot, useMessagesHost } from '../../react/messages/host';
 import useGenerationsByLatest from '../../react/messages/generations';
@@ -120,7 +120,7 @@ let toolbarIcons: ToolbarIcons | undefined;
  * toolbar of every row in the thread, and an element built in that render is a new `icon` prop:
  * `HoverButton`'s memo then fails for each button of each row, and the tooltip and button under
  * it render again for nothing. Built on first use, since this module must not read
- * `@librechat/client` while it loads.
+ * `@pico/client` while it loads.
  */
 function getToolbarIcons(): ToolbarIcons {
   toolbarIcons ??= {

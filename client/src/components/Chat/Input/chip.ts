@@ -1,4 +1,4 @@
-import { composerChipClasses } from '@librechat/chat/components';
+import { composerChipClasses } from '@pico/chat/components';
 
 const {
   chipClasses,

@@ -5,7 +5,7 @@ import {
   logger,
   normalizeSkillFrontmatterKeys,
   deriveStructuredFrontmatterFields,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   AGENT_BACKGROUND_COMPLETION_RESULT_MAX_CHARS_DEFAULT,
   CODE_ENVIRONMENT_READ_FILE_DEFAULT_LINES,
@@ -13,7 +13,7 @@ import {
   hasActivePiiFields,
   hasActivePiiPatterns,
   hasToolCallErrorPrefix,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   LCTool,
   FileRefs,
@@ -33,8 +33,8 @@ import type {
   BackgroundToolResultClaim,
   DeleteSkillResult,
   ValidationIssue,
-} from '@librechat/data-schemas';
-import type { CodeEnvRef, CodeWorkspaceOperation, PtcToolCallEvent } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { CodeEnvRef, CodeWorkspaceOperation, PtcToolCallEvent } from 'pico-data-provider';
 import type { StructuredToolInterface } from '@librechat/agents/langchain/tools';
 import type { CodeEnvFile, CodeSessionContext } from '@librechat/agents';
 import type {

@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createContentAggregator } from '@librechat/agents';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { Redis, Cluster } from 'ioredis';
 import type { IJobStore } from '~/stream/interfaces/IJobStore';
 import type * as t from '~/types';

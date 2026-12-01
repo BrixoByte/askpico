@@ -35,7 +35,7 @@ jest.mock('~/utils', () => ({
 import React from 'react';
 import { renderHook, act } from '@testing-library/react';
 import { useRecoilValue } from 'recoil';
-import { Constants, LocalStorageKeys } from 'librechat-data-provider';
+import { Constants, LocalStorageKeys } from 'pico-data-provider';
 import { useChatFormContext } from '~/Providers';
 import { useGetFiles } from '~/data-provider';
 import { hasInFlightUpload } from '~/hooks/Files/useFileHandling';
@@ -74,9 +74,9 @@ const makeTextAreaRef = (value = '') =>
 /** The registry `isTabLive` reads. A stamped tab keeps its claim only while it keeps reporting,
  * so a scenario about another tab has to say whether that tab is still open. */
 const markTabLive = (tabId: string): void =>
-  localStorage.setItem(`librechat-live-tab:${tabId}`, JSON.stringify({ seenAt: Date.now() }));
+  localStorage.setItem(`pico-live-tab:${tabId}`, JSON.stringify({ seenAt: Date.now() }));
 
-const markTabGone = (tabId: string): void => localStorage.removeItem(`librechat-live-tab:${tabId}`);
+const markTabGone = (tabId: string): void => localStorage.removeItem(`pico-live-tab:${tabId}`);
 
 beforeEach(() => {
   localStorage.clear();
@@ -120,7 +120,7 @@ describe('useAutoSave — conversation switching', () => {
         jest.advanceTimersByTime(160_000);
         await Promise.resolve();
       });
-      expect(localStorage.getItem('librechat-live-tab:expired-owner')).toBeNull();
+      expect(localStorage.getItem('pico-live-tab:expired-owner')).toBeNull();
       expect(getFilesDraft(Constants.PENDING_CONVO).fileIds).toEqual([]);
       expect(getFilesDraft('lease-destination').fileIds).toEqual(['lease-file']);
       expect(result.current.has('lease-file')).toBe(true);
@@ -1513,9 +1513,7 @@ describe('useAutoSave — file cache updates', () => {
       expect(getFilesDraft(Constants.PENDING_CONVO).fileIds).toEqual(['queued-file']);
       markTabGone('blocking-owner');
       act(() =>
-        window.dispatchEvent(
-          new StorageEvent('storage', { key: 'librechat-live-tab:blocking-owner' }),
-        ),
+        window.dispatchEvent(new StorageEvent('storage', { key: 'pico-live-tab:blocking-owner' })),
       );
       expect(getFilesDraft(Constants.PENDING_CONVO).fileIds).toEqual([]);
       expect(getFilesDraft('blocked-destination').fileIds).toEqual(['queued-file']);

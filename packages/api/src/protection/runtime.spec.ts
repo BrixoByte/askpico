@@ -1,7 +1,7 @@
 import { RE2JS, RE2Set } from 're2js';
-import { logger } from '@librechat/data-schemas';
-import { FILTER_PII_STARTER_PATTERNS } from 'librechat-data-provider';
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { FILTER_PII_STARTER_PATTERNS } from 'pico-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { ContentFieldMap, ContentSource, TextContentFragment } from './types';
 import {
   createConfiguredContentInspector,
@@ -11,7 +11,7 @@ import {
 import { ContentTraversalLimitError } from './adapters/nested';
 import { extractChatContent } from './adapters/chat';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

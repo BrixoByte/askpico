@@ -1,4 +1,4 @@
-import type { StatefulCodeEnvironment } from 'librechat-data-provider';
+import type { StatefulCodeEnvironment } from 'pico-data-provider';
 import type { CodeExecutionContext } from './execution';
 import {
   markSandboxReady,

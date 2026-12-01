@@ -7,8 +7,8 @@ import {
   getHeaderModelName,
   MinimalHoverButtons,
   getMessageRowWidthClass,
-} from '@librechat/chat/components';
-import type { TMessage } from 'librechat-data-provider';
+} from '@pico/chat/components';
+import type { TMessage } from 'pico-data-provider';
 import type { TMessageProps, TMessageIcon } from '~/common';
 import { getHeaderPrefixForScreenReader, getMessageAriaLabel } from '~/utils';
 import SearchContent, { rendersMarkdownLite } from './Content/SearchContent';

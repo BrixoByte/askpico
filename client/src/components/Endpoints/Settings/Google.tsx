@@ -5,8 +5,8 @@ import {
   presetSettings,
   applyModelAwareDefaults,
   clampSettingRange,
-} from 'librechat-data-provider';
-import type { SettingsConfiguration, SettingDefinition } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { SettingsConfiguration, SettingDefinition } from 'pico-data-provider';
 import type { TModelSelectProps } from '~/common';
 import { componentMapping } from '~/components/SidePanel/Parameters/components';
 import { useGetEndpointsQuery } from '~/data-provider';

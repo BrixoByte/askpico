@@ -1,5 +1,5 @@
-import { FileSources } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 
 type PreviewKind = 'pdf' | 'text' | false;
 

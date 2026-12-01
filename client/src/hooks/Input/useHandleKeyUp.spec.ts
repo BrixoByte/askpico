@@ -16,8 +16,8 @@ jest.mock('jotai', () => ({
   ),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   showSkillsPopoverFamily: (idx: number) => `showSkillsPopoverFamily-${idx}`,
 }));
 

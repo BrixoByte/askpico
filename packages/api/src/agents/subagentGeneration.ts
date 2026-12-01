@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { EModelEndpoint, StepEvents } from 'librechat-data-provider';
-import type { Agents, SubagentContentFrame, TMessageContentParts } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { EModelEndpoint, StepEvents } from 'pico-data-provider';
+import type { Agents, SubagentContentFrame, TMessageContentParts } from 'pico-data-provider';
 import type { GenerationJobManagerClass, TerminalJobClaim } from '~/stream/GenerationJobManager';
 import type { FinalMessageFields, ServerSentEvent } from '~/types';
 import { createSubagentContentFold } from './subagentContent';

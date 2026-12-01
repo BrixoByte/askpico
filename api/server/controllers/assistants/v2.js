@@ -1,6 +1,6 @@
-const { logger } = require('@librechat/data-schemas');
-const { resolveAssistantToolPermissions } = require('@librechat/api');
-const { ToolCallTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { resolveAssistantToolPermissions } = require('@pico/api');
+const { ToolCallTypes } = require('pico-data-provider');
 const validateAuthor = require('~/server/middleware/assistants/validateAuthor');
 const { validateAndUpdateTool } = require('~/server/services/ActionService');
 const {

@@ -11,7 +11,7 @@ const {
   createModels,
   tenantStorage,
   SystemCapabilities,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const {
   Tools,
   SkillsScope,
@@ -24,7 +24,7 @@ const {
   ResourceType,
   actionDelimiter,
   InstructionsPromptErrorCode,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
 // Only mock the dependencies that are not database-related
@@ -52,8 +52,8 @@ jest.mock('sharp', () =>
   })),
 );
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   mergeDeploymentSkillIds: jest.fn((ids) => ids),
   refreshS3Url: jest.fn(),
 }));
@@ -72,7 +72,7 @@ jest.mock('~/server/services/PermissionService', () => ({
 
 jest.mock('~/models', () => {
   const mongoose = require('mongoose');
-  const { createMethods } = require('@librechat/data-schemas');
+  const { createMethods } = require('@pico/data-schemas');
   const methods = createMethods(mongoose, {
     removeAllPermissions: jest.fn().mockResolvedValue(undefined),
   });
@@ -119,7 +119,7 @@ const {
   createAgentManagementUpdateHandler,
   mergeDeploymentSkillIds,
   refreshS3Url,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { grantPermission } = require('~/server/services/PermissionService');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
@@ -128,7 +128,7 @@ const { promptService } = require('~/server/services/Prompts');
 const db = require('~/models');
 
 /**
- * @type {import('mongoose').Model<import('@librechat/data-schemas').IAgent>}
+ * @type {import('mongoose').Model<import('@pico/data-schemas').IAgent>}
  */
 let Agent;
 let AclEntry;

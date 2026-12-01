@@ -1,4 +1,4 @@
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import { lastVisibleContentIdx } from '../../core/parts/activityLabels';
 import { useBranchTailSelect } from '../latest';
 import { useThreadInterest } from './follows';

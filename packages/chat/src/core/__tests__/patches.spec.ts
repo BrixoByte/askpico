@@ -1,4 +1,4 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
@@ -6,7 +6,7 @@ import type {
   TSteerAppliedEvent,
   TActivityLabelEvent,
   TReasoningLabelEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { ResumableRun, ResponsePatcher, ResumableSubscription } from '../resumable';
 import { createHost, createScheduler } from '../__fixtures__/resumable';
 

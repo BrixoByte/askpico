@@ -21,15 +21,10 @@
  */
 
 import { RecoilRoot } from 'recoil';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { render } from '@testing-library/react';
 import { Provider as JotaiProvider } from 'jotai';
-import type {
-  TFile,
-  TAttachment,
-  TFilePreview,
-  TAttachmentMetadata,
-} from 'librechat-data-provider';
+import type { TFile, TAttachment, TFilePreview, TAttachmentMetadata } from 'pico-data-provider';
 
 const mockUseFilePreview = jest.fn();
 jest.mock('~/data-provider', () => ({
@@ -37,9 +32,9 @@ jest.mock('~/data-provider', () => ({
 }));
 jest.mock('~/hooks/useLocalize', () => () => (key: string) => key);
 
-import { useAttachments } from '@librechat/chat/components';
-import { setDefaultMessagesHost, useStreamedAttachments } from '@librechat/chat/react';
-import type { MessagesHost } from '@librechat/chat/react';
+import { useAttachments } from '@pico/chat/components';
+import { setDefaultMessagesHost, useStreamedAttachments } from '@pico/chat/react';
+import type { MessagesHost } from '@pico/chat/react';
 import useAttachmentPreviewSync from '../useAttachmentPreviewSync';
 
 /** The one host member `useAttachments` reads: the streamed map this regression writes through. */

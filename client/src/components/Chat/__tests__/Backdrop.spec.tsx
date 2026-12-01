@@ -1,7 +1,7 @@
 import React from 'react';
 import '@testing-library/jest-dom';
 import { render, act, screen } from '@testing-library/react';
-import { applyResolvedTheme, clearAppliedTheme, resolveTheme } from '@librechat/client';
+import { applyResolvedTheme, clearAppliedTheme, resolveTheme } from '@pico/client';
 import WelcomeBackdrop, { registerWelcomeBackdrop } from '../Backdrop';
 import { bundledThemes } from '~/Providers/bootVersion';
 

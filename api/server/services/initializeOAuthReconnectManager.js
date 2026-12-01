@@ -1,9 +1,6 @@
-const { logger, getTenantId } = require('@librechat/data-schemas');
-const {
-  prepareMCPAuthorizationMutation,
-  createOAuthReconnectionTracker,
-} = require('@librechat/api');
-const { CacheKeys } = require('librechat-data-provider');
+const { logger, getTenantId } = require('@pico/data-schemas');
+const { prepareMCPAuthorizationMutation, createOAuthReconnectionTracker } = require('@pico/api');
+const { CacheKeys } = require('pico-data-provider');
 const { createOAuthReconnectionManager, getFlowStateManager, getMCPManager } = require('~/config');
 const { findToken, updateToken, createToken, deleteTokens } = require('~/models');
 const { getLogStores } = require('~/cache');

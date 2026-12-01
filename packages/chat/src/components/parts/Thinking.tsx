@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ChevronDown, Lightbulb } from 'lucide-react';
 import { ChevronDown as ChevronDownNode, ChevronUp as ChevronUpNode } from 'lucide';
-import { Button, MorphIcon, Shimmer, TooltipAnchor, useLocalize } from '@librechat/client';
+import { Button, MorphIcon, Shimmer, TooltipAnchor, useLocalize } from '@pico/client';
 import type { FC, FocusEvent, MouseEvent, NamedExoticComponent } from 'react';
 import { useMessagePartsHost } from '../../react/host';
 import useExpandCollapse from './useExpandCollapse';

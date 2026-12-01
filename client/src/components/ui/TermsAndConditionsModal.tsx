@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { OGDialog, Button, OGDialogTemplate, useToastContext } from '@librechat/client';
-import type { TTermsOfService } from 'librechat-data-provider';
+import { OGDialog, Button, OGDialogTemplate, useToastContext } from '@pico/client';
+import type { TTermsOfService } from 'pico-data-provider';
 import MarkdownLite from '~/components/Chat/Messages/Content/MarkdownLite';
 import { useAcceptTermsMutation } from '~/data-provider';
 import { useLocalize } from '~/hooks';

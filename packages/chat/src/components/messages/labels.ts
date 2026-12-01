@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 
 /** The keys these labels read, so any app's localize function that knows them fits. */
 type LabelKey =

@@ -11,7 +11,7 @@ import { run, repoRoot, inOneProject } from './lint.helpers';
 const PROBE = `
 process.env.DEBUG_CONSOLE = 'true';
 process.env.CONSOLE_JSON = 'false';
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const chunks = [];
 const write = process.stdout.write.bind(process.stdout);
 process.stdout.write = (chunk) => { chunks.push(String(chunk)); return true; };

@@ -1,5 +1,5 @@
 import { FormProvider, useForm } from 'react-hook-form';
-import { MAX_MCP_ICON_PATH_LENGTH } from 'librechat-data-provider';
+import { MAX_MCP_ICON_PATH_LENGTH } from 'pico-data-provider';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type * as ReactNS from 'react';
@@ -20,7 +20,7 @@ jest.mock('~/components/ui/CustomIcon', () => {
   };
 });
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual<typeof ReactNS>('react');
   return {
     Button: ({ children, ...props }: { children: ReactNode }) =>

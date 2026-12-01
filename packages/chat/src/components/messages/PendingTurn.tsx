@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useAtomValue } from 'jotai';
-import { useLocalize } from '@librechat/client';
-import type { TMessage } from 'librechat-data-provider';
+import { useLocalize } from '@pico/client';
 import type { ReactElement, RefObject } from 'react';
+import type { TMessage } from 'pico-data-provider';
 import { hasRevealSuccessor, buildRevealedMessage } from '../../react/steering/useQueuedTurnReveal';
 import { getHeaderPrefixForScreenReader, getMessageAriaLabel } from './labels';
 import { useQueuedTurnPortal } from '../composer/steering/QueuedTurnPortal';

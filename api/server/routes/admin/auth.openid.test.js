@@ -104,8 +104,8 @@ jest.mock('~/server/middleware', () => {
 });
 
 const passport = require('passport');
-const { CacheKeys } = require('librechat-data-provider');
-const { logger } = require('@librechat/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
+const { logger } = require('@pico/data-schemas');
 const { setupOpenId } = require('~/strategies/openidStrategy');
 const adminAuthRouter = require('./auth');
 

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { SharedSlackRouteLookup } from 'librechat-data-provider';
+import type { SharedSlackRouteLookup } from 'pico-data-provider';
 import type { SlackWebhookRequest } from '../events';
 import { interactionSchema } from '../app';
 

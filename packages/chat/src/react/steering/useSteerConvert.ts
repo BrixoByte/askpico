@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
 import { v4 } from 'uuid';
 import { useStore } from 'jotai';
-import type { TPendingSteer } from 'librechat-data-provider';
+import type { TPendingSteer } from 'pico-data-provider';
 import type {
   GenerationProtocolVersion,
   QueuedMessage,

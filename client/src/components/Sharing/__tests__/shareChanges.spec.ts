@@ -1,5 +1,5 @@
-import { AccessRoleIds, PrincipalType } from 'librechat-data-provider';
-import type { TPrincipal } from 'librechat-data-provider';
+import { AccessRoleIds, PrincipalType } from 'pico-data-provider';
+import type { TPrincipal } from 'pico-data-provider';
 import { computeShareChanges, dedupeNewShares, principalKey } from '../shareChanges';
 
 const principal = (over: Partial<TPrincipal>): TPrincipal => ({

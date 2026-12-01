@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import type { Locator, Page } from '@playwright/test';
-import type { GraphEdge } from 'librechat-data-provider';
+import type { GraphEdge } from 'pico-data-provider';
 import type { AgentDetail } from './agents.helpers';
 import {
   cleanupAgent,

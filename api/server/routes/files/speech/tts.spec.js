@@ -8,18 +8,18 @@ const mockBlockResponse = {
   field: 'text',
 };
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   inspectContent: jest.fn(),
   extractStoredMessageContent: jest.fn((input) => [input]),
   contentFilterBlockResponse: jest.fn(() => mockBlockResponse),
   restoreTenantContextFromReq: (req, res, next) => next(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn() },
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   CacheKeys: { AUDIO_RUNS: 'audio-runs' },
   hasActivePiiFields: jest.fn((pii, candidates) => {
     if (pii == null) {
@@ -49,7 +49,7 @@ const {
   inspectContent,
   extractStoredMessageContent,
   contentFilterBlockResponse,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { textToSpeech } = require('~/server/services/Files/Audio');
 const router = require('./tts');
 

@@ -2,7 +2,7 @@ import os from 'os';
 import path from 'path';
 import { Types } from 'mongoose';
 import { promises as fs } from 'fs';
-import type { ISkillFile } from '@librechat/data-schemas';
+import type { ISkillFile } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { SkillDeletionProgress } from './deletion';
 import type { SkillsHandlersDeps } from './handlers';

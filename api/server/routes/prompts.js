@@ -1,15 +1,6 @@
 const express = require('express');
-const {
-  generateCheckAccess,
-  createPromptHandlers,
-  invalidateLinkedPrompt,
-} = require('@librechat/api');
-const {
-  CacheKeys,
-  Permissions,
-  PermissionBits,
-  PermissionTypes,
-} = require('librechat-data-provider');
+const { generateCheckAccess, createPromptHandlers, invalidateLinkedPrompt } = require('@pico/api');
+const { CacheKeys, Permissions, PermissionBits, PermissionTypes } = require('pico-data-provider');
 const {
   canAccessPromptGroupResource,
   canAccessPromptViaGroup,

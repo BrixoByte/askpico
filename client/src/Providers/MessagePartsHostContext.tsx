@@ -1,14 +1,14 @@
 import { useCallback, useMemo } from 'react';
+import { useToastContext } from '@pico/client';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { useToastContext } from '@librechat/client';
-import { dataService } from 'librechat-data-provider';
-import { AnimatedText } from '@librechat/chat/components';
-import { setDefaultMessagePartsHost, pendingSteersByConvoId } from '@librechat/chat/react';
+import { dataService } from 'pico-data-provider';
+import { AnimatedText } from '@pico/chat/components';
+import { setDefaultMessagePartsHost, pendingSteersByConvoId } from '@pico/chat/react';
 import {
   liveAppliedSteerFamily,
   liveAppliedSteerIdsAtom,
   escalatingSteerFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   useRecoilCallback,
   useRecoilState,
@@ -16,7 +16,7 @@ import {
   useResetRecoilState,
   useSetRecoilState,
 } from 'recoil';
-import type { ToolCallChrome } from '@librechat/chat/react';
+import type { ToolCallChrome } from '@pico/chat/react';
 import type { TOptions } from 'i18next';
 import type {
   MessagePartArtifactPanel,
@@ -212,4 +212,4 @@ export const appMessagePartsHost: MessagePartsHost = {
 
 setDefaultMessagePartsHost(appMessagePartsHost);
 
-export { MessagePartsHostProvider, useMessagePartsHost } from '@librechat/chat/react';
+export { MessagePartsHostProvider, useMessagePartsHost } from '@pico/chat/react';

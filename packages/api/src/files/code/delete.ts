@@ -1,6 +1,6 @@
-import { FileContext, EModelEndpoint, getCodeEnvRefs } from 'librechat-data-provider';
-import type { ClearFileCodeEnvRefsParams } from '@librechat/data-schemas';
-import type { CodeEnvReferenceSet } from 'librechat-data-provider';
+import { FileContext, EModelEndpoint, getCodeEnvRefs } from 'pico-data-provider';
+import type { ClearFileCodeEnvRefsParams } from '@pico/data-schemas';
+import type { CodeEnvReferenceSet } from 'pico-data-provider';
 import type { AxiosRequestConfig } from 'axios';
 import type {
   getCodeExecutionBaseUrl,

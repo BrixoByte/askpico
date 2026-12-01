@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { readThemeColor } from '@librechat/client';
+import { readThemeColor } from '@pico/client';
 import { useReplyAlertPreferences } from './replyNotificationSettings';
 import { getDocumentTitleRevision } from '~/utils';
 

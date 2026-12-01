@@ -1,10 +1,10 @@
-import { getModelReasoning } from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
+import { getModelReasoning } from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
 import type { ReasoningCapabilityDeps } from '~/types';
 import { loadReasoningCapabilities, withSupportedEffort, catalogRequestHeaders } from './reasoning';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 
@@ -731,7 +731,7 @@ describe('lookup identity includes the configured policy', () => {
 
 describe('failure logging', () => {
   it('logs the origin of a failed catalog and never the configured URL or credentials', async () => {
-    const { logger } = jest.requireMock('@librechat/data-schemas');
+    const { logger } = jest.requireMock('@pico/data-schemas');
     const { deps } = makeDeps(async () => {
       throw new Error('upstream down');
     });

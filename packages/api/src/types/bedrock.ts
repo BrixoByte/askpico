@@ -1,5 +1,5 @@
 import type { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
-import type { BedrockConverseInput } from 'librechat-data-provider';
+import type { BedrockConverseInput } from 'pico-data-provider';
 import type { AwsCredentialIdentity } from '@aws-sdk/types';
 
 /**

@@ -1,7 +1,7 @@
 import React, { memo, useCallback, useId, useMemo, useRef, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { FileCode2, FileImage, ImageDown, LoaderCircle, Workflow } from 'lucide-react';
-import { DropdownPopup, TooltipAnchor, readThemeColor, useToastContext } from '@librechat/client';
+import { DropdownPopup, TooltipAnchor, readThemeColor, useToastContext } from '@pico/client';
 import type { LucideIcon } from 'lucide-react';
 import type { MermaidDimensions } from '~/utils/diagram/export';
 import type { TranslationKeys } from '~/hooks/useLocalize';

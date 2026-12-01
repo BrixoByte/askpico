@@ -1,14 +1,14 @@
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import { render, screen } from '@testing-library/react';
-import type { MCPServerStatus } from 'librechat-data-provider';
+import type { MCPServerStatus } from 'pico-data-provider';
 import MCPServerStatusIcon from './MCPServerStatusIcon';
 
 jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Spinner: (props: React.ComponentProps<'span'>) => <span {...props} />,
   TooltipAnchor: ({ render }: { render: React.ReactNode }) => render,
   Button: ({

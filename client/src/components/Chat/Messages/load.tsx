@@ -1,6 +1,6 @@
 import { lazy } from 'react';
-import { loadScreenMessages } from '@librechat/chat/components';
-import type { ChatScreenMessagesProps } from '@librechat/chat/components';
+import { loadScreenMessages } from '@pico/chat/components';
+import type { ChatScreenMessagesProps } from '@pico/chat/components';
 import type { ComponentType, ReactElement } from 'react';
 import { importWithRecovery } from '~/lib/assets/lazy';
 

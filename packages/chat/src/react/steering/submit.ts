@@ -1,6 +1,6 @@
 import { useCallback, useRef } from 'react';
 import { v4 } from 'uuid';
-import type { TMessage, CodeApprovalMode } from 'librechat-data-provider';
+import type { TMessage, CodeApprovalMode } from 'pico-data-provider';
 import type { MutableRefObject } from 'react';
 import type {
   SteerAttempt,

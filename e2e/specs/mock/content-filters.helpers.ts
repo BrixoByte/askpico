@@ -3,13 +3,13 @@ import path from 'path';
 import { randomUUID } from 'crypto';
 import yaml from 'js-yaml';
 import { expect } from '@playwright/test';
-import { configSchema, setPiiRegexProgramSizer } from 'librechat-data-provider';
+import { configSchema, setPiiRegexProgramSizer } from 'pico-data-provider';
 import type { APIRequestContext } from '@playwright/test';
 import type {
   FiltersConfig,
   MessageFilterConfig,
   MessageFilterPiiConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { getPiiRegexProgramSize } from '../../../packages/api/src/protection/programSize';
 import { getPrimaryE2EUser } from '../../setup/users.mock';
 

@@ -1,4 +1,4 @@
-import type { FiltersConfig, MemoryFilterField } from 'librechat-data-provider';
+import type { FiltersConfig, MemoryFilterField } from 'pico-data-provider';
 import { ContentTraversalLimitError } from '~/protection';
 import { projectStoredMemories } from './protection';
 

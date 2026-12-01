@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { GenericTool } from '@librechat/agents';
 import type { CodeEnvironmentConfig } from '~/agents/execution';
 import type { LCToolRegistry } from './classification';

@@ -6,8 +6,8 @@ const mockShowToast = jest.fn();
 const mockMutate = jest.fn();
 let mockIsLoading = false;
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     useToastContext: () => ({ showToast: mockShowToast }),

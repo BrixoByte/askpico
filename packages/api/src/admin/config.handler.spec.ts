@@ -1,4 +1,4 @@
-import type { ConfigDraft, ConfigRecord } from '@librechat/data-schemas';
+import type { ConfigDraft, ConfigRecord } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ConfigReloadReport } from '~/app/invalidation';
 import type { ServerRequest } from '~/types/http';
@@ -6,10 +6,10 @@ import type { ServerRequest } from '~/types/http';
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY =
     process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  const actual = jest.requireActual('@librechat/data-schemas');
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     encryptV3: jest.fn((value: string) => `v3:test:${value}`),
@@ -19,12 +19,12 @@ jest.mock('@librechat/data-schemas', () => {
   };
 });
 
-import { configSchema } from 'librechat-data-provider';
+import { configSchema } from 'pico-data-provider';
 import {
   getConfigFieldIssues,
   getConfigOverrideIssues,
   ConfigRevisionConflictError,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { createAdminConfigHandlers } from './config';
 
 function mockReq(overrides = {}) {
@@ -472,7 +472,7 @@ describe('createAdminConfigHandlers', () => {
 
       expect(res.statusCode).toBe(400);
       expect(res.body).toEqual({
-        error: 'Process-backed MCP servers can only be configured in librechat.yaml',
+        error: 'Process-backed MCP servers can only be configured in pico.yaml',
         code: 'PROCESS_MCP_CONFIG',
       });
       expect(deps.writeConfigDocument).not.toHaveBeenCalled();
@@ -494,7 +494,7 @@ describe('createAdminConfigHandlers', () => {
 
       expect(res.statusCode).toBe(400);
       expect(res.body).toEqual({
-        error: 'Langfuse request headers can only be configured in librechat.yaml',
+        error: 'Langfuse request headers can only be configured in pico.yaml',
         code: 'LANGFUSE_HEADERS_CONFIG',
       });
       expect(deps.writeConfigDocument).not.toHaveBeenCalled();
@@ -518,7 +518,7 @@ describe('createAdminConfigHandlers', () => {
        *  credential would come back in plaintext on the next read. */
       expect(res.statusCode).toBe(400);
       expect(res.body).toEqual({
-        error: 'Langfuse request headers can only be configured in librechat.yaml',
+        error: 'Langfuse request headers can only be configured in pico.yaml',
         code: 'LANGFUSE_HEADERS_CONFIG',
       });
       expect(deps.writeConfigDocument).not.toHaveBeenCalled();
@@ -1326,7 +1326,7 @@ describe('createAdminConfigHandlers', () => {
 
       expect(res.statusCode).toBe(400);
       expect(res.body).toEqual({
-        error: 'Process-backed MCP servers can only be configured in librechat.yaml',
+        error: 'Process-backed MCP servers can only be configured in pico.yaml',
         code: 'PROCESS_MCP_CONFIG',
       });
       expect(deps.writeConfigDocument).not.toHaveBeenCalled();
@@ -1347,7 +1347,7 @@ describe('createAdminConfigHandlers', () => {
 
         expect(res.statusCode).toBe(400);
         expect(res.body).toEqual({
-          error: 'Langfuse request headers can only be configured in librechat.yaml',
+          error: 'Langfuse request headers can only be configured in pico.yaml',
           code: 'LANGFUSE_HEADERS_CONFIG',
         });
       }
@@ -4575,7 +4575,7 @@ describe('createAdminConfigHandlers', () => {
 
   describe('reloadConfig', () => {
     const admin = { id: 'u1', role: 'ADMIN', _id: { toString: () => 'u1' } };
-    const target = { type: 'config', id: 'librechat.yaml', name: 'librechat.yaml' };
+    const target = { type: 'config', id: 'pico.yaml', name: 'pico.yaml' };
 
     it('clears the config caches before answering, writes nothing and audits the reload', async () => {
       let release: () => void = () => undefined;

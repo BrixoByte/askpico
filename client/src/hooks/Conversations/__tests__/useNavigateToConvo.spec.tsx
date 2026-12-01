@@ -1,9 +1,9 @@
 import { RecoilRoot, useRecoilValue } from 'recoil';
-import { QueryKeys, EModelEndpoint } from 'librechat-data-provider';
+import { QueryKeys, EModelEndpoint } from 'pico-data-provider';
 import { render, screen, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, useLocation, useNavigate } from 'react-router-dom';
-import type { TConversation, TEndpointsConfig } from 'librechat-data-provider';
+import type { TConversation, TEndpointsConfig } from 'pico-data-provider';
 import useNavigateToConvo, { supersedeNavigation } from '../useNavigateToConvo';
 import { useRunningConversationsQuery } from '~/data-provider/queries';
 import { SetConvoProvider } from '~/Providers';
@@ -23,10 +23,10 @@ const mockGetConversationById = jest.fn(
     }),
 );
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: {
-    ...jest.requireActual('librechat-data-provider').dataService,
+    ...jest.requireActual('pico-data-provider').dataService,
     getConversationById: (...args: unknown[]) => mockGetConversationById(...(args as [string])),
     getSharedLink: jest.fn().mockResolvedValue({ shareId: null, success: true }),
   },

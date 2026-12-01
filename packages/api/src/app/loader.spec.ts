@@ -1,7 +1,7 @@
 import path from 'path';
-import { logger } from '@librechat/data-schemas';
-import { setPiiRegexProgramSizer } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { setPiiRegexProgramSizer } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import { createCustomConfigLoader, ConfigReloadError, hashCustomConfig } from './loader';
 import { loadYaml } from '~/utils/yaml';
 
@@ -132,7 +132,7 @@ describe('createCustomConfigLoader interface.theme', () => {
     expect(config?.interface).not.toHaveProperty('theme');
     expect(config?.interface?.modelSelect).toBe(true);
     expect(warnings(warn)).toContain(
-      'interface.theme: Unknown bundled theme "clickhous", expected one of: librechat, clickhouse',
+      'interface.theme: Unknown bundled theme "clickhous", expected one of: pico, librechat, clickhouse',
     );
   });
 
@@ -569,5 +569,83 @@ describe('createCustomConfigLoader filters', () => {
     ]);
     expect(exit).not.toHaveBeenCalled();
     expect(error).not.toHaveBeenCalled();
+  });
+});
+
+describe('createCustomConfigLoader legacyConfigPath', () => {
+  const originalConfigPath = process.env.CONFIG_PATH;
+  const missing = (name: string) => path.join(__dirname, '__fixtures__', 'theme', `${name}.yaml`);
+
+  beforeEach(() => {
+    jest.spyOn(logger, 'error').mockImplementation(() => logger);
+    jest.spyOn(logger, 'info').mockImplementation(() => logger);
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    if (originalConfigPath === undefined) {
+      delete process.env.CONFIG_PATH;
+    } else {
+      process.env.CONFIG_PATH = originalConfigPath;
+    }
+  });
+
+  it('loads the legacy file when the primary default is absent', async () => {
+    delete process.env.CONFIG_PATH;
+    const load = createCustomConfigLoader({
+      loadLocal: loadYaml,
+      defaultConfigPath: missing('absent-primary'),
+      legacyConfigPath: fixture('valid'),
+      redactConfig: (config: TCustomConfig) => config,
+    });
+
+    const config = await load(false);
+
+    expect(config?.interface?.theme).toEqual(raw('valid').interface?.theme);
+    expect(config?.interface?.modelSelect).toBe(true);
+  });
+
+  it('prefers the primary file when both exist', async () => {
+    delete process.env.CONFIG_PATH;
+    const loadLocal = jest.fn(loadYaml);
+    const load = createCustomConfigLoader({
+      loadLocal,
+      defaultConfigPath: fixture('valid'),
+      legacyConfigPath: fixture('bundled'),
+      redactConfig: (config: TCustomConfig) => config,
+    });
+
+    await load(false);
+
+    expect(loadLocal).toHaveBeenCalledWith(fixture('valid'));
+  });
+
+  it('lets CONFIG_PATH win over both defaults', async () => {
+    process.env.CONFIG_PATH = fixture('bundled');
+    const loadLocal = jest.fn(loadYaml);
+    const load = createCustomConfigLoader({
+      loadLocal,
+      defaultConfigPath: missing('absent-primary'),
+      legacyConfigPath: fixture('valid'),
+      redactConfig: (config: TCustomConfig) => config,
+    });
+
+    await load(false);
+
+    expect(loadLocal).toHaveBeenCalledWith(fixture('bundled'));
+  });
+
+  it('still names the primary file when neither exists', async () => {
+    delete process.env.CONFIG_PATH;
+    const loadLocal = jest.fn(loadYaml);
+    const load = createCustomConfigLoader({
+      loadLocal,
+      defaultConfigPath: missing('absent-primary'),
+      legacyConfigPath: missing('absent-legacy'),
+      redactConfig: (config: TCustomConfig) => config,
+    });
+
+    await expect(load(false)).resolves.toBeNull();
+    expect(loadLocal).toHaveBeenCalledWith(missing('absent-primary'));
   });
 });

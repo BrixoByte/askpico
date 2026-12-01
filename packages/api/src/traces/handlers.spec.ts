@@ -2,9 +2,9 @@ import http from 'http';
 import express from 'express';
 import request from 'supertest';
 import { MemoryStore } from 'express-rate-limit';
-import { TRACE_RECORD_ID_MAX_LENGTH } from 'librechat-data-provider';
-import type { TTracePage, TTraceRecordDetail, TTraceViewerConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { TRACE_RECORD_ID_MAX_LENGTH } from 'pico-data-provider';
+import type { TTracePage, TTraceRecordDetail, TTraceViewerConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { RequestHandler } from 'express';
 import type { AddressInfo } from 'net';
 import type { TraceHandlerDeps, TraceRequest, TraceRouteHandler } from './handlers';
@@ -13,7 +13,7 @@ import { createTraceReadLimiter } from './limiter';
 import { createTraceHandlers } from './handlers';
 import { TraceReadError } from './types';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), info: jest.fn() },
 }));
 
@@ -365,7 +365,7 @@ describe('trace handlers', () => {
     await new Promise<void>((resolve) => server.close(() => resolve()));
 
     expect(signal?.aborted).toBe(true);
-    const { logger } = jest.requireMock<{ logger: { warn: jest.Mock } }>('@librechat/data-schemas');
+    const { logger } = jest.requireMock<{ logger: { warn: jest.Mock } }>('@pico/data-schemas');
     expect(logger.warn).not.toHaveBeenCalledWith(expect.stringContaining('cancelled'));
   });
 

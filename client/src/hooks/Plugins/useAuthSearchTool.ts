@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { useUpdateUserPluginsMutation } from 'librechat-data-provider/react-query';
+import { useUpdateUserPluginsMutation } from 'pico-data-provider/react-query';
 import {
   Tools,
   AuthType,
@@ -8,7 +8,7 @@ import {
   RerankerTypes,
   SearchProviders,
   ScraperProviders,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type SearchApiKeyFormData = {
   // Selected options

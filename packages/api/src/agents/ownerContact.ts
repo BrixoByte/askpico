@@ -1,6 +1,6 @@
-import { ResourceType } from 'librechat-data-provider';
-import { AGENT_OWNER_CONTACT_RESOLVED_FIELD } from '@librechat/data-schemas';
-import type { AgentOwnerContact } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
+import { AGENT_OWNER_CONTACT_RESOLVED_FIELD } from '@pico/data-schemas';
+import type { AgentOwnerContact } from 'pico-data-provider';
 import type { AgentContactSource, AgentOwnerContactSource } from './contact';
 import { hasSupportContact, resolveAgentOwnerContact } from './contact';
 

@@ -2,13 +2,13 @@ const mockLoggerError = jest.fn();
 const mockFindOnePluginAuth = jest.fn();
 const mockUpdatePluginAuth = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: mockLoggerError },
 }));
 
-jest.mock('@librechat/api', () => {
-  const { encryptCredential, decryptCredential } = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const { encryptCredential, decryptCredential } = jest.requireActual('@pico/api');
   return { encryptCredential, decryptCredential };
 });
 
@@ -67,7 +67,7 @@ describe('plugin auth encryption', () => {
   });
 
   it('stores the legacy fixed-IV format when the write format is legacy', async () => {
-    const { encrypt } = jest.requireActual('@librechat/data-schemas');
+    const { encrypt } = jest.requireActual('@pico/data-schemas');
     mockUpdatePluginAuth.mockImplementation(async (doc) => doc);
 
     await updateUserPluginAuth('user-id', 'API_KEY', 'plugin', 'plain', 'legacy');
@@ -79,7 +79,7 @@ describe('plugin auth encryption', () => {
   });
 
   it('reads a value stored in the legacy fixed-IV format', async () => {
-    const { encrypt } = jest.requireActual('@librechat/data-schemas');
+    const { encrypt } = jest.requireActual('@pico/data-schemas');
     mockFindOnePluginAuth.mockResolvedValue({ value: await encrypt('legacy-plain') });
 
     await expect(getUserPluginAuthValue('user-id', 'API_KEY')).resolves.toBe('legacy-plain');

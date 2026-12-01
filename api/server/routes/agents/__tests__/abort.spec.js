@@ -33,13 +33,13 @@ const mockRecordScheduleOutcome = jest.fn();
 const mockBeginScheduledStop = jest.fn();
 const mockAcknowledgeScheduledStopPersistence = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: mockLogger,
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: jest.fn().mockReturnValue(false),
   isAgentTriggerRequest: jest.fn(() => false),
   captureScheduleFireContext: jest.fn((req) => {
@@ -104,7 +104,7 @@ jest.mock('~/server/routes/agents/management', () => require('express').Router()
 
 // Import after mocks
 const agentRoutes = require('~/server/routes/agents/index');
-const { isUnpersistedPreliminaryParent } = require('@librechat/api');
+const { isUnpersistedPreliminaryParent } = require('@pico/api');
 
 describe('Agent Abort Endpoint', () => {
   let app;

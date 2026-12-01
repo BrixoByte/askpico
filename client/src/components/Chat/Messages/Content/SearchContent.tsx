@@ -1,14 +1,14 @@
 import { Suspense, useMemo, Fragment } from 'react';
-import { DelayedRender } from '@librechat/client';
-import { ContentTypes } from 'librechat-data-provider';
-import { MessagePartIndex } from '@librechat/chat/react';
+import { DelayedRender } from '@pico/client';
+import { ContentTypes } from 'pico-data-provider';
+import { MessagePartIndex } from '@pico/chat/react';
 import type {
   Agents,
   TMessage,
   TAttachment,
   SearchResultData,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode, ReactElement } from 'react';
 import { ErrorSourceProvider } from '~/components/Messages/Content/Error/source';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';

@@ -4,7 +4,7 @@ import type {
   TCustomConfig,
   DeploymentOnlyConfigReason,
   TConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /* ── Capability types (defined alongside the SystemCapabilities constant) ── */
 
@@ -1205,7 +1205,7 @@ export type AdminConfigMeta = {
   versions: {
     /** LibreChat release. */
     librechat: string;
-    /** `librechat-data-provider` the server validates with. */
+    /** `pico-data-provider` the server validates with. */
     dataProvider: string;
     /** `librechat.yaml` schema version. */
     configSchema: string;

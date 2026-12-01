@@ -1,4 +1,4 @@
-import type { AgentSortOption } from 'librechat-data-provider';
+import type { AgentSortOption } from 'pico-data-provider';
 
 /**
  * The marketplace list's sort modes, in the order the picker offers them. The

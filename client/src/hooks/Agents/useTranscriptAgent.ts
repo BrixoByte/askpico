@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { Constants, stripAgentIdSuffix } from 'librechat-data-provider';
-import type { AgentDisplay } from 'librechat-data-provider';
+import { Constants, stripAgentIdSuffix } from 'pico-data-provider';
+import type { AgentDisplay } from 'pico-data-provider';
 import { useModelSpecHandoffsQuery } from '~/data-provider/Agents/queries';
 import { useAgentsMapContext } from '~/Providers/AgentsMapContext';
 

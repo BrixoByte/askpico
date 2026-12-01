@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import UIResourceRenderer, { isSupportedUIResource } from '~/components/MCPUIResource/Renderer';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import { cn, handleUIAction } from '~/utils';

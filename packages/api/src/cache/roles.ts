@@ -1,13 +1,13 @@
 import { randomUUID } from 'crypto';
-import { logger } from '@librechat/data-schemas';
-import { CacheKeys, roleCacheConfigSchema } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { CacheKeys, roleCacheConfigSchema } from 'pico-data-provider';
 import type {
   CacheStore,
   RoleChangeCursor,
   RoleChangeSource,
   RoleChangeToken,
-} from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { Keyv } from 'keyv';
 import type { cacheConfig } from './cacheConfig';
 import { getSafeErrorMetadata } from '~/utils/errors';

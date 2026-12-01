@@ -2,14 +2,14 @@ const express = require('express');
 const passport = require('passport');
 const crypto = require('node:crypto');
 const openIdClient = require('openid-client');
-const { CacheKeys } = require('librechat-data-provider');
+const { CacheKeys } = require('pico-data-provider');
 const {
   logger,
   DEFAULT_SESSION_EXPIRY,
   SystemCapabilities,
   getTenantId,
   tenantStorage,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const {
   isEnabled,
   TENANT_CONTEXT_REQUIRED,
@@ -26,7 +26,7 @@ const {
   AdminRefreshError,
   buildOpenIDRefreshParams,
   isEmailDomainAllowed,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { loginController } = require('~/server/controllers/auth/LoginController');
 const { hasCapability, requireCapability } = require('~/server/middleware/roles/capabilities');
 const { createOAuthHandler } = require('~/server/controllers/auth/oauth');

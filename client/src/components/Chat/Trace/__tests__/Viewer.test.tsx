@@ -3,7 +3,7 @@ import { Provider } from 'jotai';
 import { MemoryRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ContentTypes, QueryKeys, dataService } from 'librechat-data-provider';
+import { ContentTypes, QueryKeys, dataService } from 'pico-data-provider';
 import { act, render, screen, waitFor, within, fireEvent } from '@testing-library/react';
 import type {
   TMessage,
@@ -11,14 +11,13 @@ import type {
   TTracePage,
   TTraceRecord,
   TStartupConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { keepNewestTracePage } from '~/data-provider/Traces/queries';
 import { AgentsMapContext } from '~/Providers/AgentsMapContext';
 import Viewer from '../Viewer';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

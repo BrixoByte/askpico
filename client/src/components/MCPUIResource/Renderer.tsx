@@ -3,8 +3,8 @@ import {
   isHtmlMediaType,
   isMcpAppMimeType,
   resolveMCPUIResourceMimeType,
-} from 'librechat-data-provider';
-import type { UIResource } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import type { ComponentProps } from 'react';
 import { importWithRecovery, lazyWithRecovery } from '~/lib/assets/lazy';
 import { useMCPAppsPolicy } from '~/Providers/MCPAppsPolicyContext';

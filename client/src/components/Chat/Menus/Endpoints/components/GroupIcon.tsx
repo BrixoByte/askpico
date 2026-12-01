@@ -1,7 +1,7 @@
 import React, { memo, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { pxToRem, ProviderIcon } from '@librechat/client';
-import { resolveProviderId } from 'librechat-data-provider';
+import { pxToRem, ProviderIcon } from '@pico/client';
+import { resolveProviderId } from 'pico-data-provider';
 import { EntityEndpointMark, isEntityEndpoint } from '~/components/Endpoints/EntityEndpointMark';
 import CustomIcon from '~/components/ui/CustomIcon';
 import { isImageURL } from '~/utils/icons';

@@ -13,8 +13,8 @@
 
 import { Keyv } from 'keyv';
 import jwt from 'jsonwebtoken';
-import { logger } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { OAuthTestServer } from './helpers/oauthTestServer';
 import type { MCPOAuthTokens } from '~/mcp/oauth';
 import type * as t from '~/mcp/types';
@@ -27,7 +27,7 @@ import { MCPTokenStorage, MCPOAuthHandler, ReauthenticationRequiredError } from 
 import { FlowStateManager, PENDING_STALE_MS } from '~/flow/manager';
 import { MCPConnectionFactory } from '~/mcp/MCPConnectionFactory';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

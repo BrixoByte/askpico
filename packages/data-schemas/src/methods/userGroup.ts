@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import { CacheKeys, PrincipalType, SystemRoles } from 'librechat-data-provider';
-import type { TPrincipalSearchResult } from 'librechat-data-provider';
+import { CacheKeys, PrincipalType, SystemRoles } from 'pico-data-provider';
 import type { Model, ClientSession, FilterQuery } from 'mongoose';
+import type { TPrincipalSearchResult } from 'pico-data-provider';
 import type { CacheStore, IGroup, IRole, IUser } from '~/types';
 import { buildUserSearchFilter, scoreSearchMatch, buildGroupSearchFilter } from '~/utils/search';
 import { isValidObjectIdString } from '~/utils/objectId';

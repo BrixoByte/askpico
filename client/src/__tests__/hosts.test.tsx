@@ -2,11 +2,11 @@ import React from 'react';
 import { join } from 'path';
 import { readFileSync } from 'fs';
 import { RecoilRoot } from 'recoil';
-import { SubagentActivity } from '@librechat/chat/components';
+import { SubagentActivity } from '@pico/chat/components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { agentAuthor, useParentAuthor, TaskContentScopeContext } from '@librechat/chat/react';
-import type { ChildActivity } from '@librechat/chat/react';
+import { agentAuthor, useParentAuthor, TaskContentScopeContext } from '@pico/chat/react';
+import type { ChildActivity } from '@pico/chat/react';
 
 jest.mock('~/components/Chat/Messages/MessageIcon', () => ({
   __esModule: true,
@@ -16,8 +16,8 @@ jest.mock('~/components/Chat/Messages/MessageIcon', () => ({
 }));
 
 const mockReadControl = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

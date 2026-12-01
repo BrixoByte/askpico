@@ -1,6 +1,6 @@
 const express = require('express');
-const { createAdminLangfuseHandlers } = require('@librechat/api');
-const { SystemCapabilities } = require('@librechat/data-schemas');
+const { createAdminLangfuseHandlers } = require('@pico/api');
+const { SystemCapabilities } = require('@pico/data-schemas');
 const {
   hasConfigCapability,
   requireCapability,

@@ -1,5 +1,5 @@
-import { EModelEndpoint, Tools } from 'librechat-data-provider';
-import type { logger } from '@librechat/data-schemas';
+import { EModelEndpoint, Tools } from 'pico-data-provider';
+import type { logger } from '@pico/data-schemas';
 import type axios from 'axios';
 import type { FileCitationSelectionConfig, selectFileCitationSources } from '../citations';
 import type { logAxiosError } from '~/utils/axios';

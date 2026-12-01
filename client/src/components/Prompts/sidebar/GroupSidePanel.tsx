@@ -1,8 +1,8 @@
 import { useEffect } from 'react';
 import { useRecoilValue } from 'recoil';
 import { useLocation } from 'react-router-dom';
-import { Button, Sidebar, Spinner, TooltipAnchor } from '@librechat/client';
-import type { PromptGroupListResponse } from 'librechat-data-provider';
+import { Button, Sidebar, Spinner, TooltipAnchor } from '@pico/client';
+import type { PromptGroupListResponse } from 'pico-data-provider';
 import { useLocalize, useNavScrolling, activateCatalog } from '~/hooks';
 import PromptGroupSkeleton from '../lists/PromptGroupSkeleton';
 import { usePromptGroupsContext } from '~/Providers';

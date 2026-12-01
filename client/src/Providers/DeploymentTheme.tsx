@@ -10,10 +10,10 @@ import {
 } from 'react';
 import { useRecoilValue } from 'recoil';
 import { notifyManager, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, MutationKeys, isBundledThemeName } from 'librechat-data-provider';
-import { ThemeProvider, fromLegacyTheme, validateThemeDefinition } from '@librechat/client';
-import type { TInterfaceConfig, TRefreshTokenResponse } from 'librechat-data-provider';
-import type { IThemeRGB, ThemeDefinition } from '@librechat/client';
+import { QueryKeys, MutationKeys, isBundledThemeName } from 'pico-data-provider';
+import { ThemeProvider, fromLegacyTheme, validateThemeDefinition } from '@pico/client';
+import type { TInterfaceConfig, TRefreshTokenResponse } from 'pico-data-provider';
+import type { IThemeRGB, ThemeDefinition } from '@pico/client';
 import type { ComponentProps } from 'react';
 import {
   themeOwner,

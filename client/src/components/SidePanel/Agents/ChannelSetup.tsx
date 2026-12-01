@@ -1,15 +1,7 @@
 import { useState } from 'react';
-import { CopyButton } from '@librechat/chat/components';
+import { CopyButton } from '@pico/chat/components';
 import { Info, ChevronDown, ExternalLink } from 'lucide-react';
-import {
-  Alert,
-  Button,
-  Input,
-  Label,
-  Textarea,
-  SecretInput,
-  InfoHoverCard,
-} from '@librechat/client';
+import { Alert, Button, Input, Label, Textarea, SecretInput, InfoHoverCard } from '@pico/client';
 import type { TranslationKeys } from '~/hooks';
 import { AutoHeight, Collapse } from '~/components/ui';
 import { useLocalize } from '~/hooks';

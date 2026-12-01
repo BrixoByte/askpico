@@ -1,12 +1,7 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, excludedKeys, getDefaultParamsEndpoint } from 'librechat-data-provider';
-import type {
-  TEndpointsConfig,
-  TModelsConfig,
-  TConversation,
-  TPreset,
-} from 'librechat-data-provider';
+import { QueryKeys, excludedKeys, getDefaultParamsEndpoint } from 'pico-data-provider';
+import type { TEndpointsConfig, TModelsConfig, TConversation, TPreset } from 'pico-data-provider';
 import { getDefaultEndpoint, buildDefaultConvo } from '~/utils';
 import { useGetEndpointsQuery } from '~/data-provider';
 

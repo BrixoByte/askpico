@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import type { NamedExoticComponent, ReactElement } from 'react';
 import type { MessageIconData } from '../../react/messages/host';
 import type { TMessageProps } from '../../react/messages/types';

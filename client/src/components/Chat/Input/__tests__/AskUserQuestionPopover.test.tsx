@@ -2,7 +2,7 @@ import React, { createRef } from 'react';
 import { RecoilRoot } from 'recoil';
 import { useForm, FormProvider } from 'react-hook-form';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import AskUserQuestionPopover from '../AskUserQuestionPopover';
 
 const mockCollapse = jest.fn();
@@ -32,8 +32,8 @@ jest.mock('~/components/Chat/Messages/Content/ApprovalContext', () => ({
   useResumeSubmit: () => ({ submitAskAnswer: jest.fn() }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useComposerOverlay: jest.fn(),
 }));
 

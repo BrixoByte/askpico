@@ -1,4 +1,4 @@
-import { PermissionBits, ResourceType } from 'librechat-data-provider';
+import { PermissionBits, ResourceType } from 'pico-data-provider';
 import { loadSkillAccess } from './access';
 
 function makeDeps() {

@@ -1,27 +1,27 @@
 import { useMemo, useRef, useState, useCallback, useEffect } from 'react';
 import copy from 'copy-to-clipboard';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import {
   PANE_COPY_REVEAL,
   TOOL_ROW_CLASSES,
   BareStatus,
   CopyButton,
   LangIcon,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import {
   toolPanelSpacingClassName,
   useToolContentPending,
   useFollowScroll,
   useToolCallIntent,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   parseBackgroundHandle,
   splitBackgroundAttachments,
   parseJsonField,
   areToolCallArgsComplete,
   parseCommandOutput,
-} from '@librechat/chat';
-import type { TAttachment, PartMetadata } from 'librechat-data-provider';
+} from '@pico/chat';
+import type { TAttachment, PartMetadata } from 'pico-data-provider';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import CommandTime, { useCommandClock } from './CommandTime';

@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { Check, CheckCheck } from 'lucide-react';
-import { cn, ESide, useLocalize, InfoHoverCard } from '@librechat/client';
+import { cn, ESide, useLocalize, InfoHoverCard } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 import { STEER_DOT, STEER_ICON } from './identity';
 

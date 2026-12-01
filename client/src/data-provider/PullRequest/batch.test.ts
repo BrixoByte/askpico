@@ -1,4 +1,4 @@
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import { PullRequestBatchError, createBatchFetcher, createPullRequestBatcher } from './batch';
 
 const pr: TConversationPullRequest = {

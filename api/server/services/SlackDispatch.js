@@ -3,13 +3,13 @@ const {
   createSlackDispatchHandlers,
   createSlackWorkspaceSettingsReader,
   createProxyAwareFetch,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   logger,
   createSlackWorkspaceStorage,
   createSlackRouteStorage,
   createSlackDispatchStorage,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const db = require('~/models');
 const { getAppConfig } = require('./Config');
 

@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { ensureHandler } from '@langchain/core/callbacks/manager';
 import { Run, Providers, Constants, GraphEvents, HookRegistry } from '@librechat/agents';
 import {
@@ -15,7 +15,7 @@ import {
   mapModelToAzureConfig,
   resolveUseResponsesApi,
   gpt6Release,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SummarizationConfig as AgentSummarizationConfig,
   MultiAgentGraphConfig,
@@ -49,11 +49,11 @@ import type {
   ReasoningResponseKey,
   SummarizationConfig,
   TurnFileConsumers,
-} from 'librechat-data-provider';
-import type { AppConfig, IAgentFadingTier, IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig, IAgentFadingTier, IUser } from '@pico/data-schemas';
 import type { CallbackHandlerMethods } from '@langchain/core/callbacks/base';
-import type { ToolApprovalGrantStorage } from 'librechat-data-provider';
 import type { BaseMessage } from '@librechat/agents/langchain/messages';
+import type { ToolApprovalGrantStorage } from 'pico-data-provider';
 import type { Callbacks } from '@langchain/core/callbacks/manager';
 import type { TerminalSteerHook, SteerPreemption } from '~/agents/steering/runtime';
 import type { ModelBoundChatModelCallback } from '~/middleware/modelBoundContent';

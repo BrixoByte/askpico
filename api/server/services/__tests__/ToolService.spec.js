@@ -13,7 +13,7 @@ const {
   PermissionTypes,
   AgentCapabilities,
   defaultAgentCapabilities,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 const mockGetEndpointsConfig = jest.fn();
 const mockGetAppConfig = jest.fn();
@@ -73,8 +73,8 @@ jest.mock('~/server/services/Config', () => ({
 
 const mockLoadToolDefinitions = jest.fn();
 const mockGetUserMCPAuthMap = jest.fn();
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   AGENT_EXPECTED_MCP_TOOLS_UNAVAILABLE: 'AGENT_EXPECTED_MCP_TOOLS_UNAVAILABLE',
   isFatalAgentInitializationError: (error, { signal } = {}) =>
     (signal?.aborted === true && (error === signal.reason || error?.name === 'AbortError')) ||
@@ -193,7 +193,7 @@ const {
 } = require('../ToolService');
 const { createOnSearchResults } = require('~/server/services/Tools/search');
 const { reinitMCPServer } = require('~/server/services/Tools/mcp');
-const { ContentFilterError, PENDING_STALE_MS, ToolInputError } = require('@librechat/api');
+const { ContentFilterError, PENDING_STALE_MS, ToolInputError } = require('@pico/api');
 
 /** Role document shape `checkAccess` reads; all three role-gated tools granted. */
 function buildRole(overrides = {}) {
@@ -304,7 +304,7 @@ describe('ToolService - Action Capability Gating', () => {
     it('blocks a filtered tool name before lookup, logging, or execution', async () => {
       const privateName = 'PRIVATE-NAME';
       const client = buildClient(buildFilters('name', privateName));
-      const debugSpy = jest.spyOn(require('@librechat/data-schemas').logger, 'debug');
+      const debugSpy = jest.spyOn(require('@pico/data-schemas').logger, 'debug');
 
       await expect(
         processRequiredActions(client, [buildAction({ tool: privateName })]),
@@ -1024,7 +1024,7 @@ describe('ToolService - Action Capability Gating', () => {
     });
 
     it('does not log raw code-file priming errors', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-CODE-FILE-PROVIDER-ECHO';
       const errorSpy = jest.spyOn(logger, 'error');
       const providerError = Object.assign(new Error(`Provider echoed ${rawValue}`), {
@@ -1055,7 +1055,7 @@ describe('ToolService - Action Capability Gating', () => {
     });
 
     it('does not log raw search-file priming errors', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-SEARCH-FILE-PROVIDER-ECHO';
       const errorSpy = jest.spyOn(logger, 'error');
       const providerError = Object.assign(new Error(`Provider echoed ${rawValue}`), {
@@ -2221,7 +2221,7 @@ describe('ToolService - Action Capability Gating', () => {
       const capabilities = [AgentCapabilities.tools];
       const req = createMockReq(capabilities);
       const warnSpy = jest
-        .spyOn(require('@librechat/data-schemas').logger, 'warn')
+        .spyOn(require('@pico/data-schemas').logger, 'warn')
         .mockImplementation(() => {});
       mockGetEndpointsConfig.mockResolvedValue(createEndpointsConfig(capabilities));
       mockGetServerConfig.mockImplementation(() => {
@@ -2920,7 +2920,7 @@ describe('ToolService - Action Capability Gating', () => {
 
     it('approval binding follows the user-tier authority instead of a same-name config candidate', async () => {
       const { getToolApprovalBinding, buildMCPToolApprovalBinding, getToolApprovalAuthKind } =
-        jest.requireActual('@librechat/api');
+        jest.requireActual('@pico/api');
       const serverName = 'shared-server';
       const name = `query${Constants.mcp_delimiter}${serverName}`;
       const req = createMockReq([AgentCapabilities.tools]);
@@ -3799,7 +3799,7 @@ describe('ToolService - Action Capability Gating', () => {
         req.resolvedConversation = { conversationId: 'convo-nows', codeEnvironmentMode };
         mockGetEndpointsConfig.mockResolvedValue(createEndpointsConfig(capabilities));
         mockResolveCodeExecutionWorkspaceContext.mockImplementationOnce(
-          jest.requireActual('@librechat/api').resolveCodeExecutionWorkspaceContext,
+          jest.requireActual('@pico/api').resolveCodeExecutionWorkspaceContext,
         );
         return req;
       };
@@ -3900,7 +3900,7 @@ describe('ToolService - Action Capability Gating', () => {
       };
       mockGetEndpointsConfig.mockResolvedValue(createEndpointsConfig(capabilities));
       mockResolveCodeExecutionWorkspaceContext.mockImplementationOnce(
-        jest.requireActual('@librechat/api').resolveCodeExecutionWorkspaceContext,
+        jest.requireActual('@pico/api').resolveCodeExecutionWorkspaceContext,
       );
       const fetchSpy = jest
         .spyOn(globalThis, 'fetch')

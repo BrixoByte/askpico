@@ -45,8 +45,8 @@ jest.mock('@librechat/agents', () => ({
   sleep: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -54,7 +54,7 @@ jest.mock('@librechat/data-schemas', () => ({
     warn: jest.fn(),
   },
 }));
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   const actual = jest.requireActual('../../../../packages/api/dist/index.cjs');
   return {
     ...actual,
@@ -66,7 +66,7 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-jest.mock('librechat-data-provider', () => jest.requireActual('librechat-data-provider'));
+jest.mock('pico-data-provider', () => jest.requireActual('pico-data-provider'));
 
 jest.mock('~/server/services/Threads', () => ({
   initThread: (...args) => mockInitThread(...args),
@@ -146,14 +146,14 @@ jest.mock('./helpers', () => ({
 
 const chatV1 = require('./chatV1');
 const chatV2 = require('./chatV2');
-const { logger } = require('@librechat/data-schemas');
-const { ImageVisionTool } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { ImageVisionTool } = require('pico-data-provider');
 const {
   withAssistantRun,
   InMemoryJobStore,
   InMemoryEventTransport,
   GenerationJobManagerClass,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 describe.each([
   ['v1', chatV1],

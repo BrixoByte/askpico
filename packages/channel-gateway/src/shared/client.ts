@@ -3,13 +3,13 @@ import {
   channelGatewayWirePolicySchema,
   sharedSlackGatewayWirePolicySchema,
   tenantIdSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SharedSlackGatewayBootstrap,
   SharedSlackRoute,
   SharedSlackRouteLookup,
   SharedSlackAppSecurity,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SharedGatewayConfig } from '../config';
 import { ServiceClient } from '../transport';
 

@@ -5,14 +5,14 @@ const {
   getTenantId,
   sanitizeUIResourceContent,
   stripMessageUIResourceMarkers,
-} = require('@librechat/data-schemas');
-const { EModelEndpoint, Constants, Tools, openAISettings } = require('librechat-data-provider');
+} = require('@pico/data-schemas');
+const { EModelEndpoint, Constants, Tools, openAISettings } = require('pico-data-provider');
 const {
   withoutTraceRefs,
   orderMessageLineage,
   createChatGptLineage,
   linkChatGptCitations,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getEndpointsConfig } = require('~/server/services/Config');
 const { createImportBatchBuilder } = require('./importBatchBuilder');
 const { resolveImportDefaultModel } = require('./defaults');

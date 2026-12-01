@@ -4,7 +4,7 @@ import type { ServerRequest } from '~/types';
 import { assertCodeApiJwtSigningReady, getCodeApiAuthHeaders, mintCodeApiToken } from './codeapi';
 
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     getTenantId: jest.fn(),
     SYSTEM_TENANT_ID: '__SYSTEM__',
@@ -16,7 +16,7 @@ jest.mock('~/utils', () => ({
   isEnabled: (value?: string) => value === 'true' || value === '1',
 }));
 
-const mockGetTenantId = jest.requireMock('@librechat/data-schemas').getTenantId as jest.Mock;
+const mockGetTenantId = jest.requireMock('@pico/data-schemas').getTenantId as jest.Mock;
 
 const ENV_KEYS = [
   'CODEAPI_AUTH_PROVIDER',

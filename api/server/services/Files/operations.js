@@ -1,4 +1,4 @@
-const { createFileProvisionRecovery } = require('@librechat/api');
+const { createFileProvisionRecovery } = require('@pico/api');
 const db = require('~/models');
 
 let storage;

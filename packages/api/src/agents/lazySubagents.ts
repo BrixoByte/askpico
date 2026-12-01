@@ -1,6 +1,6 @@
 import { createHash } from 'crypto';
-import { logger } from '@librechat/data-schemas';
-import type { Agent, CodeWorkspaceSelectionErrorReason } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { Agent, CodeWorkspaceSelectionErrorReason } from 'pico-data-provider';
 import type { CodeExecutionContext } from './execution';
 import {
   CodeWorkspaceSelectionError,

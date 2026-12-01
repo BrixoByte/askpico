@@ -16,7 +16,7 @@ const mockGetMultiplier = jest.fn().mockReturnValue(1);
 const mockGetCacheMultiplier = jest.fn().mockReturnValue(null);
 const mockGetTransactionsConfig = jest.fn().mockReturnValue({ enabled: false });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     error: jest.fn(),
@@ -25,14 +25,14 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   /** Real implementations: these tests exist to verify abort classification and the
    *  readable-reply gate themselves, so mocking them would assert the mock rather than the
    *  behavior. */
-  isAbortError: jest.requireActual('@librechat/api').isAbortError,
-  hasPersistableAbortContent: jest.requireActual('@librechat/api').hasPersistableAbortContent,
-  announceReply: jest.requireActual('@librechat/api').announceReply,
-  abortOwnedGeneration: jest.requireActual('@librechat/api').abortOwnedGeneration,
+  isAbortError: jest.requireActual('@pico/api').isAbortError,
+  hasPersistableAbortContent: jest.requireActual('@pico/api').hasPersistableAbortContent,
+  announceReply: jest.requireActual('@pico/api').announceReply,
+  abortOwnedGeneration: jest.requireActual('@pico/api').abortOwnedGeneration,
   countTokens: jest.fn().mockResolvedValue(100),
   isEnabled: jest.fn().mockReturnValue(false),
   sendEvent: jest.fn(),
@@ -48,10 +48,10 @@ jest.mock('@librechat/api', () => ({
   withAssistantRun: jest.fn((controller) => controller),
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  /** Keep the module real: `@librechat/api` is partially un-mocked above and
+jest.mock('pico-data-provider', () => ({
+  /** Keep the module real: `@pico/api` is partially un-mocked above and
    *  reads constants (`CacheKeys`, ...) from it at import time. */
-  ...jest.requireActual('librechat-data-provider'),
+  ...jest.requireActual('pico-data-provider'),
   isAssistantsEndpoint: jest.fn().mockReturnValue(false),
   ErrorTypes: { INVALID_REQUEST: 'INVALID_REQUEST', NO_SYSTEM_MESSAGES: 'NO_SYSTEM_MESSAGES' },
 }));
@@ -85,9 +85,9 @@ jest.mock('./abortRun', () => ({
   abortRun: jest.fn(),
 }));
 
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { sendError } = require('~/server/middleware/error');
-const { GenerationJobManager } = require('@librechat/api');
+const { GenerationJobManager } = require('@pico/api');
 const db = require('~/models');
 const { handleAbort, handleAbortError } = require('./abortMiddleware');
 

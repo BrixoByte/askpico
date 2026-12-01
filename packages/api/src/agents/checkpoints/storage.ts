@@ -1,11 +1,11 @@
-import { createCheckpointCatalog, checkpointStorageKey } from '@librechat/data-schemas';
-import type { TCheckpointerConfig } from 'librechat-data-provider';
-import type { CheckpointCatalog } from '@librechat/data-schemas';
+import { createCheckpointCatalog, checkpointStorageKey } from '@pico/data-schemas';
+import type { TCheckpointerConfig } from 'pico-data-provider';
+import type { CheckpointCatalog } from '@pico/data-schemas';
 import type { ResolvedCheckpointerConfig } from './config';
 import { resolveCheckpointerConfig } from './config';
 
-export { checkpointStorageKey, CHECKPOINT_STORAGE_COLLECTION } from '@librechat/data-schemas';
-export type { CheckpointStorage, CheckpointStorageRecord } from '@librechat/data-schemas';
+export { checkpointStorageKey, CHECKPOINT_STORAGE_COLLECTION } from '@pico/data-schemas';
+export type { CheckpointStorage, CheckpointStorageRecord } from '@pico/data-schemas';
 export const LIBRECHAT_CHECKPOINT_STORAGE_OWNER_KEY = '__librechat_checkpoint_storage_owner';
 
 /** Descriptors locate stores; caller ownership and captured identities authorize deletion. */

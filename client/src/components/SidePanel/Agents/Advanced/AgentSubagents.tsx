@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from 'react';
-import { Switch } from '@librechat/client';
+import { Switch } from '@pico/client';
 import { Network, Users } from 'lucide-react';
 import type { ControllerRenderProps } from 'react-hook-form';
 import type { AgentForm } from '~/common';

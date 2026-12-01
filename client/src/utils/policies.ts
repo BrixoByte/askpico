@@ -1,5 +1,5 @@
-import { isSafeLinkUrl } from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
+import { isSafeLinkUrl } from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 
 /**
  * The policy links a deployment published, as the surfaces that render them

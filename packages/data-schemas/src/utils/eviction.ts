@@ -3,7 +3,7 @@ import {
   AUTH_USER_DOC_BY_ID_PREFIX,
   AUTH_USER_DOC_EVICTED_PREFIX,
   AUTH_USER_DOC_EVICTION_FENCE_TTL_MS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { CacheStore } from '~/types';
 import logger from '~/config/winston';
 

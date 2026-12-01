@@ -4,7 +4,7 @@
  * lands between the abort's initial read and its terminal claim describes the call
  * whose partial output the abort snapshot carries. The abort must read it back.
  */
-import type { IAgentEventActorContextMeta } from '@librechat/data-schemas';
+import type { IAgentEventActorContextMeta } from '@pico/data-schemas';
 
 /** Suppress winston Console transport output (survives jest.resetModules) */
 jest.spyOn(console, 'log').mockImplementation();

@@ -2,7 +2,7 @@
  * The stock value of every theme-owned property, and the single source for them.
  *
  * `tokens.css` maps the Tailwind utilities onto these properties and imports this file, so a
- * consumer of `@librechat/client/theme.css` renders the stock palette, shape, type and elevation
+ * consumer of `@pico/client/theme.css` renders the stock palette, shape, type and elevation
  * without restating any of it, and the LibreChat app reads the same declarations through the same
  * import. `ThemeProvider` paints a resolved theme inline on the root, which outranks every rule
  * here; these cover the page before and without a theme definition.

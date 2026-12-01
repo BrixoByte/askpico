@@ -6,8 +6,8 @@ import {
   hasActivePiiPatterns,
   isAssistantsEndpoint,
   isPermissiveMimeConfig,
-} from 'librechat-data-provider';
-import type { FileConfig, FileFilterField, FiltersConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FileConfig, FileFilterField, FiltersConfig } from 'pico-data-provider';
 import type { ContentTraversalLimitReason } from './adapters/nested';
 import type { LocatorTraversalReporter } from './diagnostics';
 import {

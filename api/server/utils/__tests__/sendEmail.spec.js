@@ -1,11 +1,11 @@
 const nodemailer = require('nodemailer');
-const { readFileAsString } = require('@librechat/api');
+const { readFileAsString } = require('@pico/api');
 
 jest.mock('nodemailer');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   ...jest.requireActual('../../../../packages/api/src/utils/email'),
   logAxiosError: jest.fn(),
   isEnabled: jest.fn((val) => val === 'true' || val === true),
@@ -47,10 +47,10 @@ function loadSendEmail() {
   jest.mock('nodemailer', () => ({
     createTransport: jest.fn().mockReturnValue({ sendMail: mockSendMail }),
   }));
-  jest.mock('@librechat/data-schemas', () => ({
+  jest.mock('@pico/data-schemas', () => ({
     logger: { debug: jest.fn(), warn: jest.fn(), error: jest.fn() },
   }));
-  jest.mock('@librechat/api', () => ({
+  jest.mock('@pico/api', () => ({
     ...jest.requireActual('../../../../packages/api/src/utils/email'),
     logAxiosError: jest.fn(),
     isEnabled: jest.fn((val) => val === 'true' || val === true),
@@ -99,7 +99,7 @@ describe('sendEmail SMTP auth assembly', () => {
     process.env.EMAIL_USERNAME = 'smtp_user';
     const sendEmail = loadSendEmail();
     const { createTransport } = require('nodemailer');
-    const { logger: freshLogger } = require('@librechat/data-schemas');
+    const { logger: freshLogger } = require('@pico/data-schemas');
 
     await sendEmail(baseParams);
 
@@ -114,7 +114,7 @@ describe('sendEmail SMTP auth assembly', () => {
     process.env.EMAIL_PASSWORD = 'smtp_pass';
     const sendEmail = loadSendEmail();
     const { createTransport } = require('nodemailer');
-    const { logger: freshLogger } = require('@librechat/data-schemas');
+    const { logger: freshLogger } = require('@pico/data-schemas');
 
     await sendEmail(baseParams);
 
@@ -129,7 +129,7 @@ describe('sendEmail SMTP auth assembly', () => {
     process.env.EMAIL_USERNAME = 'smtp_user';
     process.env.EMAIL_PASSWORD = 'smtp_pass';
     const sendEmail = loadSendEmail();
-    const { logger: freshLogger } = require('@librechat/data-schemas');
+    const { logger: freshLogger } = require('@pico/data-schemas');
 
     await sendEmail(baseParams);
 
@@ -138,7 +138,7 @@ describe('sendEmail SMTP auth assembly', () => {
 
   it('does not log a warning when both credentials are absent', async () => {
     const sendEmail = loadSendEmail();
-    const { logger: freshLogger } = require('@librechat/data-schemas');
+    const { logger: freshLogger } = require('@pico/data-schemas');
 
     await sendEmail(baseParams);
 
@@ -165,8 +165,8 @@ describe('sendEmail Mailgun failures', () => {
     process.env.MAILGUN_DOMAIN = 'mail.example.com';
     const sendEmail = loadSendEmail();
     const axios = require('axios');
-    const { logger } = require('@librechat/data-schemas');
-    const { logAxiosError } = require('@librechat/api');
+    const { logger } = require('@pico/data-schemas');
+    const { logAxiosError } = require('@pico/api');
     const secret = 'private-recovery-secret';
     const error = Object.assign(new Error(secret), {
       isAxiosError: true,

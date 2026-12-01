@@ -1,13 +1,13 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { isSlackReplyURL, SLACK_REPLY_LIFETIME_MS } from 'librechat-data-provider';
+import { isSlackReplyURL, SLACK_REPLY_LIFETIME_MS } from 'pico-data-provider';
 import type {
   ChannelExternalIdentity,
   ChannelLink,
   ChannelLinkView,
   ChannelLinkTicket,
   ChannelIdentityResult,
-} from 'librechat-data-provider';
-import type { ChannelIdentityRecord, ChannelIdentityStorage } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { ChannelIdentityRecord, ChannelIdentityStorage } from '@pico/data-schemas';
 
 export interface ChannelLinkPrincipal {
   userId: string;

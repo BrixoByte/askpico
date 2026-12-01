@@ -1,4 +1,4 @@
-import { Spinner } from '@librechat/client';
+import { Spinner } from '@pico/client';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize } from '~/hooks';
 

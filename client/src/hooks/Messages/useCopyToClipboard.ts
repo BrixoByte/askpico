@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import copy from 'copy-to-clipboard';
 import { useRecoilValue } from 'recoil';
-import { parseWakeupMessage } from '@librechat/chat';
-import { ContentTypes, SearchResultData } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { parseWakeupMessage } from '@pico/chat';
+import { ContentTypes, SearchResultData } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { MarkdownVariant, RichTextMode } from '~/utils/richtext';
 import {
   SPAN_REGEX,

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { Plus, PenLine, Upload } from 'lucide-react';
-import { DropdownPopup, TooltipAnchor } from '@librechat/client';
-import type { MenuItemProps } from '@librechat/client';
+import { DropdownPopup, TooltipAnchor } from '@pico/client';
+import type { MenuItemProps } from '@pico/client';
 import { CreateSkillDialog, UploadSkillDialog } from '../dialogs';
 import { useLocalize } from '~/hooks';
 

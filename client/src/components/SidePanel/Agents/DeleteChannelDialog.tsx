@@ -8,7 +8,7 @@ import {
   OGDialogHeader,
   OGDialogContent,
   OGDialogDescription,
-} from '@librechat/client';
+} from '@pico/client';
 import type { ComponentProps, RefObject } from 'react';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize } from '~/hooks';

@@ -1,15 +1,15 @@
 import { useContext } from 'react';
 import { atom, createStore } from 'jotai';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, dataService, hasToolCallPreview } from 'librechat-data-provider';
+import { QueryKeys, dataService, hasToolCallPreview } from 'pico-data-provider';
 import {
   recoverTaskContent,
   recoveredToolPart,
   isLiveSubagentStatus,
   TaskContentScopeContext,
-} from '@librechat/chat/react';
-import type { RecoveredContent, TaskContentScope, ToolContentQuery } from '@librechat/chat/react';
-import type { SubagentTaskContentSnapshot, ToolCallPartResponse } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { RecoveredContent, TaskContentScope, ToolContentQuery } from '@pico/chat/react';
+import type { SubagentTaskContentSnapshot, ToolCallPartResponse } from 'pico-data-provider';
 import type { QueryClient, UseQueryOptions } from '@tanstack/react-query';
 import { ACTIVE_THREAD_REFRESH_MS } from './queries';
 

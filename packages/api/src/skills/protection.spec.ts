@@ -1,4 +1,4 @@
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { ContentFilterError } from '../middleware/contentFilter';
 import { assertSkillFileContentAllowed } from './protection';
 import { UninspectableFileError } from '../protection/files';

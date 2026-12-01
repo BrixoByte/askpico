@@ -6,7 +6,7 @@ import {
   ThinkingLevel,
   type TReasoningOverride,
   type TReasoningCapabilityMap,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { BranchLinkRow, BranchLinks } from '~/messages/history';
 import {
   parseReasoningOverrideRequest,

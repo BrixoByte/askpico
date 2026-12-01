@@ -1,4 +1,4 @@
-import type { RecordAuditEntryInput } from '@librechat/data-schemas';
+import type { RecordAuditEntryInput } from '@pico/data-schemas';
 import { isAuditFailClosed, recordSystemAuditEntry } from './audit';
 
 const input = { action: 'role.synced' } as unknown as RecordAuditEntryInput;

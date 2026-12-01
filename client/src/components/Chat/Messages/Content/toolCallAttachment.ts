@@ -1,4 +1,4 @@
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 
 /** Draws the attachments under a tool call. The parts host reads this; the content stack registers it. */

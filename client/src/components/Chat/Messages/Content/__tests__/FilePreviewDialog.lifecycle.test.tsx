@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TFilePreview } from 'librechat-data-provider';
+import type { TFilePreview } from 'pico-data-provider';
 import FilePreviewDialog from '../FilePreviewDialog';
 
 let mockFileMap: Record<string, { llmDeliveryPath: 'text' }> = {};
@@ -15,8 +15,8 @@ const mockRevoke = jest.fn();
 const mockTriggerDownload = jest.fn();
 const mockUseFilePreview = jest.fn();
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   CopyButton: () => null,
 }));
 
@@ -55,7 +55,7 @@ jest.mock('~/data-provider', () => ({
   }),
   revokeDownloadURL: (url: string) => mockRevoke(url),
 }));
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   OGDialog: ({ open, children }: React.PropsWithChildren<{ open: boolean }>) =>
     open ? <div>{children}</div> : null,
   OGDialogContent: ({ children }: React.PropsWithChildren) => <div>{children}</div>,
@@ -64,7 +64,7 @@ jest.mock('@librechat/client', () => ({
   Button: ({ children, onClick }: React.PropsWithChildren<{ onClick: () => void }>) => (
     <button onClick={onClick}>{children}</button>
   ),
-  Shimmer: jest.requireActual('@librechat/client').Shimmer,
+  Shimmer: jest.requireActual('@pico/client').Shimmer,
 }));
 
 const props = {

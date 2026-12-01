@@ -1,7 +1,7 @@
 import { Keyv } from 'keyv';
-import { CacheKeys, FileSources, PrincipalType } from 'librechat-data-provider';
-import { getTenantId, BASE_CONFIG_PRINCIPAL_ID } from '@librechat/data-schemas';
-import type { AppConfig, ConfigOverrideLayer } from '@librechat/data-schemas';
+import { CacheKeys, FileSources, PrincipalType } from 'pico-data-provider';
+import { getTenantId, BASE_CONFIG_PRINCIPAL_ID } from '@pico/data-schemas';
+import type { AppConfig, ConfigOverrideLayer } from '@pico/data-schemas';
 import type { AppConfigServiceDeps } from './service';
 import { standardCache } from '~/cache/cacheFactory';
 import { ConfigMemoryStore } from '~/cache/config';

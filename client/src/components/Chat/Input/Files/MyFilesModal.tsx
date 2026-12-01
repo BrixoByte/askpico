@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react';
-import { FileSources, FileContext } from 'librechat-data-provider';
-import { OGDialog, OGDialogContent, OGDialogHeader, OGDialogTitle } from '@librechat/client';
-import type { TFile } from 'librechat-data-provider';
+import { FileSources, FileContext } from 'pico-data-provider';
+import { OGDialog, OGDialogContent, OGDialogHeader, OGDialogTitle } from '@pico/client';
+import type { TFile } from 'pico-data-provider';
 import { useGetFiles } from '~/data-provider';
 import { DataTable, columns } from './Table';
 import { useLocalize } from '~/hooks';

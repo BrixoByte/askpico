@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Mirrors MCPServerCard: square icon, then name over description */
 export default function MCPServerCardSkeleton({ count = 5 }: { count?: number }) {

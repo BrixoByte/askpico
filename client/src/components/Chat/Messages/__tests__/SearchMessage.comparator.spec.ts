@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { areSearchMessagePropsEqual } from '../SearchMessage';
 
 const msg = (overrides: Partial<TMessage> = {}): TMessage =>

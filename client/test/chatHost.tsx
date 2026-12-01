@@ -1,5 +1,5 @@
 import React from 'react';
-import { ChatHostProvider } from '@librechat/chat/react';
+import { ChatHostProvider } from '@pico/chat/react';
 import { appChatHost } from '~/Providers/ChatHostContext';
 
 /** Mounts the app's chat host the way `routes/Root.tsx` does, for specs that render the chat

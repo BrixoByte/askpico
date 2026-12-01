@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { SteerEvents } from 'librechat-data-provider';
-import type { TMessageContentParts, TPendingSteer, Agents } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { SteerEvents } from 'pico-data-provider';
+import type { TMessageContentParts, TPendingSteer, Agents } from 'pico-data-provider';
 import type {
   SteerQueueItem,
   IEventTransport,

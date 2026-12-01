@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import type { TDefaultLLMDeliveryPathConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { TDefaultLLMDeliveryPathConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 /**
  * Warns about delivery settings that keep a file off the model path. Routing a type to

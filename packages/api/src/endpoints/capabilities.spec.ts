@@ -2,8 +2,8 @@ import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { createReasoningCapabilitiesHandler } from './capabilities';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

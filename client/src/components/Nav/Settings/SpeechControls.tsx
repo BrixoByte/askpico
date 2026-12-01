@@ -1,5 +1,5 @@
 import { useRecoilCallback, useRecoilValue } from 'recoil';
-import { useGetCustomConfigSpeechQuery } from 'librechat-data-provider/react-query';
+import { useGetCustomConfigSpeechQuery } from 'pico-data-provider/react-query';
 import { EngineSTTDropdown } from '../SettingsTabs/Speech/STT';
 import { EngineTTSDropdown } from '../SettingsTabs/Speech/TTS';
 import Preset from '../SettingsTabs/Speech/Preset';

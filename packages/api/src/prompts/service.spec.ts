@@ -6,15 +6,15 @@ jest.mock('~/admin/secrets', () => ({
 
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { AccessRoleIds, PrincipalType, ResourceType } from 'librechat-data-provider';
+import { AccessRoleIds, PrincipalType, ResourceType } from 'pico-data-provider';
 import {
   logger,
   createModels,
   createMethods,
   tenantStorage,
   BASE_CONFIG_PRINCIPAL_ID,
-} from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type {
   PromptRecord,
   PromptDatabase,

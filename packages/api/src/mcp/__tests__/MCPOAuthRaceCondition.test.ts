@@ -9,7 +9,7 @@
  */
 
 import { Keyv } from 'keyv';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { OAuthTestServer } from './helpers/oauthTestServer';
 import type { MCPOAuthTokens } from '~/mcp/oauth';
 import { MCPTokenStorage, MCPOAuthHandler, ReauthenticationRequiredError } from '~/mcp/oauth';
@@ -18,7 +18,7 @@ import { OAuthLifecycleRelay } from '~/mcp/oauth/pending';
 import { getMCPOAuthLeaseId } from '~/mcp/oauth/tokens';
 import { FlowStateManager } from '~/flow/manager';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

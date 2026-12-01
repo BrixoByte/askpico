@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
 import { atomFamily } from 'jotai/utils';
 import type { Atom, PrimitiveAtom, WritableAtom } from 'jotai';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { SetStateAction } from 'react';
 
 /**

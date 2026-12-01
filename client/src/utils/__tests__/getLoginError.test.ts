@@ -1,4 +1,4 @@
-import { TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE } from 'librechat-data-provider';
+import { TWO_FACTOR_FEDERATED_LOGIN_BLOCKED_CODE } from 'pico-data-provider';
 import getLoginError from '../getLoginError';
 
 describe('getLoginError', () => {

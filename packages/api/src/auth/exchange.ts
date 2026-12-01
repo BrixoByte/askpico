@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { Keyv } from 'keyv';
-import { logger } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import { consumeCacheEntry } from '../cache/consume';
 
 /** Default admin panel URL for local development */

@@ -1,11 +1,11 @@
 jest.mock('axios');
 jest.mock('~/cache/getLogStores');
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   loadYaml: jest.fn(),
 }));
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     paramSettings: {
@@ -45,7 +45,7 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   return {
     logger: {
       info: jest.fn(),
@@ -57,9 +57,9 @@ jest.mock('@librechat/data-schemas', () => {
 });
 
 const axios = require('axios');
-const { loadYaml, hashCustomConfig, expandCustomEndpoint } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { ReasoningParameterFormat, ReasoningResponseKey } = require('librechat-data-provider');
+const { loadYaml, hashCustomConfig, expandCustomEndpoint } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { ReasoningParameterFormat, ReasoningResponseKey } = require('pico-data-provider');
 const loadCustomConfig = require('./loadCustomConfig');
 
 describe('loadCustomConfig', () => {

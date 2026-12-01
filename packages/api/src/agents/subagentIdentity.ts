@@ -1,4 +1,4 @@
-import type { SubagentIdentity, SubagentUpdateEvent } from 'librechat-data-provider';
+import type { SubagentIdentity, SubagentUpdateEvent } from 'pico-data-provider';
 
 /** Retain execution identity beside the existing bounded child-content buffer. */
 export function captureSubagentIdentity(

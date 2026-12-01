@@ -1,5 +1,5 @@
-const { CacheKeys } = require('librechat-data-provider');
-const { createPasskeyHandlers, compareSecret } = require('@librechat/api');
+const { CacheKeys } = require('pico-data-provider');
+const { createPasskeyHandlers, compareSecret } = require('@pico/api');
 const { checkBan } = require('~/server/middleware');
 const { getLogStores } = require('~/cache');
 const { getAppConfig } = require('~/server/services/Config/app');

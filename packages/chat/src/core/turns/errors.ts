@@ -1,6 +1,6 @@
 import { v4 } from 'uuid';
-import { ContentTypes, tMessageSchema } from 'librechat-data-provider';
-import type { TMessage, EventSubmission, TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes, tMessageSchema } from 'pico-data-provider';
+import type { TMessage, EventSubmission, TMessageContentParts } from 'pico-data-provider';
 import type { TResData } from './types';
 import { getPartKeyIndex, isEmptyContentPart, preserveStreamedContentIdentity } from '../content';
 import { responseParentMessageId } from '../resumable/messages';

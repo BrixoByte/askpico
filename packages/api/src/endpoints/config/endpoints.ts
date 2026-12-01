@@ -6,14 +6,14 @@ import {
   isAgentsEndpoint,
   orderEndpointsConfig,
   defaultAgentCapabilities,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TConfig,
   TAzureGroupMap,
   TEndpointsConfig,
   AgentCapabilities,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ServerRequest, TCustomEndpointsConfig } from '~/types';
 import type { GetAppConfigOptions } from '~/app/service';
 import { loadCustomEndpointsConfig as defaultLoadCustomEndpoints } from '~/endpoints/custom';

@@ -1,15 +1,15 @@
 import { useMemo, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Constants, QueryKeys, dataService } from 'librechat-data-provider';
+import { Constants, QueryKeys, dataService } from 'pico-data-provider';
 import {
   getOptimisticMessages,
   isInitialNewConversation,
   hydrateSubmissionMessages,
   buildOptimisticConversation,
-} from '@librechat/chat';
-import type { TMessage, TSubmission, TConversation } from 'librechat-data-provider';
+} from '@pico/chat';
+import type { TMessage, TSubmission, TConversation } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
-import type { ResumableCache } from '@librechat/chat';
+import type { ResumableCache } from '@pico/chat';
 import type { ActiveJobsResponse } from '~/data-provider';
 import {
   adoptComposerConversation,

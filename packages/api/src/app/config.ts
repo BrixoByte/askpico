@@ -1,16 +1,12 @@
-import { logger } from '@librechat/data-schemas';
-import {
-  EModelEndpoint,
-  removeNullishValues,
-  normalizeEndpointName,
-} from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { EModelEndpoint, removeNullishValues, normalizeEndpointName } from 'pico-data-provider';
 import type {
   TEndpoint,
   TCustomConfig,
   EndpointsDropParamsMap,
   TTransactionsConfig,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { resolveCustomEndpointSecrets } from '~/admin/secrets';
 import { isEnabled } from '~/utils';
 

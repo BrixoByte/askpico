@@ -1,5 +1,5 @@
-import { hasToolResourceDestination } from 'librechat-data-provider';
-import type { EToolResources, TFile } from 'librechat-data-provider';
+import { hasToolResourceDestination } from 'pico-data-provider';
+import type { EToolResources, TFile } from 'pico-data-provider';
 
 /** Chooser declines remain declines; cleanup does not erase destination intent. */
 export function allowsFileResource(

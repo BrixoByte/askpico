@@ -2,7 +2,7 @@ const { z } = require('zod');
 const { load } = require('js-yaml');
 const fs = require('fs').promises;
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   refreshS3Url,
   splitMCPToolKey,
@@ -56,7 +56,7 @@ const {
   authorizeAgentRestore,
   applySdkAgentBindingWrite,
   getSdkAgentWriteErrorStatus,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Time,
   Tools,
@@ -78,7 +78,7 @@ const {
   hasActivePiiPatterns,
   openapiToFunction,
   removeNullishValues,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   findPubliclyAccessibleResources,
   getResourcePermissionsMap,
@@ -388,7 +388,7 @@ const validateEdgeAgentReferences = (
  * Collects every saved agent referenced by a spawn target. Graph edge
  * endpoints are included defensively even though request validation requires
  * them to be declared in the graph's `agent_ids` list.
- * @param {import('librechat-data-provider').AgentSubagentsConfig | undefined} subagents
+ * @param {import('pico-data-provider').AgentSubagentsConfig | undefined} subagents
  * @returns {string[]}
  */
 const collectSubagentAgentIds = (subagents) => {
@@ -409,7 +409,7 @@ const collectSubagentAgentIds = (subagents) => {
 /**
  * Rewrites a duplicated agent's self-references inside saved graph spawn
  * targets so the clone remains self-contained.
- * @param {import('librechat-data-provider').AgentSubagentsConfig | undefined} subagents
+ * @param {import('pico-data-provider').AgentSubagentsConfig | undefined} subagents
  * @param {string} sourceAgentId
  * @param {string} targetAgentId
  */
@@ -487,7 +487,7 @@ const isCodeInterpreterCapabilityEnabled = (req) => {
 };
 
 /**
- * @param {import('librechat-data-provider').AgentSubagentsConfig | undefined} subagents
+ * @param {import('pico-data-provider').AgentSubagentsConfig | undefined} subagents
  * @param {Express.Request} req
  * @returns {Promise<{ status: number, body: { error: string, agent_ids: string[] } } | null>}
  */

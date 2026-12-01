@@ -1,4 +1,4 @@
-import type { MCPReinitializeResponse } from 'librechat-data-provider';
+import type { MCPReinitializeResponse } from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 
 export function getMCPReinitializeErrorMessage(

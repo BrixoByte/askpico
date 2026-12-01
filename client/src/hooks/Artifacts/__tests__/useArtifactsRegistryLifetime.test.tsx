@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { getDefaultStore } from 'jotai';
 import { act, render } from '@testing-library/react';
 import { RecoilRoot, useRecoilCallback } from 'recoil';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { MutableSnapshot } from 'recoil';
 import type { Artifact } from '~/common';
 import { artifactsActiveTab, artifactsOpenedArtifactId } from '~/components/Artifacts/state';

@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 import { atomFamily } from 'jotai/utils';
-import type { TPreset } from 'librechat-data-provider';
+import type { TPreset } from 'pico-data-provider';
 import type { PrimitiveAtom } from 'jotai';
 import type { Family } from '../steer/family';
 

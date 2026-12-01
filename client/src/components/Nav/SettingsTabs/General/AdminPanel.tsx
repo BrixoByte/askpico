@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { Label, Button } from '@librechat/client';
+import { Label, Button } from '@pico/client';
 import { useGetStartupConfig } from '~/data-provider';
 import { useLocalize } from '~/hooks';
 

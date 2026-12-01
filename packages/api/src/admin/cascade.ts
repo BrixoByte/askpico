@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import type { PrincipalType } from 'librechat-data-provider';
-import type { ConfigRecord } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { PrincipalType } from 'pico-data-provider';
+import type { ConfigRecord } from '@pico/data-schemas';
 import { getSafeErrorMetadata } from '~/utils/errors';
 
 /** One removal in a delete cascade, with the way to put back what it removed. */

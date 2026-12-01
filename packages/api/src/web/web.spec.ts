@@ -1,8 +1,4 @@
-import {
-  webSearchAuth,
-  loadWebSearchConfig,
-  webSearchSelectionFields,
-} from '@librechat/data-schemas';
+import { webSearchAuth, loadWebSearchConfig, webSearchSelectionFields } from '@pico/data-schemas';
 import {
   AuthType,
   RerankerTypes,
@@ -10,9 +6,9 @@ import {
   SearchCategories,
   SearchProviders,
   ScraperProviders,
-} from 'librechat-data-provider';
-import type { TWebSearchConfig, TCustomConfig } from 'librechat-data-provider';
-import type { TWebSearchKeys } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TWebSearchConfig, TCustomConfig } from 'pico-data-provider';
+import type { TWebSearchKeys } from '@pico/data-schemas';
 import {
   loadWebSearchAuth,
   extractWebSearchEnvVars,
@@ -22,9 +18,9 @@ import {
 import { encryptConfigSecretFields } from '~/admin/secrets';
 
 /** Encryption reads `CREDS_KEY` when data-schemas loads, before any spec code runs. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return { ...jest.requireActual('@librechat/data-schemas') };
+  return { ...jest.requireActual('@pico/data-schemas') };
 });
 
 // Mock the extractVariableName function
@@ -3657,7 +3653,7 @@ describe('web.ts', () => {
     it('treats an undecryptable stored key as missing and never forwards ciphertext', async () => {
       const serperApiKey = stored('serperApiKey', 'serper-admin-secret-0001');
       const dataSchemas =
-        jest.requireMock<typeof import('@librechat/data-schemas')>('@librechat/data-schemas');
+        jest.requireMock<typeof import('@pico/data-schemas')>('@pico/data-schemas');
       const decrypt = jest.spyOn(dataSchemas, 'decryptV3').mockImplementation(() => {
         throw new Error('Invalid key length');
       });

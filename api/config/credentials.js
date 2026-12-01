@@ -1,5 +1,5 @@
 require('dotenv').config();
 
-const { bootstrapCredentials } = require('@librechat/api/credentials');
+const { bootstrapCredentials } = require('@pico/api/credentials');
 
 module.exports = bootstrapCredentials();

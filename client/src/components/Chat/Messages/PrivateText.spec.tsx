@@ -1,7 +1,7 @@
-import { dataService } from 'librechat-data-provider';
+import { dataService } from 'pico-data-provider';
 import { render, screen, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { getOwnerQueryClient } from '~/data-provider/Messages/private';
 import { OwnerTextProvider, PrivateText } from './PrivateText';
@@ -12,8 +12,8 @@ jest.mock('~/hooks/AuthContext', () => ({
   useAuthContext: () => ({ user: { id: mockOwnerId, tenantId: mockTenantId } }),
 }));
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: { getOwnerMessageTexts: jest.fn() },
 }));
 jest.mock('./Content/MessageContent', () => ({

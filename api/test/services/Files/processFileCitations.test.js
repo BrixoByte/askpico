@@ -1,4 +1,4 @@
-const { Tools } = require('librechat-data-provider');
+const { Tools } = require('pico-data-provider');
 const {
   processFileCitations,
   applyCitationLimits,
@@ -11,8 +11,8 @@ jest.mock('~/models', () => ({
   getRoleByName: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => {
-  const { applyCitationLimits, selectFileCitationSources } = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const { applyCitationLimits, selectFileCitationSources } = jest.requireActual('@pico/api');
   return {
     applyCitationLimits,
     checkAccess: jest.fn().mockResolvedValue(true),

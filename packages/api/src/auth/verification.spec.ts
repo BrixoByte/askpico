@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { LegacyVerificationDeps, UserDocumentId } from './verification';
 import { grandfatherLegacyEmailVerification, verificationEnabledTimestamp } from './verification';
 

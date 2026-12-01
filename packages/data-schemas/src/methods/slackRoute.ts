@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
-import { channelStorageConfigSchema } from 'librechat-data-provider';
-import type { ChannelStorageConfig } from 'librechat-data-provider';
+import { channelStorageConfigSchema } from 'pico-data-provider';
+import type { ChannelStorageConfig } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type { SlackRouteRecord } from '~/models/slackRoute';
 import { getTenantId, SYSTEM_TENANT_ID } from '~/config/tenantContext';

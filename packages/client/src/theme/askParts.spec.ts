@@ -17,7 +17,7 @@ const sharedSelectors = [
 describe('ask card stylesheet cascade', () => {
   test('loads the shared stylesheet first without app redefinitions of the moved rules', () => {
     const main = read('../../../../client/src/main.jsx');
-    expect(main.indexOf("import '@librechat/client/style.css'")).toBeLessThan(
+    expect(main.indexOf("import '@pico/client/style.css'")).toBeLessThan(
       main.indexOf("import './style.css'"),
     );
     const selectors: string[] = [];

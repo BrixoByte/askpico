@@ -1,6 +1,6 @@
 import { useSetAtom } from 'jotai';
-import { Tools } from 'librechat-data-provider';
-import type { EventSubmission, TAttachment, TFile } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import type { EventSubmission, TAttachment, TFile } from 'pico-data-provider';
 import { messageAttachmentsMapAtom } from './atoms';
 
 /** Identity of a re-emitted web-search snapshot: its tool call, turn, agent,

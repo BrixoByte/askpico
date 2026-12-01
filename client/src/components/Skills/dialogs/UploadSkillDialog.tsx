@@ -1,17 +1,13 @@
 import { useRef, useCallback, useState } from 'react';
 import { Upload } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { OGDialog, OGDialogContent, Spinner, useToastContext } from '@librechat/client';
-import {
-  megabyte,
-  mergeFileConfig,
-  fileConfig as defaultFileConfig,
-} from 'librechat-data-provider';
+import { OGDialog, OGDialogContent, Spinner, useToastContext } from '@pico/client';
+import { megabyte, mergeFileConfig, fileConfig as defaultFileConfig } from 'pico-data-provider';
 import type {
   SkillImportFailureReason,
   TSkillImportFailedFile,
   TSkillImportFailedResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { useGetFileConfig, useImportSkillMutation } from '~/data-provider';
 import { useLocalize } from '~/hooks';

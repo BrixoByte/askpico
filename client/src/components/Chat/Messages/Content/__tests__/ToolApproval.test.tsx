@@ -1,16 +1,16 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { Provider, createStore } from 'jotai';
-import { SCHEDULE_APPROVAL_REASON } from 'librechat-data-provider';
+import { SCHEDULE_APPROVAL_REASON } from 'pico-data-provider';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import {
   approvalPanelOpenFamily,
   pendingApprovalActionFamily,
   ChatSurfaceProvider,
   activeGenerationCreatedAtByConvoId,
-} from '@librechat/chat/react';
-import type { ShortcutBinding } from '@librechat/chat';
-import type { Agents } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { ShortcutBinding } from '@pico/chat';
+import type { Agents } from 'pico-data-provider';
 import ApprovalProvider, { ResumeSubmitContext, useApprovalContext } from '../ApprovalContext';
 import { ChatContext } from '~/Providers/ChatContext';
 import ToolApproval from '../ToolApproval';

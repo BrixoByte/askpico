@@ -1,10 +1,10 @@
 import { useId, useState, useEffect } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { useMutation } from '@tanstack/react-query';
-import { dataService, MutationKeys } from 'librechat-data-provider';
-import { Button, DropdownPopup, TooltipAnchor } from '@librechat/client';
+import { dataService, MutationKeys } from 'pico-data-provider';
+import { Button, DropdownPopup, TooltipAnchor } from '@pico/client';
 import { Check, Shield, ShieldCheck, ShieldQuestion, MessageCircle, Minus } from 'lucide-react';
-import type { AgentToolApprovalMode } from 'librechat-data-provider';
+import type { AgentToolApprovalMode } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize } from '~/hooks';
 

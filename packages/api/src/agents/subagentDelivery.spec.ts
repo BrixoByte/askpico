@@ -1,5 +1,5 @@
-import type { TAgentsEndpoint } from 'librechat-data-provider';
 import type { PostToolUseHookInput } from '@librechat/agents';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 import {
   SUBAGENT_WAKEUP_GUIDANCE,
   backgroundCompletionWakeupsEnabled,

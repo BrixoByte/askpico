@@ -9,14 +9,14 @@ const {
   createSkillStorageResolver,
   generateCheckAccess,
   restoreTenantContextFromReq,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const {
   PermissionBits,
   PermissionTypes,
   Permissions,
   mergeFileConfig,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   createSkill,
   getSkillById,

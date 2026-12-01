@@ -1,8 +1,8 @@
 const mockPause = jest.fn();
 const mockGetJob = jest.fn();
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   GenerationJobManager: {
     approvals: { pause: (...args) => mockPause(...args) },
     getJob: (...args) => mockGetJob(...args),

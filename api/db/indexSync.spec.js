@@ -33,7 +33,7 @@ const originalMessageModel = mongoose.models.Message;
 const originalConversationModel = mongoose.models.Conversation;
 
 // Mock external modules
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
   runAsSystem: (fn) => fn(),
 }));
@@ -49,7 +49,7 @@ jest.mock('./utils', () => ({
   batchResetMeiliFlags: mockBatchResetMeiliFlags,
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   isEnabled: mockIsEnabled,
   FlowStateManager: jest.fn(),
 }));

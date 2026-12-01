@@ -4,7 +4,7 @@
  * a name a URL cannot carry and that `getLocalFileStream` reads it back, including records written
  * before names were encoded.
  */
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn() },
 }));
 

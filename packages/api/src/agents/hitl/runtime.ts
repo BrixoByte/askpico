@@ -3,7 +3,7 @@ import {
   createToolPolicyHook,
   TOOL_APPROVAL_EXECUTION_SCOPE_CONFIG_KEY,
 } from '@librechat/agents';
-import type { TToolApprovalPolicy } from 'librechat-data-provider';
+import type { TToolApprovalPolicy } from 'pico-data-provider';
 import type { HookCallback } from '@librechat/agents';
 import type { ResolvedToolApprovalHook, ToolApprovalHookContext } from './hooks';
 import type { MCPToolAlias } from '~/tools/classification';

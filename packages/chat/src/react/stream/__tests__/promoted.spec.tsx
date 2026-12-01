@@ -4,7 +4,7 @@
 import React from 'react';
 import { createStore, Provider } from 'jotai';
 import { act, renderHook } from '@testing-library/react';
-import type { TPromotedSteer, TAgentQueuedTurnReceipt } from 'librechat-data-provider';
+import type { TPromotedSteer, TAgentQueuedTurnReceipt } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { PendingSteer, QueuedMessage } from '../../../core';
 import type { SteerHost } from '../../steer/host';

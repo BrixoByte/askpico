@@ -1,8 +1,8 @@
 import React from 'react';
 import { act, renderHook } from '@testing-library/react';
-import { FileSources, QueryKeys } from 'librechat-data-provider';
+import { FileSources, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import { collectForeignAttachmentClaims, isPasteSubmitted, retainFileDeletion } from '~/utils';
 import useDiscardPastedFiles from '../useDiscardPastedFiles';
 import { cancelUploads } from '../useFileHandling';

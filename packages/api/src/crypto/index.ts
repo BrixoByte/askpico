@@ -6,6 +6,6 @@ export {
   encryptV3,
   decryptV3,
   getRandomValues,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 export * from './jwt';
 export * from './credentials';

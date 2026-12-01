@@ -1,7 +1,4 @@
-import {
-  scheduleMCPOutcomeSchema,
-  isScheduleMCPAuthorizationFailure,
-} from 'librechat-data-provider';
+import { scheduleMCPOutcomeSchema, isScheduleMCPAuthorizationFailure } from 'pico-data-provider';
 import type { JobMetadataPatch, SerializableJobData } from './interfaces/IJobStore';
 import type { GenerationJobMetadata } from '~/types';
 import { parseScheduleMCPCompletion } from '~/schedules/authorization/continuation';

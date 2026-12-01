@@ -3,7 +3,7 @@ import {
   RetentionMode,
   isForcedTemporaryRetention,
   UNSEEN_REPLY_WATERMARK,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AnyBulkWriteOperation,
   DeleteResult,

@@ -1,14 +1,13 @@
 import { createElement } from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { dataService, DynamicQueryKeys } from 'librechat-data-provider';
+import { dataService, DynamicQueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TCodeEnvironmentStatusResponse, TConversation } from 'librechat-data-provider';
+import type { TCodeEnvironmentStatusResponse, TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import useCodeWorkspace from '../useCodeWorkspace';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 jest.mock('~/data-provider', () => ({

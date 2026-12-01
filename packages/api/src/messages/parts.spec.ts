@@ -1,7 +1,7 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import request from 'supertest';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import {
   logger,
@@ -9,8 +9,8 @@ import {
   createModels,
   tenantStorage,
   CLIENT_MESSAGE_SELECT,
-} from '@librechat/data-schemas';
-import type { AllMethods, IMessage } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AllMethods, IMessage } from '@pico/data-schemas';
 import type { NextFunction, Request, Response } from 'express';
 import type { MessageValidationResult } from '~/middleware/messageValidation';
 import type { ToolCallPartDeps, ToolCallPartHandlerDeps } from './parts';

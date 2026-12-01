@@ -1,5 +1,5 @@
 import { useRecoilState } from 'recoil';
-import { Button, CheckboxGlyph } from '@librechat/client';
+import { Button, CheckboxGlyph } from '@pico/client';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 import store from '~/store';

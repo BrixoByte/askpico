@@ -1,4 +1,4 @@
-import { isValidObjectIdString } from '@librechat/data-schemas';
+import { isValidObjectIdString } from '@pico/data-schemas';
 import type { PromptDatabase, PromptGroupRecord, PromptRecord } from './types';
 import { toPromptGroupRecord, toPromptRecord } from './records';
 

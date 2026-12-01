@@ -1,10 +1,13 @@
 const {
+  GENERATION_PROTOCOL_HEADER,
+  LEGACY_GENERATION_PROTOCOL_HEADER,
   GENERATION_PROTOCOL_V1,
   GENERATION_PROTOCOL_V2,
   getRequestedGenerationProtocol,
   getServerGenerationProtocol,
   negotiateNewGenerationProtocol,
   negotiateExistingGenerationProtocol,
+  setGenerationProtocolHeader,
 } = require('../protocol');
 
 describe('generation protocol negotiation', () => {
@@ -32,6 +35,37 @@ describe('generation protocol negotiation', () => {
         headers: { 'x-librechat-generation-protocol': '2' },
       }),
     ).toBe(GENERATION_PROTOCOL_V2);
+  });
+
+  test('accepts the pico header name on its own', () => {
+    expect(
+      getRequestedGenerationProtocol({
+        body: { generationProtocolVersion: 2 },
+        query: { generationProtocolVersion: '2' },
+        headers: { 'x-pico-generation-protocol': '2' },
+      }),
+    ).toBe(GENERATION_PROTOCOL_V2);
+  });
+
+  test('a disagreement between the pico and legacy header names fails closed to v1', () => {
+    expect(
+      getRequestedGenerationProtocol({
+        body: { generationProtocolVersion: 2 },
+        headers: {
+          'x-pico-generation-protocol': '2',
+          'x-librechat-generation-protocol': '1',
+        },
+      }),
+    ).toBe(GENERATION_PROTOCOL_V1);
+  });
+
+  test('response setter writes both header names', () => {
+    const res = { set: jest.fn() };
+    setGenerationProtocolHeader(res, 2);
+    expect(res.set).toHaveBeenCalledWith(GENERATION_PROTOCOL_HEADER, '2');
+    expect(res.set).toHaveBeenCalledWith(LEGACY_GENERATION_PROTOCOL_HEADER, '2');
+    expect(GENERATION_PROTOCOL_HEADER).toBe('x-pico-generation-protocol');
+    expect(LEGACY_GENERATION_PROTOCOL_HEADER).toBe('x-librechat-generation-protocol');
   });
 
   test('advertises protocol v2 for every built-in generation store', () => {

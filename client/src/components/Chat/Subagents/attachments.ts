@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { hasOmittedSubagentContent, routeStoredSubagentHints } from '@librechat/chat/react';
+import { hasOmittedSubagentContent, routeStoredSubagentHints } from '@pico/chat/react';
 import type {
   TMessageContentParts,
   SubagentAttachmentFile,
   SubagentAttachmentCallsResponse,
-} from 'librechat-data-provider';
-import type { NestedCall } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { NestedCall } from '@pico/chat/react';
 import { useSubagentAttachmentCallsQueries } from '~/data-provider';
 
 /**

@@ -1,4 +1,4 @@
-const { createTwoFactorTempUser } = require('@librechat/api');
+const { createTwoFactorTempUser } = require('@pico/api');
 
 const setTwoFactorTempUser = createTwoFactorTempUser('tempToken', process.env);
 module.exports = setTwoFactorTempUser;

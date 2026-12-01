@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { format } from 'date-fns';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import { User, Pencil, Calendar, EarthIcon } from 'lucide-react';
-import type { TSkill } from 'librechat-data-provider';
+import type { TSkill } from 'pico-data-provider';
 import { useLocalize, useAuthContext, useSkillPermissions, useSkillActiveState } from '~/hooks';
 import SkillMarkdownRenderer from './SkillMarkdownRenderer';
 import { ShareSkill, SkillToggle } from '../buttons';

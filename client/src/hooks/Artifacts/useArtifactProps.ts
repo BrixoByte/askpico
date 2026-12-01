@@ -1,6 +1,6 @@
 import { useContext, useMemo } from 'react';
-import { ThemeContext } from '@librechat/client';
-import { removeNullishValues } from 'librechat-data-provider';
+import { ThemeContext } from '@pico/client';
+import { removeNullishValues } from 'pico-data-provider';
 import type { Artifact } from '~/common';
 import {
   getKey,

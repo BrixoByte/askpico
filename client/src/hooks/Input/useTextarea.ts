@@ -1,11 +1,11 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { v4 } from 'uuid';
 import debounce from 'lodash/debounce';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
+import { resolveComposerKeyDown } from '@pico/chat';
 import { useRecoilValue, useRecoilState } from 'recoil';
-import { resolveComposerKeyDown } from '@librechat/chat';
-import { Constants, EToolResources, isAssistantsEndpoint } from 'librechat-data-provider';
-import type { TEndpointOption } from 'librechat-data-provider';
+import { Constants, EToolResources, isAssistantsEndpoint } from 'pico-data-provider';
+import type { TEndpointOption } from 'pico-data-provider';
 import type { KeyboardEvent } from 'react';
 import type { UploadLifecycleCallbacks } from '~/hooks/Files/useFileHandling';
 import {

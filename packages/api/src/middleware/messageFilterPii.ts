@@ -8,14 +8,14 @@ import {
   MAX_PII_PATTERN_LENGTH,
   setMessageFilterRegexValidator,
   setPiiRegexProgramSizer,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   NextFunction,
   RequestHandler,
   Request as ServerRequest,
   Response as ServerResponse,
 } from 'express';
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { LocatorTraversalReporter } from '../protection/diagnostics';
 import type { TextContentFragment } from '../protection/types';
 import {

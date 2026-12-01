@@ -1,5 +1,5 @@
+import { logger } from '@pico/data-schemas';
 import { Providers } from '@librechat/agents';
-import { logger } from '@librechat/data-schemas';
 import {
   googleSettings,
   AuthKeys,
@@ -7,7 +7,7 @@ import {
   isGeminiHydrogen,
   GEMINI_HYDROGEN_OUTPUT_TOKENS,
   GEMINI_HYDROGEN_CONTEXT_TOKENS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { GoogleClientOptions, VertexAIClientOptions } from '@librechat/agents';
 import type { GoogleAIToolType } from '@librechat/agents/langchain/google-common';
 import type * as t from '~/types';

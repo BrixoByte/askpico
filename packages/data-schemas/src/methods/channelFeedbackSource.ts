@@ -1,4 +1,4 @@
-import type { ChannelFeedbackActor, ChannelReplyMapping } from 'librechat-data-provider';
+import type { ChannelFeedbackActor, ChannelReplyMapping } from 'pico-data-provider';
 import { SERVER_AUTHORED_MESSAGE_FILTER } from '~/utils/authored';
 import { assertChannelTenant } from './channelScope';
 

@@ -1,5 +1,5 @@
 const fs = require('fs').promises;
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   inspectContent,
   extractFileContent,
@@ -12,8 +12,8 @@ const {
   resolveAssistantAvatarIdentity,
   commitAssistantAvatar,
   createAssistantRetriever,
-} = require('@librechat/api');
-const { FileContext } = require('librechat-data-provider');
+} = require('@pico/api');
+const { FileContext } = require('pico-data-provider');
 const {
   deleteFileByFilter,
   updateAssistantDoc,

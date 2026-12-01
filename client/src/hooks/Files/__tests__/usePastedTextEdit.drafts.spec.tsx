@@ -33,8 +33,8 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 
@@ -70,8 +70,8 @@ jest.mock('../useFileHandling', () => ({
 
 import React from 'react';
 import { renderHook, act } from '@testing-library/react';
-import { LocalStorageKeys } from 'librechat-data-provider';
-import { partitionComposerFiles } from '@librechat/chat';
+import { LocalStorageKeys } from 'pico-data-provider';
+import { partitionComposerFiles } from '@pico/chat';
 import type { UploadLifecycleCallbacks } from '../useFileHandling';
 import type { ExtendedFile } from '~/common';
 import { getFilesDraft, getPendingDraftId, setFilesDraft } from '~/utils';
@@ -109,7 +109,7 @@ const originalRecord = {
 
 /** Marks another tab as still open, so a draft it stamped is a live claim and not residue. */
 const markTabLive = (tabId: string): void =>
-  localStorage.setItem(`librechat-live-tab:${tabId}`, JSON.stringify({ seenAt: Date.now() }));
+  localStorage.setItem(`pico-live-tab:${tabId}`, JSON.stringify({ seenAt: Date.now() }));
 
 const draftKey = (id: string): string => `${LocalStorageKeys.FILES_DRAFT}${id}`;
 

@@ -1,4 +1,4 @@
-import type { ParentSubagentSummary } from 'librechat-data-provider';
+import type { ParentSubagentSummary } from 'pico-data-provider';
 import type { ActiveSubagentPanel } from './state';
 
 export const eventTaskProgressKey = (threadId: string, taskId: string): string =>

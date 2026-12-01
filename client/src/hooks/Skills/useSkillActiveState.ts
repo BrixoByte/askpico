@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo } from 'react';
-import { QueryKeys } from 'librechat-data-provider';
-import { useToastContext } from '@librechat/client';
+import { QueryKeys } from 'pico-data-provider';
+import { useToastContext } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
-import type { TSkillStatesResponse, TSkillSummary } from 'librechat-data-provider';
+import type { TSkillStatesResponse, TSkillSummary } from 'pico-data-provider';
 import {
   useGetSkillStatesQuery,
   useUpdateSkillStatesMutation,

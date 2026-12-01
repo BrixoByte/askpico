@@ -1,10 +1,5 @@
-import { Constants, EModelEndpoint, LocalStorageKeys } from 'librechat-data-provider';
-import type {
-  TModelSpec,
-  TStartupConfig,
-  TEndpointsConfig,
-  TAgentsMap,
-} from 'librechat-data-provider';
+import { Constants, EModelEndpoint, LocalStorageKeys } from 'pico-data-provider';
+import type { TModelSpec, TStartupConfig, TEndpointsConfig, TAgentsMap } from 'pico-data-provider';
 import { getDefaultModelSpec, defaultSpecAwaitsAgents } from '../endpoints';
 
 const createModelSpec = (name: string, overrides: Partial<TModelSpec> = {}): TModelSpec =>

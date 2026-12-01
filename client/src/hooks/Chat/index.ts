@@ -1,4 +1,4 @@
-export { useChatHelpers } from '@librechat/chat/react';
+export { useChatHelpers } from '@pico/chat/react';
 export { default as useTokenLimits } from './useTokenLimits';
 export { default as useTokenUsage } from './useTokenUsage';
 export { default as useChatFunctions } from './useChatFunctions';

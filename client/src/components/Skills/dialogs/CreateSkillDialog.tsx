@@ -8,14 +8,14 @@ import {
   OGDialogContent,
   TextareaAutosize,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   SKILL_NAME_PATTERN,
   SKILL_NAME_MAX_LENGTH,
   SKILL_BODY_MAX_LENGTH,
   SKILL_DESCRIPTION_MAX_LENGTH,
-} from 'librechat-data-provider';
-import type { TSkill } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TSkill } from 'pico-data-provider';
 import type { FormEvent } from 'react';
 import { useCreateSkillMutation } from '~/data-provider';
 import { useLocalize } from '~/hooks';

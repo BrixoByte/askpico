@@ -1,11 +1,11 @@
 import React, { Suspense } from 'react';
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import type { ChatScreenMessagesSlots } from '@librechat/chat/components';
+import type { ChatScreenMessagesSlots } from '@pico/chat/components';
 
 const mockLoadScreenMessages = jest.fn();
 
-jest.mock('@librechat/chat/components', () => ({
+jest.mock('@pico/chat/components', () => ({
   loadScreenMessages: () => mockLoadScreenMessages(),
 }));
 jest.mock('../hosts', () => ({}));

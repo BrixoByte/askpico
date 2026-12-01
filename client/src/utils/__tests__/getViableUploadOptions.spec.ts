@@ -1,5 +1,5 @@
-import { Tools, EToolResources } from 'librechat-data-provider';
-import type { FileConfig } from 'librechat-data-provider';
+import { Tools, EToolResources } from 'pico-data-provider';
+import type { FileConfig } from 'pico-data-provider';
 import {
   getViableUploadOptions,
   getUploadToolAllowances,

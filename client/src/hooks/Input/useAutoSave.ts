@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import debounce from 'lodash/debounce';
 import { useSetRecoilState } from 'recoil';
-import { Constants } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { SetterOrUpdater } from 'recoil';
 import type { PendingTextAttachmentDraft } from '~/utils';
 import type { ExtendedFile } from '~/common';

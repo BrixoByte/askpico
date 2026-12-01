@@ -1,4 +1,4 @@
-import type { TPrincipal } from 'librechat-data-provider';
+import type { TPrincipal } from 'pico-data-provider';
 
 /**
  * Key a principal by its stable local `id` when present, falling back to

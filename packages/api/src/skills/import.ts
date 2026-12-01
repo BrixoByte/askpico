@@ -1,7 +1,7 @@
 import path from 'path';
 import JSZip from 'jszip';
 import crypto from 'crypto';
-import { logger, validateRelativePath } from '@librechat/data-schemas';
+import { logger, validateRelativePath } from '@pico/data-schemas';
 import {
   ResourceType,
   DEFAULT_SKILL_IMPORT_CLEANUP_CONCURRENCY,
@@ -9,7 +9,7 @@ import {
   PrincipalType,
   hasActivePiiFields,
   hasActivePiiPatterns,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AppConfig,
   ISkill,
@@ -18,8 +18,8 @@ import type {
   CreateSkillResult,
   DeleteSkillResult,
   UpsertSkillFileInput,
-} from '@librechat/data-schemas';
-import type { SkillImportFailureReason, TSkillImportFailedResponse } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { SkillImportFailureReason, TSkillImportFailedResponse } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { Types } from 'mongoose';
 import type {

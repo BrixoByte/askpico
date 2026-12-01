@@ -1,12 +1,12 @@
-import { logger, getTenantId, tenantStorage, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { logger, getTenantId, tenantStorage, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import {
   SystemRoles,
   Permissions,
   roleDefaults,
   PermissionTypes,
   getConfigDefaults,
-} from 'librechat-data-provider';
-import type { IRole, AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IRole, AppConfig } from '@pico/data-schemas';
 import type { RecordAuditEntry } from '~/admin/audit';
 import { diffRolePermissions, recordSystemAuditEntry } from '~/admin/audit';
 import { getSafeErrorMetadata } from '~/utils/errors';

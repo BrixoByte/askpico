@@ -2,11 +2,11 @@ import {
   isBrowserEnrollmentApproval,
   isBrowserEnrollmentStatusRequest,
   isBrowserEnrollmentRedemption,
-} from '@librechat/code/browser-enrollment';
+} from '@pico/code/browser-enrollment';
 import type {
   BrowserEnrollmentApproval,
   BrowserEnrollmentRedemptionContract,
-} from '@librechat/code/browser-enrollment';
+} from '@pico/code/browser-enrollment';
 import type { CodeBridgeFetch } from '../bridge';
 
 export type SetupCredential = {

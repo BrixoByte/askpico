@@ -1,4 +1,4 @@
-import { AgentCapabilities } from 'librechat-data-provider';
+import { AgentCapabilities } from 'pico-data-provider';
 import type { BuildCatalogInputs } from '../catalog';
 import { makePlugin, makeSkill, makeAction } from 'test/itemFactories';
 import { buildCatalog } from '../catalog';

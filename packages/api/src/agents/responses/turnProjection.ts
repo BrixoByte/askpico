@@ -1,9 +1,9 @@
-import { ContentTypes, EModelEndpoint } from 'librechat-data-provider';
+import { ContentTypes, EModelEndpoint } from 'pico-data-provider';
 import type {
   ResponseTurnWrites,
   StoredResponseRecord,
   ResponseTerminalReceipt,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { ResponseTurnIntent } from './foreground';
 import type { InternalMessage } from './service';
 import type { Response } from './types';

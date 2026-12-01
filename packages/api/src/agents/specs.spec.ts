@@ -1,5 +1,5 @@
-import { FileSources } from 'librechat-data-provider';
-import type { TModelSpec, GraphEdge } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
+import type { TModelSpec, GraphEdge } from 'pico-data-provider';
 import {
   modelSpecAgentId,
   getModelSpecHandoffTargets,

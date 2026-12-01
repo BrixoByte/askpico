@@ -4,7 +4,7 @@ jest.mock('openid-client', () => ({
 jest.mock('~/strategies/openidStrategy', () => ({
   getOpenIdConfig: jest.fn(),
 }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
     debug: jest.fn(),
@@ -13,8 +13,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
   DEFAULT_REFRESH_TOKEN_EXPIRY: 1000 * 60 * 60 * 24 * 7,
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: jest.fn(),
   math: jest.fn((_value, fallback) => fallback),
   createAuthIdentityContext: jest.fn(({ user, requestUser }) => ({
@@ -152,7 +152,7 @@ const {
   setRefreshTokenCookie,
   setOpenIDMarkerCookies,
   storeOpenIdSession,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { upsertSession, deleteSession } = require('~/models');
 const { getOpenIdConfig } = require('~/strategies/openidStrategy');
 const { deleteRefreshTokenBridges, storeRefreshTokenBridge } = require('./RefreshTokenBridge');
@@ -214,7 +214,7 @@ const makeOpenIdUser = (overrides = {}) => ({
   ...overrides,
 });
 
-const { createOpenIDRefreshOwnershipError } = jest.requireActual('@librechat/api');
+const { createOpenIDRefreshOwnershipError } = jest.requireActual('@pico/api');
 const ownershipLost = (message) => createOpenIDRefreshOwnershipError(message);
 
 describe('OpenIDSessionRefresh', () => {

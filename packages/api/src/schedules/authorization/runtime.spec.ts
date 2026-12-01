@@ -1,5 +1,5 @@
-import { Permissions, PermissionTypes, AgentCapabilities } from 'librechat-data-provider';
-import type { AppConfig, IRole, ISchedule, AgentGraphAccessContext } from '@librechat/data-schemas';
+import { Permissions, PermissionTypes, AgentCapabilities } from 'pico-data-provider';
+import type { AppConfig, IRole, ISchedule, AgentGraphAccessContext } from '@pico/data-schemas';
 import {
   restoreExecutionContext,
   createScheduleExecutionContext,

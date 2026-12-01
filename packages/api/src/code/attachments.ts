@@ -1,18 +1,18 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { Constants as AgentConstants } from '@librechat/agents';
 import {
   Tools,
   Constants,
   getCodeEnvRefForProfile,
   resolveSandboxFilename,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TFile,
   TurnFileConsumers,
   TFileWorkspaceImport,
   TFileWorkspaceImports,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { CodeEnvFile } from '@librechat/agents';
 import type { AttachedCodeEnvironmentPolicySettings } from '~/agents/hitl/byom';
 import type { StoredFileDigest } from '~/files/provision/service';

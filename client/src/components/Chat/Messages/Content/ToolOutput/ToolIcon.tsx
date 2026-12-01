@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import { LangIcon } from '@librechat/chat/components';
-import { Constants, isActionTool, splitToolCallName } from 'librechat-data-provider';
+import { LangIcon } from '@pico/chat/components';
+import { Constants, isActionTool, splitToolCallName } from 'pico-data-provider';
 import {
   Terminal,
   Users,

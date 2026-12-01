@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useSetAtom } from 'jotai';
 import { useRecoilCallback } from 'recoil';
-import type { TAttachment, TFile, TFilePreview } from 'librechat-data-provider';
+import type { TAttachment, TFile, TFilePreview } from 'pico-data-provider';
 import { useMessageContext } from '~/Providers/MessageContext';
 import { messageAttachmentsMapAtom } from '~/hooks/SSE/atoms';
 import { useFilePreview } from '~/data-provider';

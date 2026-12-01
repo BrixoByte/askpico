@@ -4,8 +4,8 @@ import {
   channelConfigSchema,
   channelGatewayWirePolicySchema,
   sharedSlackGatewayPolicySchema,
-} from 'librechat-data-provider';
-import type { SharedSlackGatewayBootstrap, ChannelServiceBundle } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { SharedSlackGatewayBootstrap, ChannelServiceBundle } from 'pico-data-provider';
 import type { AddressInfo } from 'node:net';
 import { SlackClient, SlackWriteError } from '../slack';
 import { WorkspaceClient } from './client';

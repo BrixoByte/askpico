@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import Part from '../Part';
 
 jest.mock('../Parts', () => ({
@@ -47,8 +47,8 @@ jest.mock('../CodeAnalyze', () => ({
   default: () => <div data-testid="code-analyze" />,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
   ToolCall: ({ runStepStatus }: { runStepStatus?: string }) => (
     <div data-testid="tool-call" data-run-step-status={runStepStatus} />

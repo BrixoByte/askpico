@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage, TReasoningLabelEvent } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage, TReasoningLabelEvent } from 'pico-data-provider';
 import { applyReasoningLabel, findReasoningLabelMessageIndex } from '../parts/reasoningLabels';
 
 const baseEvent: TReasoningLabelEvent = {

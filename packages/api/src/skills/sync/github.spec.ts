@@ -7,7 +7,7 @@ import {
   createModels,
   createMethods,
   createSkillDeletionPersistenceAdapter,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   ISkill,
   ISkillFile,
@@ -20,7 +20,7 @@ import type {
   UpsertSkillFileInput,
   DeleteSkillResult,
   AppConfig,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { RepoTreeEntry, GitRepoAdapter } from './adapters/types';
 import type { GitHubSkillSyncDeps } from './github';
 import { createSkillDeletionService } from '../deletionService';

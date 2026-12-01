@@ -1,4 +1,4 @@
-import type { TEditedContent, ChatCreatedTurn } from 'librechat-data-provider';
+import type { TEditedContent, ChatCreatedTurn } from 'pico-data-provider';
 
 /** What the request that started a turn says about it. */
 export type TurnRequest = {

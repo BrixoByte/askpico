@@ -6,8 +6,8 @@ import {
   ApprovalEvents,
   ActivityLabelEvents,
   ReasoningLabelEvents,
-} from 'librechat-data-provider';
-import type { ChatFrame } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ChatFrame } from 'pico-data-provider';
 import { normalizeFrame } from '../transport';
 
 /** Frames arrive as parsed JSON; the fixtures only carry the keys under test. */

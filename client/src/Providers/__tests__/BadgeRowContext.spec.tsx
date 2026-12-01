@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { RecoilRoot } from 'recoil';
 import { useForm } from 'react-hook-form';
 import { render, act } from '@testing-library/react';
-import { LocalStorageKeys } from 'librechat-data-provider';
+import { LocalStorageKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ExtendedFile, ChatFormValues } from '~/common';
 import { getFilesDraft, getComposerDraftId, getAskAnswerDraftId } from '~/utils/drafts';
@@ -33,7 +33,7 @@ jest.mock('~/hooks/AuthContext', () => ({
    it. A fresh `showToast` per render would be the mock's instability, not the
    provider's. */
 const mockShowToast = jest.fn();
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

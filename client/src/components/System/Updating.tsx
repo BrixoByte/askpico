@@ -1,4 +1,4 @@
-import { Spinner } from '@librechat/client';
+import { Spinner } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 /** Shown in place of an error page while the app reloads onto a newer deploy. */

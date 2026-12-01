@@ -1,6 +1,6 @@
-import { Constants } from 'librechat-data-provider';
-import type { ConversationMethods, IConversation } from '@librechat/data-schemas';
+import { Constants } from 'pico-data-provider';
 import type { NextFunction, Request, RequestHandler, Response } from 'express';
+import type { ConversationMethods, IConversation } from '@pico/data-schemas';
 import type { SubagentThreadTaskStore } from './subagentThreads';
 import { PARTIAL_RESOLVED_CONVERSATION } from './conversationSymbols';
 import { isReservedSubagentThreadId } from './subagentThreadIds';
@@ -164,8 +164,10 @@ async function isBoundEventContinuation(
   if (request._isAgentTrigger !== true || deps.getEventBinding == null) {
     return null;
   }
-  const bindingId = request.get('x-lc-agent-event-binding');
-  const sourceKeyId = request.get('x-lc-agent-event-source-key');
+  const bindingId =
+    request.get('x-pico-agent-event-binding') ?? request.get('x-lc-agent-event-binding');
+  const sourceKeyId =
+    request.get('x-pico-agent-event-source-key') ?? request.get('x-lc-agent-event-source-key');
   if (bindingId == null || sourceKeyId == null) {
     return null;
   }

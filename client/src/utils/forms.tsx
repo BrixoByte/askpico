@@ -5,8 +5,8 @@ import {
   EModelEndpoint,
   EToolResources,
   defaultAgentFormValues,
-} from 'librechat-data-provider';
-import type { Agent, TFile, StatefulCodeEnvironment } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, TFile, StatefulCodeEnvironment } from 'pico-data-provider';
 import type { DropdownValueSetter, TAgentOption, ExtendedFile } from '~/common';
 
 /**

@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
-import { createSSETransport } from '@librechat/chat';
-import { EndpointURLs } from 'librechat-data-provider';
+import { createSSETransport } from '@pico/chat';
+import { EndpointURLs } from 'pico-data-provider';
 import type { Transport } from '~/hooks/Chat/contract';
 import * as requests from '~/data-provider';
 

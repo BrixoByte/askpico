@@ -1,10 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import {
-  ResourceType,
-  AccessRoleIds,
-  PrincipalType,
-  PermissionBits,
-} from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ResourceType, AccessRoleIds, PrincipalType, PermissionBits } from 'pico-data-provider';
 import type {
   TSkill,
   TSkillFile,
@@ -17,7 +12,7 @@ import type {
   TDeleteSkillFileResponse,
   TSkillConflictResponse,
   TSkillFileContentResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ISkill,
   ISkillFile,
@@ -30,7 +25,7 @@ import type {
   UpdateSkillResult,
   ValidationIssue,
   DeleteSkillResult,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { Types } from 'mongoose';
 import type { ServerRequest, StrategyFunctions } from '~/types';
@@ -64,7 +59,7 @@ function skillFileDeletionRequest(req: ServerRequest, file: ISkillFile): ServerR
  * stay pure — no direct imports of mongoose, no direct filesystem I/O.
  */
 export interface SkillsHandlersDeps {
-  /** Skill CRUD — from `@librechat/data-schemas` `createMethods` output. */
+  /** Skill CRUD — from `@pico/data-schemas` `createMethods` output. */
   createSkill: (data: CreateSkillInput) => Promise<CreateSkillResult>;
   getSkillById: (id: string | Types.ObjectId) => Promise<(ISkill & { _id: Types.ObjectId }) | null>;
   listSkillsByAccess: (params: ListSkillsByAccessParams) => Promise<ListSkillsByAccessResult>;

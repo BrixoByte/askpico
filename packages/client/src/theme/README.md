@@ -1,4 +1,4 @@
-# Dynamic Theme System for @librechat/client
+# Dynamic Theme System for @pico/client
 
 ## Versioned theme definitions
 
@@ -43,11 +43,11 @@ shadow role, `none` is written as a transparent layer so Tailwind can still comp
 utilities.
 The defaults reproduce the scale those utilities had before, so a theme that names none of them
 changes nothing. The mapping lives in `tokens.css`, which the app stylesheet imports and
-`@librechat/client/theme.css` publishes, so a consumer's utilities are the app's.
+`@pico/client/theme.css` publishes, so a consumer's utilities are the app's.
 
 The stock families name Inter (`font-sans`, `font-theme-ui`) and Roboto Mono (`font-mono`), and
 the ClickHouse theme names Inconsolata. `theme.css` ships all three: `fonts.css` declares their
-`@font-face` rules against the package's own files by export (`@librechat/client/fonts/*`), and
+`@font-face` rules against the package's own files by export (`@pico/client/fonts/*`), and
 the host's bundler (Vite, webpack's css-loader, esbuild) resolves and emits them, exactly as the
 app's build does. A pipeline that serves the compiled CSS without a bundler has to serve those
 paths itself. A face downloads only once text renders in it. The SIL Open Font License of
@@ -133,7 +133,7 @@ The theme system operates in three layers:
 
 ### Default Behavior (No Custom Theme)
 
-- CSS variables cascade from the stock values `@librechat/client/theme.css` ships
+- CSS variables cascade from the stock values `@pico/client/theme.css` ships
   (`defaults.css`), which the LibreChat app reads through the same import
 - Light mode uses variables under `html` selector
 - Dark mode uses variables under `.dark` selector
@@ -151,13 +151,13 @@ The theme system operates in three layers:
 ### 1. Install the Component Library
 
 ```bash
-npm install @librechat/client
+npm install @pico/client
 ```
 
 ### 2. Wrap Your App with ThemeProvider
 
 ```tsx
-import { ThemeProvider } from '@librechat/client';
+import { ThemeProvider } from '@pico/client';
 
 function App() {
   return (
@@ -185,7 +185,7 @@ redefining a step retints every role that reads it:
 /* Declares --color-text-primary, --color-surface-primary and the rest of the tokens as
  * `@theme inline`, so every utility resolves its custom property at runtime, along with the
  * stock value of each property. */
-@import '@librechat/client/theme.css';
+@import '@pico/client/theme.css';
 /* v4 reads no config by default: this is what loads the preset, the content globs and
  * class-based dark mode from step 4. This app's own entry does the same
  * (`client/src/style.css`), and so does the library's (`src/theme/theme.css`). */
@@ -218,14 +218,14 @@ itself: `color: rgb(var(--text-primary));`.
 Update your `tailwind.config.js`:
 
 ```js
-const libreChatTailwindPreset = require('@librechat/client/tailwind-preset');
+const libreChatTailwindPreset = require('@pico/client/tailwind-preset');
 
 module.exports = {
   presets: [libreChatTailwindPreset],
   content: [
     './src/**/*.{js,jsx,ts,tsx}',
     // Include component library files: tsdown emits .mjs/.cjs, never .js
-    './node_modules/@librechat/client/dist/**/*.{js,mjs,cjs}',
+    './node_modules/@pico/client/dist/**/*.{js,mjs,cjs}',
   ],
   darkMode: ['class'],
 };
@@ -265,8 +265,8 @@ and the published components render with most of their classes ungenerated. A co
 
 ```css
 @import 'tailwindcss';
-@import '@librechat/client/theme.css';
-@import '@librechat/client/style.css';
+@import '@pico/client/theme.css';
+@import '@pico/client/style.css';
 @config '../tailwind.config.js';
 ```
 
@@ -515,7 +515,7 @@ Each status family has a foreground, a `-subtle` background, a `-border`, and a
 ### 1. Define Your Theme
 
 ```tsx
-import { IThemeRGB } from '@librechat/client';
+import { IThemeRGB } from '@pico/client';
 
 export const customTheme: IThemeRGB = {
   'rgb-text-primary': '0 0 0', // Black
@@ -530,7 +530,7 @@ export const customTheme: IThemeRGB = {
 ### 2. Use Your Custom Theme
 
 ```tsx
-import { ThemeProvider } from '@librechat/client';
+import { ThemeProvider } from '@pico/client';
 import { customTheme } from './themes/custom';
 
 function App() {
@@ -600,7 +600,7 @@ The ThemeProvider handles dark/light mode automatically:
 ### Using the Theme Hook
 
 ```tsx
-import { useTheme } from '@librechat/client';
+import { useTheme } from '@pico/client';
 
 function ThemeToggle() {
   const { theme, setTheme } = useTheme();
@@ -657,7 +657,7 @@ import { ThemeContext, ThemeProvider } from '~/hooks/ThemeContext';
 **After:**
 
 ```tsx
-import { ThemeContext, ThemeProvider } from '@librechat/client';
+import { ThemeContext, ThemeProvider } from '@pico/client';
 ```
 
 ### 2. Update ThemeProvider Usage
@@ -696,7 +696,7 @@ packages/client/src/theme/
 ├── utils/
 │   ├── applyTheme.ts       # Apply CSS variables
 │   └── tailwindConfig.ts   # Tailwind helpers
-├── tokens.css              # Tailwind color tokens (published as @librechat/client/theme.css)
+├── tokens.css              # Tailwind color tokens (published as @pico/client/theme.css)
 ├── README.md               # This documentation
 └── index.ts               # Main exports
 ```
@@ -750,7 +750,7 @@ This format allows Tailwind to apply opacity modifiers like `bg-surface-primary/
 - **Solution**: Import and use the `IThemeRGB` interface:
 
 ```tsx
-import { IThemeRGB } from '@librechat/client';
+import { IThemeRGB } from '@pico/client';
 ```
 
 ### Debugging Tips
@@ -765,7 +765,7 @@ import { IThemeRGB } from '@librechat/client';
 ### Dynamic Theme Switching
 
 ```tsx
-import { ThemeProvider, defaultTheme, darkTheme } from '@librechat/client';
+import { ThemeProvider, defaultTheme, darkTheme } from '@pico/client';
 import { useState } from 'react';
 
 function App() {
@@ -824,7 +824,7 @@ function App() {
 When using the ThemeProvider in your main application with localStorage persistence:
 
 ```tsx
-import { ThemeProvider } from '@librechat/client';
+import { ThemeProvider } from '@pico/client';
 import { getThemeFromEnv } from './utils';
 
 function App() {
@@ -864,4 +864,4 @@ When adding new theme colors:
 
 ## License
 
-This theme system is part of the @librechat/client package.
+This theme system is part of the @pico/client package.

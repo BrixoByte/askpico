@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useSetAtom, getDefaultStore } from 'jotai';
-import { submissionByIndex } from '@librechat/chat/react';
+import { submissionByIndex } from '@pico/chat/react';
 import { useQueryClient, isCancelledError } from '@tanstack/react-query';
 import {
   QueryKeys,
@@ -9,14 +9,14 @@ import {
   dataService,
   getEndpointField,
   getDefaultParamsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TEndpointsConfig,
   TStartupConfig,
   TModelsConfig,
   TConversation,
   TMessage,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   clearModelForNonEphemeralAgent,
   getDefaultEndpoint,

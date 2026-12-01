@@ -1,4 +1,4 @@
-import { ContentTypes, stripOpaqueReasoning } from 'librechat-data-provider';
+import { ContentTypes, stripOpaqueReasoning } from 'pico-data-provider';
 import type { HookCallback } from '@librechat/agents';
 import type {
   ActivityLabelBlockContext,

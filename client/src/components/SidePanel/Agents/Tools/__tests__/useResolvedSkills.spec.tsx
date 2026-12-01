@@ -2,14 +2,14 @@ import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TSkillSummary } from 'librechat-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 import { makeSkill } from 'test/itemFactories';
 import { useResolvedSkills } from '../hooks';
 
 const mockGetSkill = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -19,11 +19,11 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useUpdateUserPluginsMutation: () => ({ mutate: jest.fn() }),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

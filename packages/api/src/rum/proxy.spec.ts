@@ -1,4 +1,4 @@
-import { RUM_COLLECTOR_ACK_HEADER } from 'librechat-data-provider';
+import { RUM_COLLECTOR_ACK_HEADER } from 'pico-data-provider';
 jest.mock('~/app/metrics', () => ({
   recordRumProxyRequest: jest.fn(),
 }));
@@ -6,7 +6,7 @@ jest.mock('~/app/metrics', () => ({
 import express from 'express';
 import request from 'supertest';
 import { createServer } from 'node:http';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { Server } from 'node:http';
 import { recordRumProxyRequest } from '~/app/metrics';
 import {

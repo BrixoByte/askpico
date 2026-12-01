@@ -1,16 +1,12 @@
-import { PrincipalType } from 'librechat-data-provider';
-import {
-  configCapability,
-  SystemCapabilities,
-  readConfigCapability,
-} from '@librechat/data-schemas';
+import { PrincipalType } from 'pico-data-provider';
+import { configCapability, SystemCapabilities, readConfigCapability } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { CapabilityUser } from './capabilities';
 import type { ServerRequest } from '~/types/http';
 import { capabilityContextMiddleware, generateCapabilityCheck } from './capabilities';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     warn: jest.fn(),
     error: jest.fn(),

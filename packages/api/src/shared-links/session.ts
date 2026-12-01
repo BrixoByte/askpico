@@ -1,5 +1,5 @@
-import { configCapability, SYSTEM_TENANT_ID, SystemCapabilities } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { configCapability, SYSTEM_TENANT_ID, SystemCapabilities } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { CapabilityUser, GetHeldCapabilitiesFn } from '~/middleware/capabilities';
 import type { LangfuseSessionLinkParams } from '~/langfuse/session';
 import { resolveLangfuseSessionUrl } from '~/langfuse/session';

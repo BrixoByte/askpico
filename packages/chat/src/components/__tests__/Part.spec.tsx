@@ -2,8 +2,8 @@
  * @jest-environment jsdom
  */
 import { render, screen } from '@testing-library/react';
-import { ContentTypes, ToolCallTypes } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { ContentTypes, ToolCallTypes } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import type { PartRenderers, ToolRenderer } from '../Part';
 import { MessageContext } from '../../react/message';
 import { Part } from '../Part';

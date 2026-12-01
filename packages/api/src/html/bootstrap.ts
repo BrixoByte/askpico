@@ -3,7 +3,8 @@
  * has when it serves the document. Merged rather than replaced, so several
  * injections compose in any order.
  */
-const BOOTSTRAP_GLOBAL = 'window.__LIBRECHAT_CONFIG__';
+const BOOTSTRAP_GLOBAL = 'window.__PICO_CONFIG__';
+const LEGACY_BOOTSTRAP_GLOBAL = 'window.__LIBRECHAT_CONFIG__';
 
 export interface BootstrapInjection {
   /** Attribute marking this injection's script, so serving one shell through
@@ -27,7 +28,7 @@ export const injectBootstrapConfig = (
 
   /** A `<` in the payload could close the inline script; it never has to be raw. */
   const payload = JSON.stringify(values).replace(/</g, '\\u003c');
-  const script = `<script ${sentinel}>${BOOTSTRAP_GLOBAL}=Object.assign({},${BOOTSTRAP_GLOBAL},${payload});</script>`;
+  const script = `<script ${sentinel}>${BOOTSTRAP_GLOBAL}=${LEGACY_BOOTSTRAP_GLOBAL}=Object.assign({},${BOOTSTRAP_GLOBAL}||${LEGACY_BOOTSTRAP_GLOBAL},${payload});</script>`;
 
   /* Replacements are functions: a `$&`, `$1` or `$'` inside a value is data, and
      a replacement string would have `String.replace` expand it instead. */

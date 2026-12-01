@@ -1,5 +1,5 @@
+import { isMcpAppMimeType, MCP_APP_MIME_TYPE } from 'pico-data-provider';
 import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js';
-import { isMcpAppMimeType, MCP_APP_MIME_TYPE } from 'librechat-data-provider';
 import type * as t from '../types';
 import {
   formatToolContent,

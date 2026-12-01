@@ -4,7 +4,7 @@ import { RecoilRoot, type MutableSnapshot } from 'recoil';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QueryKeys, type TConversation, type TMessage } from 'librechat-data-provider';
+import { QueryKeys, type TConversation, type TMessage } from 'pico-data-provider';
 import {
   useLatestMessage,
   useLatestMessageId,

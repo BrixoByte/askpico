@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { RecoilRoot } from 'recoil';
 import { createStore, Provider as JotaiProvider } from 'jotai';
-import type { ChatSurface } from '@librechat/chat/react';
+import type { ChatSurface } from '@pico/chat/react';
 import type { ReactNode } from 'react';
-import { ChatSurfaceProvider } from '@librechat/chat/react';
+import { ChatSurfaceProvider } from '@pico/chat/react';
 
 export type JotaiStore = ReturnType<typeof createStore>;
 

@@ -1,11 +1,6 @@
 import { Types } from 'mongoose';
-import {
-  ResourceType,
-  PrincipalType,
-  PermissionBits,
-  AccessRoleIds,
-} from 'librechat-data-provider';
-import { SYSTEM_TENANT_ID, getTenantId, permissionBitSupersets } from '@librechat/data-schemas';
+import { SYSTEM_TENANT_ID, getTenantId, permissionBitSupersets } from '@pico/data-schemas';
+import { ResourceType, PrincipalType, PermissionBits, AccessRoleIds } from 'pico-data-provider';
 import type { PipelineStage, AnyBulkWriteOperation } from 'mongoose';
 
 export interface Principal {

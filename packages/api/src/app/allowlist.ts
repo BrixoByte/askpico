@@ -1,8 +1,8 @@
 import isPlainObject from 'lodash/isPlainObject';
-import { EModelEndpoint, isSensitiveEnvVar } from 'librechat-data-provider';
-import { getAtPath, loadOCRConfig, loadWebSearchConfig } from '@librechat/data-schemas';
-import type { ConfigOverrideIssue } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { EModelEndpoint, isSensitiveEnvVar } from 'pico-data-provider';
+import { getAtPath, loadOCRConfig, loadWebSearchConfig } from '@pico/data-schemas';
+import type { ConfigOverrideIssue } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import {
   isOpaqueSecretInput,
   decryptConfigSecret,

@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage, TAttachment, UIMappingOptions } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage, TAttachment, UIMappingOptions } from 'pico-data-provider';
 import { mapAttachments, mergeAttachments } from '../attachments';
 import { isMemoryFailureOutput } from './memory';
 import { getToolMeta } from './outcome';

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import {
   assertFixtureConsumed,
   fixtureTurns,

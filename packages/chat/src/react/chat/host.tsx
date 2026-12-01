@@ -10,7 +10,7 @@ import type {
   TEphemeralAgent,
   TEndpointsConfig,
   TAgentQueuedTurnReceipt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import type { ExtendedFile, TurnCodeInputs } from '../../core';
 import type { ChatContract } from './contract';

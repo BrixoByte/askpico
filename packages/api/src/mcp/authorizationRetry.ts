@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { MCPRecoveryGenerationScope } from './catalog/recovery';
 import { registerShutdownTask } from '~/app/shutdown';
 

@@ -1,4 +1,4 @@
-import type { ChannelFeedbackActor } from 'librechat-data-provider';
+import type { ChannelFeedbackActor } from 'pico-data-provider';
 import type { RequestHandler } from 'express';
 import type { createChannelFeedbackService } from './feedback';
 import type { ChannelServiceGuard } from './runs';

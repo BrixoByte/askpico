@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
-import { buildUserSearchFilter } from '@librechat/data-schemas';
-import { PrincipalType, SystemRoles } from 'librechat-data-provider';
-import type { IUser, UserDeleteResult } from '@librechat/data-schemas';
+import { buildUserSearchFilter } from '@pico/data-schemas';
+import { PrincipalType, SystemRoles } from 'pico-data-provider';
+import type { IUser, UserDeleteResult } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 import type { AdminUsersDeps } from './users';
@@ -13,8 +13,8 @@ jest.mock('~/user/erasure', () => ({
   eraseUserData: jest.fn().mockResolvedValue(undefined),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

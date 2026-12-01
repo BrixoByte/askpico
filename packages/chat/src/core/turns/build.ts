@@ -9,7 +9,7 @@ import {
   parseCompactConvo,
   replaceSpecialVars,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TUser,
   TMessage,
@@ -20,7 +20,7 @@ import type {
   TEndpointOption,
   TEndpointsConfig,
   EndpointSchemaKey,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TAskProps, TOptions } from './types';
 import type { ExtendedFile } from '../files';
 import {

@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
-import { AuthType, Constants, extractVariableName } from 'librechat-data-provider';
+import { AuthType, Constants, extractVariableName } from 'pico-data-provider';
 import {
   logger,
   webSearchAuth,
   webSearchKeys,
   loadWebSearchConfig,
   webSearchUrlApiKeys,
-} from '@librechat/data-schemas';
-import type { AppConfig, TWebSearchKeys } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { AppConfig, TWebSearchKeys } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { CredentialFingerprintRecord } from '~/credentials';
 import {
   credentialMetadataCollection,

@@ -1,5 +1,5 @@
 import { createMetadataAggregator } from '@librechat/agents';
-import { ContentTypes, ReasoningLabelEvents } from 'librechat-data-provider';
+import { ContentTypes, ReasoningLabelEvents } from 'pico-data-provider';
 import type { HandleLLMEnd, Providers } from '@librechat/agents';
 import type {
   GeneratedReasoningLabel,

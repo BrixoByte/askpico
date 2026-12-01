@@ -9,8 +9,8 @@ const {
   PENDING_STALE_MS,
   MCPApiKeyReentryRequiredError,
   MCPOAuthSecretReentryRequiredError,
-} = require('@librechat/api');
-const { TERMS_NOT_ACCEPTED_CODE } = require('librechat-data-provider');
+} = require('@pico/api');
+const { TERMS_NOT_ACCEPTED_CODE } = require('pico-data-provider');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
 function generateTestCsrfToken(flowId) {
@@ -55,8 +55,8 @@ const defaultMCPAppsPolicy = {
   maxPersistedAppBytes: 1048576,
 };
 
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   return {
     ...actual,
     MCPOAuthHandler: {
@@ -93,7 +93,7 @@ jest.mock('@librechat/api', () => {
     },
     getUserMCPAuthMap: jest.fn(),
     generateCheckAccess: jest.fn(({ permissionType, permissions }) => (req, res, next) => {
-      const { PermissionTypes, Permissions } = require('librechat-data-provider');
+      const { PermissionTypes, Permissions } = require('pico-data-provider');
       const isMCPUseCheck =
         permissionType === PermissionTypes.MCP_SERVERS && permissions.includes(Permissions.USE);
       if (isMCPUseCheck && !mockMCPUseAllowed) {
@@ -107,7 +107,7 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   getTenantId: jest.fn(),
   tenantStorage: {
     run: jest.fn((store, fn) => fn()),
@@ -193,7 +193,7 @@ jest.mock('~/cache', () => ({
 }));
 
 jest.mock('~/server/middleware', () => {
-  const { createTermsAcceptanceGate, createTermsRouteGate } = jest.requireActual('@librechat/api');
+  const { createTermsAcceptanceGate, createTermsRouteGate } = jest.requireActual('@pico/api');
   const deps = { getAppConfig: async () => mockTermsConfig };
   /** The same gates the app mounts, so each route is exercised behind them. */
   return {
@@ -218,7 +218,7 @@ jest.mock('~/server/services/Tools/mcp', () => ({
 }));
 
 const mockOAuthCompletion = (tokens) => {
-  const { MCPOAuthHandler } = require('@librechat/api');
+  const { MCPOAuthHandler } = require('@pico/api');
   MCPOAuthHandler.completeOAuthFlow.mockImplementation(
     async (flowId, _code, flowManager, _headers, persistBeforeComplete) => {
       let completed = false;
@@ -289,8 +289,8 @@ describe('MCP Routes', () => {
     // Reset the cache accessor itself so every test starts from a deterministic
     // default and can opt into a one-shot value deliberately.
     require('~/cache').getLogStores.mockReset().mockReturnValue({});
-    const { MCPOAuthHandler } = require('@librechat/api');
-    const { getTenantId } = require('@librechat/data-schemas');
+    const { MCPOAuthHandler } = require('@pico/api');
+    const { getTenantId } = require('@pico/data-schemas');
     getTenantId.mockReturnValue(undefined);
     MCPOAuthHandler.generateFlowId.mockImplementation((userId, serverName, tenantId) => {
       const flowId = `${userId}:${serverName}`;
@@ -369,8 +369,8 @@ describe('MCP Routes', () => {
   });
 
   describe('OAuth diagnostic confidentiality', () => {
-    const { MCPOAuthHandler } = require('@librechat/api');
-    const { logger } = require('@librechat/data-schemas');
+    const { MCPOAuthHandler } = require('@pico/api');
+    const { logger } = require('@pico/data-schemas');
     const expectPrivate = (...secrets) => {
       const output = inspect(
         ['debug', 'info', 'warn', 'error'].flatMap((level) => logger[level].mock.calls),
@@ -475,7 +475,7 @@ describe('MCP Routes', () => {
   });
 
   describe('GET /:serverName/oauth/initiate', () => {
-    const { MCPOAuthHandler } = require('@librechat/api');
+    const { MCPOAuthHandler } = require('@pico/api');
     const { getLogStores } = require('~/cache');
 
     const serverUrl = 'https://test-server.com/mcp';
@@ -516,7 +516,7 @@ describe('MCP Routes', () => {
     });
 
     it('should accept tenant-scoped flow IDs when a tenant is active', async () => {
-      const { getTenantId } = require('@librechat/data-schemas');
+      const { getTenantId } = require('@pico/data-schemas');
       getTenantId.mockReturnValue('tenant-a');
       const tenantFlowId = 'tenant:tenant-a:test-user-id:test-server';
       const mockFlowManager = {
@@ -541,7 +541,7 @@ describe('MCP Routes', () => {
     });
 
     it('should reject non-tenant flow IDs when a tenant is active', async () => {
-      const { getTenantId } = require('@librechat/data-schemas');
+      const { getTenantId } = require('@pico/data-schemas');
       getTenantId.mockReturnValue('tenant-a');
       const mockFlowManager = { getFlowState: jest.fn() };
 
@@ -647,7 +647,7 @@ describe('MCP Routes', () => {
         'test-user-id:test-server',
         mockFlowManager,
       );
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const diagnostics = inspect(logger.debug.mock.calls, { depth: null });
       expect(diagnostics).not.toContain(nonce);
       expect(diagnostics).not.toContain('sentinel-pkce-challenge');
@@ -831,7 +831,7 @@ describe('MCP Routes', () => {
 
       expect(response.status).toBe(500);
       expect(response.body).toEqual({ error: 'Failed to initiate OAuth' });
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).toHaveBeenCalledWith('[MCP OAuth] Failed to initiate OAuth', {
         type: 'Error',
         status: 401,
@@ -988,7 +988,7 @@ describe('MCP Routes', () => {
   });
 
   describe('GET /:serverName/oauth/callback', () => {
-    const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+    const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
     const { getLogStores } = require('~/cache');
     const mockTokenStorageCommit = (storedTokens) => {
       MCPTokenStorage.storeTokens.mockImplementation(async (params) => {
@@ -1023,7 +1023,7 @@ describe('MCP Routes', () => {
           state: nonce,
           error,
         });
-        const { logger } = require('@librechat/data-schemas');
+        const { logger } = require('@pico/data-schemas');
         const diagnostics = inspect(
           [logger.debug, logger.info, logger.warn, logger.error].map((log) => log.mock.calls),
           { depth: null },
@@ -1618,7 +1618,7 @@ describe('MCP Routes', () => {
         mockTokenStorageCommit();
         mockRegistryInstance.getServerConfig.mockResolvedValue({});
         mockResolveAllMcpConfigs.mockResolvedValue({ 'test-server': mergedServerConfig });
-        require('@librechat/api').getUserMCPAuthMap.mockResolvedValueOnce({
+        require('@pico/api').getUserMCPAuthMap.mockResolvedValueOnce({
           [`mcp_test-server`]: { LITELLM_KEY: 'sk-real-user-key' },
         });
 
@@ -1638,7 +1638,7 @@ describe('MCP Routes', () => {
           .query({ code: 'test-code', state: flowId });
 
         expect(response.status).toBe(302);
-        expect(require('@librechat/api').getUserMCPAuthMap).toHaveBeenCalledWith({
+        expect(require('@pico/api').getUserMCPAuthMap).toHaveBeenCalledWith({
           userId: 'test-user-id',
           servers: ['test-server'],
           findPluginAuthsByKeys: require('~/models').findPluginAuthsByKeys,
@@ -1684,7 +1684,7 @@ describe('MCP Routes', () => {
         mockTokenStorageCommit();
         mockRegistryInstance.getServerConfig.mockResolvedValue({});
         mockResolveAllMcpConfigs.mockResolvedValue({ 'test-server': mergedServerConfig });
-        require('@librechat/api').getUserMCPAuthMap.mockClear();
+        require('@pico/api').getUserMCPAuthMap.mockClear();
 
         const mockMcpManager = createLeasedMcpManager({
           fetchToolsSnapshot: jest.fn().mockResolvedValue({ tools: fetchedTools, complete: true }),
@@ -1702,7 +1702,7 @@ describe('MCP Routes', () => {
           .query({ code: 'test-code', state: flowId });
 
         expect(response.status).toBe(302);
-        expect(require('@librechat/api').getUserMCPAuthMap).not.toHaveBeenCalled();
+        expect(require('@pico/api').getUserMCPAuthMap).not.toHaveBeenCalled();
         expect(mockMcpManager.withUserConnectionLease).toHaveBeenCalledWith(
           expect.objectContaining({ customUserVars: undefined }),
           expect.any(Function),
@@ -1824,7 +1824,7 @@ describe('MCP Routes', () => {
         serverName: 'test-server',
         userId: 'test-user-id',
         serverUrl: 'https://runtime.example.com/test-user-id',
-        serverGeneration: jest.requireActual('@librechat/api').getMCPServerGeneration(rawConfig),
+        serverGeneration: jest.requireActual('@pico/api').getMCPServerGeneration(rawConfig),
       });
       MCPOAuthHandler.completeOAuthFlow.mockRejectedValue(new Error('stop after liveness check'));
       mockResolveAllMcpConfigs.mockResolvedValue({});
@@ -1926,7 +1926,7 @@ describe('MCP Routes', () => {
       require('~/config').getMCPManager.mockReturnValue(mockMcpManager);
 
       const { getCachedTools, setCachedTools } = require('~/server/services/Config');
-      const { Constants } = require('librechat-data-provider');
+      const { Constants } = require('pico-data-provider');
       getCachedTools.mockResolvedValue({
         [`existing-tool${Constants.mcp_delimiter}test-server`]: { type: 'function' },
         [`other-tool${Constants.mcp_delimiter}other-server`]: { type: 'function' },
@@ -2317,7 +2317,7 @@ describe('MCP Routes', () => {
 
       expect(response.status).toBe(302);
       expect(response.headers.location).toBe(`${basePath}/oauth/error?error=callback_failed`);
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       expect(logger.error).toHaveBeenCalledWith('[MCP OAuth] OAuth callback error', {
         type: 'Error',
         status: 401,
@@ -2424,7 +2424,7 @@ describe('MCP Routes', () => {
     });
 
     it('defers request-scoped post-OAuth reconnect while completing the waiting tool flow', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const { updateMCPServerTools } = require('~/server/services/Config/mcp');
       const mockFlowManager = {
         getFlowState: jest.fn().mockResolvedValue({ status: 'PENDING', createdAt: Date.now() }),
@@ -2787,7 +2787,7 @@ describe('MCP Routes', () => {
     ])(
       'denies %s access in tenant %s to %s before reading flow state',
       async (role, tenantId, flowId) => {
-        const { getTenantId } = require('@librechat/data-schemas');
+        const { getTenantId } = require('@pico/data-schemas');
         const { getFlowStateManager } = require('~/config');
         const { getLogStores } = require('~/cache');
         const mockFlowManager = {
@@ -2845,7 +2845,7 @@ describe('MCP Routes', () => {
     });
 
     it('should return tokens for a tenant-prefixed flow owned by the user', async () => {
-      const { getTenantId } = require('@librechat/data-schemas');
+      const { getTenantId } = require('@pico/data-schemas');
       const mockFlowManager = {
         getFlowState: jest.fn().mockResolvedValue({
           status: 'COMPLETED',
@@ -2876,7 +2876,7 @@ describe('MCP Routes', () => {
     });
 
     it('should reject tenant-prefixed token flow access from another tenant', async () => {
-      const { getTenantId } = require('@librechat/data-schemas');
+      const { getTenantId } = require('@pico/data-schemas');
       getTenantId.mockReturnValue('tenant-b');
 
       const response = await request(app).get(
@@ -3002,7 +3002,7 @@ describe('MCP Routes', () => {
     });
 
     it('should return flow status for a tenant-prefixed flow owned by the user', async () => {
-      const { getTenantId } = require('@librechat/data-schemas');
+      const { getTenantId } = require('@pico/data-schemas');
       const mockFlowManager = {
         getFlowState: jest.fn().mockResolvedValue({
           status: 'PENDING',
@@ -3032,7 +3032,7 @@ describe('MCP Routes', () => {
     });
 
     it('should reject tenant-prefixed status access from another tenant', async () => {
-      const { getTenantId } = require('@librechat/data-schemas');
+      const { getTenantId } = require('@pico/data-schemas');
       getTenantId.mockReturnValue('tenant-b');
 
       const response = await request(app).get(
@@ -3080,7 +3080,7 @@ describe('MCP Routes', () => {
   });
 
   describe('POST /oauth/cancel/:serverName', () => {
-    const { MCPOAuthHandler } = require('@librechat/api');
+    const { MCPOAuthHandler } = require('@pico/api');
     const { getLogStores } = require('~/cache');
 
     it('should cancel OAuth flow successfully', async () => {
@@ -3444,7 +3444,7 @@ describe('MCP Routes', () => {
       require('~/config').getMCPManager.mockReturnValue(mockMcpManager);
       require('~/config').getFlowStateManager.mockReturnValue({});
       require('~/cache').getLogStores.mockReturnValue({});
-      require('@librechat/api').getUserMCPAuthMap.mockResolvedValue({
+      require('@pico/api').getUserMCPAuthMap.mockResolvedValue({
         'mcp:test-server': {
           API_KEY: 'api-key-value',
         },
@@ -3473,7 +3473,7 @@ describe('MCP Routes', () => {
       expect(response.body.success).toBe(true);
       expect(require('~/models').findPluginAuthsByKeys).toHaveBeenCalledWith({
         userId: 'test-user-id',
-        pluginKeys: [`${require('librechat-data-provider').Constants.mcp_prefix}test-server`],
+        pluginKeys: [`${require('pico-data-provider').Constants.mcp_prefix}test-server`],
       });
     });
   });
@@ -3552,7 +3552,7 @@ describe('MCP Routes', () => {
         userConnections: new Map(),
         oauthServers: new Set(),
       });
-      require('@librechat/api').getUserMCPAuthMap.mockResolvedValue(userMCPAuthMap);
+      require('@pico/api').getUserMCPAuthMap.mockResolvedValue(userMCPAuthMap);
       getServerConnectionStatus.mockResolvedValue({
         connectionState: 'connected',
         requiresOAuth: true,
@@ -3562,7 +3562,7 @@ describe('MCP Routes', () => {
       const response = await request(app).get('/api/mcp/connection/status');
 
       expect(response.status).toBe(200);
-      expect(require('@librechat/api').getUserMCPAuthMap).not.toHaveBeenCalled();
+      expect(require('@pico/api').getUserMCPAuthMap).not.toHaveBeenCalled();
       const runtimeContext = getServerConnectionStatus.mock.calls[0][6];
       await expect(
         Promise.all([runtimeContext.loadUserMCPAuthMap(), runtimeContext.loadUserMCPAuthMap()]),
@@ -3573,13 +3573,13 @@ describe('MCP Routes', () => {
         { allowedDomains: null, allowedAddresses: null, useSSRFProtection: true },
         { allowedDomains: null, allowedAddresses: null, useSSRFProtection: true },
       ]);
-      expect(require('@librechat/api').getUserMCPAuthMap).toHaveBeenCalledWith({
+      expect(require('@pico/api').getUserMCPAuthMap).toHaveBeenCalledWith({
         userId: 'test-user-id',
         servers: ['server1'],
         findPluginAuthsByKeys: require('~/models').findPluginAuthsByKeys,
         throwOnError: true,
       });
-      expect(require('@librechat/api').getUserMCPAuthMap).toHaveBeenCalledTimes(1);
+      expect(require('@pico/api').getUserMCPAuthMap).toHaveBeenCalledTimes(1);
       expect(mockRegistryInstance.resolveAllowlists).toHaveBeenCalledTimes(1);
       expect(mockRegistryInstance.resolveAllowlists).toHaveBeenCalledWith({
         userId: 'test-user-id',
@@ -3611,7 +3611,7 @@ describe('MCP Routes', () => {
         userConnections: new Map(),
         oauthServers: new Set(),
       });
-      const load = require('@librechat/api').getUserMCPAuthMap;
+      const load = require('@pico/api').getUserMCPAuthMap;
       load.mockResolvedValue({});
       const observe = async (_user, _name, _config, _app, _connections, _oauth, context) => {
         await context.loadUserMCPAuthMap();
@@ -3644,7 +3644,7 @@ describe('MCP Routes', () => {
           userConnections: new Map(),
           oauthServers: new Set(),
         });
-        const load = require('@librechat/api').getUserMCPAuthMap;
+        const load = require('@pico/api').getUserMCPAuthMap;
         load.mockImplementation(async ({ throwOnError }) => {
           if (throwOnError) throw new Error('synthetic credential storage failure');
           return {};
@@ -4016,7 +4016,7 @@ describe('MCP Routes', () => {
 
   describe('GET /:serverName/oauth/callback - Edge Cases', () => {
     it('should handle OAuth callback without toolFlowId (falsy toolFlowId)', async () => {
-      const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+      const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
       const mockTokens = {
         access_token: 'edge-access-token',
         refresh_token: 'edge-refresh-token',
@@ -4067,7 +4067,7 @@ describe('MCP Routes', () => {
     it('should handle null cached tools in OAuth callback (triggers || {} fallback)', async () => {
       const { getCachedTools } = require('~/server/services/Config');
       getCachedTools.mockResolvedValue(null);
-      const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+      const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
       const mockTokens = {
         access_token: 'edge-access-token',
         refresh_token: 'edge-refresh-token',
@@ -4129,8 +4129,8 @@ describe('MCP Routes', () => {
     });
 
     it('preserves cached tools when the post-OAuth snapshot is incomplete', async () => {
-      const { logger } = require('@librechat/data-schemas');
-      const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+      const { logger } = require('@pico/data-schemas');
+      const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
       const mockTokens = {
         access_token: 'edge-access-token',
         refresh_token: 'edge-refresh-token',
@@ -4184,8 +4184,8 @@ describe('MCP Routes', () => {
 
   describe('GET /:serverName/oauth/callback - Tenant Context', () => {
     beforeEach(() => {
-      const { getTenantId, tenantStorage } = require('@librechat/data-schemas');
-      const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+      const { getTenantId, tenantStorage } = require('@pico/data-schemas');
+      const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
       getTenantId.mockReset();
       tenantStorage.run.mockReset();
       tenantStorage.run.mockImplementation((store, fn) => fn());
@@ -4197,8 +4197,8 @@ describe('MCP Routes', () => {
     });
 
     it('should wrap callback body in tenantStorage.run when flowState has tenantId and no current context', async () => {
-      const { getTenantId, tenantStorage } = require('@librechat/data-schemas');
-      const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+      const { getTenantId, tenantStorage } = require('@pico/data-schemas');
+      const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
       const flowId = 'user123:test-server';
       const csrfToken = generateTestCsrfToken(flowId);
 
@@ -4243,8 +4243,8 @@ describe('MCP Routes', () => {
     });
 
     it('should not call tenantStorage.run when flowState has no tenantId', async () => {
-      const { getTenantId, tenantStorage } = require('@librechat/data-schemas');
-      const { MCPOAuthHandler, MCPTokenStorage } = require('@librechat/api');
+      const { getTenantId, tenantStorage } = require('@pico/data-schemas');
+      const { MCPOAuthHandler, MCPTokenStorage } = require('@pico/api');
       const flowId = 'user123:test-server';
       const csrfToken = generateTestCsrfToken(flowId);
 
@@ -4285,7 +4285,7 @@ describe('MCP Routes', () => {
     });
 
     it('delegates catalog loading and renders the returned tools', async () => {
-      const { Constants } = require('librechat-data-provider');
+      const { Constants } = require('pico-data-provider');
       const pluginKey = `search${Constants.mcp_delimiter}user-server`;
       const serverTools = {
         [pluginKey]: {
@@ -4338,7 +4338,7 @@ describe('MCP Routes', () => {
     });
 
     it('renders a passively recovered catalog returned by the loader', async () => {
-      const { Constants } = require('librechat-data-provider');
+      const { Constants } = require('pico-data-provider');
       const pluginKey = `search${Constants.mcp_delimiter}connected-server`;
       const serverTools = {
         [pluginKey]: {
@@ -4397,7 +4397,7 @@ describe('MCP Routes', () => {
     });
 
     it('continues rendering available tools when another server has no catalog', async () => {
-      const { Constants } = require('librechat-data-provider');
+      const { Constants } = require('pico-data-provider');
       const configs = {
         'bad-server': {
           type: 'sse',
@@ -4450,7 +4450,7 @@ describe('MCP Routes', () => {
     });
 
     it('should return configured servers when all cache lookups fail', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const configs = {
         'first-server': {
           type: 'sse',
@@ -4498,7 +4498,7 @@ describe('MCP Routes', () => {
     });
 
     it('returns a retryable failure when process-wide catalog capacity is saturated', async () => {
-      const { MCPCatalogCapacityError } = require('@librechat/api');
+      const { MCPCatalogCapacityError } = require('@pico/api');
       mockResolveAllMcpConfigs.mockResolvedValueOnce({
         saturated: { type: 'sse', url: 'https://saturated.example.com/sse' },
       });
@@ -4588,7 +4588,7 @@ describe('MCP Routes', () => {
   });
 
   describe('POST /servers', () => {
-    const { MCPConnection } = require('@librechat/api');
+    const { MCPConnection } = require('@pico/api');
 
     it('should create MCP server with valid SSE config', async () => {
       const validConfig = {
@@ -4654,7 +4654,7 @@ describe('MCP Routes', () => {
     });
 
     it('audits a create that committed before the cache refresh failed, then returns 500', async () => {
-      const { MCPCommittedWriteError } = require('@librechat/api');
+      const { MCPCommittedWriteError } = require('@pico/api');
       const { recordAuditEntry } = require('~/models');
       recordAuditEntry.mockClear();
       const validConfig = {
@@ -5268,7 +5268,7 @@ describe('MCP Routes', () => {
     });
 
     it('audits an update that committed before the cache refresh failed, then returns 500', async () => {
-      const { MCPCommittedWriteError } = require('@librechat/api');
+      const { MCPCommittedWriteError } = require('@pico/api');
       const { recordAuditEntry } = require('~/models');
       recordAuditEntry.mockClear();
       const existing = { type: 'sse', url: 'https://old.example.com/sse', title: 'Same Title' };
@@ -5487,7 +5487,7 @@ describe('MCP Routes', () => {
     });
 
     it('audits a removal that committed before the cache refresh failed, then returns 500', async () => {
-      const { MCPCommittedWriteError } = require('@librechat/api');
+      const { MCPCommittedWriteError } = require('@pico/api');
       const { recordAuditEntry } = require('~/models');
       recordAuditEntry.mockClear();
       mockRegistryInstance.removeServer.mockRejectedValueOnce(

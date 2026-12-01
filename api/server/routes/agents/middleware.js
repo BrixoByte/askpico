@@ -1,4 +1,4 @@
-const { PermissionTypes, Permissions } = require('librechat-data-provider');
+const { PermissionTypes, Permissions } = require('pico-data-provider');
 const {
   generateCheckAccess,
   preAuthTenantMiddleware,
@@ -7,7 +7,7 @@ const {
   createAgentManagementAuth,
   createCheckAgentTriggerAccess,
   createCheckRemoteAgentAccess,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getEffectivePermissions } = require('~/server/services/PermissionService');
 const { getAppConfig } = require('~/server/services/Config');
 const db = require('~/models');

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { AppConfigUserLike } from '~/app/service';
 import type { ToolCallPreviewDeps } from './previews';
 import { getAppConfigOptionsFromUser } from '~/app/service';

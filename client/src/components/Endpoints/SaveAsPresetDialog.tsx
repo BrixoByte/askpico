@@ -1,13 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
-import { useCreatePresetMutation } from 'librechat-data-provider/react-query';
-import {
-  OGDialogTemplate,
-  OGDialog,
-  Button,
-  Input,
-  Label,
-  useToastContext,
-} from '@librechat/client';
+import { useCreatePresetMutation } from 'pico-data-provider/react-query';
+import { OGDialogTemplate, OGDialog, Button, Input, Label, useToastContext } from '@pico/client';
 import type { TEditPresetProps } from '~/common';
 import { NotificationSeverity } from '~/common';
 import { cleanupPreset } from '~/utils';

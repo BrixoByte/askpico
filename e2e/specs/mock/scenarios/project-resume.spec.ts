@@ -2,7 +2,7 @@ import { randomUUID } from 'crypto';
 import { ObjectId } from 'mongodb';
 import { expect, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
-import { FileContext } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
 import { getE2EUser } from '../../../setup/user';
 import { MOCK_ENDPOINTS, RAG_API_BASE } from '../helpers';
 import { deleteConversations, deleteMessagesByConversation, withMongo } from '../db';

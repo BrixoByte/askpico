@@ -1,12 +1,12 @@
 /**
  * @jest-environment jsdom
  */
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import { render } from '@testing-library/react';
 import DiffView, { parseUnifiedDiff } from '../DiffView';
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return { ...actual, cn: jest.fn(actual.cn) };
 });
 

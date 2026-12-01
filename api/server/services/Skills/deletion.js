@@ -2,8 +2,8 @@ const {
   logger,
   runAsSystem,
   createSkillDeletionPersistenceAdapter,
-} = require('@librechat/data-schemas');
-const { createSkillDeletionService } = require('@librechat/api');
+} = require('@pico/data-schemas');
+const { createSkillDeletionService } = require('@pico/api');
 const db = require('~/models');
 const { getAppConfig } = require('~/server/services/Config');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');

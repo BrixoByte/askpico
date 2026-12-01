@@ -10,9 +10,9 @@ import {
   runAsSystem,
   getTenantId,
   SYSTEM_TENANT_ID,
-} from '@librechat/data-schemas';
-import type { AppConfig, ChannelRunRecord } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AppConfig, ChannelRunRecord } from '@pico/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { ChannelFeedbackHostDependencies } from './feedbackHost';
 import { createChannelApplicationPolicy } from './applicationPolicy';
 import { getLangfuseDestinationId } from '~/langfuse/destinations';

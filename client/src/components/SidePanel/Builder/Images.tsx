@@ -1,4 +1,4 @@
-import { ProgressCircle } from '@librechat/chat/components';
+import { ProgressCircle } from '@pico/chat/components';
 
 export function NoImage() {
   return (

@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useId, useRef } from 'react';
 import { useAtomValue } from 'jotai';
 import { Square, X } from 'lucide-react';
-import { getToolDisplayLabel } from '@librechat/chat';
-import { Button, IconButton, TooltipAnchor, useFocusTrap } from '@librechat/client';
+import { getToolDisplayLabel } from '@pico/chat';
+import { Button, IconButton, TooltipAnchor, useFocusTrap } from '@pico/client';
 import {
   resolveChildAgent,
   activeSubagentPanel,
@@ -11,7 +11,7 @@ import {
   useOpenSubagentPanel,
   readableSubagentTitle,
   durableSubagentSelection,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type { BackgroundTasksView } from '../BackgroundTasks/useTasks';
 import type { TaskRow } from '../BackgroundTasks/rows';
 import { findTaskTarget, focusTaskTarget, scrollToTaskTarget } from '../BackgroundTasks/jump';

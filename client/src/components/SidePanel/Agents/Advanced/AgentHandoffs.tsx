@@ -1,8 +1,8 @@
 import React, { useState, useMemo } from 'react';
 import { Waypoints, ChevronDown } from 'lucide-react';
-import { Button, Label, Input, Textarea } from '@librechat/client';
+import { Button, Label, Input, Textarea } from '@pico/client';
 import type { ControllerRenderProps } from 'react-hook-form';
-import type { GraphEdge } from 'librechat-data-provider';
+import type { GraphEdge } from 'pico-data-provider';
 import type { AgentForm } from '~/common';
 import {
   AgentRow,

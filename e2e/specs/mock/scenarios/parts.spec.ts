@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { fromUIMessage, toUIMessage } from 'librechat-data-provider';
+import { fromUIMessage, toUIMessage } from 'pico-data-provider';
 import type { Page } from '@playwright/test';
-import type { TMessage, UIMessage } from 'librechat-data-provider';
+import type { TMessage, UIMessage } from 'pico-data-provider';
 import {
   sendMessageAndWaitForCompletion,
   selectMockEndpoint,

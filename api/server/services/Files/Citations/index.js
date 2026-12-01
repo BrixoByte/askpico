@@ -1,14 +1,14 @@
 const { nanoid } = require('nanoid');
-const { checkAccess } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { applyCitationLimits, selectFileCitationSources } = require('@librechat/api');
+const { checkAccess } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { applyCitationLimits, selectFileCitationSources } = require('@pico/api');
 const {
   Tools,
   Permissions,
   FileSources,
   EModelEndpoint,
   PermissionTypes,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { getRoleByName, getFiles } = require('~/models');
 
 /**

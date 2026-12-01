@@ -6,8 +6,8 @@ import {
   createResponseStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
-import type { ResponseStorage, ResponseOwner, StoredResponseRecord } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ResponseStorage, ResponseOwner, StoredResponseRecord } from '@pico/data-schemas';
 import {
   createResponseCompletion,
   createResponseExecutionRelease,

@@ -1,11 +1,11 @@
 const express = require('express');
-const { Permissions, PermissionTypes } = require('librechat-data-provider');
+const { Permissions, PermissionTypes } = require('pico-data-provider');
 const {
   isEnabled,
   SCHEDULE_FILE_HOLD,
   generateCheckAccess,
   createSchedulesHandlers,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { requireJwtAuth, configMiddleware, messageIpLimiter } = require('~/server/middleware');
 const {
   getLimits,

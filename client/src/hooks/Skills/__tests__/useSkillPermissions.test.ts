@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { PermissionBits, SystemRoles } from 'librechat-data-provider';
-import type { TSkill } from 'librechat-data-provider';
+import { PermissionBits, SystemRoles } from 'pico-data-provider';
+import type { TSkill } from 'pico-data-provider';
 import useSkillPermissions from '../useSkillPermissions';
 
 jest.mock('~/hooks/useResourcePermissions', () => ({

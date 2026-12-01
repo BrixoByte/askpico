@@ -1,4 +1,4 @@
-import { ContentTypes, ErrorTypes } from 'librechat-data-provider';
+import { ContentTypes, ErrorTypes } from 'pico-data-provider';
 import {
   COMPACTION_SEMANTIC_INDEX_PROJECTION_VERSION,
   MAX_COMPACTION_SEMANTIC_INDEX_ENTRIES,
@@ -6,7 +6,7 @@ import {
   MAX_COMPACTION_SEMANTIC_INDEX_SOURCE_CONTENT_INDEX,
   MAX_COMPACTION_SEMANTIC_INDEX_TEXT_LENGTH,
   isCompactionSemanticIndexProjection,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   CompactionSemanticIndex,
   CompactionSemanticIndexEntry,
@@ -15,9 +15,9 @@ import type {
 import type {
   ICompactionSemanticIndexProjection,
   TCompactionSemanticIndexEntry,
-} from '@librechat/data-schemas';
-import type { SummaryContentPart, TMessageContentParts } from 'librechat-data-provider';
-import type { IAgentEventActorSummary } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { SummaryContentPart, TMessageContentParts } from 'pico-data-provider';
+import type { IAgentEventActorSummary } from '@pico/data-schemas';
 import type { ErrorTurnAnnouncement, ErrorTurnStampStore } from '~/conversations/announce';
 import { getPreliminaryResponseMessageId } from '~/utils/message';
 import { createAgentEventActorSummary } from './compatibility';

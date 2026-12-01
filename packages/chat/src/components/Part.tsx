@@ -1,6 +1,6 @@
 import { memo } from 'react';
-import { ContentTypes, ToolCallTypes } from 'librechat-data-provider';
-import type { TMessageContentParts, TAttachment } from 'librechat-data-provider';
+import { ContentTypes, ToolCallTypes } from 'pico-data-provider';
+import type { TMessageContentParts, TAttachment } from 'pico-data-provider';
 import type { MemoExoticComponent, ReactNode } from 'react';
 import { useMessageContext } from '../react/message';
 

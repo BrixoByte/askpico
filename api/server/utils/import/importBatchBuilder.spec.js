@@ -1,10 +1,10 @@
-const actualApi = jest.requireActual('@librechat/api');
+const actualApi = jest.requireActual('@pico/api');
 const mockAssertModelBoundContent = jest.fn((...args) =>
   actualApi.assertModelBoundContent(...args),
 );
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   assertModelBoundContent: (...args) => mockAssertModelBoundContent(...args),
 }));
 
@@ -14,8 +14,8 @@ const {
   contentFilterBlockResponse,
   extractConversationImportContent,
   inspectContent,
-} = require('@librechat/api');
-const { EModelEndpoint } = require('librechat-data-provider');
+} = require('@pico/api');
+const { EModelEndpoint } = require('pico-data-provider');
 const {
   bulkIncrementTagCounts,
   bulkSaveConvos,

@@ -1,4 +1,4 @@
-import type { PluginAuthMethods } from '@librechat/data-schemas';
+import type { PluginAuthMethods } from '@pico/data-schemas';
 import type { GenericTool } from '@librechat/agents';
 import { getUserMCPAuthMap, getServerCustomUserVars } from '../auth';
 import { getPluginAuthMap } from '~/agents/auth';

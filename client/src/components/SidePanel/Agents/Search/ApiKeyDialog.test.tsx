@@ -7,7 +7,7 @@ import {
   SearchProviders,
   SearchCategories,
   ScraperProviders,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SearchApiKeyFormData } from '~/hooks/Plugins/useAuthSearchTool';
 import { useGetStartupConfig } from '~/data-provider';
 import ApiKeyDialog from './ApiKeyDialog';

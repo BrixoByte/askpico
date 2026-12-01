@@ -1,13 +1,13 @@
 import { useMemo } from 'react';
 import { useRecoilValue } from 'recoil';
-import { bindingHash } from '@librechat/chat';
-import type { ComposerBindings } from '@librechat/chat';
+import { bindingHash } from '@pico/chat';
+import type { ComposerBindings } from '@pico/chat';
 import type { ShortcutActionId } from '~/hooks/useKeyboardShortcuts';
 import { EDITING_ALLOWED_SHORTCUTS, resolveShortcutBindings } from '~/hooks/useKeyboardShortcuts';
 import store from '~/store';
 
-export { NO_HOST_BINDINGS } from '@librechat/chat';
-export type { ComposerBindings } from '@librechat/chat';
+export { NO_HOST_BINDINGS } from '@pico/chat';
+export type { ComposerBindings } from '@pico/chat';
 
 /** The user's effective composer-relevant shortcut bindings, shared by the
  * composer keydown handler and the during-run hovercard hints. */

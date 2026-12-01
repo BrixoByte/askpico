@@ -1,8 +1,8 @@
 import { useMemo, useState, useCallback, useContext } from 'react';
-import { Tools } from 'librechat-data-provider';
-import { TooltipAnchor, useLocalize } from '@librechat/client';
+import { Tools } from 'pico-data-provider';
+import { TooltipAnchor, useLocalize } from '@pico/client';
 import { FileText, FileSpreadsheet, FileCode, FileImage, File } from 'lucide-react';
-import type { TAttachment, TFile, PartMetadata } from 'librechat-data-provider';
+import type { TAttachment, TFile, PartMetadata } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ToolCallPhase } from '../../core/parts/toolCallPhase';
 import {

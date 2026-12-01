@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import type { ScheduledMCPIdentity, ScheduledMCPEnrollment } from 'librechat-data-provider';
+import type { ScheduledMCPIdentity, ScheduledMCPEnrollment } from 'pico-data-provider';
 import type { ScheduleMCPConsentStorage } from './scheduleConsent';
 import { createScheduleMCPConsentStorage } from './scheduleConsent';
 import { createScheduleMethods } from './schedule';

@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
 import { Brain } from 'lucide-react';
-import { Tools } from 'librechat-data-provider';
-import { toolPanelSpacingClassName } from '@librechat/chat/react';
-import { BareStatus, MemoryInfo } from '@librechat/chat/components';
-import { parseJsonField, isMemoryFailureOutput } from '@librechat/chat';
-import type { PartMetadata, TAttachment, MemoryArtifact } from 'librechat-data-provider';
-import type { MemoryToolName } from '@librechat/chat';
+import { Tools } from 'pico-data-provider';
+import { toolPanelSpacingClassName } from '@pico/chat/react';
+import { BareStatus, MemoryInfo } from '@pico/chat/components';
+import { parseJsonField, isMemoryFailureOutput } from '@pico/chat';
+import type { PartMetadata, TAttachment, MemoryArtifact } from 'pico-data-provider';
+import type { MemoryToolName } from '@pico/chat';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import useToolCallState from './useToolCallState';
 import { AttachmentGroup } from './Attachment';

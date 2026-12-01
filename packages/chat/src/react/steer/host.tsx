@@ -3,7 +3,7 @@ import type {
   TConversation,
   TAgentQueuedTurnReceipt,
   TEnqueueAgentQueuedTurnRequest,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type {
   ChatSteerResult,

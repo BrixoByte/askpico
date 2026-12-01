@@ -6,8 +6,8 @@ import type {
   TEndpointOption,
   TReasoningOverride,
   Agents,
-} from 'librechat-data-provider';
-import type { IUser, AppConfig, IConversation } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser, AppConfig, IConversation } from '@pico/data-schemas';
 import type { Request } from 'express';
 import type { ResolvedChatProjectContext } from '../projects/context';
 import type { BranchLinks } from '../messages/history';

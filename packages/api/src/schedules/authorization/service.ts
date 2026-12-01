@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { Constants, grantLifetime, scheduledMCPTargetSchema } from 'librechat-data-provider';
+import { Constants, grantLifetime, scheduledMCPTargetSchema } from 'pico-data-provider';
 import type {
   MCPGrantConsent,
   MCPGrantIdentity,
@@ -11,8 +11,8 @@ import type {
   ScheduleAuthorization,
   ScheduledMCPToolSelection,
   ConfirmScheduleMCPConsent,
-} from 'librechat-data-provider';
-import type { MCPConsentStorage } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { MCPConsentStorage } from '@pico/data-schemas';
 import type { ScheduledMCPAuthority, ScheduledMCPFailureReason } from './contract';
 import { getScheduledMCPPolicyRevision } from './policy';
 import { failureFixtures } from './failures';

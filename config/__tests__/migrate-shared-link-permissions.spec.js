@@ -1,6 +1,6 @@
 jest.mock('../connect', () => jest.fn().mockResolvedValue(true));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   ensureRequiredCollectionsExist: jest.fn().mockResolvedValue(undefined),
   createChannelStorageConfigReader: jest.fn(() => ({
     initialize: jest.fn(),
@@ -10,15 +10,15 @@ jest.mock('@librechat/api', () => ({
   matchModelName: jest.fn(),
   findMatchingPattern: jest.fn(),
 }));
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), info: jest.fn(), warn: jest.fn(), debug: jest.fn() },
 }));
 jest.mock('~/cache/getLogStores', () => jest.fn());
 
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createMethods, SYSTEM_TENANT_ID, tenantStorage } = require('@librechat/data-schemas');
+const { createMethods, SYSTEM_TENANT_ID, tenantStorage } = require('@pico/data-schemas');
 
 describe('migrate-shared-link-permissions', () => {
   let mongoServer;

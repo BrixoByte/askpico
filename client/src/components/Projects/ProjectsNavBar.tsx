@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react';
-import { Button, FilterInput } from '@librechat/client';
+import { Button, FilterInput } from '@pico/client';
 import OpenSidebar from '~/components/Chat/Menus/OpenSidebar';
 import useDrawerViewport from '~/hooks/Nav/useDrawerViewport';
 import { useLocalize } from '~/hooks';

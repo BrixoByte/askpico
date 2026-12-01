@@ -3,7 +3,7 @@ import path from 'path';
 import yaml from 'js-yaml';
 import crypto from 'crypto';
 import { Types } from 'mongoose';
-import { mergeCodeEnvRef, type CodeEnvRef, type CodeEnvRefMap } from 'librechat-data-provider';
+import { mergeCodeEnvRef, type CodeEnvRef, type CodeEnvRefMap } from 'pico-data-provider';
 import {
   logger,
   partitionIssues,
@@ -15,8 +15,8 @@ import {
   validateSkillDescription,
   deriveStructuredFrontmatterFields,
   normalizeSkillFrontmatterKeys,
-} from '@librechat/data-schemas';
-import type { ValidationIssue } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ValidationIssue } from '@pico/data-schemas';
 import { parseFrontmatter, guessMimeType } from './import';
 
 export const DEPLOYMENT_SKILLS_DIR_ENV = 'DEPLOYMENT_SKILLS_DIR';

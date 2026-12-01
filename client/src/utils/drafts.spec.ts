@@ -1,4 +1,4 @@
-import { Constants, LocalStorageKeys } from 'librechat-data-provider';
+import { Constants, LocalStorageKeys } from 'pico-data-provider';
 import {
   settlePendingDraft,
   applyPendingPastesToDraft,
@@ -309,7 +309,7 @@ describe('pending paste encoding', () => {
 
 /** One presence record per tab, matching the store the liveness check reads. */
 const markTabLive = (tabId: string, seenAt = Date.now()): void =>
-  localStorage.setItem(`librechat-live-tab:${tabId}`, JSON.stringify({ seenAt }));
+  localStorage.setItem(`pico-live-tab:${tabId}`, JSON.stringify({ seenAt }));
 
 describe('browser tab ownership of unsaved-chat drafts', () => {
   beforeEach(() => {
@@ -328,7 +328,7 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
      * that as "no owner", so tabs would destructively clear each other's attachment-backed drafts.
      * An id that lasts only for this document still tells the open tabs apart. */
     const getItem = jest.spyOn(Storage.prototype, 'getItem').mockImplementation((key: string) => {
-      if (key === 'librechat-tab-session') {
+      if (key === 'pico-tab-session') {
         throw new Error('session storage blocked');
       }
       return null;
@@ -361,14 +361,14 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
   };
 
   it('adopts the stored id when the same tab reloaded', () => {
-    sessionStorage.setItem('librechat-tab-session', 'kept-through-reload');
+    sessionStorage.setItem('pico-tab-session', 'kept-through-reload');
     withNavigationType('reload', () => {
       expect(getBrowserTabId()).toBe('kept-through-reload');
     });
   });
 
   it('adopts the stored id on back-forward restoration', () => {
-    sessionStorage.setItem('librechat-tab-session', 'kept-through-history');
+    sessionStorage.setItem('pico-tab-session', 'kept-through-history');
     withNavigationType('back_forward', () => {
       expect(getBrowserTabId()).toBe('kept-through-history');
     });
@@ -384,7 +384,7 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
       withNavigationType('navigate', () => {
         const minted = getBrowserTabId();
         expect(minted).not.toBe('');
-        expect(minted).toBe(sessionStorage.getItem('librechat-tab-session'));
+        expect(minted).toBe(sessionStorage.getItem('pico-tab-session'));
       });
     } finally {
       (crypto as any).randomUUID = original;
@@ -392,11 +392,11 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
   });
 
   it('mints a fresh id when storage was inherited by a cloned tab', () => {
-    sessionStorage.setItem('librechat-tab-session', 'inherited-from-original');
+    sessionStorage.setItem('pico-tab-session', 'inherited-from-original');
     withNavigationType('navigate', () => {
       const minted = getBrowserTabId();
       expect(minted).not.toBe('inherited-from-original');
-      expect(minted).toBe(sessionStorage.getItem('librechat-tab-session'));
+      expect(minted).toBe(sessionStorage.getItem('pico-tab-session'));
     });
   });
 
@@ -470,9 +470,9 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
      * those attachments on screen. */
     const tabId = getBrowserTabId();
     window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
-    const parked = JSON.parse(localStorage.getItem(`librechat-live-tab:${tabId}`) ?? '{}');
+    const parked = JSON.parse(localStorage.getItem(`pico-live-tab:${tabId}`) ?? '{}');
     localStorage.setItem(
-      `librechat-live-tab:${tabId}`,
+      `pico-live-tab:${tabId}`,
       JSON.stringify({ ...parked, seenAt: Date.now() - 600_000 }),
     );
 
@@ -482,7 +482,7 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
   it('lets a bfcached claim go once even a restorable document would be gone', () => {
     const tabId = 'parked-tab';
     localStorage.setItem(
-      `librechat-live-tab:${tabId}`,
+      `pico-live-tab:${tabId}`,
       JSON.stringify({ seenAt: Date.now() - 3_600_000, suspended: true }),
     );
 
@@ -527,7 +527,7 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
      * next retry a file it reads as abandoned and let it delete the upload out of the message that
      * now references it. */
     localStorage.setItem(
-      'librechat-live-tab:other-tab',
+      'pico-live-tab:other-tab',
       JSON.stringify({ seenAt: Date.now(), recent: { 'shared-file': Date.now() } }),
     );
     publishTabAttachmentIds(0, ['shared-file']);
@@ -569,9 +569,9 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
     const tabId = getBrowserTabId();
     publishTabAttachmentIds(0, ['resumed-withdrawal']);
     publishTabAttachmentIds(1, ['resumed-withdrawal']);
-    const presence = JSON.parse(localStorage.getItem(`librechat-live-tab:${tabId}`) ?? '{}');
+    const presence = JSON.parse(localStorage.getItem(`pico-live-tab:${tabId}`) ?? '{}');
     localStorage.setItem(
-      `librechat-live-tab:${tabId}`,
+      `pico-live-tab:${tabId}`,
       JSON.stringify({ ...presence, seenAt: Date.now() - 600_000 }),
     );
 
@@ -599,9 +599,9 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
      * enough for another tab's cleanup to delete the file under the chip just added. */
     const tabId = getBrowserTabId();
     publishTabAttachmentIds(0, ['first-file']);
-    const presence = JSON.parse(localStorage.getItem(`librechat-live-tab:${tabId}`) ?? '{}');
+    const presence = JSON.parse(localStorage.getItem(`pico-live-tab:${tabId}`) ?? '{}');
     localStorage.setItem(
-      `librechat-live-tab:${tabId}`,
+      `pico-live-tab:${tabId}`,
       JSON.stringify({ ...presence, seenAt: Date.now() - 600_000 }),
     );
 
@@ -617,9 +617,9 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
      * republish it because the file map had not changed. */
     const tabId = getBrowserTabId();
     publishTabAttachmentIds(0, ['on-screen-file']);
-    const presence = JSON.parse(localStorage.getItem(`librechat-live-tab:${tabId}`) ?? '{}');
+    const presence = JSON.parse(localStorage.getItem(`pico-live-tab:${tabId}`) ?? '{}');
     localStorage.setItem(
-      `librechat-live-tab:${tabId}`,
+      `pico-live-tab:${tabId}`,
       JSON.stringify({ ...presence, seenAt: Date.now() - 600_000 }),
     );
 
@@ -631,9 +631,9 @@ describe('browser tab ownership of unsaved-chat drafts', () => {
   it('forgets a held id once the window has passed', () => {
     const tabId = getBrowserTabId();
     publishTabAttachmentIds(0, ['old-file']);
-    const presence = JSON.parse(localStorage.getItem(`librechat-live-tab:${tabId}`) ?? '{}');
+    const presence = JSON.parse(localStorage.getItem(`pico-live-tab:${tabId}`) ?? '{}');
     localStorage.setItem(
-      `librechat-live-tab:${tabId}`,
+      `pico-live-tab:${tabId}`,
       JSON.stringify({
         ...presence,
         attachments: {},
@@ -1645,7 +1645,7 @@ describe('logical composer lifetime', () => {
       key: string,
       value: string,
     ) {
-      if (key === 'librechat-new-composer:33') throw new Error('Session revision unavailable');
+      if (key === 'pico-new-composer:33') throw new Error('Session revision unavailable');
       setItem.call(this, key, value);
     });
     const navigation = Object.getOwnPropertyDescriptor(performance, 'getEntriesByType');

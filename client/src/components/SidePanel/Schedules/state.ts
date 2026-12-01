@@ -1,4 +1,4 @@
-import type { TSchedule, ScheduleRunStatus } from 'librechat-data-provider';
+import type { TSchedule, ScheduleRunStatus } from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 import type { TranslationKeys } from '~/hooks';
 

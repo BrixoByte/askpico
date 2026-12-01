@@ -1,4 +1,4 @@
-import { bindingHash } from '@librechat/chat';
+import { bindingHash } from '@pico/chat';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { RecorderInfo, RecorderPill, useShortcutRecorder } from '../ShortcutRecorder';
 

@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import type { LucideIcon } from 'lucide-react';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

@@ -1,8 +1,8 @@
 import { useMemo, useContext, createContext } from 'react';
 import { X, PlusCircle } from 'lucide-react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import { Button, ControlCombobox } from '@librechat/client';
-import type { Agent, TMessage, ModelSpecHandoffTarget } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import { Button, ControlCombobox } from '@pico/client';
+import type { Agent, TMessage, ModelSpecHandoffTarget } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { OptionWithIcon } from '~/common';
 import MessageIcon from '~/components/Share/MessageIcon';

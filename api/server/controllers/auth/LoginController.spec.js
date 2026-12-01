@@ -9,12 +9,12 @@ const mockGetUserById = jest.fn(async () => ({
   credentialsChangedAt: record.credentialsChangedAt,
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), warn: jest.fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   clearCloudFrontCookies: (...args) => mockClearCloudFrontCookies(...args),
 }));
 
@@ -32,7 +32,7 @@ jest.mock('~/models', () => ({
 }));
 
 const { loginController } = require('./LoginController');
-const { verifyTwoFactorSetupToken } = require('@librechat/api');
+const { verifyTwoFactorSetupToken } = require('@pico/api');
 
 function createResponse() {
   return {

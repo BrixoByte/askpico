@@ -1,4 +1,4 @@
-import type { TScheduleCadence } from 'librechat-data-provider';
+import type { TScheduleCadence } from 'pico-data-provider';
 import { describeCadence, formatRunInstant, buildTimezoneOptions } from '../cadence';
 
 const localize = (key: string, vars?: Record<string, unknown>) =>

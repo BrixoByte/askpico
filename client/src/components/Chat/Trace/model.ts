@@ -1,4 +1,4 @@
-import type { TTraceRecord } from 'librechat-data-provider';
+import type { TTraceRecord } from 'pico-data-provider';
 
 /** `simple` lists the model calls and tools grouped into steps; `full` lists every span as recorded. */
 export type TraceMode = 'simple' | 'full';

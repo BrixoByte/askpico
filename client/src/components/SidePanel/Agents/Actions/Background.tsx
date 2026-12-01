@@ -4,7 +4,7 @@ import {
   actionDelimiter,
   openapiToFunction,
   validateAndParseOpenAPISpec,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { useAgentCapabilities, useGetAgentsConfig } from '~/hooks';
 import { useGetExpandedAgentByIdQuery } from '~/data-provider';
 import { useAgentPanelContext } from '~/Providers';

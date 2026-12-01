@@ -4,4 +4,4 @@ export {
   NULL_SIBLING_KEY,
   useSiblingIndexes,
   siblingIndexesAtom,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';

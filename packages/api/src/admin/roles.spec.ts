@@ -1,17 +1,17 @@
 import { Types } from 'mongoose';
-import { RoleDeletionError } from '@librechat/data-schemas';
-import { PrincipalType, SystemRoles, promptPermissionsSchema } from 'librechat-data-provider';
-import type { IRole, IUser } from '@librechat/data-schemas';
+import { RoleDeletionError } from '@pico/data-schemas';
+import { PrincipalType, SystemRoles, promptPermissionsSchema } from 'pico-data-provider';
+import type { IRole, IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 import type { AdminRolesDeps } from './roles';
 import { createAdminRolesHandlers, createRolePermissionsUpdateHandler } from './roles';
 
-const { RoleConflictError } = jest.requireActual('@librechat/data-schemas');
-const { logger } = jest.requireMock('@librechat/data-schemas');
+const { RoleConflictError } = jest.requireActual('@pico/data-schemas');
+const { logger } = jest.requireMock('@pico/data-schemas');
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

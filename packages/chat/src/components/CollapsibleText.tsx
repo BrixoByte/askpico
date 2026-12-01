@@ -1,6 +1,6 @@
 import { useLayoutEffect, memo, useId, useRef, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-import { cn, Button, useLocalize, useRemScale } from '@librechat/client';
+import { cn, Button, useLocalize, useRemScale } from '@pico/client';
 import type { ReactNode, NamedExoticComponent } from 'react';
 
 type CollapsibleTextProps = {

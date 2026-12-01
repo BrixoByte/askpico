@@ -1,5 +1,5 @@
+import { EModelEndpoint } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
 import GroupIcon from '../GroupIcon';
 
 describe('GroupIcon', () => {

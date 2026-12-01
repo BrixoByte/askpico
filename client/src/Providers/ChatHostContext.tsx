@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
-import { SIDE_CHAT_PANE } from '@librechat/chat/react';
-import { Constants, QueryKeys } from 'librechat-data-provider';
+import { SIDE_CHAT_PANE } from '@pico/chat/react';
+import { Constants, QueryKeys } from 'pico-data-provider';
 import { hashQueryKey, useQueryClient } from '@tanstack/react-query';
-import type { ChatHost, ChatMessageCache, ChatMessagesQuery } from '@librechat/chat/react';
-import type { TMessage, TAgentQueuedTurnReceipt } from 'librechat-data-provider';
+import type { ChatHost, ChatMessageCache, ChatMessagesQuery } from '@pico/chat/react';
 import type { QueryClient, QueryCacheNotifyEvent } from '@tanstack/react-query';
+import type { TMessage, TAgentQueuedTurnReceipt } from 'pico-data-provider';
 import {
   refetchMessagesOnMount,
   useAbortStreamMutation,
@@ -125,4 +125,4 @@ export const appChatHost: ChatHost = {
   useMessages,
 };
 
-export { ChatHostProvider, useChatHost } from '@librechat/chat/react';
+export { ChatHostProvider, useChatHost } from '@pico/chat/react';

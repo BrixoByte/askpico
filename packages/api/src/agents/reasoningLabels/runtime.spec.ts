@@ -1,5 +1,5 @@
 import { GraphEvents } from '@librechat/agents';
-import { ContentTypes, StepTypes } from 'librechat-data-provider';
+import { ContentTypes, StepTypes } from 'pico-data-provider';
 import type { EventHandler } from '@librechat/agents';
 import type {
   GeneratedReasoningLabel,

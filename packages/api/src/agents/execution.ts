@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { Constants, getCodeBaseURL } from '@librechat/agents';
-import { stripAgentIdSuffix, resolveCodeEnvironmentSelection } from 'librechat-data-provider';
+import { stripAgentIdSuffix, resolveCodeEnvironmentSelection } from 'pico-data-provider';
 import type {
   Agents,
   CodeWorkspaceOperation,
@@ -11,13 +11,14 @@ import type {
   CodeEnvironmentUserSettings,
   StatefulCodeEnvironment,
   TAgentsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { WorkspaceEditFileFeature } from '~/code/edits';
 import { isCodeEnvironmentSelectionEnabled } from '~/code/protocol';
 import { CodeWorkspaceSelectionError } from '~/code/errors';
 
 export const CODE_API_EXPECTED_PROFILE_HEADER = 'X-CodeAPI-Expected-Profile';
-export const CODE_API_BRIDGE_WORKER_HEADER = 'X-LibreChat-Code-Worker-ID';
+export const CODE_API_BRIDGE_WORKER_HEADER = 'X-Pico-Code-Worker-ID';
+export const LEGACY_CODE_API_BRIDGE_WORKER_HEADER = 'X-LibreChat-Code-Worker-ID';
 
 /** Persisted choices are authoritative, including an empty set. All execution ingresses share
  * this precedence so a request cannot replace an admitted conversation's machine selection. */
@@ -278,12 +279,16 @@ export function getCodeExecutionBaseUrl(
   if (environment) {
     return environment.baseURL.trim().replace(/\/+$/, '');
   }
-  const baseUrl = process.env.LIBRECHAT_CODE_BASEURL_STATEFUL?.trim().replace(/\/+$/, '');
+  const baseUrl = (
+    process.env.PICO_CODE_BASEURL_STATEFUL || process.env.LIBRECHAT_CODE_BASEURL_STATEFUL
+  )
+    ?.trim()
+    .replace(/\/+$/, '');
   if (baseUrl) {
     return baseUrl;
   }
   throw new Error(
-    'Stateful code execution is enabled for this agent, but LIBRECHAT_CODE_BASEURL_STATEFUL is not configured.',
+    'Stateful code execution is enabled for this agent, but PICO_CODE_BASEURL_STATEFUL is not configured.',
   );
 }
 
@@ -475,7 +480,10 @@ export function codeExecutionHeaders(
   return {
     [CODE_API_EXPECTED_PROFILE_HEADER]: context.executionProfile,
     ...(context.bridgeWorkerId != null
-      ? { [CODE_API_BRIDGE_WORKER_HEADER]: context.bridgeWorkerId }
+      ? {
+          [CODE_API_BRIDGE_WORKER_HEADER]: context.bridgeWorkerId,
+          [LEGACY_CODE_API_BRIDGE_WORKER_HEADER]: context.bridgeWorkerId,
+        }
       : {}),
   };
 }

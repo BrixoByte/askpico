@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { Button, Radio } from '@librechat/client';
+import { Button, Radio } from '@pico/client';
 import { ChevronRight, Plus, X } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { SkillsScope, resolveAgentSkillsScope } from 'librechat-data-provider';
-import type { TSkillSummary } from 'librechat-data-provider';
+import { SkillsScope, resolveAgentSkillsScope } from 'pico-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { AgentItem } from './items/types';

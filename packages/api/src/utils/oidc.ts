@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { logger } from '@librechat/data-schemas';
-import type { IUser, OIDCTokens } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { IUser, OIDCTokens } from '@pico/data-schemas';
 import { OPENID_EXPIRY_BUFFER_SECONDS } from '~/oauth/expiry';
 
 export interface OpenIDTokenInfo {

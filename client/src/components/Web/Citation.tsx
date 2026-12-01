@@ -1,5 +1,5 @@
 import { memo, useState, useContext, useCallback } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react';
 import type { SourceData } from '~/components/Web/SourceHovercard';
 import type { CitationProps } from './types';

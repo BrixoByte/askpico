@@ -10,7 +10,7 @@ const {
   blockTwoFactorDisableWhenRequired,
   requireTwoFactorSetupAcknowledgementToken,
   requireTwoFactorSetupFinalizationToken,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   resetPasswordRequestController,
   resetPasswordController,

@@ -1,4 +1,4 @@
-import type { FileStorageClaim } from '@librechat/data-schemas';
+import type { FileStorageClaim } from '@pico/data-schemas';
 import type { FileStorageUploadObserver } from './operations';
 import {
   createCodeApiRateLimitBudget,

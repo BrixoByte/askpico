@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalType, PrincipalModel, PermissionBits } from 'librechat-data-provider';
+import { PrincipalType, PrincipalModel, PermissionBits } from 'pico-data-provider';
 import type { IAclEntry } from '..';
 import { tenantStorage } from '../config/tenantContext';
 import { createAclEntryMethods } from './aclEntry';

@@ -1,5 +1,5 @@
-import { getResponseSender, getEphemeralSender, isEphemeralAgentId } from 'librechat-data-provider';
-import type { Agent, TEndpointOption } from 'librechat-data-provider';
+import { getResponseSender, getEphemeralSender, isEphemeralAgentId } from 'pico-data-provider';
+import type { Agent, TEndpointOption } from 'pico-data-provider';
 
 /**
  * Resolves the display name persisted as `message.sender` for a response.

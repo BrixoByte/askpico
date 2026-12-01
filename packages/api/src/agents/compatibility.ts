@@ -4,8 +4,8 @@ import {
   MAX_AGENT_EVENT_ACTOR_DISCOVERED_TOOLS,
   MAX_AGENT_EVENT_ACTOR_SUMMARY_LENGTH,
   MAX_AGENT_EVENT_ACTOR_TOOL_NAME_LENGTH,
-} from '@librechat/data-schemas';
-import type { IAgentEventActorSummary } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { IAgentEventActorSummary } from '@pico/data-schemas';
 import { NO_CHAT_PROJECT_CONTEXT_KEY } from '../projects/context';
 
 export const AGENT_CONTEXT_FINGERPRINT_VERSION = 1;

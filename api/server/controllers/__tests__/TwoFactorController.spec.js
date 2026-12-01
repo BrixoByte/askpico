@@ -11,8 +11,8 @@ const mockSetAuthTokens = jest.fn();
 const mockFindSession = jest.fn();
 const CALLER_SESSION = { _id: 'session-1', expiration: new Date(Date.now() + 3_600_000) };
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   encryptV3: (...args) => mockEncryptV3(...args),
   logger: { error: jest.fn(), warn: jest.fn() },
 }));

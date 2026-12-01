@@ -13,7 +13,7 @@ import { createResponsesEventHandlers } from './service';
 import { createClientToolHandoff } from './clientTools';
 import { createResponseTracker } from './handlers';
 
-jest.mock('@librechat/data-schemas', () => ({ logger: { warn: jest.fn() } }));
+jest.mock('@pico/data-schemas', () => ({ logger: { warn: jest.fn() } }));
 jest.mock('../usage', () => ({ aggregateCollectedUsage: jest.fn() }));
 
 /** Exercise the SDK's actual step dispatch and stream-key behavior, not stand-in steps. */

@@ -1,19 +1,19 @@
 import fs from 'fs';
 import path from 'path';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   THEME_BOOT_FILE,
   isBundledThemeName,
   describeThemeModes,
   validateThemeDefinition,
   DEPLOYMENT_THEME_BOOT_ID,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ThemeBootModes,
   ThemeDefinition,
   BundledThemeBoot,
   DeploymentThemeBoot,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import { rejectTenantHeader } from '../middleware/tenantHeader';
 import { isEnabled } from '../utils/common';

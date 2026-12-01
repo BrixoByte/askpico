@@ -1,5 +1,5 @@
-import type { TCheckpointerConfig } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+import type { TCheckpointerConfig } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { AdminErasureContext, AdminErasureTarget } from '~/admin/users';
 import type { UserErasureDeps, MCPOAuthErasureHooks } from './erasure';
 import type { FileDeletionOutcome } from '../files/deletion';

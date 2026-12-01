@@ -6,8 +6,8 @@ const mockReset = jest.fn(async (_params: { agentId: string; toolName: string })
   reset: true as const,
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

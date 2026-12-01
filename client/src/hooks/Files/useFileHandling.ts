@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useMemo, useState } from 'react';
 import { v4 } from 'uuid';
 import debounce from 'lodash/debounce';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useSetRecoilState, useRecoilCallback } from 'recoil';
 import {
@@ -15,14 +15,14 @@ import {
   isEphemeralAgentId,
   getEndpointFileConfig,
   defaultAssistantsVersion,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TError,
   EModelEndpoint,
   TEndpointsConfig,
   EndpointFileConfig,
-} from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { SkippedUpload, UploadPartition } from '~/utils';
 import type { ExtendedFile, FileSetter } from '~/common';
 import type { FileSearchUploadContext } from './search';

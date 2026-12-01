@@ -1,5 +1,5 @@
-const { handleError } = require('@librechat/api');
-const { resolveModelCatalogKey, ViolationTypes } = require('librechat-data-provider');
+const { handleError } = require('@pico/api');
+const { resolveModelCatalogKey, ViolationTypes } = require('pico-data-provider');
 const { getModelsConfig } = require('~/server/controllers/ModelController');
 const { getEndpointsConfig } = require('~/server/services/Config');
 const { logViolation } = require('~/cache');

@@ -1,4 +1,4 @@
-import type { TPendingSteer, TSteerUpdatedEvent } from 'librechat-data-provider';
+import type { TPendingSteer, TSteerUpdatedEvent } from 'pico-data-provider';
 import type { GenerationProtocolVersion } from '../protocol';
 import type { PendingSteer, QueuedMessage } from './types';
 import type { FileDeliveryMetadataMap } from '../files';

@@ -1,5 +1,5 @@
+import { Input, Label } from '@pico/client';
 import { useFormContext } from 'react-hook-form';
-import { Input, Label } from '@librechat/client';
 import type { MCPServerFormData } from '../hooks/useMCPServerForm';
 import { isValidUrl, normalizeUrl } from '../utils/urlUtils';
 import { useLocalize } from '~/hooks';

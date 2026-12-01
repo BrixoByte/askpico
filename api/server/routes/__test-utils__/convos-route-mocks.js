@@ -263,7 +263,7 @@ module.exports = {
 
   dataProvider: (overrides = {}) => ({
     conversationListConfigSchema:
-      jest.requireActual('librechat-data-provider').conversationListConfigSchema,
+      jest.requireActual('pico-data-provider').conversationListConfigSchema,
     CacheKeys: { GEN_TITLE: 'GEN_TITLE' },
     EModelEndpoint: {
       azureAssistants: 'azureAssistants',

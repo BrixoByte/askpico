@@ -1,7 +1,7 @@
-import { checkpointerSchema, responseReviewDecisionSchema } from 'librechat-data-provider';
-import type { ResponseTerminalReceipt, StoredResponseRecord } from '@librechat/data-schemas';
+import { checkpointerSchema, responseReviewDecisionSchema } from 'pico-data-provider';
+import type { ResponseTerminalReceipt, StoredResponseRecord } from '@pico/data-schemas';
 import type { Request, Response as HttpResponse } from 'express';
-import type { Agents, TMessage } from 'librechat-data-provider';
+import type { Agents, TMessage } from 'pico-data-provider';
 import type { Run, IState } from '@librechat/agents';
 import type { ExecuteAgentRunParams, AgentExecutionConnection } from '../remote/host';
 import type { GenerationJobManagerClass } from '~/stream/GenerationJobManager';

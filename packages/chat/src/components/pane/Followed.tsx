@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { buildTree } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { buildTree } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { TMessageAuthor } from '../../react/messages/author';
 import type { MessagesHost } from '../../react/messages/host';

@@ -1,8 +1,8 @@
 import React from 'react';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { useInfiniteQuery, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ConversationListResponse, TConversation } from 'librechat-data-provider';
+import type { ConversationListResponse, TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   useArchiveConvoMutation,
@@ -11,8 +11,8 @@ import {
 } from '../mutations';
 import useUpdateTagsInConvo from '~/hooks/Conversations/useUpdateTagsInConvo';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

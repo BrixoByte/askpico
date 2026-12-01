@@ -17,10 +17,10 @@ import {
   useToastContext,
   OGDialogTemplate,
   VirtualizedDataTable,
-} from '@librechat/client';
-import type { SharedLinkItem, SharedLinksListParams } from 'librechat-data-provider';
+} from '@pico/client';
+import type { SharedLinkItem, SharedLinksListParams } from 'pico-data-provider';
 import type { SortingState, Updater } from '@tanstack/react-table';
-import type { TableColumn } from '@librechat/client';
+import type { TableColumn } from '@pico/client';
 import { useDeleteSharedLinkMutation, useSharedLinksQuery } from '~/data-provider';
 import { NotificationSeverity } from '~/common';
 import { useLocalize } from '~/hooks';

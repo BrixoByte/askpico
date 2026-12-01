@@ -1,9 +1,9 @@
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
-import { InvocationMode } from 'librechat-data-provider';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { InvocationMode } from 'pico-data-provider';
+import { Button, TooltipAnchor } from '@pico/client';
 import { Pencil, Pin, User, Calendar, EarthIcon, Sparkles } from 'lucide-react';
-import type { TSkill } from 'librechat-data-provider';
+import type { TSkill } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize, useAuthContext } from '~/hooks';
 import DeleteSkill from '../dialogs/DeleteSkill';

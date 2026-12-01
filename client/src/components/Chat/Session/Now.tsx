@@ -1,8 +1,8 @@
 import { memo } from 'react';
-import { getToolDisplayLabel } from '@librechat/chat';
-import { ContentTypes } from 'librechat-data-provider';
-import { getToolCallIntent, useThreadTailPart } from '@librechat/chat/react';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { getToolDisplayLabel } from '@pico/chat';
+import { ContentTypes } from 'pico-data-provider';
+import { getToolCallIntent, useThreadTailPart } from '@pico/chat/react';
+import type { TMessageContentParts } from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 import { useLocalize } from '~/hooks';
 

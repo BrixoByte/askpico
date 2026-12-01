@@ -1,17 +1,17 @@
 import React, { useContext } from 'react';
 import { RecoilRoot } from 'recoil';
 import { createPortal } from 'react-dom';
-import { GeneratedToolLabelContext } from '@librechat/chat/react';
+import { GeneratedToolLabelContext } from '@pico/chat/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Tools, Constants, ContentTypes, ToolCallTypes } from 'librechat-data-provider';
-import { LoneGroupContext, SoleToolContext, useToolAutoExpand } from '@librechat/chat/react';
+import { Tools, Constants, ContentTypes, ToolCallTypes } from 'pico-data-provider';
+import { LoneGroupContext, SoleToolContext, useToolAutoExpand } from '@pico/chat/react';
 import {
   FailedRevealContext,
   useFailedReveal,
   FoldHeaderContext,
   ToolAuthWarning,
-} from '@librechat/chat/components';
-import type { TAttachment, TMessageContentParts } from 'librechat-data-provider';
+} from '@pico/chat/components';
+import type { TAttachment, TMessageContentParts } from 'pico-data-provider';
 import { scheduleMessageContentLayoutReconcile } from '~/hooks';
 import { HeaderActionSlotContext } from '../slot';
 import ToolCallGroup from '../ToolCallGroup';
@@ -19,8 +19,8 @@ import ToolCallGroup from '../ToolCallGroup';
 const mockMCPServerNames: string[] = [];
 
 /** Moved components read the localizer from the package, so it delegates to the `~/hooks` mock. */
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => jest.requireMock('~/hooks').useLocalize(),
 }));
 
@@ -148,8 +148,8 @@ jest.mock('lucide-react', () => ({
 
 const mockSubmittedAskAnswers = new Map<string, string>();
 
-jest.mock('@librechat/chat', () => ({
-  ...jest.requireActual('@librechat/chat'),
+jest.mock('@pico/chat', () => ({
+  ...jest.requireActual('@pico/chat'),
   ASK_USER_QUESTION: 'ask_user_question',
   getSubmittedAskAnswer: (toolCallId?: string) =>
     toolCallId != null ? mockSubmittedAskAnswers.get(toolCallId) : undefined,

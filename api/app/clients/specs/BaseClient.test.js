@@ -1,4 +1,4 @@
-const { Constants, ContentTypes, EModelEndpoint } = require('librechat-data-provider');
+const { Constants, ContentTypes, EModelEndpoint } = require('pico-data-provider');
 const BaseClientClass = require('../BaseClient');
 const {
   ContentFilterError,
@@ -10,7 +10,7 @@ const {
   resolveTurnDeliveryRouting,
   buildSteerMedia,
   Tokenizer,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { FakeClient, initializeFakeClient } = require('./FakeClient');
 
 function deferred() {

@@ -1,13 +1,13 @@
 import { act, renderHook } from '@testing-library/react';
-import { QueryKeys, ResourceType } from 'librechat-data-provider';
+import { QueryKeys, ResourceType } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { useSyncLangfusePromptsMutation } from '../index';
 
 const mockSyncLangfusePrompts = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

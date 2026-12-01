@@ -1,12 +1,12 @@
 const { fetch } = require('undici');
 const TavilySearchResults = require('../TavilySearchResults');
-const { getEnvProxyDispatcher } = require('@librechat/api');
+const { getEnvProxyDispatcher } = require('@pico/api');
 
 jest.mock('undici');
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   getEnvProxyDispatcher: jest.fn(),
-  runToolRequest: jest.requireActual('@librechat/api').runToolRequest,
-  toolRequestBudget: jest.requireActual('@librechat/api').toolRequestBudget,
+  runToolRequest: jest.requireActual('@pico/api').runToolRequest,
+  toolRequestBudget: jest.requireActual('@pico/api').toolRequestBudget,
 }));
 
 describe('TavilySearchResults', () => {

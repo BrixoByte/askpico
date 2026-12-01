@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useStore } from 'jotai';
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import { submissionByIndex, useClearSubmissions } from '../submission';
 
 /**

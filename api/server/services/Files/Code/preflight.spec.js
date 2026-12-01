@@ -2,16 +2,16 @@ const mockRunCodeOutputBatchPreflight = jest.fn();
 const mockPrepareCodeOutputForInspection = jest.fn();
 const mockGetSafeErrorMetadata = jest.fn(() => ({ type: 'Error', status: 404 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   preflightCodeOutputBatch: (...args) => mockRunCodeOutputBatchPreflight(...args),
   getSafeErrorMetadata: (...args) => mockGetSafeErrorMetadata(...args),
 }));
 
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   EModelEndpoint: { agents: 'agents' },
   mergeFileConfig: jest.fn(() => ({ serverFileSizeLimit: 32 })),
   getEndpointFileConfig: jest.fn(() => ({
@@ -25,7 +25,7 @@ jest.mock('./process', () => ({
   prepareCodeOutputForInspection: (...args) => mockPrepareCodeOutputForInspection(...args),
 }));
 
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { preflightCodeOutputBatch } = require('./preflight');
 
 describe('preflightCodeOutputBatch Code API routing', () => {

@@ -1,5 +1,5 @@
 import { isProxy } from 'node:util/types';
-import type { TurnDeliveryRouting } from 'librechat-data-provider';
+import type { TurnDeliveryRouting } from 'pico-data-provider';
 import type { AgentContentInput } from './adapters/submissions';
 import {
   CONTENT_TRAVERSAL_MAX_NODES,

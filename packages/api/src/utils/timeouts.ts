@@ -1,4 +1,4 @@
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 
 /** Budgets for outbound calls made inside a request, used when `timeouts` omits a key. */
 export const DEFAULT_OUTBOUND_TIMEOUTS_MS = {

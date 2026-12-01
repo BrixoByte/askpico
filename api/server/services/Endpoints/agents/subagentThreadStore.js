@@ -11,7 +11,7 @@ const {
   RedisSubagentTaskControlTransport,
   RedisEventTransport,
   SubagentActivityStream,
-} = require('@librechat/api');
+} = require('@pico/api');
 const db = require('~/models');
 const { enqueueAgentTrigger, expediteCompletionWakeups } = require('../../Agents/triggers');
 

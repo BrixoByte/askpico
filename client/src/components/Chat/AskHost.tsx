@@ -1,7 +1,7 @@
 import { useContext } from 'react';
-import { collectLiveAskToolCallIds } from '@librechat/chat';
-import { AskAnswerHostProvider } from '@librechat/chat/react';
-import type { LiveAskPauses } from '@librechat/chat/react';
+import { collectLiveAskToolCallIds } from '@pico/chat';
+import { AskAnswerHostProvider } from '@pico/chat/react';
+import type { LiveAskPauses } from '@pico/chat/react';
 import type { ReactNode } from 'react';
 import { ChatContext } from '~/Providers/ChatContext';
 import { useCachedMessages } from '~/data-provider';

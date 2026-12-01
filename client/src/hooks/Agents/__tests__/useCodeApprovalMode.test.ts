@@ -1,8 +1,8 @@
 import { Provider } from 'jotai';
 import { renderHook } from '@testing-library/react';
-import { resolveCodeApprovalModes } from '@librechat/chat';
-import { LocalStorageKeys } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { resolveCodeApprovalModes } from '@pico/chat';
+import { LocalStorageKeys } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import useCodeApprovalMode from '../useCodeApprovalMode';
 
 const mockUseGetAgentsConfig = jest.fn();

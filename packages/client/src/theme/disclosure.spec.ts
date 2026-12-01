@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 /**
- * A host that loads only `@librechat/client` gets the package styles through its ThemeProvider and
+ * A host that loads only `@pico/client` gets the package styles through its ThemeProvider and
  * nothing from the app's `style.css`. The reasoning, thinking and web search parts open and close
  * their bodies with `.part-expand` and fade the live peek with `.thought-peek`, so those rules, and
  * every other class the parts draw with, have to ship with the package or that host sees a panel

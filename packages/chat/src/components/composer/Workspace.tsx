@@ -1,10 +1,10 @@
 import { Fragment, useId, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
-import { cn, TooltipAnchor, disabledFillClasses } from '@librechat/client';
+import { cn, TooltipAnchor, disabledFillClasses } from '@pico/client';
 import {
   isCodeWorkspaceCheckoutAvailable,
   isLinkedWorktreeRoutingAllowed,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   Check,
   Folder,
@@ -24,7 +24,7 @@ import type {
   TPublicCodeEnvironment,
   CodeWorkspaceSelection,
   TCodeEnvironmentStatusResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Dispatch, KeyboardEvent, SetStateAction } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import type {

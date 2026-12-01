@@ -5,7 +5,7 @@ import type { Page } from '@playwright/test';
 import { inOneProject, repoRoot, run } from './lint.helpers';
 
 /**
- * The app and a consumer of `@librechat/client` are meant to render the same
+ * The app and a consumer of `@pico/client` are meant to render the same
  * theme contract: the same radius, font, type and shadow scales, the same color
  * roles, and the same stock value behind each. The app compiles the package's
  * theme sources directly, while a consumer compiles what the build copies into
@@ -188,17 +188,17 @@ test.describe('the published theme contract', () => {
     const readme = readFileSync(resolve(PACKAGE_ROOT, 'src/theme/README.md'), 'utf8');
     const documentedStylesheet = [...readme.matchAll(/```css\n([\s\S]*?)```/g)]
       .map((match) => match[1])
-      .find((stylesheet) => stylesheet.includes("@import '@librechat/client/style.css';"));
+      .find((stylesheet) => stylesheet.includes("@import '@pico/client/style.css';"));
     const documentedConfig = [...readme.matchAll(/```js\n([\s\S]*?)```/g)]
       .map((match) => match[1])
-      .find((config) => config.includes("require('@librechat/client/tailwind-preset')"));
+      .find((config) => config.includes("require('@pico/client/tailwind-preset')"));
     expect(documentedStylesheet, 'the complete consumer stylesheet is documented').toBeDefined();
     expect(documentedConfig, 'the consumer preset configuration is documented').toBeDefined();
     const consumerConfig = join(PROBE_DIR, 'tailwind.config.cjs');
     writeFileSync(
       consumerConfig,
       documentedConfig!.replace(
-        "require('@librechat/client/tailwind-preset')",
+        "require('@pico/client/tailwind-preset')",
         `require(${JSON.stringify(resolve(PACKAGE_ROOT, manifest.exports['./tailwind-preset']))})`,
       ),
     );
@@ -207,8 +207,8 @@ test.describe('the published theme contract', () => {
       consumerEntry,
       [
         documentedStylesheet!
-          .replace("@import '@librechat/client/theme.css';", `@import '${tokenStylesheet}';`)
-          .replace("@import '@librechat/client/style.css';", `@import '${DIST_STYLESHEET}';`)
+          .replace("@import '@pico/client/theme.css';", `@import '${tokenStylesheet}';`)
+          .replace("@import '@pico/client/style.css';", `@import '${DIST_STYLESHEET}';`)
           .replace(/@config '[^']+';/, `@config '${consumerConfig}';`),
         `@source '${probeMarkup}';`,
         '',

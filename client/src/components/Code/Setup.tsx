@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { buildLoginRedirectUrl } from 'librechat-data-provider';
-import { Alert, Button, Label, Spinner } from '@librechat/client';
+import { buildLoginRedirectUrl } from 'pico-data-provider';
+import { Alert, Button, Label, Spinner } from '@pico/client';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
-import type { CodeSetupStatus } from 'librechat-data-provider';
+import type { CodeSetupStatus } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { TranslationKeys } from '~/hooks';
 import { useCodeSetupAttemptQuery, useCodeSetupDecisionMutation } from '~/data-provider/CodeSetup';

@@ -1,10 +1,6 @@
-import {
-  MCPOptions,
-  StdioOptionsSchema,
-  StreamableHTTPOptionsSchema,
-} from 'librechat-data-provider';
-import type { TUser } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import { MCPOptions, StdioOptionsSchema, StreamableHTTPOptionsSchema } from 'pico-data-provider';
+import type { TUser } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { GraphTokenResolver } from '~/utils/graph';
 import { preProcessGraphTokens } from '~/utils/graph';
 import { processMCPEnv } from '~/utils/env';

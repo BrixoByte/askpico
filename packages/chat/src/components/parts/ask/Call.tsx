@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
-import { cn, useLocalize } from '@librechat/client';
+import { cn, useLocalize } from '@pico/client';
 import { MessageCircleQuestion, TriangleAlert } from 'lucide-react';
-import type { Agents, PartMetadata } from 'librechat-data-provider';
+import type { Agents, PartMetadata } from 'pico-data-provider';
 import type { CSSProperties, ReactNode } from 'react';
 import {
   getSubmittedAskAnswer,

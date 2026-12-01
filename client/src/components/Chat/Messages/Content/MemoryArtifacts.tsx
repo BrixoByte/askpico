@@ -1,10 +1,10 @@
 import { memo, useId, useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { Tools } from 'librechat-data-provider';
-import { toolPanelSpacingClassName } from '@librechat/chat/react';
-import { Button, disclosureChevronVariants } from '@librechat/client';
-import { MemoryInfo, useExpandCollapse } from '@librechat/chat/components';
-import type { MemoryArtifact, TAttachment } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import { toolPanelSpacingClassName } from '@pico/chat/react';
+import { Button, disclosureChevronVariants } from '@pico/client';
+import { MemoryInfo, useExpandCollapse } from '@pico/chat/components';
+import type { MemoryArtifact, TAttachment } from 'pico-data-provider';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 

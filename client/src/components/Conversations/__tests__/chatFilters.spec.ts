@@ -1,5 +1,5 @@
 import { createStore } from 'jotai';
-import type { TConversationTag } from 'librechat-data-provider';
+import type { TConversationTag } from 'pico-data-provider';
 import {
   chatFilterCountAtom,
   chatFilterStatusAtom,

@@ -6,7 +6,7 @@ import {
   ThinkingDisplay,
   bindsThinkingBlocks,
   THINKING_BINDING_BETA,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type * as t from '~/types';
 import { FINE_GRAINED_TOOL_STREAMING_BETA } from './helpers';
 import { getLLMConfig } from './llm';

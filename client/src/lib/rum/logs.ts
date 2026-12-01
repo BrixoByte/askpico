@@ -1,4 +1,4 @@
-import { RUM_COLLECTOR_ACK_HEADER } from 'librechat-data-provider';
+import { LEGACY_RUM_COLLECTOR_ACK_HEADER, RUM_COLLECTOR_ACK_HEADER } from 'pico-data-provider';
 import type { TraceContext } from './trace';
 import {
   truncate,
@@ -561,7 +561,11 @@ export function createClientLogExporter(options: ClientLogsOptions): ClientLogEx
         keepalive,
         credentials: 'same-origin',
       });
-      if (response.status === 204 && response.headers?.get(RUM_COLLECTOR_ACK_HEADER) !== 'true') {
+      if (
+        response.status === 204 &&
+        response.headers?.get(RUM_COLLECTOR_ACK_HEADER) !== 'true' &&
+        response.headers?.get(LEGACY_RUM_COLLECTOR_ACK_HEADER) !== 'true'
+      ) {
         owned().forEach((entry) => settle(entry, false));
       } else {
         handleResponse(response.status);

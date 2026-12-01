@@ -1,9 +1,9 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
+import { SoleToolContext } from '@pico/chat/react';
 import { render, screen } from '@testing-library/react';
-import { SoleToolContext } from '@librechat/chat/react';
-import { GeneratedToolLabelContext } from '@librechat/chat/react';
+import { GeneratedToolLabelContext } from '@pico/chat/react';
 import FileAuthoringCall from '../FileAuthoringCall';
 import ReadFileCall from '../ReadFileCall';
 import MemoryCall from '../MemoryCall';
@@ -22,16 +22,16 @@ jest.mock('~/hooks', () => ({
     key === 'com_ui_duration_seconds' ? `${values?.[0]}s` : key,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: (isExpanded: boolean) => ({
     style: { display: 'grid', gridTemplateRows: isExpanded ? '1fr' : '0fr' },
     ref: { current: null },
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initialProgress: number) => initialProgress,
 }));
 

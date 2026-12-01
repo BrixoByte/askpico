@@ -4,7 +4,7 @@ import {
   StepEvents,
   StepTypes,
   SteerEvents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   EventSubmission,
   SubagentTaskContentResponse,
@@ -12,7 +12,7 @@ import type {
   TMessage,
   FullToolCall,
   PartMetadata,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { StreamState, StepContext } from '../../core';
 import { createStreamState, reduceStep, applySteerPart } from '../../core';
 import { isLiveSubagentStatus } from './status';

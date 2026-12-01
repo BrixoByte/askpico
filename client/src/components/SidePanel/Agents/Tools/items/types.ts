@@ -1,4 +1,4 @@
-import type { TPlugin, TSkillSummary, Action, AgentCapabilities } from 'librechat-data-provider';
+import type { TPlugin, TSkillSummary, Action, AgentCapabilities } from 'pico-data-provider';
 import type { MCPServerInfo } from '~/common';
 
 export type AgentItemKind = 'builtin' | 'tool' | 'mcp' | 'skill' | 'action';

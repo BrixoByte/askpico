@@ -2,8 +2,8 @@ import React, { forwardRef, useState, useCallback, useMemo, useEffect, useRef } 
 import debounce from 'lodash/debounce';
 import { useRecoilState } from 'recoil';
 import { Search, X } from 'lucide-react';
-import { buttonVariants } from '@librechat/client';
-import { QueryKeys } from 'librechat-data-provider';
+import { buttonVariants } from '@pico/client';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useShortcutAriaKey, useShortcutDisplay } from '~/hooks/useKeyboardShortcuts';

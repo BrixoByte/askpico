@@ -1,14 +1,13 @@
 import React from 'react';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { act, render, waitFor } from '@testing-library/react';
-import { QueryKeys, dataService } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ParentSubagentsProvider, useParentSubagents } from '@librechat/chat/react';
-import type { ParentSubagentIndex, ParentSubagentSummary } from 'librechat-data-provider';
+import { ParentSubagentsProvider, useParentSubagents } from '@pico/chat/react';
+import type { ParentSubagentIndex, ParentSubagentSummary } from 'pico-data-provider';
 import { SubagentIndexHostProvider } from 'test/streamHost';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

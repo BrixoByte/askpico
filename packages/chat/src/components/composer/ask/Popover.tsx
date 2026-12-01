@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { Button, TooltipAnchor, useLocalize } from '@librechat/client';
+import { Button, TooltipAnchor, useLocalize } from '@pico/client';
 import { ChevronDown, CornerDownLeft, TriangleAlert } from 'lucide-react';
 import type { KeyboardEvent, ReactNode, RefObject } from 'react';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { findLiveAskUserQuestion } from '../../../core/ask';
 import { useComposerOverlay } from '../../../react/overlay';
 import { isCancelKey } from '../../../core/shortcuts';

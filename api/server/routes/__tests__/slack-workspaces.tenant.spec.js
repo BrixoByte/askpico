@@ -1,6 +1,6 @@
 const express = require('express');
 const request = require('supertest');
-const { getTenantId } = require('@librechat/data-schemas');
+const { getTenantId } = require('@pico/data-schemas');
 
 jest.mock('~/server/middleware', () => ({
   requireJwtAuth: (_req, _res, next) => next(),
@@ -18,7 +18,7 @@ jest.mock(
         get: (_target, name) =>
           name === 'callback'
             ? (_req, res) =>
-                res.json({ tenantId: require('@librechat/data-schemas').getTenantId() ?? null })
+                res.json({ tenantId: require('@pico/data-schemas').getTenantId() ?? null })
             : (_req, res) => res.sendStatus(204),
       },
     ),

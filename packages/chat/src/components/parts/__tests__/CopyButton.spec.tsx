@@ -6,14 +6,14 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import CopyButton from '../CopyButton';
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const { Copy, Check } = jest.requireActual('lucide');
   const iconNames = new Map([
     [Copy, 'copy'],
     [Check, 'check'],
   ]);
   return {
-    ...jest.requireActual('@librechat/client'),
+    ...jest.requireActual('@pico/client'),
     useLocalize: () => (key: string) => key,
     MorphIcon: ({ icon }: { icon?: unknown }) => (
       <svg data-testid="morph-icon" data-icon={iconNames.get(icon) ?? 'unknown'} />

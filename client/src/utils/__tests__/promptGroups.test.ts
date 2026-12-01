@@ -1,6 +1,6 @@
 import { QueryClient, QueryObserver } from '@tanstack/react-query';
-import { InfiniteCollections, QueryKeys, PermissionBits } from 'librechat-data-provider';
-import type { PromptGroupListResponse, TPromptGroup } from 'librechat-data-provider';
+import { InfiniteCollections, QueryKeys, PermissionBits } from 'pico-data-provider';
+import type { PromptGroupListResponse, TPromptGroup } from 'pico-data-provider';
 import type { InfiniteData } from '@tanstack/react-query';
 import {
   addGroupToAll,

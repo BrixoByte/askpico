@@ -1,6 +1,6 @@
 /** Memories */
 import { z } from 'zod';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { tool } from '@librechat/agents/langchain/tools';
 import { Run, Providers, GraphEvents } from '@librechat/agents';
 import { HumanMessage } from '@librechat/agents/langchain/messages';
@@ -13,7 +13,7 @@ import {
   AgentCapabilities,
   hasActivePiiPatterns,
   stripAgentIdSuffix,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   OpenAIClientOptions,
   StreamEventData,
@@ -31,8 +31,8 @@ import type {
   IUser,
   FormattedMemoriesResult,
   AppConfig,
-} from '@librechat/data-schemas';
-import type { Agent, TAttachment, FiltersConfig, MemoryArtifact } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { Agent, TAttachment, FiltersConfig, MemoryArtifact } from 'pico-data-provider';
 import type { BaseMessage, ToolMessage } from '@librechat/agents/langchain/messages';
 import type { DynamicStructuredTool } from '@librechat/agents/langchain/tools';
 import type { Response as ServerResponse } from 'express';

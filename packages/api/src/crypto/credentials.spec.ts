@@ -1,8 +1,8 @@
 import '~/mcp/registry/__tests__/helpers/setupCredsEnv';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { encrypt, decrypt, createModels, createMethods } from '@librechat/data-schemas';
-import type { PluginAuthMethods } from '@librechat/data-schemas';
+import { encrypt, decrypt, createModels, createMethods } from '@pico/data-schemas';
+import type { PluginAuthMethods } from '@pico/data-schemas';
 import { encryptCredential, decryptCredential } from './credentials';
 import { getPluginAuthMap } from '~/agents/auth';
 

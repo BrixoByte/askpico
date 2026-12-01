@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useAtom } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { TMessageProps } from '~/common';
 
 import { siblingIdxFamily, siblingKey } from '~/components/Chat/Messages/Thread/state';

@@ -1,4 +1,4 @@
-import { MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH } from 'librechat-data-provider';
+import { MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH } from 'pico-data-provider';
 import type { Response } from 'express';
 import { createProjectHandlers } from './handlers';
 

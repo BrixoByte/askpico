@@ -1,8 +1,8 @@
 import { Keyv } from 'keyv';
 import { Router } from 'express';
 import { createHash } from 'node:crypto';
-import { runAsSystem } from '@librechat/data-schemas';
-import { ViolationTypes } from 'librechat-data-provider';
+import { runAsSystem } from '@pico/data-schemas';
+import { ViolationTypes } from 'pico-data-provider';
 import {
   isBrowserEnrollmentRequest,
   isBrowserSetupProof,
@@ -12,18 +12,15 @@ import {
   canonicalBrowserEnrollmentRequest,
   verifyBrowserSetupProof,
   verifyBrowserEnrollmentRedemption,
-} from '@librechat/code/browser-enrollment';
+} from '@pico/code/browser-enrollment';
 import type {
   BrowserSetupSession,
   BrowserSetupBackend,
   BrowserSetupStore,
-} from '@librechat/data-schemas';
-import type {
-  BrowserSetupProof,
-  BrowserEnrollmentRequest,
-} from '@librechat/code/browser-enrollment';
+} from '@pico/data-schemas';
+import type { BrowserSetupProof, BrowserEnrollmentRequest } from '@pico/code/browser-enrollment';
 import type { RequestHandler, Request, Response } from 'express';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { SetupRegistry, SetupService } from './service';
 import type { GetAppConfigOptions } from '~/app/service';
 import type { SetupConfig } from './policy';

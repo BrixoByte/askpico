@@ -1,5 +1,5 @@
 jest.mock(
-  'librechat-data-provider',
+  'pico-data-provider',
   () => ({
     actionDelimiter: '_action_',
     actionDomainSeparator: '---',
@@ -27,8 +27,8 @@ jest.mock(
   { virtual: true },
 );
 
-import { AuthTypeEnum, AuthorizationTypeEnum } from 'librechat-data-provider';
-import type { ActionMetadata } from 'librechat-data-provider';
+import { AuthTypeEnum, AuthorizationTypeEnum } from 'pico-data-provider';
+import type { ActionMetadata } from 'pico-data-provider';
 import {
   buildActionOAuthTokenDeleteQueries,
   legacyActionDomainEncode,

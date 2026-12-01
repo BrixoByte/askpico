@@ -1,4 +1,4 @@
-import { HOST_FILE_EDIT_HARD_MAX_COUNT } from 'librechat-data-provider';
+import { HOST_FILE_EDIT_HARD_MAX_COUNT } from 'pico-data-provider';
 import {
   Constants as AgentConstants,
   CODE_EXECUTION_TOOLS,
@@ -16,13 +16,13 @@ import {
   normalizeActionToolName,
   normalizeServerName,
   splitMCPToolKey,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentToolOptions,
   CodeWorkspaceOperation,
   CodeWorkspaceDescriptor,
   GraphEdge,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { LCTool, LCToolRegistry } from '@librechat/agents';
 import type { ReachableAgent } from './traversal';
 import {

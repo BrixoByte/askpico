@@ -1,6 +1,6 @@
 import IoRedis from 'ioredis';
+import { logger } from '@pico/data-schemas';
 import calculateSlot from 'cluster-key-slot';
-import { logger } from '@librechat/data-schemas';
 import { createClient, createCluster } from '@keyv/redis';
 import type { ScanOptions } from '@redis/client/dist/lib/commands/SCAN';
 import type { RedisClientType, RedisClusterType } from '@redis/client';

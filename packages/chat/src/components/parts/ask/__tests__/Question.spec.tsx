@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { ShortcutBinding } from '../../../../core/shortcuts';
 import type { AskCardMode } from '../Question';
 import { ChatSurfaceProvider } from '../../../../react/subagents/provider';
@@ -26,8 +26,8 @@ jest.mock('../../../../core/textarea', () => ({
   insertTextAtCursor: (...args: unknown[]) => mockInsertTextAtCursor(...args),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => {
     const labels: Record<string, string> = {
       com_ui_your_answer: 'Your answer',

@@ -2,7 +2,7 @@ const mockLock = { acquire: jest.fn(), extend: jest.fn(), release: jest.fn() };
 const mockCreateDistributedLock = jest.fn(() => mockLock);
 const sentinelRedisClient = {};
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createDistributedLock: mockCreateDistributedLock,
   ioredisClient: sentinelRedisClient,
 }));

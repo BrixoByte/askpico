@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from 'react';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 
 /** The fields of a composer attachment a during-run submit reads. Hosts pass their own richer
  *  attachment type; the hooks keep it intact through the setter. */

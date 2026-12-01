@@ -1,4 +1,4 @@
-import { Constants, ContentTypes, ApprovalEvents } from 'librechat-data-provider';
+import { Constants, ContentTypes, ApprovalEvents } from 'pico-data-provider';
 import type {
   Agents,
   TPayload,
@@ -11,7 +11,7 @@ import type {
   ChatErrorData,
   TMessageContentParts,
   UIMessageMetadata,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChatStream,
   ChatStatus,

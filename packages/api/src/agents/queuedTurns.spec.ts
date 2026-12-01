@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { ReasoningEffort } from 'librechat-data-provider';
+import { ReasoningEffort } from 'pico-data-provider';
 import type {
   AgentQueuedTurnClaim,
   AgentQueuedTurnMethods,
@@ -7,7 +7,7 @@ import type {
   ConversationMethods,
   IMessage,
   MessageMethods,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { AgentQueuedTurnResolverDeps, AgentQueuedTurnSchedulerDeps } from './queuedTurns';
 import type { AgentContinueTriggerEnvelope } from './triggers/envelope';
 import {

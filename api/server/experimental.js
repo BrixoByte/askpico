@@ -19,8 +19,8 @@ const mongoose = require('mongoose');
 const passport = require('passport');
 const compression = require('compression');
 const cookieParser = require('cookie-parser');
-const { logger, runAsSystem, createRoleChangeSource } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+const { logger, runAsSystem, createRoleChangeSource } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const getLogStores = require('~/cache/getLogStores');
 const mongoSanitize = require('express-mongo-sanitize');
 const {
@@ -33,6 +33,7 @@ const {
   escapeHtmlAttribute,
   ErrorController,
   QUERY_DEVTOOLS_HEADER,
+  LEGACY_QUERY_DEVTOOLS_HEADER,
   createSecurityHeaders,
   performStartupChecks,
   handleJsonParseError,
@@ -69,7 +70,7 @@ const {
   createStartupReadiness,
   keyvRedisClient,
   ioredisClient,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { connectDb, indexSync } = require('~/db');
 const initializeOAuthReconnectManager = require('./services/initializeOAuthReconnectManager');
 const { capabilityContextMiddleware } = require('./middleware/roles/capabilities');
@@ -99,7 +100,7 @@ const {
 } = require('./services/Schedules');
 const { configureSubagentTaskRouting } = require('./services/Endpoints/agents/subagentThreadStore');
 const { jwtLogin, ldapLogin, passportLogin } = require('~/strategies');
-const { updateInterfacePermissions: updateInterfacePerms } = require('@librechat/api');
+const { updateInterfacePermissions: updateInterfacePerms } = require('@pico/api');
 const {
   getRoleByName,
   updateAccessPermissions,
@@ -617,6 +618,7 @@ if (cluster.isMaster) {
     const sendIndexHtml = (req, res) => {
       res.set(shellCache);
       res.vary(QUERY_DEVTOOLS_HEADER);
+      res.vary(LEGACY_QUERY_DEVTOOLS_HEADER);
 
       const lang = req.cookies.lang || req.headers['accept-language']?.split(',')[0] || 'en-US';
       const saneLang = escapeHtmlAttribute(lang);

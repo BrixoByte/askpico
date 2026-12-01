@@ -1,10 +1,10 @@
-import { InstructionsPromptErrorCode, PermissionBits, ResourceType } from 'librechat-data-provider';
+import { InstructionsPromptErrorCode, PermissionBits, ResourceType } from 'pico-data-provider';
 import type {
   FiltersConfig,
   TPromptGroupSource,
   AgentInstructionsPrompt,
   RestrictedAgentInstructionsPrompt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { LinkedInstructionsConfig } from './linked';
 import type { PromptReference } from '~/prompts/types';
 import type { PromptService } from '~/prompts';

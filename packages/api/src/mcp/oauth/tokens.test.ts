@@ -1,9 +1,9 @@
 import jwt from 'jsonwebtoken';
 import type { OAuthTokens } from '@modelcontextprotocol/sdk/shared/auth.js';
-import type { TokenMethods } from '@librechat/data-schemas';
+import type { TokenMethods } from '@pico/data-schemas';
 import { MCPTokenStorage } from './tokens';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),
@@ -15,7 +15,7 @@ jest.mock('@librechat/data-schemas', () => ({
   decryptV2: jest.fn(async (value: string) => value.replace(/^encrypted:/, '')),
 }));
 
-// Avoid pulling in librechat-data-provider via ~/mcp/utils; storeTokens does not use it.
+// Avoid pulling in pico-data-provider via ~/mcp/utils; storeTokens does not use it.
 jest.mock('~/mcp/utils', () => ({
   isInvalidClientMessage: jest.fn(() => false),
 }));

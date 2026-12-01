@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import { AttachmentGroup, SubagentCall as PackageSubagentCall } from '@librechat/chat/components';
-import type { SubagentCallProps, SubagentCallContext } from '@librechat/chat/components';
-import type { TMessage } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import { AttachmentGroup, SubagentCall as PackageSubagentCall } from '@pico/chat/components';
+import type { SubagentCallProps, SubagentCallContext } from '@pico/chat/components';
+import type { TMessage } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { useAgentsMapContext } from '~/Providers/AgentsMapContext';
 import { useMessageContext } from '~/Providers/MessageContext';

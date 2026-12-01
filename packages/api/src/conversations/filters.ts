@@ -1,5 +1,5 @@
-import { conversationListConfigSchema } from 'librechat-data-provider';
-import type { TConversationListConfig } from 'librechat-data-provider';
+import { conversationListConfigSchema } from 'pico-data-provider';
+import type { TConversationListConfig } from 'pico-data-provider';
 import type { Request } from 'express';
 
 /**

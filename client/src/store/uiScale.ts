@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 import { atomWithStorage, createJSONStorage } from 'jotai/utils';
-import { applyUiScale, clampUiScale, DEFAULT_UI_SCALE } from '@librechat/client';
+import { applyUiScale, clampUiScale, DEFAULT_UI_SCALE } from '@pico/client';
 
 /**
  * Applies the scale to the DOM on every path that changes the stored value,

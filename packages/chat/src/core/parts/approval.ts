@@ -1,4 +1,4 @@
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 
 const MAX_PREVIEW_CHARS = 16 * 1024;
 const MAX_PREVIEW_LINES = 200;

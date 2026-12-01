@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import { Clock, Code2, Captions, Zap } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { Button, Spinner, Checkbox, Skeleton } from '@librechat/client';
+import { Button, Spinner, Checkbox, Skeleton } from '@pico/client';
 import {
   AgentCapabilities,
   getToolApprovalConstraint,
@@ -10,8 +10,8 @@ import {
   normalizeServerName,
   buildServerNameAliases,
   stripServerNamePrefix,
-} from 'librechat-data-provider';
-import type { MCPServerStatus } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { MCPServerStatus } from 'pico-data-provider';
 import type { MouseEvent } from 'react';
 import type { MCPConnectionView } from '~/hooks/MCP/connection';
 import type { TranslationKeys } from '~/hooks/useLocalize';

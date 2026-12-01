@@ -4,14 +4,7 @@ import throttle from 'lodash/throttle';
 import { useRecoilValue } from 'recoil';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { List, CellMeasurer, CellMeasurerCache } from 'react-virtualized';
-import {
-  Button,
-  Shimmer,
-  Spinner,
-  EmptyState,
-  useRemScale,
-  buttonVariants,
-} from '@librechat/client';
+import { Button, Shimmer, Spinner, EmptyState, useRemScale, buttonVariants } from '@pico/client';
 import {
   Archive,
   ChevronDown,
@@ -20,7 +13,7 @@ import {
   SearchX,
   TriangleAlert,
 } from 'lucide-react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { ConversationDragItem } from './dnd';

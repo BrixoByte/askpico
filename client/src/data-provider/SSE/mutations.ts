@@ -1,11 +1,11 @@
 import { useMutation } from '@tanstack/react-query';
-import { apiBaseUrl, EModelEndpoint } from 'librechat-data-provider';
-import type { Agents, TMessage, TEphemeralAgent, CodeApprovalMode } from 'librechat-data-provider';
-import type { AbortStreamParams, AbortStreamResponse } from '@librechat/chat/react';
+import { apiBaseUrl, EModelEndpoint } from 'pico-data-provider';
+import type { Agents, TMessage, TEphemeralAgent, CodeApprovalMode } from 'pico-data-provider';
+import type { AbortStreamParams, AbortStreamResponse } from '@pico/chat/react';
 import { useChatTransport } from '~/Providers/ChatTransportContext';
 import { postGenerationRequest } from './protocol';
 
-export type { AbortStreamParams, AbortStreamResponse } from '@librechat/chat/react';
+export type { AbortStreamParams, AbortStreamResponse } from '@pico/chat/react';
 
 /**
  * Abort an ongoing generation stream.

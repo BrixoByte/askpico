@@ -3,7 +3,7 @@ import type {
   CodeEnvironmentMode,
   CodeWorkspaceSelection,
   TSubagentThreadLineage,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 import type { ICompactionSemanticIndexProjection } from './compaction';
 

@@ -1,4 +1,4 @@
-import type { TPlugin } from 'librechat-data-provider';
+import type { TPlugin } from 'pico-data-provider';
 import { pluginNeedsAuth } from '../auth';
 
 const base: TPlugin = { name: 'Tool', pluginKey: 'tool' };

@@ -8,8 +8,8 @@ const {
   getOutboundTimeoutMs,
   outboundRequestBudget,
   logAxiosError,
-} = require('@librechat/api');
-const { ErrorTypes } = require('librechat-data-provider');
+} = require('@pico/api');
+const { ErrorTypes } = require('pico-data-provider');
 const denyRequest = require('./denyRequest');
 
 async function moderateText(req, res, next) {

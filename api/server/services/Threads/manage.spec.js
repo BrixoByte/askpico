@@ -8,15 +8,15 @@
 
 const mockSpendTokens = jest.fn().mockResolvedValue();
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   countTokens: jest.fn().mockResolvedValue(0),
   /* The real predicate, because what may raise an unseen indicator is the behaviour under test
      here; a stub would assert only that this file calls something. */
-  isAnnounceableReply: jest.requireActual('@librechat/api').isAnnounceableReply,
+  isAnnounceableReply: jest.requireActual('@pico/api').isAnnounceableReply,
   announceReply: jest.fn().mockResolvedValue(false),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   escapeRegExp: jest.fn((str) => str),
 }));
 

@@ -1,6 +1,6 @@
 import { Keyv } from 'keyv';
 import { randomUUID } from 'crypto';
-import { logger, scopedCacheKey, getTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { logger, scopedCacheKey, getTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import { standardCache } from '~/cache';
 
 /** Base key holding the active generation tag; the effective key is

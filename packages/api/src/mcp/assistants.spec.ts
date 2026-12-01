@@ -1,4 +1,4 @@
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import type { LCAvailableTools, ParsedServerConfig } from './types';
 import type { AssistantToolDefinitionsDeps } from './assistants';
 import { getAssistantToolDefinitions, toProviderToolDefinition } from './assistants';

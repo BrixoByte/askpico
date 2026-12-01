@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { TSetOption, TConversation, TPreset } from 'librechat-data-provider';
+import type { TSetOption, TConversation, TPreset } from 'pico-data-provider';
 import type { ParameterSection } from './groups';
 import { countModified, isWideParameter } from './groups';
 import { componentMapping } from './components';

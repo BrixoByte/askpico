@@ -11,13 +11,8 @@ import {
   langfuseConfigSchema,
   skillSyncConfigSchema,
   summarizationConfigSchema,
-} from 'librechat-data-provider';
-import type {
-  FileSources,
-  DeepPartial,
-  TCustomConfig,
-  TAgentsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FileSources, DeepPartial, TCustomConfig, TAgentsEndpoint } from 'pico-data-provider';
 import type { AppConfig, FunctionTool } from '~/types/app';
 import type { ConfigDerivation } from './derive';
 import { loadMemoryConfig, isMemoryEnabled } from './memory';

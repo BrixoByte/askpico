@@ -1,8 +1,8 @@
 import React from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TAgentQueuedTurnReceipt } from 'librechat-data-provider';
-import type { StreamStatusResponse } from '@librechat/chat';
+import type { TAgentQueuedTurnReceipt } from 'pico-data-provider';
+import type { StreamStatusResponse } from '@pico/chat';
 import { agentQueuedTurnsQueryKey } from '~/data-provider/SSE/queuedTurns';
 import { streamStatusQueryKey } from '~/data-provider/SSE/queries';
 import { appSteerHost } from '../SteerHostContext';

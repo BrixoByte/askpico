@@ -5,13 +5,13 @@ const {
   getTenantId,
   DEFAULT_SESSION_EXPIRY,
   DEFAULT_REFRESH_TOKEN_EXPIRY,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const {
   ErrorTypes,
   SystemRoles,
   errorsToString,
   SESSION_HINT_COOKIE,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   math,
   isEnabled,
@@ -40,7 +40,7 @@ const {
   PASSWORD_RESET_REQUEST_MESSAGE,
   getOpenIDAppAccessToken,
   getOpenIDBearerAudiences,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   findUser,
   findToken,
@@ -559,7 +559,7 @@ const requestPasswordReset = async (req) => {
  * @param {string} userId
  * @param {string} token
  * @param {string} password
- * @returns {Promise<import('@librechat/api').PasswordResetResult>}
+ * @returns {Promise<import('@pico/api').PasswordResetResult>}
  */
 const resetPassword = (userId, token, password) =>
   resetPasswordWithToken(
@@ -584,7 +584,7 @@ const resetPassword = (userId, token, password) =>
 /**
  * Reads the previously issued CloudFront cookie scope used for stale cookie cleanup.
  * @param {ServerRequest | null} [req=null]
- * @returns {import('@librechat/api').CloudFrontCookieScope | null}
+ * @returns {import('@pico/api').CloudFrontCookieScope | null}
  */
 const getPreviousCloudFrontScope = (req) =>
   parseCloudFrontCookieScope(req?.cookies?.[CLOUDFRONT_SCOPE_COOKIE]);
@@ -615,7 +615,7 @@ const shouldLogCloudFrontAuthCookieSkip = (reason) => reason !== 'cloudfront_dis
  * @param {ServerRequest | null} req
  * @param {ServerResponse} res
  * @param {Partial<IUser> | null} user
- * @param {import('@librechat/api').CloudFrontCookieScope & { orgId?: string }} [options={}]
+ * @param {import('@pico/api').CloudFrontCookieScope & { orgId?: string }} [options={}]
  * @returns {boolean}
  */
 const setCloudFrontAuthCookies = (req, res, user, options = {}) => {

@@ -1,4 +1,4 @@
-const { FileSources } = require('librechat-data-provider');
+const { FileSources } = require('pico-data-provider');
 const {
   getS3URL,
   saveURLToS3WithMetadata,
@@ -20,7 +20,7 @@ const {
   getCloudFrontDownloadURL,
   deleteFileFromCloudFront,
   uploadGoogleVertexMistralOCR,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   getFirebaseURL,
   prepareImageURL,

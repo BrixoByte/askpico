@@ -10,13 +10,13 @@ const mockUseArtifacts = jest.fn();
 let mockIsMobile = false;
 let mockPrefersReducedMotion = false;
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   CopyButton: () => null,
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useMediaQuery: (query: string) =>
     query === '(prefers-reduced-motion: reduce)' ? mockPrefersReducedMotion : mockIsMobile,
 }));

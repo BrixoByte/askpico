@@ -1,4 +1,4 @@
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import { blockFilteredActionProjection } from './protection';
 

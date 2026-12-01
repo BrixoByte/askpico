@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { runAsSystem } from '@librechat/data-schemas';
-import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'librechat-data-provider';
+import { runAsSystem } from '@pico/data-schemas';
+import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
 import type { TokenIssuance, TokenRetirementSignals, TwoFactorAccount } from './twoFactor';
 import type { CloudFrontCookieScope } from '~/cdn/cloudfront-cookies';

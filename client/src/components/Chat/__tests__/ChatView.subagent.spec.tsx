@@ -1,6 +1,6 @@
 import React from 'react';
+import { SteerHostProvider } from '@pico/chat/react';
 import { render, screen } from '@testing-library/react';
-import { SteerHostProvider } from '@librechat/chat/react';
 import { MessagesHostTestProvider } from 'test/messagesHost';
 import { inertSteerHost } from 'test/inertSteerHost';
 import { ChatSurfaceHarness } from 'test/harness';
@@ -28,22 +28,22 @@ jest.mock('react-hook-form', () => ({
   useForm: () => ({}),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   Spinner: () => <div data-testid="spinner" />,
   cn: (...values: Array<string | false | null | undefined>) => values.filter(Boolean).join(' '),
   useLocalize: () => (key: string) => key,
   useRemScale: () => 1,
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   Constants: { NEW_CONVO: 'new', SEARCH: 'search' },
   buildTree: ({ messages }: { messages: unknown[] }) => messages,
 }));
 
-jest.mock('@librechat/chat/react', () => {
-  const actual = jest.requireActual('@librechat/chat/react');
+jest.mock('@pico/chat/react', () => {
+  const actual = jest.requireActual('@pico/chat/react');
   return {
     ...actual,
     ChatSessionProvider: ({

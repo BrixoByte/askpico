@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { parseWakeupMessage } from '@librechat/chat';
+import { parseWakeupMessage } from '@pico/chat';
 import {
   SubRow,
   MessageRow,
@@ -8,7 +8,7 @@ import {
   SiblingSwitch,
   getHeaderHoverLabel,
   MinimalHoverButtons,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import type { TMessageProps } from '~/common';
 import SearchContent, {
   rendersMarkdownLite,

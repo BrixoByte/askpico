@@ -52,7 +52,7 @@ jest.mock('react-virtualized', () => ({
 jest.mock('recoil', () => ({ useRecoilValue: jest.fn() }));
 jest.mock('~/data-provider', () => ({ useMessagesInfiniteQuery: jest.fn() }));
 jest.mock('~/Providers', () => ({ useFileMapContext: () => ({}) }));
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Spinner: () => <div data-testid="spinner" />,
   /* The shared panel empty state, with the glyph dropped: what this route's tests
      read is the line it carries. */

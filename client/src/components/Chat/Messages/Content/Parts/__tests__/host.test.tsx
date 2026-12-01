@@ -1,7 +1,7 @@
 import React from 'react';
-import { SoleToolContext, useToolAutoExpand } from '@librechat/chat/react';
+import { SoleToolContext, useToolAutoExpand } from '@pico/chat/react';
 import { render, renderHook, screen, fireEvent } from '@testing-library/react';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import type {
   MessagePartArtifactPanel,
   MessagePartMessage,

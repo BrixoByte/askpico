@@ -1,14 +1,14 @@
 import {
   DEFAULT_SKILL_DELETION_CLEANUP_CONCURRENCY,
   DEFAULT_SKILL_DELETION_BATCH_SIZE,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   DeleteSkillCleanupStep,
   DeleteSkillResult,
   SkillDeletionFileRecord,
   SkillDeletionRecord,
   SkillUploadIntentRecord,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { createConcurrencyLimiter } from '~/utils/promise';
 
 export interface SkillDeletionDeps {

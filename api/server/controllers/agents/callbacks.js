@@ -1,5 +1,5 @@
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   Tools,
   StepTypes,
@@ -10,7 +10,7 @@ const {
   UsageEvents,
   getRunStepDurationMs,
   getRunStepCloseMetadata,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   GraphEvents,
   GraphNodeKeys,
@@ -43,7 +43,7 @@ const {
   createToolTimingAdapter,
   stampCommandExecutor,
   writeGuarded,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { processFileCitations } = require('~/server/services/Files/Citations');
 const { processCodeOutput, runPreviewFinalize } = require('~/server/services/Files/Code/process');
 const { preflightCodeOutputBatch } = require('~/server/services/Files/Code/preflight');
@@ -96,7 +96,7 @@ async function enqueueCodeOutputBatch({
 class ModelEndHandler {
   /**
    * @param {Array<UsageMetadata>} collectedUsage
-   * @param {import('@librechat/api').GoogleThoughtSignatures | null} [collectedThoughtSignatures]
+   * @param {import('@pico/api').GoogleThoughtSignatures | null} [collectedThoughtSignatures]
    *   Provider replay metadata accumulated across model calls and saved with the assistant row.
    * @param {(data: Record<string, unknown>) => Promise<void> | void} [emitUsage] Optional
    *   callback to stream per-call token usage to the client.
@@ -291,7 +291,7 @@ async function maybeEmitSandboxStarting(emitForJob, data, metadata) {
  * @param {ContentAggregator} options.aggregateContent - Content aggregator function.
  * @param {Array<Object>} [options.contentParts] - Aggregated message content parts.
  * @param {Map<string, Object>} [options.stepMap] - Run steps keyed by step ID.
- * @param {Map<string, import('@librechat/api').ToolInputValidationError>} [options.toolInputValidationErrors]
+ * @param {Map<string, import('@pico/api').ToolInputValidationError>} [options.toolInputValidationErrors]
  *   Schema-validation errors keyed by tool-call ID at the execution error boundary.
  * @param {ToolEndCallback} options.toolEndCallback - Callback to use when tool ends.
  * @param {Array<UsageMetadata>} options.collectedUsage - The list of collected usage metadata.
@@ -1170,7 +1170,7 @@ function createAttachmentEmitter({ res, streamId = null, jobCreatedAt }) {
  * @param {ServerResponse} params.res
  * @param {string | null} [params.streamId]
  * @param {number} [params.jobCreatedAt]
- * @returns {(event: import('librechat-data-provider').PtcToolCallEvent) => void}
+ * @returns {(event: import('pico-data-provider').PtcToolCallEvent) => void}
  */
 function createPtcProgressEmitter({ res, streamId = null, jobCreatedAt }) {
   return (event) => {
@@ -1203,7 +1203,7 @@ function createPtcProgressEmitter({ res, streamId = null, jobCreatedAt }) {
  */
 /**
  * Thin wrapper binding the host file services into the TS harvest
- * implementation (`@librechat/api` `createBackgroundCodeResultHandler`).
+ * implementation (`@pico/api` `createBackgroundCodeResultHandler`).
  *
  * @param {Object} params
  * @param {ServerRequest} params.req

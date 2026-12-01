@@ -1,14 +1,14 @@
 import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
+import { useResumeOnLoad } from '@pico/chat/react';
 import { useAtomValue, getDefaultStore } from 'jotai';
 import { RecoilRoot, useSetRecoilState } from 'recoil';
-import { useResumeOnLoad } from '@librechat/chat/react';
+import { useLegacyStream as useSSE } from '@pico/chat/react';
+import { useChat, resumeRequestsAtom } from '@pico/chat/react';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { useLegacyStream as useSSE } from '@librechat/chat/react';
-import { useChat, resumeRequestsAtom } from '@librechat/chat/react';
-import { useChatHelpers, useResumableSSE } from '@librechat/chat/react';
+import { useChatHelpers, useResumableSSE } from '@pico/chat/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Tools, QueryKeys, ContentTypes, EModelEndpoint, request } from 'librechat-data-provider';
+import { Tools, QueryKeys, ContentTypes, EModelEndpoint, request } from 'pico-data-provider';
 import {
   activeGenerationCreatedAtByConvoId,
   activeGenerationProtocolVersionByConvoId,
@@ -21,15 +21,15 @@ import {
   useSteerReclaim,
   useSteerEscalate,
   useSteering,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   TEnqueueAgentQueuedTurnRequest,
   TSubmission,
   TConversation,
   ChatTransportOptions,
   ChatTransportRequest,
-} from 'librechat-data-provider';
-import type { PendingSteer } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { PendingSteer } from '@pico/chat';
 import type { MutableSnapshot } from 'recoil';
 import type { StreamStatusResponse } from '~/data-provider';
 import type { ChatContract } from '~/hooks/Chat/contract';

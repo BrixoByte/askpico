@@ -3,22 +3,22 @@ const mongoose = require('mongoose');
 const mockLogger = { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() };
 const mockGetTenantId = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
   getTenantId: mockGetTenantId,
   SYSTEM_TENANT_ID: '__SYSTEM__',
 }));
 
 const { AccessRoleIds, ResourceType, PrincipalType, SystemRoles, PermissionTypes, Permissions } =
-  jest.requireActual('librechat-data-provider');
-const { createPeoplePickerAccess } = jest.requireActual('@librechat/api');
+  jest.requireActual('pico-data-provider');
+const { createPeoplePickerAccess } = jest.requireActual('@pico/api');
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   return {
     ...actual,
     enrichRemoteAgentPrincipals: jest.fn(),

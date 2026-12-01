@@ -1,5 +1,5 @@
-import { ProviderIcon } from '@librechat/client';
-import type { ProviderId } from 'librechat-data-provider';
+import { ProviderIcon } from '@pico/client';
+import type { ProviderId } from 'pico-data-provider';
 import { cn } from '~/utils';
 
 export function ResolvedProviderIcon({

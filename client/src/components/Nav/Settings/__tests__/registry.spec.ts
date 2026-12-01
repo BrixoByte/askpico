@@ -1,5 +1,5 @@
 import { isValidElementType } from 'react-is';
-import { SettingsTabValues, isTwoFactorPolicyProvider } from 'librechat-data-provider';
+import { SettingsTabValues, isTwoFactorPolicyProvider } from 'pico-data-provider';
 import type { SettingsContextValue } from '../types';
 import en from '~/locales/en/translation.json';
 import { registry } from '../registry';

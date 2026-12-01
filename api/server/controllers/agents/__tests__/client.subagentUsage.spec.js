@@ -8,7 +8,7 @@ jest.mock('~/models', () => ({
   getCacheMultiplier: (...args) => mockGetCacheMultiplier(...args),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), info: jest.fn() },
 }));
 

@@ -2,7 +2,7 @@ import type {
   GraphEdge,
   AgentInstructionsPrompt,
   RestrictedAgentInstructionsPrompt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type VersionRecord = Record<string, any>;
 

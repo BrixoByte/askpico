@@ -1,4 +1,4 @@
-import type { IScheduleRun, ScheduleMethods } from '@librechat/data-schemas';
+import type { IScheduleRun, ScheduleMethods } from '@pico/data-schemas';
 import type { JobState } from './types';
 import { startScheduleErasureSweep } from './erasure';
 

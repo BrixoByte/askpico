@@ -1,4 +1,4 @@
-import { setTokenHeader } from 'librechat-data-provider';
+import { setTokenHeader } from 'pico-data-provider';
 import { getSessionPrincipal } from '../session';
 
 /** Shaped like the real access token, whose payload carries an `id` claim. */

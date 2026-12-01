@@ -10,14 +10,14 @@ import {
   resolveModelCatalogKey,
   resolveDropParamsUIKeys,
   ReasoningParameterFormat,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentModelParameters,
   SettingDefinition,
   TModelReasoning,
   TEndpointsConfig,
   TStartupConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type AgentParameterConfig = {
   endpointsConfig?: TEndpointsConfig | null;

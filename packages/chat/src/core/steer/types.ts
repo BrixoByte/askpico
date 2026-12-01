@@ -1,4 +1,4 @@
-import type { TMessage, CodeApprovalMode } from 'librechat-data-provider';
+import type { TMessage, CodeApprovalMode } from 'pico-data-provider';
 import type { GenerationProtocolVersion } from '../protocol';
 
 /**

@@ -1,7 +1,7 @@
 const {
   SAFE_CONVERSATION_TITLE,
   resolveConversationTitle: resolveTitlePolicy,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 /**
  * @param {ServerRequest} req

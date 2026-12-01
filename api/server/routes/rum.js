@@ -8,7 +8,7 @@ const {
   handleJsonParseError,
   createRumProxyLimiter,
   loadRumConfig,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { requireRumProxyAuth } = require('~/server/middleware');
 const { getAppConfig } = require('~/server/services/Config/app');
 

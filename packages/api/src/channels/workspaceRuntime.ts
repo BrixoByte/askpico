@@ -1,7 +1,7 @@
-import { SystemCapabilities } from '@librechat/data-schemas';
-import { channelConfigSchema } from 'librechat-data-provider';
-import type { AppConfig, SlackWorkspaceStorage } from '@librechat/data-schemas';
-import type { ChannelConfig } from 'librechat-data-provider';
+import { SystemCapabilities } from '@pico/data-schemas';
+import { channelConfigSchema } from 'pico-data-provider';
+import type { AppConfig, SlackWorkspaceStorage } from '@pico/data-schemas';
+import type { ChannelConfig } from 'pico-data-provider';
 import type { SlackWorkspacePrincipal, SlackWorkspaceFetch } from './workspaces';
 import type { SlackWorkspaceHandlers } from './workspaceHttp';
 import type { GetAppConfigOptions } from '~/app/service';

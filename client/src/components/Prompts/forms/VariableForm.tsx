@@ -3,10 +3,10 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import supersub from 'remark-supersub';
 import ReactMarkdown from 'react-markdown';
-import { replaceSpecialVars } from 'librechat-data-provider';
-import { TextareaAutosize, InputCombobox, Button } from '@librechat/client';
+import { replaceSpecialVars } from 'pico-data-provider';
+import { TextareaAutosize, InputCombobox, Button } from '@pico/client';
 import { useForm, useFieldArray, Controller, useWatch } from 'react-hook-form';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import {
   PROMPT_HIGHLIGHT,
   toRehypePlugins,

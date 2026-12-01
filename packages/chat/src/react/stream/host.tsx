@@ -5,7 +5,7 @@ import type {
   TConversation,
   ParentSubagentIndex,
   TAgentQueuedTurnReceipt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Dispatch, ReactNode, SetStateAction } from 'react';
 import type { EventServices, EventServicesParams, LegacyStreamServices } from './services';
 import type { ResumableHost, ResumableRun, StreamStatusResponse } from '../../core';

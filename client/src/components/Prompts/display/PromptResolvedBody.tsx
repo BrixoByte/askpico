@@ -1,4 +1,4 @@
-import { Button, Spinner } from '@librechat/client';
+import { Button, Spinner } from '@pico/client';
 import { getPromptResolveErrorMessage } from '~/utils';
 import PromptTextCard from './PromptTextCard';
 import { useLocalize } from '~/hooks';

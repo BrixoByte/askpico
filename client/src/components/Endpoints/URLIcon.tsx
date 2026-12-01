@@ -1,7 +1,7 @@
 import React, { memo, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
-import { pxToRem, ProviderIcon } from '@librechat/client';
-import type { ProviderId } from 'librechat-data-provider';
+import { pxToRem, ProviderIcon } from '@pico/client';
+import type { ProviderId } from 'pico-data-provider';
 
 /** Intrinsic fallback for parents without a definite size; `h-full w-full` scales it elsewhere. */
 const FALLBACK_ICON_PX = 20;

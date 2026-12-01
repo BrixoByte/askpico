@@ -1,9 +1,9 @@
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
+import type { IUser } from '@pico/data-schemas';
 import type {
   PasswordResetUser,
   PasswordResetToken,

@@ -1,6 +1,6 @@
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { ChevronLeft } from 'lucide-react';
-import { useGetConversationByIdQuery } from 'librechat-data-provider/react-query';
+import { useGetConversationByIdQuery } from 'pico-data-provider/react-query';
 import { useLocalize, useNavigateToConvo } from '~/hooks';
 import { cn } from '~/utils';
 

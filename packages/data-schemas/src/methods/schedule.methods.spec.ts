@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { scheduledMCPFailureReasonSchema } from 'librechat-data-provider';
+import { scheduledMCPFailureReasonSchema } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import type {
   ISchedule,

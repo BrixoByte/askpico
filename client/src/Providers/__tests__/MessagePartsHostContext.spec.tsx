@@ -1,13 +1,13 @@
+import { AgentUpdate } from '@pico/chat/components';
 import { render, screen } from '@testing-library/react';
-import { AgentUpdate } from '@librechat/chat/components';
-import { Constants, QueryKeys } from 'librechat-data-provider';
+import { Constants, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { Agent, ModelSpecHandoffTarget } from 'librechat-data-provider';
+import type { Agent, ModelSpecHandoffTarget } from 'pico-data-provider';
 import { appMessagePartsHost, MessagePartsHostProvider } from '../MessagePartsHostContext';
 import { AgentsMapContext } from '../AgentsMapContext';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => (key === 'com_ui_agent' ? 'Agent' : key),
 }));
 

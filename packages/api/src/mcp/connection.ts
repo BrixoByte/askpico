@@ -1,7 +1,7 @@
 import { isIP } from 'node:net';
 import { EventEmitter } from 'events';
-import { logger } from '@librechat/data-schemas';
-import { MCP_UI_EXTENSION_ID } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { MCP_UI_EXTENSION_ID } from 'pico-data-provider';
 import { fetch as undiciFetch, Agent, ProxyAgent } from 'undici';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
@@ -23,7 +23,7 @@ import type {
 } from 'undici';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import type { ClientCapabilities } from '@modelcontextprotocol/sdk/types.js';
-import type { TMCPAppOperationLimits } from 'librechat-data-provider';
+import type { TMCPAppOperationLimits } from 'pico-data-provider';
 import type { MCPClientCapabilityProfile } from './capabilities';
 import type { MCPRequestScopeRunner } from './signal';
 import type { MCPOAuthTokens } from './oauth/types';
@@ -1330,7 +1330,7 @@ export class MCPConnection extends EventEmitter {
         : {};
     this.client = new Client(
       {
-        name: '@librechat/api-client',
+        name: '@pico/api-client',
         version: '1.2.3',
       },
       { capabilities },

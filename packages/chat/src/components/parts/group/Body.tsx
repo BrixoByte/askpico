@@ -1,6 +1,6 @@
-import { cn } from '@librechat/client';
-import { ContentTypes, isOpaqueReasoning } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { cn } from '@pico/client';
+import { ContentTypes, isOpaqueReasoning } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import type { ReactElement, ReactNode } from 'react';
 import { getPartKeyIndex } from '../../../core/content';
 import { ReasoningCompact } from '../Reasoning';

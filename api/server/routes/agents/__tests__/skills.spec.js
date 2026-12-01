@@ -9,7 +9,7 @@ const mockIp = jest.fn((_req, _res, next) => next());
 const mockUser = jest.fn((_req, _res, next) => next());
 const mockAuth = jest.fn((_req, _res, next) => next());
 let mockDeps;
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createSkillManagementHandlers: (deps) => {
     mockDeps = deps;
     return {

@@ -1,8 +1,8 @@
 import { RecoilRoot } from 'recoil';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QueryKeys, dataService, setTokenHeader } from 'librechat-data-provider';
-import type { TConversation, TSharedLinkGetResponse } from 'librechat-data-provider';
+import { QueryKeys, dataService, setTokenHeader } from 'pico-data-provider';
+import type { TConversation, TSharedLinkGetResponse } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   findConvoInAllQueries,
@@ -18,8 +18,8 @@ import {
 import { useAssignConversationToProjectMutation } from '../Projects/mutations';
 import { useRunningConversationsQuery } from '../queries';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

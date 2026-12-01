@@ -1,5 +1,5 @@
 import { I18nextProvider } from 'react-i18next';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import * as endpointQueries from '~/data-provider/Endpoints/queries';
 import * as miscDataProvider from '~/data-provider/Misc/queries';
 import { render, screen } from 'test/layout-test-utils';

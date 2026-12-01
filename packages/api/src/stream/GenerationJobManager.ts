@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { logger, getTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { logger, getTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import {
   Constants,
   ContentTypes,
@@ -11,13 +11,13 @@ import {
   parseTextParts,
   isFailedToolOutput,
   reconcileContextUsageFromEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TMessageContentParts,
   TContextUsageEvent,
   TTokenUsageEvent,
   Agents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { StandardGraph } from '@librechat/agents';
 import type {
   SerializableJobData,

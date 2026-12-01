@@ -5,7 +5,7 @@ import React from 'react';
 import { Provider } from 'jotai';
 import { renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TAttachment, EventSubmission } from 'librechat-data-provider';
+import type { TAttachment, EventSubmission } from 'pico-data-provider';
 import type { StreamHost } from '../../host';
 import { createEventServices } from '../../__fixtures__/events';
 import { StreamHostProvider } from '../../host';

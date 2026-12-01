@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
+import { QueryKeys, MutationKeys, dataService } from 'pico-data-provider';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, MutationKeys, dataService } from 'librechat-data-provider';
-import type { ScheduleMCPConsentView, ConfirmScheduleMCPConsent } from 'librechat-data-provider';
+import type { ScheduleMCPConsentView, ConfirmScheduleMCPConsent } from 'pico-data-provider';
 
 export function useScheduleMCPConsent(id: string) {
   return useQuery<ScheduleMCPConsentView>(

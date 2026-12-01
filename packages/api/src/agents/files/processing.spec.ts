@@ -4,7 +4,7 @@ import type { TextEdit } from '../edits';
 import { createHostEditProcessor } from './processing';
 
 const workerPath = path.join(
-  path.dirname(require.resolve('@librechat/api')),
+  path.dirname(require.resolve('@pico/api')),
   'agents/files/edit-worker.cjs',
 );
 const edit: TextEdit = { old_text: 'a', new_text: 'b', replace_all: true };

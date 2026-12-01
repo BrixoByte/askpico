@@ -10,7 +10,7 @@ jest.mock('~/hooks/useKeyboardShortcuts', () => ({
   useShortcutAriaKey: () => 'Meta+Shift+O',
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({
     children,
     asChild: _asChild,

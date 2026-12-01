@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import type { TLangfusePromptListResponse } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { TLangfusePromptListResponse } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   isTimeout,
   redirectPolicyFor,

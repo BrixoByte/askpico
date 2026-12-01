@@ -1,6 +1,6 @@
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createModels, createMethods } from '@librechat/data-schemas';
+import { createModels, createMethods } from '@pico/data-schemas';
 import type { PromptDatabase, PromptGroupRecord, PromptRecord } from './types';
 import { createPromptStore } from './store';
 

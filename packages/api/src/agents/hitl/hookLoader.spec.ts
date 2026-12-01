@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { getRegisteredToolApprovalHookCount, clearToolApprovalHooks } from './hooks';
 import { loadToolApprovalHooks } from './hookLoader';
 

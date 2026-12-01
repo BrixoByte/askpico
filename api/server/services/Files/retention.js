@@ -1,8 +1,8 @@
 const {
   getRetentionExpiry: getRetentionExpiryWithDeps,
   getAgentFileRetentionExpiry: getAgentFileRetentionExpiryWithDeps,
-} = require('@librechat/api');
-const { logger, createChatExpirationDate } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger, createChatExpirationDate } = require('@pico/data-schemas');
 const db = require('~/models');
 
 const getRetentionDependencies = () => ({

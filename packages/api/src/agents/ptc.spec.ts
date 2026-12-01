@@ -1,5 +1,5 @@
 import type { StructuredToolInterface } from '@librechat/agents/langchain/tools';
-import type { PtcToolCallEvent } from 'librechat-data-provider';
+import type { PtcToolCallEvent } from 'pico-data-provider';
 import { instrumentPtcToolMap, summarizePtcArgs } from './ptc';
 
 /**

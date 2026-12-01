@@ -8,7 +8,7 @@ import {
   PrincipalType,
   PermissionTypes,
   normalizeServerName,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model, ClientSession, RootFilterQuery } from 'mongoose';
 import type {
   IRole,

@@ -2,7 +2,7 @@ import express from 'express';
 import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
-import { createModels, createMethods } from '@librechat/data-schemas';
+import { createModels, createMethods } from '@pico/data-schemas';
 import type { ApiKeyAuthRequest } from './middleware';
 import { createRequireApiKeyAuth } from './middleware';
 

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { ProviderId } from 'librechat-data-provider';
+import { ProviderId } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
 import { ProviderIcon } from './Icon';
 

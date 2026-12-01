@@ -3,8 +3,8 @@ import {
   SafeSearchTypes,
   extractVariableName,
   normalizeSearxngEngines,
-} from 'librechat-data-provider';
-import type { TCustomConfig, TWebSearchConfigInput } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TCustomConfig, TWebSearchConfigInput } from 'pico-data-provider';
 import type { TWebSearchKeys, TWebSearchCategories } from '~/types/web';
 
 export const webSearchAuth = {

@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { logger, tenantStorage } from '@librechat/data-schemas';
+import { logger, tenantStorage } from '@pico/data-schemas';
 import {
   EModelEndpoint,
   Constants,
   ContentTypes,
   subagentActivityConfigSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   mapChatMessagesToStoredMessages,
   mapStoredMessagesToChatMessages,
@@ -37,15 +37,15 @@ import type {
   MessageMethods,
   ConversationMethods,
   SubagentTaskResultClaim,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   TSubagentActivityConfig,
   TMessageContentParts,
   TSteerAppliedEvent,
   Agents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { BaseMessage, StoredMessage } from '@librechat/agents/langchain/messages';
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
 import type {
   SubagentActivityUpdateEvent,
   SubagentActivitySubscriber,

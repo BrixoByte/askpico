@@ -13,7 +13,7 @@
  * syncing to MeiliSearch).
  */
 import mongoose from 'mongoose';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import type { SchemaWithMeiliMethods } from '~/models/plugins/mongoMeili';
 

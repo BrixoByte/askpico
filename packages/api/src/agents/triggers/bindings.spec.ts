@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import type { IConversation } from '@librechat/data-schemas';
+import type { IConversation } from '@pico/data-schemas';
 import { createAgentEventBindingHandlers } from './bindings';
 
 const USER_ID = '507f191e810c19729de860ea';

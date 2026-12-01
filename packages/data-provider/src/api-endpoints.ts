@@ -4,7 +4,8 @@ import type * as t from './types';
 import { ResourceType } from './accessPermissions';
 import * as q from './types/queries';
 
-const API_ORIGIN_META_NAME = 'librechat-api-origin';
+const API_ORIGIN_META_NAME = 'pico-api-origin';
+const LEGACY_API_ORIGIN_META_NAME = 'librechat-api-origin';
 
 let FRONTEND_BASE_URL = '';
 if (
@@ -27,9 +28,14 @@ export const readApiOrigin = (): string | undefined => {
   if (typeof document === 'undefined') {
     return undefined;
   }
-  const meta = document.querySelector<HTMLMetaElement>(`meta[name="${API_ORIGIN_META_NAME}"]`);
-  const origin = meta?.content?.trim();
-  return origin || undefined;
+  for (const name of [API_ORIGIN_META_NAME, LEGACY_API_ORIGIN_META_NAME]) {
+    const meta = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+    const origin = meta?.content?.trim();
+    if (origin) {
+      return origin;
+    }
+  }
+  return undefined;
 };
 
 /** API origin: the injected meta tag when present, otherwise the page's base href. */

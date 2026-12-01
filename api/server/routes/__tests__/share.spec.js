@@ -77,7 +77,7 @@ const mockCreateShareContentPreflight = jest.fn((filters, options = {}) => {
   };
 });
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   prepareResultToolCallPreviews: (...args) => mockPrepareResultToolCallPreviews(...args),
   resolveDownloadPath: (file) => file.storageKey || file.filepath,
   assertModelBoundContent: (...args) => mockAssertModelBoundContent(...args),
@@ -96,7 +96,7 @@ jest.mock('@librechat/api', () => ({
   deleteSharedLinkWithCleanup: jest.fn(),
   getSharedLinkExpiration: (...args) => mockGetSharedLinkExpiration(...args),
   isActiveExpirationDate: jest.fn((expiredAt) => expiredAt > new Date()),
-  /* The list/query helpers are behaviour-tested in `@librechat/api`; the route only has
+  /* The list/query helpers are behaviour-tested in `@pico/api`; the route only has
      to be wired to them, so they stand in as doubles here. */
   parseSharedLinksPageSize: (...args) => mockParseSharedLinksPageSize(...args),
   isValidSharedLinksCursor: (...args) => mockIsValidSharedLinksCursor(...args),
@@ -117,7 +117,7 @@ jest.mock('@librechat/api', () => ({
   isConversationImportError: jest.fn((error) => error?.name === 'ConversationImportError'),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), warn: jest.fn() },
   createChatExpirationDate: jest.fn(() => new Date('2030-01-01T00:00:00.000Z')),
   runAsSystem: jest.fn((fn) => fn()),
@@ -129,7 +129,7 @@ jest.mock('@librechat/data-schemas', () => ({
   SystemCapabilities: { ACCESS_ADMIN: 'access:admin' },
 }));
 
-jest.mock('librechat-data-provider', () => {
+jest.mock('pico-data-provider', () => {
   const RetentionMode = { ALL: 'all', TEMPORARY: 'temporary', EPHEMERAL: 'ephemeral' };
   return {
     PermissionTypes: {
@@ -217,13 +217,13 @@ jest.mock('~/server/utils/import/importBatchBuilder', () => ({
 }));
 
 const { Readable } = require('stream');
-const { RetentionMode } = require('librechat-data-provider');
-const { createChatExpirationDate, logger } = require('@librechat/data-schemas');
+const { RetentionMode } = require('pico-data-provider');
+const { createChatExpirationDate, logger } = require('@pico/data-schemas');
 const {
   deleteSharedLinkWithCleanup,
   isFileSnapshotEnabled,
   isFileSnapshotKillSwitchActive,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   getFiles,
   updateFile,

@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { dataService, QueryKeys, MutationKeys, ResourceType } from 'librechat-data-provider';
+import { dataService, QueryKeys, MutationKeys, ResourceType } from 'pico-data-provider';
 import type {
   TLangfuseConnectionStatus,
   TUpdateLangfuseConnectionRequest,
@@ -12,7 +12,7 @@ import type {
   TLangfusePromptGetParams,
   TLangfusePromptGetResponse,
   TLangfusePromptSyncResult,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseQueryResult, UseMutationResult } from '@tanstack/react-query';
 
 export const useGetLangfuseConnectionQuery = (

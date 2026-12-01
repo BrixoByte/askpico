@@ -1,4 +1,4 @@
-import { AGENT_OWNER_CONTACT_RESOLVED_FIELD } from '@librechat/data-schemas';
+import { AGENT_OWNER_CONTACT_RESOLVED_FIELD } from '@pico/data-schemas';
 import type { AgentOwnerContactDeps, AgentOwnerContactRow } from './ownerContact';
 import { attachAgentOwnerContacts } from './ownerContact';
 

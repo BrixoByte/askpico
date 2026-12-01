@@ -1,5 +1,5 @@
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   fetchModels: jest.fn(),
 }));
 jest.mock('./app');
@@ -8,13 +8,13 @@ jest.mock('~/models', () => ({
   initializeMessageBudget: jest.fn(),
   initializeChannelStorageConfig: jest.fn(),
 }));
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), info: jest.fn() },
 }));
 
-const { resolveModelCatalogKey } = require('librechat-data-provider');
-const { createModelsService, fetchModels } = require('@librechat/api');
+const { resolveModelCatalogKey } = require('pico-data-provider');
+const { createModelsService, fetchModels } = require('@pico/api');
 const { getUserKeyValues } = require('~/models');
 const loadDefaultModels = require('./loadDefaultModels');
 const loadConfigModels = require('./loadConfigModels');

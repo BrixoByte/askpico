@@ -3,12 +3,12 @@ const os = require('os');
 const path = require('path');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createModels, runAsSystem, tenantStorage } = require('@librechat/data-schemas');
+const { createModels, runAsSystem, tenantStorage } = require('@pico/data-schemas');
 const {
   MAX_CONVERSATION_IMPORT_BSON_BYTES,
   MAX_CONVERSATION_IMPORT_DOCUMENT_BYTES,
-} = require('@librechat/api');
-const { Constants, EModelEndpoint } = require('librechat-data-provider');
+} = require('@pico/api');
+const { Constants, EModelEndpoint } = require('pico-data-provider');
 
 jest.mock('~/server/services/Config', () => ({
   getEndpointsConfig: jest.fn().mockResolvedValue({

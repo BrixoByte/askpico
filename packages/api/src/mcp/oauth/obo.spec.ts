@@ -1,5 +1,5 @@
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { OboTokenResolver, UpstreamTokenProvider } from './obo';
 import {
   createLazyOboUpstreamTokenProvider,
@@ -8,7 +8,7 @@ import {
   selectMCPUpstreamTokenProvider,
 } from './obo';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     error: jest.fn(),
@@ -111,7 +111,7 @@ describe('resolveOboToken', () => {
       controller.abort(reason);
       await expect(result).rejects.toMatchObject({ name: 'AbortError' });
       expect(mockResolver).not.toHaveBeenCalled();
-      expect(jest.requireMock('@librechat/data-schemas').logger.error).not.toHaveBeenCalled();
+      expect(jest.requireMock('@pico/data-schemas').logger.error).not.toHaveBeenCalled();
     },
   );
 
@@ -147,7 +147,7 @@ describe('resolveOboToken', () => {
     await expect(
       resolveOboToken(mockUser as IUser, oboConfig, mockResolver, liveProvider),
     ).rejects.toBe(abort);
-    expect(jest.requireMock('@librechat/data-schemas').logger.error).not.toHaveBeenCalled();
+    expect(jest.requireMock('@pico/data-schemas').logger.error).not.toHaveBeenCalled();
   });
 
   it('retries failed lookups but shares each in-flight attempt', async () => {

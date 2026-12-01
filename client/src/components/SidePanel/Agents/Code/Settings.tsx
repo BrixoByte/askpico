@@ -10,7 +10,7 @@ import {
   CircleHelpIcon,
   Input,
   Checkbox,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   AgentCapabilities,
   DEFAULT_AGENT_CODE_ENVIRONMENT_CHOICES,
@@ -18,8 +18,8 @@ import {
   STATEFUL_CODE_ENVIRONMENTS,
   resolveStatefulCodeEnvironment,
   resolveAllowedStatefulCodeEnvironments,
-} from 'librechat-data-provider';
-import type { StatefulCodeEnvironment } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { StatefulCodeEnvironment } from 'pico-data-provider';
 import type { AgentForm } from '~/common';
 import { useAuthContext, useGetAgentsConfig, useLocalize } from '~/hooks';
 import { useCodeEnvironmentStatusQueries } from '~/data-provider';

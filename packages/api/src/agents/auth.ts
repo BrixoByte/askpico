@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { IPluginAuth, PluginAuthMethods } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { IPluginAuth, PluginAuthMethods } from '@pico/data-schemas';
 import { decryptCredential } from '~/crypto/credentials';
 
 export interface GetPluginAuthMapParams {

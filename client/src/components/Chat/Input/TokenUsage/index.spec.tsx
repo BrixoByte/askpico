@@ -1,7 +1,7 @@
 import { Provider, createStore } from 'jotai';
 import userEvent from '@testing-library/user-event';
 import { render, screen, within } from '@testing-library/react';
-import type { TBalanceResponse, TConversation } from 'librechat-data-provider';
+import type { TBalanceResponse, TConversation } from 'pico-data-provider';
 import type { TokenUsageView } from '~/hooks/Chat/useTokenUsage';
 import { TokenCredits, AutoRefill } from '~/components/Nav/Settings/BillingControls';
 import { contextBreakdownExpandedAtom } from './store';
@@ -36,8 +36,8 @@ jest.mock('~/hooks/Chat/useCompactConversation', () => ({
   supportsCompaction: () => false,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   ContextBreakdown: ({
     expanded,
     onExpandedChange,

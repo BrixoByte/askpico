@@ -1,5 +1,5 @@
 import z from 'zod';
-import { EModelEndpoint, supportsContext1m, gptPointReleaseFamily } from 'librechat-data-provider';
+import { EModelEndpoint, supportsContext1m, gptPointReleaseFamily } from 'pico-data-provider';
 import type { EndpointTokenConfig, TokenConfig } from '~/types';
 
 /**

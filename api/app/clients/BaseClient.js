@@ -1,6 +1,6 @@
 const crypto = require('crypto');
 const fetch = require('node-fetch');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   countTokens,
   checkBalance,
@@ -43,7 +43,7 @@ const {
   skillMessageFields,
   isTemporaryTurn,
   loadHistoryRows,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Constants,
   FileSources,
@@ -60,7 +60,7 @@ const {
   stripReasoningLabelMetadata,
   resolveTurnLLMDeliveryPath,
   resolveUseResponsesApi,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { logViolation } = require('~/cache');
 const db = require('~/models');
@@ -253,7 +253,7 @@ class BaseClient {
     this.fetchedConvo;
     /** @type {TMessage[]} */
     this.currentMessages = [];
-    /** @type {import('librechat-data-provider').VisionModes | undefined} */
+    /** @type {import('pico-data-provider').VisionModes | undefined} */
     this.visionMode;
   }
 

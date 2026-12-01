@@ -2,8 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useRecoilValue } from 'recoil';
 import { QRCodeSVG } from 'qrcode.react';
 import { useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, dataService } from 'librechat-data-provider';
-import { useGetSharedLinkQuery } from 'librechat-data-provider/react-query';
+import { QueryKeys, dataService } from 'pico-data-provider';
+import { useGetSharedLinkQuery } from 'pico-data-provider/react-query';
 import {
   ESide,
   Label,
@@ -15,7 +15,7 @@ import {
   OGDialogHeader,
   OGDialogContent,
   OGDialogDescription,
-} from '@librechat/client';
+} from '@pico/client';
 import { useGetLatestMessage, useLatestMessageId } from '~/hooks/Messages/useLatestMessage';
 import { useGetStartupConfig, fetchConversationMessages } from '~/data-provider';
 import SharedLinkCopyButton from './SharedLinkCopyButton';

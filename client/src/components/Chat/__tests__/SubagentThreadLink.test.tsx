@@ -8,7 +8,7 @@ const mockUseGetConversationByIdQuery = jest.fn<
 >(() => ({ data: undefined }));
 const mockNavigateToConvo = jest.fn();
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetConversationByIdQuery: (id: string, config?: Record<string, unknown>) =>
     mockUseGetConversationByIdQuery(id, config),
 }));

@@ -1,4 +1,4 @@
-import { cn, useLanguage } from '@librechat/client';
+import { cn, useLanguage } from '@pico/client';
 import type { ReactElement } from 'react';
 import { useMessagesHost } from '../../react/messages/host';
 import { getMessageTimestamp } from './time';

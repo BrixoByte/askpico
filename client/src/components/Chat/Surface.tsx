@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { ChatSurfaceProvider } from '@librechat/chat/react';
+import { ChatSurfaceProvider } from '@pico/chat/react';
 import { useRecoilCallback, useRecoilValue, useResetRecoilState, useSetRecoilState } from 'recoil';
-import type { ChatSurface } from '@librechat/chat/react';
+import type { ChatSurface } from '@pico/chat/react';
 import type { ReactNode } from 'react';
 import useComposerBindings from '~/hooks/Input/useComposerBindings';
 import store from '~/store';

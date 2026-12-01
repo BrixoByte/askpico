@@ -1,17 +1,9 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { logger } from '@librechat/data-schemas';
-import {
-  THEME_BOOT_FILE,
-  describeThemeModes,
-  DEPLOYMENT_THEME_BOOT_ID,
-} from 'librechat-data-provider';
-import type {
-  ThemeDefinition,
-  BundledThemeBoot,
-  DeploymentThemeBoot,
-} from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { THEME_BOOT_FILE, describeThemeModes, DEPLOYMENT_THEME_BOOT_ID } from 'pico-data-provider';
+import type { ThemeDefinition, BundledThemeBoot, DeploymentThemeBoot } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import {
   readBundledThemeBoot,

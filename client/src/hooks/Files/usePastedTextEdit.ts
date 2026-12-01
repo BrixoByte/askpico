@@ -1,15 +1,10 @@
 import { useState, useCallback, useRef } from 'react';
 import { v4 } from 'uuid';
-import { useToastContext } from '@librechat/client';
-import { isComposerFileTaken, markComposerFilesTaken } from '@librechat/chat';
-import {
-  dataService,
-  EToolResources,
-  FileSources,
-  isAssistantsEndpoint,
-} from 'librechat-data-provider';
-import type { PastedTextEdit } from '@librechat/chat/components';
-import type { TFile } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import { isComposerFileTaken, markComposerFilesTaken } from '@pico/chat';
+import { dataService, EToolResources, FileSources, isAssistantsEndpoint } from 'pico-data-provider';
+import type { PastedTextEdit } from '@pico/chat/components';
+import type { TFile } from 'pico-data-provider';
 import type { ExtendedFile, FileSetter } from '~/common';
 import {
   addPastedTextDraftFile,

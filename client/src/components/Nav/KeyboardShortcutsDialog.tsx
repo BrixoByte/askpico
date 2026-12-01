@@ -1,6 +1,6 @@
 import { memo, useCallback, useId, useMemo, useState } from 'react';
 import { Plus, X } from 'lucide-react';
-import { bindingDisplayKeys } from '@librechat/chat';
+import { bindingDisplayKeys } from '@pico/chat';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import {
   Label,
@@ -9,8 +9,8 @@ import {
   OGDialogClose,
   OGDialogTitle,
   OGDialogContent,
-} from '@librechat/client';
-import type { ShortcutBinding } from '@librechat/chat';
+} from '@pico/client';
+import type { ShortcutBinding } from '@pico/chat';
 import type { ShortcutActionId, ShortcutBindingInfo } from '~/hooks/useKeyboardShortcuts';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import { RecorderInfo, RecorderPill, useShortcutRecorder } from './ShortcutRecorder';

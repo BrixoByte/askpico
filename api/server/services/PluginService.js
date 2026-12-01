@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { encryptCredential, decryptCredential } = require('@librechat/api');
+const { logger } = require('@pico/data-schemas');
+const { encryptCredential, decryptCredential } = require('@pico/api');
 const { findOnePluginAuth, updatePluginAuth, deletePluginAuth } = require('~/models');
 
 /**

@@ -1,4 +1,4 @@
-import { cn, useLocalize } from '@librechat/client';
+import { cn, useLocalize } from '@pico/client';
 import type { ReactElement } from 'react';
 import { isDocumentId } from '../../core/documents';
 
@@ -49,7 +49,7 @@ const labelSlot =
  *  screen readers that never move the visual focus at all.
  *
  *  The focus condition is the row-wide one documented on
- *  `revealOnRowHoverClasses` in `@librechat/client`: the row itself or a descendant
+ *  `revealOnRowHoverClasses` in `@pico/client`: the row itself or a descendant
  *  that is not a text-entry control. Both halves matter here for the same
  *  reasons they matter to the timestamp and the footer actions. */
 export default function HeaderLabel({ label, hoverLabel }: HeaderLabelProps): ReactElement {

@@ -73,10 +73,10 @@ describe.each(['index', 'experimental'])('%s entrypoint lifecycle wiring', (entr
             if (id === 'express') {
               return () => ({ locals: {}, disable() {}, set() {}, use() {} });
             }
-            if (id === '@librechat/api') {
+            if (id === '@pico/api') {
               return api;
             }
-            if (id === '@librechat/data-schemas') {
+            if (id === '@pico/data-schemas') {
               return {
                 logger: { info() {}, warn() {}, error: (...args) => errors.push(args) },
                 runAsSystem: async (fn) => fn(),

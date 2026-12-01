@@ -1,6 +1,6 @@
 import { RecoilRoot } from 'recoil';
 import { renderHook } from '@testing-library/react';
-import type { TPullRequestConnection, TStartupConfig, TUser } from 'librechat-data-provider';
+import type { TPullRequestConnection, TStartupConfig, TUser } from 'pico-data-provider';
 import type { PropsWithChildren } from 'react';
 import { useSettingsContext } from '../context';
 

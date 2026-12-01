@@ -1,7 +1,7 @@
-import { isValidMemoryKey } from '@librechat/data-schemas';
-import { hasActivePiiPatterns } from 'librechat-data-provider';
-import type { MemoryMethods } from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+import { isValidMemoryKey } from '@pico/data-schemas';
+import { hasActivePiiPatterns } from 'pico-data-provider';
+import type { MemoryMethods } from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { MemoryContentInput } from '../protection/adapters/submissions';
 import type { ProjectedStoredMemory } from './protection';

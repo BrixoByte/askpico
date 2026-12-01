@@ -4,7 +4,7 @@ import type { RedisClientsModule } from './redisClients.helper';
 import { startRedis, sleep, waitUntil } from './outage.helper';
 import { isRedisReady } from '~/app/readiness';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 jest.mock('~/utils', () => ({

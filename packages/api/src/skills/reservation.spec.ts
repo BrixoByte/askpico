@@ -1,7 +1,7 @@
 import os from 'os';
 import path from 'path';
 import { promises as fs } from 'fs';
-import { FileContext, FileSources } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
 import {
   assertSavedSkillBlobMatchesReservation,
   createSkillBlobReserver,

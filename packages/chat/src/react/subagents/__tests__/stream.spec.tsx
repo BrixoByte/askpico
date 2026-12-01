@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { act, renderHook } from '@testing-library/react';
-import { ContentTypes, QueryKeys, StepEvents } from 'librechat-data-provider';
+import { ContentTypes, QueryKeys, StepEvents } from 'pico-data-provider';
 import { createStore, useAtomValue, useSetAtom, Provider as JotaiProvider } from 'jotai';
 import type { ActiveSubagentPanel } from '../state';
 import type { StreamHost } from '../../stream/host';

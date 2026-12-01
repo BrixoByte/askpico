@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useSetAtom, useAtomValue, useStore } from 'jotai';
-import { DEFAULT_STEER_ARM_CONFIRMATION_TIMEOUT_MS } from 'librechat-data-provider';
+import { DEFAULT_STEER_ARM_CONFIRMATION_TIMEOUT_MS } from 'pico-data-provider';
 import {
   escalatingSteerFamily,
   pendingSteersByConvoId,

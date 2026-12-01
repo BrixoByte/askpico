@@ -4,15 +4,15 @@ import {
   PermissionBits,
   PermissionTypes,
   AgentCapabilities,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentGraphAccessContext,
   MCPConsentStorage,
   AppConfig,
   IRole,
   IUser,
-} from '@librechat/data-schemas';
-import type { AgentKeyMCPIdentity, MCPGrantEnrollment } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { AgentKeyMCPIdentity, MCPGrantEnrollment } from 'pico-data-provider';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { Response } from 'express';
 import type { ApiKeyAuthRequest } from './middleware';

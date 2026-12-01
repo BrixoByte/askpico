@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { EModelEndpoint, Tools } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { EModelEndpoint, Tools } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { withSubmittedCodeDecision } from '../codeDecision';
 import useCodeWorkspace from '../useCodeWorkspace';
 

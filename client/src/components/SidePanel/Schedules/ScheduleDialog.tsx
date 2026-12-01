@@ -17,7 +17,7 @@ import {
   ControlCombobox,
   OGDialogTemplate,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   PermissionBits,
   isCronCadence,
@@ -26,13 +26,13 @@ import {
   isValidCronExpression,
   cadenceIntervalMinutes,
   SCHEDULE_CRON_MAX_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TSchedule,
   TCreateSchedule,
   TScheduleCadence,
   ScheduleFrequency,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Authorization } from './Authorize';
 import type { TranslationKeys } from '~/hooks';
 import {

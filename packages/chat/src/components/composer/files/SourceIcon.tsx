@@ -1,10 +1,10 @@
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import { Terminal, Type, Database } from 'lucide-react';
-import { EModelEndpoint, FileSources } from 'librechat-data-provider';
+import { EModelEndpoint, FileSources } from 'pico-data-provider';
 import { useFilesHost } from '../../../react/files';
 
 /** Built per render rather than at import, so loading the components entry reads no
- *  `librechat-data-provider` enums; specs that replace that module can still import it. */
+ *  `pico-data-provider` enums; specs that replace that module can still import it. */
 const sourceToEndpoint = (): Partial<Record<string, EModelEndpoint>> => ({
   [FileSources.openai]: EModelEndpoint.openAI,
   [FileSources.azure]: EModelEndpoint.azureOpenAI,

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { dataService as _dataService } from 'librechat-data-provider';
+import { dataService as _dataService } from 'pico-data-provider';
 
 jest.mock('axios');
 

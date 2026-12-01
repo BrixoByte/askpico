@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { CircleHelpIcon, UsersRound } from 'lucide-react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { dataService, MutationKeys, PrincipalType, QueryKeys } from 'librechat-data-provider';
+import { dataService, MutationKeys, PrincipalType, QueryKeys } from 'pico-data-provider';
 import {
   Alert,
   Button,
@@ -16,8 +16,8 @@ import {
   OGDialogClose,
   Spinner,
   TooltipAnchor,
-} from '@librechat/client';
-import type { SlackWorkspace, SlackBotManager } from 'librechat-data-provider';
+} from '@pico/client';
+import type { SlackWorkspace, SlackBotManager } from 'pico-data-provider';
 import PeoplePickerSearchItem from '~/components/Sharing/PeoplePicker/PeoplePickerSearchItem';
 import { SearchPicker } from '~/components/Sharing/PeoplePicker/SearchPicker';
 import PrincipalAvatar from '~/components/Sharing/PrincipalAvatar';

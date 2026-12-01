@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { Permissions, SystemRoles, PrincipalType, PermissionTypes } from 'librechat-data-provider';
-import type { TPrincipalSearchResult } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Permissions, SystemRoles, PrincipalType, PermissionTypes } from 'pico-data-provider';
+import type { TPrincipalSearchResult } from 'pico-data-provider';
 import type { Response } from 'express';
 import type {
   PrincipalSearchDeps,

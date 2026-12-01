@@ -1,5 +1,5 @@
 import { Keyv } from 'keyv';
-import type { RoleChangeCursor, RoleChangeToken } from '@librechat/data-schemas';
+import type { RoleChangeCursor, RoleChangeToken } from '@pico/data-schemas';
 import { createRegionalRoleCache, startRoleCacheInvalidation } from './roles';
 
 const config = { enabled: true, ttlMs: 60_000, retryDelayMs: 100, maxAwaitTimeMs: 100 };

@@ -9,7 +9,7 @@ const {
   MAX_SUBAGENT_RUN_CONFIGS,
   Constants,
   ErrorTypes,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
 const mockInitializeAgent = jest.fn();
@@ -36,8 +36,8 @@ jest.mock('@librechat/agents', () => ({
   })),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   initializeAgent: (...args) => mockInitializeAgent(...args),
   validateAgentModel: (...args) => mockValidateAgentModel(...args),
   GenerationJobManager: { setCollectedUsage: jest.fn(), getJobStore: jest.fn() },
@@ -47,7 +47,7 @@ jest.mock('@librechat/api', () => ({
 
 /** What the chat controller passes for a fresh occurrence, or the resume host for a restored one. */
 function scheduledContext(req, restored, scheduleId) {
-  const { restoreExecutionContext, createScheduleExecutionContext } = require('@librechat/api');
+  const { restoreExecutionContext, createScheduleExecutionContext } = require('@pico/api');
   return restored
     ? restoreExecutionContext(req, {
         userId: req.user.id,
@@ -82,8 +82,7 @@ jest.mock('~/server/services/ToolService', () => ({
   loadAgentTools: jest.fn(),
   loadToolsForExecution: (...args) => mockLoadToolsForExecution(...args),
   getAccessibleMcpServerNames: (...args) => mockGetAccessibleMcpServerNames(...args),
-  isFatalAgentInitializationError:
-    jest.requireActual('@librechat/api').isFatalAgentInitializationError,
+  isFatalAgentInitializationError: jest.requireActual('@pico/api').isFatalAgentInitializationError,
 }));
 
 jest.mock('~/server/controllers/ModelController', () => ({
@@ -116,7 +115,7 @@ const { processAddedConvo } = require('./addedConvo');
 const { getSkillDbMethods, getSkillToolDeps } = require('./skillDeps');
 const { loadAgentTools } = require('~/server/services/ToolService');
 const { getEndpointModelsConfig } = require('~/server/controllers/ModelController');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { User, AclEntry } = require('~/db/models');
 const { createAgent, createSkill, updateAgent } = require('~/models');
 const db = require('~/models');
@@ -264,7 +263,7 @@ describe('initializeClient — processAgent ACL gate', () => {
         bindScheduledMCPBearerInvocation,
         createScheduledMCPBearerHeaderResolver,
         ScheduledMCPBearerError,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const receipts = jest
         .spyOn(require('~/server/services/Schedules'), 'recordMCPToolAuthFailure')
         .mockResolvedValue(true);
@@ -370,7 +369,7 @@ describe('initializeClient — processAgent ACL gate', () => {
     },
   );
   it('persists trusted completion lineage before initialization and rechecks it on authenticated resume', async () => {
-    const { InMemoryJobStore, GenerationJobManager } = require('@librechat/api');
+    const { InMemoryJobStore, GenerationJobManager } = require('@pico/api');
     const store = new InMemoryJobStore();
     GenerationJobManager.getJobStore.mockReturnValue(store);
     const req = makeReq();
@@ -756,7 +755,7 @@ describe('initializeClient — processAgent ACL gate', () => {
 
   it('never swallows an option-limit failure from runtime classification', async () => {
     loadAgentTools.mockImplementationOnce(({ agent }) =>
-      jest.requireActual('@librechat/api').buildToolClassification({
+      jest.requireActual('@pico/api').buildToolClassification({
         userId: testUser._id.toString(),
         agentId: agent.id,
         agentToolOptions: {
@@ -824,9 +823,9 @@ describe('initializeClient — processAgent ACL gate', () => {
   });
 
   it.each([
-    new (require('@librechat/api').OpenIDReauthRequiredError)('Please sign in again'),
-    new (require('@librechat/api').MCPAuthenticationRejectedError)('private-mcp', false),
-    new (require('@librechat/api').MCPAuthenticationRefreshError)(new Error('Retry later')),
+    new (require('@pico/api').OpenIDReauthRequiredError)('Please sign in again'),
+    new (require('@pico/api').MCPAuthenticationRejectedError)('private-mcp', false),
+    new (require('@pico/api').MCPAuthenticationRefreshError)(new Error('Retry later')),
   ])('preserves credential failure through the runtime agent loader: %s', async (toolError) => {
     loadAgentTools.mockRejectedValueOnce(toolError);
     mockInitializeAgent.mockImplementationOnce(async ({ req, res, loadTools, agent }) => {
@@ -1290,7 +1289,7 @@ describe('initializeClient — processAgent ACL gate', () => {
   });
 
   describe('an agent saved under another spelling of a served endpoint', () => {
-    const actualApi = jest.requireActual('@librechat/api');
+    const actualApi = jest.requireActual('@pico/api');
 
     /** The effective config as served: custom endpoint `Ollama` from librechat.yaml, its
      *  models under the served name `ollama`, and `allowedProviders` in served names. */
@@ -1884,7 +1883,7 @@ describe('initializeClient — subagent loading', () => {
         signal: new AbortController().signal,
         endpointOption: makeEndpointOption(),
       });
-      const { canAgentGraphPause } = jest.requireActual('@librechat/api');
+      const { canAgentGraphPause } = jest.requireActual('@pico/api');
       const policy = { enabled: true, mode: 'bypass' };
       expect(canAgentGraphPause({ policy, agents: [agentClientArgs.agent] })).toBe(
         mode != null && mode !== 'allow',
@@ -1936,7 +1935,7 @@ describe('initializeClient — subagent loading', () => {
         endpointOption: makeEndpointOption(),
       });
       expect(
-        jest.requireActual('@librechat/api').canAgentGraphPause({
+        jest.requireActual('@pico/api').canAgentGraphPause({
           policy: { enabled: true, mode: 'bypass' },
           agents: [agentClientArgs.agent],
         }),
@@ -2002,7 +2001,7 @@ describe('initializeClient — subagent loading', () => {
         endpointOption: makeEndpointOption(),
       });
       const descriptor = agentClientArgs.agent.lazySubagentConfigs[0];
-      const { canAgentGraphPause } = jest.requireActual('@librechat/api');
+      const { canAgentGraphPause } = jest.requireActual('@pico/api');
       expect(
         canAgentGraphPause({
           policy: { enabled: true, mode: 'bypass' },
@@ -2033,7 +2032,7 @@ describe('initializeClient — subagent loading', () => {
           subagents: { enabled: true, allowSelf: false, agent_ids: [SUBAGENT_ID] },
         }),
       );
-      const { canAgentGraphPause } = jest.requireActual('@librechat/api');
+      const { canAgentGraphPause } = jest.requireActual('@pico/api');
       for (const enabled of [false, true]) {
         const req = makeSubagentReq();
 
@@ -2081,7 +2080,7 @@ describe('initializeClient — subagent loading', () => {
       endpointOption: makeEndpointOption(),
     });
     expect(
-      jest.requireActual('@librechat/api').canAgentGraphPause({
+      jest.requireActual('@pico/api').canAgentGraphPause({
         policy: { enabled: true, mode: 'bypass' },
         agents: [agentClientArgs.agent],
       }),
@@ -2121,7 +2120,7 @@ describe('initializeClient — subagent loading', () => {
       endpointOption: makeEndpointOption(),
     });
     expect(
-      jest.requireActual('@librechat/api').canAgentGraphPause({
+      jest.requireActual('@pico/api').canAgentGraphPause({
         policy: { enabled: true, mode: 'bypass' },
         agents: [agentClientArgs.agent],
       }),
@@ -2175,7 +2174,7 @@ describe('initializeClient — subagent loading', () => {
     expect(metadata.id).toBe(memberId);
     expect(metadata).not.toHaveProperty('tool_options');
     expect(
-      jest.requireActual('@librechat/api').canAgentGraphPause({
+      jest.requireActual('@pico/api').canAgentGraphPause({
         policy: { enabled: true, mode: 'bypass' },
         agents: [agentClientArgs.agent],
       }),
@@ -2215,7 +2214,7 @@ describe('initializeClient — subagent loading', () => {
         endpointOption: makeEndpointOption(),
       });
       expect(
-        jest.requireActual('@librechat/api').canAgentGraphPause({
+        jest.requireActual('@pico/api').canAgentGraphPause({
           policy: { enabled: true, mode: 'bypass' },
           agents: [agentClientArgs.agent],
         }),
@@ -2292,7 +2291,7 @@ describe('initializeClient — subagent loading', () => {
       endpointOption: makeEndpointOption(),
     });
     expect(
-      jest.requireActual('@librechat/api').canAgentGraphPause({
+      jest.requireActual('@pico/api').canAgentGraphPause({
         policy: { enabled: true, mode: 'bypass' },
         agents: [agentClientArgs.agent],
       }),

@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { CloudFrontConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { CloudFrontConfig } from 'pico-data-provider';
 import { initializeS3 } from './s3';
 
 export interface CloudFrontFullConfig extends NonNullable<CloudFrontConfig> {

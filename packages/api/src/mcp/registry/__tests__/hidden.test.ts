@@ -1,6 +1,6 @@
 import './helpers/setupCredsEnv';
-import { resolveMCPAppsPolicy } from 'librechat-data-provider';
-import { logger, getTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { resolveMCPAppsPolicy } from 'pico-data-provider';
+import { logger, getTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 import type { MCPAllowlistResolver } from '~/mcp/registry/MCPServersRegistry';
 import type * as t from '~/mcp/types';
 import {

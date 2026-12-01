@@ -7,8 +7,8 @@ import {
   isMcpAppMimeType,
   resolveMCPAppsPolicy,
   resolveMCPUIResourceMimeType,
-} from 'librechat-data-provider';
-import type { UIResource, TMCPAppsPolicy } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { UIResource, TMCPAppsPolicy } from 'pico-data-provider';
 import type * as t from './types';
 
 export const DEFAULT_MCP_IMAGE_DATA_MAX_BYTES: number = 10 * 1024 * 1024;

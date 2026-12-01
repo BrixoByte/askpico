@@ -10,7 +10,7 @@ import {
   PrincipalType,
   PrincipalModel,
   ResourceType,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   createModels,
   createMethods,
@@ -20,7 +20,7 @@ import {
   tenantStorage,
   runAsSystem,
   TransactionUnavailableError,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { createSlackWorkspaceBindingHandlers } from './workspaceBindings';
 import { createSlackWorkspaceSettingsReader } from './workspaceRuntime';
 import { createSlackDispatchHandlers } from './slackDispatch';

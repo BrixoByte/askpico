@@ -2,12 +2,8 @@ import { createElement } from 'react';
 import { getDefaultStore } from 'jotai';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { dataService, QueryKeys, UNSEEN_REPLY_WATERMARK } from 'librechat-data-provider';
-import type {
-  ConversationListResponse,
-  TConversationTag,
-  TConversation,
-} from 'librechat-data-provider';
+import { dataService, QueryKeys, UNSEEN_REPLY_WATERMARK } from 'pico-data-provider';
+import type { ConversationListResponse, TConversationTag, TConversation } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   useConversationTagMutation,
@@ -31,8 +27,8 @@ import {
 } from '../queries';
 import { chatFilterTagsAtom } from '~/components/Conversations/chatFilters';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

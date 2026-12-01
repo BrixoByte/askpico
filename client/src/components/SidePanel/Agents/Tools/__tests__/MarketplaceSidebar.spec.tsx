@@ -19,7 +19,7 @@ jest.mock('@ariakit/react/menu', () => ({
   MenuButton: ({ render: rendered }: { render: React.ReactNode }) => rendered,
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const ReactActual = jest.requireActual('react');
   return {
     Button: ({ children, ...rest }: React.ComponentProps<'button'>) =>

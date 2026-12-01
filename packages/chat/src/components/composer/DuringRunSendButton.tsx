@@ -1,8 +1,8 @@
 import React, { forwardRef, useMemo, useRef } from 'react';
 import { Zap, Clock, ZapOff } from 'lucide-react';
-import { SendIcon, SendActions, useLocalize, composerSubmitClasses } from '@librechat/client';
+import { SendIcon, SendActions, useLocalize, composerSubmitClasses } from '@pico/client';
 import type { ForwardRefExoticComponent, RefAttributes } from 'react';
-import type { SendAction } from '@librechat/client';
+import type { SendAction } from '@pico/client';
 import type { ComposerKeyContext, KeyChordSource } from '../../core/shortcuts';
 import type { SteeringControls } from '../../react/steering/useSteering';
 import { isMacPlatform, resolveComposerKeyDown } from '../../core/shortcuts';

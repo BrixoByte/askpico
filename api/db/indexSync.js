@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
 const { MeiliSearch } = require('meilisearch');
-const { logger, runAsSystem } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
-const { isEnabled, FlowStateManager, evalKeyvRedisScript } = require('@librechat/api');
+const { logger, runAsSystem } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
+const { isEnabled, FlowStateManager, evalKeyvRedisScript } = require('@pico/api');
 const { getLogStores } = require('~/cache');
 const { batchResetMeiliFlags } = require('./utils');
 

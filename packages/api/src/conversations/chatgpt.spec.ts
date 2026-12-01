@@ -1,4 +1,4 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
 
 import type {
   ChatGptMapping,

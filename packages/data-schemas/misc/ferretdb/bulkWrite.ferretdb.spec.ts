@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalType, PrincipalModel, ResourceType } from 'librechat-data-provider';
+import { PrincipalType, PrincipalModel, ResourceType } from 'pico-data-provider';
 import type { AnyBulkWriteOperation, Model } from 'mongoose';
 import type { IConversationTag } from '~/schema/conversationTag';
 import type { ITransaction } from '~/schema/transaction';

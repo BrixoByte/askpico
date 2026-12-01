@@ -1,8 +1,8 @@
 import { useRef, useEffect, useCallback } from 'react';
 import { useSetAtom } from 'jotai';
 import { useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, Constants, resolveTraceViewerConfig } from 'librechat-data-provider';
-import type { TTraceViewerConfig } from 'librechat-data-provider';
+import { QueryKeys, Constants, resolveTraceViewerConfig } from 'pico-data-provider';
+import type { TTraceViewerConfig } from 'pico-data-provider';
 import { keepNewestTracePage, useConversationTraceAvailabilityQuery } from '~/data-provider';
 import { traceViewerConversationAtom } from './store';
 

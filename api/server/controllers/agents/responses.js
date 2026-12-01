@@ -1,5 +1,5 @@
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { Callback, formatAgentMessages } = require('@librechat/agents');
 const {
   EModelEndpoint,
@@ -7,7 +7,7 @@ const {
   PermissionBits,
   hasPermissions,
   AgentCapabilities,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   createRun,
   applyContextToAgent,
@@ -103,7 +103,7 @@ const {
   isTemporaryTurn,
   getModelEndUsage,
   hasEntityEmbeddings,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   createResponsesToolEndCallback,
   buildSummarizationHandlers,
@@ -236,7 +236,7 @@ function createToolLoader({
 
 /**
  * Convert Open Responses input items to internal messages
- * @param {import('@librechat/api').InputItem[]} input
+ * @param {import('@pico/api').InputItem[]} input
  * @returns {Array} Internal messages
  */
 function convertToInternalMessages(input) {
@@ -349,7 +349,7 @@ async function loadPreviousMessages(conversationId, userId, previousResponseId) 
  * Runs a validated Responses envelope in the current process.
  * Express remains runtime-only state while the envelope is the portable run input.
  *
- * @param {import('@librechat/api').ResponsesRunEnvelope} envelope
+ * @param {import('@pico/api').ResponsesRunEnvelope} envelope
  * @param {{req: import('express').Request, res: import('express').Response}} runtime
  */
 const executeResponse = async (envelope, { req, res }) => {
@@ -490,7 +490,7 @@ const executeResponse = async (envelope, { req, res }) => {
     requestedStore: request.store,
     logger,
   });
-  /** @type {Promise<import('librechat-data-provider').TAttachment | null>[]} */
+  /** @type {Promise<import('pico-data-provider').TAttachment | null>[]} */
   const artifactPromises = [];
   let artifactWritesCovered = false;
   return executeAgentRun({
@@ -788,7 +788,7 @@ const executeResponse = async (envelope, { req, res }) => {
        * @type {Map<string, {
        *   agent: object,
        *   toolRegistry?: import('@librechat/agents').LCToolRegistry,
-       *   requestScopedConnections?: import('@librechat/api').RequestScopedMCPConnectionStore,
+       *   requestScopedConnections?: import('@pico/api').RequestScopedMCPConnectionStore,
        *   userMCPAuthMap?: Record<string, Record<string, string>>,
        *   tool_resources?: object,
        *   actionsEnabled?: boolean,

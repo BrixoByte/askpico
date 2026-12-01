@@ -1,6 +1,6 @@
-import { logger, getTenantId } from '@librechat/data-schemas';
-import { Constants, PrincipalType, type MCPOptions } from 'librechat-data-provider';
-import type { TokenMethods } from '@librechat/data-schemas';
+import { logger, getTenantId } from '@pico/data-schemas';
+import { Constants, PrincipalType, type MCPOptions } from 'pico-data-provider';
+import type { TokenMethods } from '@pico/data-schemas';
 import type { FlowStateManager } from '~/flow/manager';
 import type { ParsedServerConfig } from '~/mcp/types';
 import type { MCPOAuthTokens } from './types';

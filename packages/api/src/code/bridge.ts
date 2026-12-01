@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   CODE_ENVIRONMENT_COMMAND_TIMEOUT_HARD_MAX_MS,
   CODE_WORKSPACE_ID_PATTERN,
@@ -7,8 +7,8 @@ import {
   CODE_WORKSPACE_OPERATIONS,
   isCodeWorkspaceEnvironment,
   isRepositoryInstructionDescriptor,
-} from 'librechat-data-provider';
-import type { CodeWorkspaceDescriptor, CodeWorkspaceOperation } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeWorkspaceDescriptor, CodeWorkspaceOperation } from 'pico-data-provider';
 import type { WorkspaceEditFileFeature } from './edits';
 import { WORKSPACE_EDIT_FILE_FEATURES } from './edits';
 

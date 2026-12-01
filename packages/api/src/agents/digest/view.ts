@@ -1,8 +1,4 @@
-import type {
-  SubagentDigest,
-  SubagentDigestNode,
-  SubagentDigestStatus,
-} from 'librechat-data-provider';
+import type { SubagentDigest, SubagentDigestNode, SubagentDigestStatus } from 'pico-data-provider';
 import type {
   ActivityFold,
   ActivityLeaf,

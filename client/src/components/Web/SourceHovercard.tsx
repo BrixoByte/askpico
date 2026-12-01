@@ -1,9 +1,9 @@
 import React, { ReactNode } from 'react';
+import { Button } from '@pico/client';
 import * as Ariakit from '@ariakit/react';
-import { Button } from '@librechat/client';
 import { VisuallyHidden } from '@ariakit/react';
 import { ChevronDown, FileText } from 'lucide-react';
-import { getCleanDomain } from '@librechat/chat/components';
+import { getCleanDomain } from '@pico/chat/components';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 

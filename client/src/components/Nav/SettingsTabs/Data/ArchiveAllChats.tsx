@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { useIsMutating } from '@tanstack/react-query';
-import { Constants, MutationKeys, dataService } from 'librechat-data-provider';
+import { Constants, MutationKeys, dataService } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -10,8 +10,8 @@ import {
   OGDialogTrigger,
   useToastContext,
   OGDialogTemplate,
-} from '@librechat/client';
-import type { TConversation } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TConversation } from 'pico-data-provider';
 import useGetConversation from '~/hooks/Conversations/useGetConversation';
 import { useArchiveAllConversationsMutation } from '~/data-provider';
 import useNewChat from '~/hooks/Conversations/useNewChat';

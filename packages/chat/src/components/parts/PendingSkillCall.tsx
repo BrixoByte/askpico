@@ -1,5 +1,5 @@
 import { ScrollText } from 'lucide-react';
-import { cn, Shimmer, useLocalize } from '@librechat/client';
+import { cn, Shimmer, useLocalize } from '@pico/client';
 import {
   PROGRESS_TEXT_CONTENT,
   PROGRESS_TEXT_WRAPPER,

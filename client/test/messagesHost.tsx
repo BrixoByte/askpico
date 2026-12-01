@@ -1,7 +1,7 @@
 import React from 'react';
-import { MessagesHostProvider } from '@librechat/chat/react';
+import { MessagesHostProvider } from '@pico/chat/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { MessagesHost } from '@librechat/chat/react';
+import type { MessagesHost } from '@pico/chat/react';
 
 /** A messages host for specs whose subject is not the rows: inert scrolling, no forking,
  *  copying or read-aloud, and rows that render nothing. */

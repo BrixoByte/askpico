@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { TModelSpec } from 'librechat-data-provider';
+import type { TModelSpec } from 'pico-data-provider';
 import type { Endpoint, SelectedValues } from '~/common';
 import { SearchResults } from '../SearchResults';
 

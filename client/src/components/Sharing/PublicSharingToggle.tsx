@@ -1,8 +1,8 @@
 import React from 'react';
 import { Globe, Shield } from 'lucide-react';
-import { ResourceType } from 'librechat-data-provider';
-import { Switch, InfoHoverCard, ESide, Label } from '@librechat/client';
-import type { AccessRoleIds } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
+import { Switch, InfoHoverCard, ESide, Label } from '@pico/client';
+import type { AccessRoleIds } from 'pico-data-provider';
 import AccessRolesPicker from './AccessRolesPicker';
 import { Collapse } from '~/components/ui';
 import { useLocalize } from '~/hooks';

@@ -1,5 +1,5 @@
-import { EToolResources, mergeFileConfig } from 'librechat-data-provider';
-import type { FiltersConfig } from 'librechat-data-provider';
+import { EToolResources, mergeFileConfig } from 'pico-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import {
   canInspectUploadExtractedTextAfterProcessing,
   getBlockedUploadTranscriptField,

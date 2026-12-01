@@ -1,6 +1,6 @@
 import { memo, useId } from 'react';
 import { ScrollText } from 'lucide-react';
-import { Button, Spinner, TooltipAnchor, useLocalize } from '@librechat/client';
+import { Button, Spinner, TooltipAnchor, useLocalize } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 
 /** The usage popover sits at z-200, above the tooltip default (150). */

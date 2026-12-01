@@ -1,9 +1,9 @@
 import { RecoilRoot } from 'recoil';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useResumeOnLoad, pendingApprovalActionFamily } from '@librechat/chat/react';
-import { Constants, ContentTypes, QueryKeys, RetentionMode } from 'librechat-data-provider';
-import { isSubmittingFamily, resetSubmitting, submissionByIndex } from '@librechat/chat/react';
+import { useResumeOnLoad, pendingApprovalActionFamily } from '@pico/chat/react';
+import { Constants, ContentTypes, QueryKeys, RetentionMode } from 'pico-data-provider';
+import { isSubmittingFamily, resetSubmitting, submissionByIndex } from '@pico/chat/react';
 import {
   Provider as JotaiProvider,
   createStore,
@@ -16,7 +16,7 @@ import {
   pendingSteersByConvoId,
   activeGenerationCreatedAtByConvoId,
   submissionStartFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   settledQueuedTurnReceiptsByConvoId,
   queuedMessagesByConvoId,
@@ -24,9 +24,9 @@ import {
   pendingRunEndByConvoId,
   detachedRunByConvoId,
   resetQueueFamilies,
-} from '@librechat/chat/react';
-import type { Agents, TMessage, TConversation, TSubmission } from 'librechat-data-provider';
-import type { QueuedMessage, PendingSteer, DetachedRun } from '@librechat/chat';
+} from '@pico/chat/react';
+import type { Agents, TMessage, TConversation, TSubmission } from 'pico-data-provider';
+import type { QueuedMessage, PendingSteer, DetachedRun } from '@pico/chat';
 import type { MutableSnapshot } from 'recoil';
 import type { ReactNode } from 'react';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';

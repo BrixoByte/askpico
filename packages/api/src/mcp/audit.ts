@@ -1,4 +1,4 @@
-import { MCP_USER_INPUT_FIELDS } from 'librechat-data-provider';
+import { MCP_USER_INPUT_FIELDS } from 'pico-data-provider';
 import type { AdminAuditEmitter, RecordAuditEntry } from '~/admin/audit';
 import { createAdminAuditEmitter } from '~/admin/audit';
 import { MCPCommittedWriteError } from '~/mcp/errors';

@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { hasAgentBasedFileAccess } = require('@librechat/api');
+const { logger } = require('@pico/data-schemas');
+const { hasAgentBasedFileAccess } = require('@pico/api');
 const { getResourcePermissionsMap } = require('~/server/services/PermissionService');
 const { getAgents, getFiles } = require('~/models');
 

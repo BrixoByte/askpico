@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { normalizeServerName } from 'librechat-data-provider';
+import { normalizeServerName } from 'pico-data-provider';
 import { useCatalogReady } from '../useCatalogWarmup';
 import { useMCPServersQuery } from '~/data-provider';
 

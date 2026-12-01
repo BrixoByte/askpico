@@ -1,5 +1,5 @@
-import { FileContext } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { CodeFileAgent } from './queued';
 import { planCodeFileUploads, prepareQueuedCodeFileContext } from './queued';
 

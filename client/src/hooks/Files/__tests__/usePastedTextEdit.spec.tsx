@@ -12,8 +12,8 @@ if (typeof Blob.prototype.text !== 'function') {
   };
 }
 
-import { FileSources } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { UploadLifecycleCallbacks } from '../useFileHandling';
 import type { FilesDraft } from '~/utils';
 import type { ExtendedFile } from '~/common';
@@ -100,7 +100,7 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 
@@ -165,8 +165,8 @@ jest.mock('~/utils', () => ({
   failedFileIdsFrom: jest.requireActual('~/utils/files').failedFileIdsFrom,
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: { getFileDownload: (...args: unknown[]) => mockFileDownload(...args) },
   isAssistantsEndpoint: () => false,
 }));

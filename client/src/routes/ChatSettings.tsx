@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useAtom } from 'jotai';
-import { supportsConversationTitleOwnership } from 'librechat-data-provider';
+import { supportsConversationTitleOwnership } from 'pico-data-provider';
 import { useRecoilState, useRecoilValue, useRecoilCallback, useResetRecoilState } from 'recoil';
 import type { ReactNode } from 'react';
 import type {

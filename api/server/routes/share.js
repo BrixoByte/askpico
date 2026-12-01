@@ -26,14 +26,14 @@ const {
   traceIdForMessage,
   resolveDownloadPath,
   prepareResultToolCallPreviews,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   logger,
   runAsSystem,
   tenantStorage,
   createChatExpirationDate,
-} = require('@librechat/data-schemas');
-const { FileSources, PermissionTypes, Permissions } = require('librechat-data-provider');
+} = require('@pico/data-schemas');
+const { FileSources, PermissionTypes, Permissions } = require('pico-data-provider');
 const {
   getFiles,
   updateFile,

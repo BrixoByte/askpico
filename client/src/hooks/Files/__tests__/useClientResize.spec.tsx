@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { renderHook } from '@testing-library/react';
-import type { FileConfigInput } from 'librechat-data-provider';
+import type { FileConfigInput } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import useClientResize from '../useClientResize';
 

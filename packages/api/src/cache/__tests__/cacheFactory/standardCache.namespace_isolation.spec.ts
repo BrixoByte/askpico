@@ -1,4 +1,4 @@
-import { CacheKeys } from 'librechat-data-provider';
+import { CacheKeys } from 'pico-data-provider';
 
 const mockKeyvRedisInstance = {
   namespace: '',
@@ -25,7 +25,7 @@ jest.mock('../../redisUtils', () => ({
   scanKeys: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
     warn: jest.fn(),

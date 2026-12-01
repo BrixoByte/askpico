@@ -1,13 +1,13 @@
 import express from 'express';
 import request from 'supertest';
-import { logger } from '@librechat/data-schemas';
-import { DEFAULT_OAUTH_STATE_TTL_MS } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { DEFAULT_OAUTH_STATE_TTL_MS } from 'pico-data-provider';
 import type { Request } from 'express';
 import type { OAuthStateStore, OAuthStateStoreOptions, PresetStateStrategy } from './state';
 import { createOAuthStateStore, deferStateToStore } from './state';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 

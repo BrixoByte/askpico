@@ -1,5 +1,5 @@
-import { hashToken } from '@librechat/data-schemas';
-import type { TokenQuery } from '@librechat/data-schemas';
+import { hashToken } from '@pico/data-schemas';
+import type { TokenQuery } from '@pico/data-schemas';
 import {
   EMAIL_CHANGE_TOKEN_TYPE,
   createEmailChangeService,

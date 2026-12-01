@@ -1,7 +1,7 @@
 import React from 'react';
 import { Check } from 'lucide';
-import { MorphIcon, TooltipAnchor, cn, disabledInkClasses } from '@librechat/client';
-import type { IconInput } from '@librechat/client';
+import { MorphIcon, TooltipAnchor, cn, disabledInkClasses } from '@pico/client';
+import type { IconInput } from '@pico/client';
 
 interface ActionButtonProps {
   icon: IconInput;
