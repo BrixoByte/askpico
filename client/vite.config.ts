@@ -4,7 +4,7 @@ import path from 'path';
 import { constants } from 'zlib';
 import { defineConfig } from 'vite';
 import { Features } from 'lightningcss';
-import { THEME_BOOT_FILE } from 'librechat-data-provider';
+import { THEME_BOOT_FILE } from 'pico-data-provider';
 import { createRequire } from 'module';
 import { VitePWA } from 'vite-plugin-pwa';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
@@ -518,7 +518,7 @@ export default defineConfig(({ command }) => ({
               },
             },
             /**
-             * `@librechat/chat` ships one file per module so the message list, which it loads
+             * `@pico/chat` ships one file per module so the message list, which it loads
              * through `import()`, can stay out of boot. Left alone, Rolldown gives each module
              * a boot chunk shares with a different set of lazy chunks its own small file; this
              * folds the ones every page loads back into one. `$initial` is decided on the

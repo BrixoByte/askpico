@@ -41,7 +41,7 @@ const RECIPES_MODULE = /packages[\\/]client[\\/]src[\\/]utils(?:[\\/](?:theme|in
 /** Whether an import of a recipe's name comes from the module that defines the recipes: the
  *  package, or inside the component library its `~/utils` alias or a relative path to it. */
 function isRecipeSource(from, filename) {
-  if (from === '@librechat/client') return true;
+  if (from === '@pico/client') return true;
   if (!COMPONENT_LIBRARY.test(filename)) return false;
   if (from === '~/utils' || from === '~/utils/theme') return true;
   return from.startsWith('.') && RECIPES_MODULE.test(resolve(dirname(filename), from));
@@ -415,7 +415,7 @@ const HELPER_SOURCES = new Set([
   'classnames',
   'tailwind-merge',
   'class-variance-authority',
-  '@librechat/client',
+  '@pico/client',
   '~/utils',
   '~/utils/',
 ]);
@@ -788,13 +788,13 @@ const disabledRecipe = {
     ],
     messages: {
       missing:
-        '`{{dim}}` dims a disabled control without a disabled recipe that restores it on every path: compose disabledFillClasses or disabledInkClasses for the control itself, disabledWithinFillClasses for a wrapper around it or peerDisabledInkClasses for a label that follows it (@librechat/client) into the same class list, so a theme with `disabledStyle: fill` paints it instead of fading it.',
+        '`{{dim}}` dims a disabled control without a disabled recipe that restores it on every path: compose disabledFillClasses or disabledInkClasses for the control itself, disabledWithinFillClasses for a wrapper around it or peerDisabledInkClasses for a label that follows it (@pico/client) into the same class list, so a theme with `disabledStyle: fill` paints it instead of fading it.',
     },
   },
   create(context) {
     const source = context.sourceCode;
     const primitives = new Set(context.options[0]?.primitives ?? []);
-    const sources = new Set(context.options[0]?.sources ?? ['@librechat/client']);
+    const sources = new Set(context.options[0]?.sources ?? ['@pico/client']);
     const restored = recipeReader(context);
 
     /** A configured primitive imported from a configured module or, inside the component

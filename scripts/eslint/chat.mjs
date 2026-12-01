@@ -1,7 +1,7 @@
 import path from 'node:path';
 
 /**
- * `chat/boundary`: what a `@librechat/chat` source may load. Every way of naming a module is
+ * `chat/boundary`: what a `@pico/chat` source may load. Every way of naming a module is
  * reduced to one target before it is judged, so the rule holds however the specifier is spelled:
  * a relative path is resolved against the file and stripped of its extension, trailing slash and
  * `/index`; a bare specifier is reduced to its package name. Static imports, re-exports, `import()`
@@ -9,13 +9,13 @@ import path from 'node:path';
  * `import('...')` types are all checked.
  *
  * - Anywhere in the package: nothing outside the package's own sources (the app's `~/` alias,
- *   `client/src`, `@librechat/frontend`), no Recoil, and no import through the package's own name.
+ *   `client/src`, `@pico/frontend`), no Recoil, and no import through the package's own name.
  * - In the core (`index.ts` and `core/**`): no UI framework (React, React DOM, Jotai, React Query,
- *   `@librechat/client`, or any subpath of them) and none of the `/react` or `/components` entries.
+ *   `@pico/client`, or any subpath of them) and none of the `/react` or `/components` entries.
  *   A core `import()` or `require()` whose specifier cannot be read statically is reported too,
  *   since the rule could not tell what it loads.
  * - Outside specs: no call, `new`, tagged template or member read through another package's import
- *   at module scope. App specs mock whole packages (`@librechat/client`, `librechat-data-provider`),
+ *   at module scope. App specs mock whole packages (`@pico/client`, `pico-data-provider`),
  *   so a top-level `cn(...)` or a map keyed by `FileSources.local` throws on import. This is fast
  *   feedback for the plain case; `src/__tests__/load.spec.ts` loads every entry with those packages
  *   mocked and catches the rest (aliases, `require`, invoked functions). React and Jotai, which no
@@ -23,7 +23,7 @@ import path from 'node:path';
  */
 
 const EXTENSION = /\.(?:[cm]?[jt]sx?)$/;
-const UI_PACKAGES = new Set(['react', 'react-dom', 'jotai', '@librechat/client']);
+const UI_PACKAGES = new Set(['react', 'react-dom', 'jotai', '@pico/client']);
 const UI_SCOPES = ['@tanstack/'];
 const ENTRIES = new Set(['react', 'components']);
 const LOAD_SAFE = ['react', 'react-dom', 'jotai', 'jotai/utils'];
@@ -74,7 +74,7 @@ const specifierOf = (node) => {
 const boundary = {
   meta: {
     type: 'problem',
-    docs: { description: 'Keeps @librechat/chat self-contained and its core free of UI code.' },
+    docs: { description: 'Keeps @pico/chat self-contained and its core free of UI code.' },
     schema: [
       {
         type: 'object',
@@ -87,19 +87,19 @@ const boundary = {
       },
     ],
     messages: {
-      app: '@librechat/chat cannot load {{specifier}}; take what it needs from the host instead.',
+      app: '@pico/chat cannot load {{specifier}}; take what it needs from the host instead.',
       recoil:
-        '@librechat/chat holds no Recoil state; per-pane run state is Jotai in the React binding.',
-      self: '@librechat/chat imports its own modules by relative path, not through {{specifier}}.',
-      ui: 'The @librechat/chat core has no UI dependency; {{specifier}} belongs in the /react entry.',
+        '@pico/chat holds no Recoil state; per-pane run state is Jotai in the React binding.',
+      self: '@pico/chat imports its own modules by relative path, not through {{specifier}}.',
+      ui: 'The @pico/chat core has no UI dependency; {{specifier}} belongs in the /react entry.',
       entry: 'The core cannot load {{specifier}}; the /{{entry}} entry builds on the core.',
-      opaque: 'The @librechat/chat core loads only specifiers the boundary can read.',
+      opaque: 'The @pico/chat core loads only specifiers the boundary can read.',
       load: 'Use {{name}} from {{source}} inside a function, not while the module loads: app specs mock {{source}}, and this throws on import.',
     },
   },
   create(context) {
     const options = context.options[0] ?? {};
-    const self = options.packageName ?? '@librechat/chat';
+    const self = options.packageName ?? '@pico/chat';
     const root = path.resolve(context.cwd, options.sourceRoot ?? 'packages/chat/src');
     const filename = path.resolve(context.filename);
     const relativeFile = path.relative(root, filename);
@@ -155,7 +155,7 @@ const boundary = {
         return report('app');
       }
       const name = packageName(specifier);
-      if (name === '@librechat/frontend') return report('app');
+      if (name === '@pico/frontend') return report('app');
       if (name === 'recoil') return report('recoil');
       if (name === self) return report('self');
       /** `react` itself is the UI package; any other bare path through `react` or `components`

@@ -27,18 +27,18 @@
       "cache": false,
       "passThroughEnv": ["*"]
     },
-    "@librechat/data-schemas#test:ci": {
-      "dependsOn": ["^build", "librechat-data-provider#build"],
+    "@pico/data-schemas#test:ci": {
+      "dependsOn": ["^build", "pico-data-provider#build"],
       "cache": false,
       "passThroughEnv": ["*"]
     },
-    "@librechat/api#test:ci": {
-      "dependsOn": ["^build", "librechat-data-provider#build", "@librechat/data-schemas#build"],
+    "@pico/api#test:ci": {
+      "dependsOn": ["^build", "pico-data-provider#build", "@pico/data-schemas#build"],
       "cache": false,
       "passThroughEnv": ["*"]
     },
-    "@librechat/data-schemas#build": {
-      "dependsOn": ["^build", "librechat-data-provider#build"],
+    "@pico/data-schemas#build": {
+      "dependsOn": ["^build", "pico-data-provider#build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "!**/__tests__/**",
@@ -48,8 +48,8 @@
       ],
       "outputs": ["dist/**"]
     },
-    "@librechat/api#build": {
-      "dependsOn": ["^build", "librechat-data-provider#build", "@librechat/data-schemas#build"],
+    "@pico/api#build": {
+      "dependsOn": ["^build", "pico-data-provider#build", "@pico/data-schemas#build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "!**/__tests__/**",
@@ -59,8 +59,8 @@
       ],
       "outputs": ["dist/**"]
     },
-    "@librechat/client#build": {
-      "dependsOn": ["^build", "librechat-data-provider#build"],
+    "@pico/client#build": {
+      "dependsOn": ["^build", "pico-data-provider#build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "!**/__tests__/**",
@@ -71,8 +71,8 @@
       "outputs": ["dist/**"],
       "env": ["NODE_ENV", "VITE_ENABLE_LOGGER", "VITE_LOGGER_FILTER"]
     },
-    "@librechat/chat#build": {
-      "dependsOn": ["^build", "librechat-data-provider#build", "@librechat/client#build"],
+    "@pico/chat#build": {
+      "dependsOn": ["^build", "pico-data-provider#build", "@pico/client#build"],
       "inputs": [
         "$TURBO_DEFAULT$",
         "!**/__tests__/**",

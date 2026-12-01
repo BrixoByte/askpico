@@ -1,5 +1,5 @@
 {
-  "name": "@librechat/client",
+  "name": "@pico/client",
   "version": "0.4.86",
   "description": "React components for LibreChat",
   "repository": {
@@ -81,7 +81,7 @@
     "i18next-browser-languagedetector": "^8.2.0",
     "input-otp": "^1.4.2",
     "jotai": "^2.12.5",
-    "librechat-data-provider": "*",
+    "pico-data-provider": "*",
     "lucide": "^0.525.0 || ^0.528.0",
     "lucide-react": "^0.525.0 || ^0.528.0",
     "match-sorter": "^8.1.0",
@@ -119,7 +119,7 @@
     "jest-environment-jsdom": "^30.2.0",
     "jotai": "^2.12.5",
     "js-yaml": "^4.3.2",
-    "librechat-data-provider": "*",
+    "pico-data-provider": "*",
     "lucide": "^0.528.0",
     "lucide-react": "^0.528.0",
     "morphicons": "^1.4.1",

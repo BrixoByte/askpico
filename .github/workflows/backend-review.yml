@@ -364,16 +364,16 @@ jobs:
       - name: Type check data-schemas
         run: bun check -p packages/data-schemas/tsconfig.json
 
-      - name: Type check @librechat/api
+      - name: Type check @pico/api
         run: bun check -p packages/api/tsconfig.json
 
       - name: OpenAPI spec drift check
-        run: npm run -w @librechat/api openapi:check
+        run: npm run -w @pico/api openapi:check
 
       - name: OpenAPI built documentation smoke test
-        run: npm run -w @librechat/api openapi:test
+        run: npm run -w @pico/api openapi:test
 
-      - name: Type check @librechat/client
+      - name: Type check @pico/client
         run: bun check -p packages/client/tsconfig.json
 
   circular-deps:
@@ -695,7 +695,7 @@ jobs:
           overwrite: true
 
   test-packages-api:
-    name: 'Tests: @librechat/api (shard ${{ matrix.shard }}/4)'
+    name: 'Tests: @pico/api (shard ${{ matrix.shard }}/4)'
     needs: [build, codegraph_select]
     if: ${{ !cancelled() && needs.build.result == 'success' && needs.codegraph_select.outputs.pkgapi_run != 'false' }}
     runs-on: ubuntu-latest

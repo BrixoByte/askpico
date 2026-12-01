@@ -38,7 +38,7 @@ interface ActivityInstructionModule {
 function loadShippedInstruction(): string {
   const candidates = [
     process.env.LABEL_EVAL_DIST,
-    '@librechat/api',
+    '@pico/api',
     join(ROOT, 'packages/api/dist/index.cjs'),
   ].filter((candidate): candidate is string => candidate != null);
   for (const candidate of candidates) {
@@ -52,7 +52,7 @@ function loadShippedInstruction(): string {
     }
   }
   throw new Error(
-    'Could not load ACTIVITY_INSTRUCTION from a built @librechat/api.\n' +
+    'Could not load ACTIVITY_INSTRUCTION from a built @pico/api.\n' +
       'Build it first (from the repo root):\n' +
       '  npm run build:data-provider && npm run build:data-schemas && npm run build:api\n' +
       'Or point at an existing build:\n' +

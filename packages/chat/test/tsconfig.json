@@ -7,8 +7,8 @@
     "isolatedDeclarations": false,
     "rootDir": "..",
     "paths": {
-      "@librechat/chat": ["../src/index.ts"],
-      "@librechat/chat/*": ["../src/*.ts"]
+      "@pico/chat": ["../src/index.ts"],
+      "@pico/chat/*": ["../src/*.ts"]
     }
   },
   "include": ["**/*"]
