@@ -59,7 +59,12 @@ describe('fetchStreamStatus generation protocol advertisement', () => {
     await expect(fetchStreamStatus('conversation-1')).resolves.toEqual({ active: false });
     expect(request.get).toHaveBeenCalledWith(
       '/api/agents/chat/status/conversation-1?generationProtocolVersion=2',
-      { headers: { 'X-LibreChat-Generation-Protocol': '2' } },
+      {
+        headers: {
+          'X-LibreChat-Generation-Protocol': '2',
+          'X-Pico-Generation-Protocol': '2',
+        },
+      },
     );
   });
 });
