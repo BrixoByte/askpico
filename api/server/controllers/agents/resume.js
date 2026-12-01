@@ -108,17 +108,19 @@ const {
   isScheduleLive,
 } = require('~/server/services/Schedules');
 const {
-  GENERATION_PROTOCOL_HEADER,
+  GENERATION_PROTOCOL_HEADERS,
   negotiateNewGenerationProtocol,
   negotiateExistingGenerationProtocol,
 } = require('./protocol');
 const { promoteUnappliedSteers } = require('./promotion');
 
 function sendGenerationJson(res, status, body, generationProtocolVersion) {
-  if (typeof res.set === 'function') {
-    res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
-  } else if (typeof res.setHeader === 'function') {
-    res.setHeader(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  for (const name of GENERATION_PROTOCOL_HEADERS) {
+    if (typeof res.set === 'function') {
+      res.set(name, String(generationProtocolVersion));
+    } else if (typeof res.setHeader === 'function') {
+      res.setHeader(name, String(generationProtocolVersion));
+    }
   }
   return res.status(status).json({ ...body, generationProtocolVersion });
 }

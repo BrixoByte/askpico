@@ -1985,6 +1985,7 @@ describe('useResumableSSE', () => {
     expect(initialSSE.headers).toEqual({
       Authorization: 'Bearer test-token',
       'X-LibreChat-Generation-Protocol': '2',
+      'X-Pico-Generation-Protocol': '2',
     });
     expect(request.post).toHaveBeenCalledWith(
       '/api/agents/chat',
@@ -2047,6 +2048,7 @@ describe('useResumableSSE', () => {
     expect(sse.headers).toEqual({
       Authorization: 'Bearer refreshed-token',
       'X-LibreChat-Generation-Protocol': '2',
+      'X-Pico-Generation-Protocol': '2',
     });
     expect(request.dispatchTokenUpdatedEvent).toHaveBeenCalledWith('refreshed-token');
     expect(sse.stream).toHaveBeenCalledTimes(2);

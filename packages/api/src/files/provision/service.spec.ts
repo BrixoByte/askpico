@@ -74,7 +74,7 @@ describe('createProvisionService', () => {
       await expect(service.loadCodeApiKey('u1')).resolves.toBeUndefined();
       expect(loadAuthValues).toHaveBeenCalledWith({
         userId: 'u1',
-        authFields: ['LIBRECHAT_CODE_API_KEY'],
+        authFields: ['PICO_CODE_API_KEY||LIBRECHAT_CODE_API_KEY'],
         throwError: false,
       });
     });
