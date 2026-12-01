@@ -33,10 +33,10 @@ module.exports = {
       'jest-file-loader',
     '^test/(.*)$': '<rootDir>/test/$1',
     '^~/(.*)$': '<rootDir>/src/$1',
-    '^@librechat/client$': '<rootDir>/../packages/client/dist/index.cjs',
-    '^@librechat/chat$': '<rootDir>/../packages/chat/dist/index.cjs',
-    '^librechat-data-provider/react-query$':
-      '<rootDir>/../node_modules/librechat-data-provider/src/react-query',
+    '^@pico/client$': '<rootDir>/../packages/client/dist/index.cjs',
+    '^@pico/chat$': '<rootDir>/../packages/chat/dist/index.cjs',
+    '^pico-data-provider/react-query$':
+      '<rootDir>/../node_modules/pico-data-provider/src/react-query',
   },
   maxWorkers,
   /** Coverage maps accumulate for the life of a worker, so a long run can push

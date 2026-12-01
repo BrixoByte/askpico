@@ -140,14 +140,14 @@ default 20; an invalid value fails the run). A pass that exceeds the budget, cra
 no results file leaves native coverage in place and marks only the affected files incomplete,
 without failing the job.
 The pass compiles `packages/api/src` to loose CommonJS (plain `exports.x = x` assignments, as
-in the built bundle), so specs that spy on or partly mock `@librechat/api` behave as they do
+in the built bundle), so specs that spy on or partly mock `@pico/api` behave as they do
 against the bundle.
 In normal CI, a spec that mocks or imports a `packages/api/src` file by relative path gets a
 module separate from the bundle. The pass keeps that separation: its resolver loads such
 relative requests from `api/` through a symlink to `packages/api/src` at
 `coverage/source-alias/src`, and the mirror's own relative imports stay in the mirror. A spec's
 `jest.mock` of a source file therefore does not replace that file inside
-`jest.requireActual('@librechat/api')`. The pass also collects coverage from the mirror path;
+`jest.requireActual('@pico/api')`. The pass also collects coverage from the mirror path;
 Istanbul records it under the real file, so both copies add to one entry. The runner removes the
 symlink after the pass. Related-test selection (`--listTests`) does not use the mirror.
 

@@ -2,11 +2,11 @@
 // resolver picks api/ or packages/api/src by the importing file's own directory.
 //
 // It also keeps two copies of packages/api/src apart, as the built bundle does in normal CI. The
-// `@librechat/api` alias loads packages/api/src under its real path. A relative request from
+// `@pico/api` alias loads packages/api/src under its real path. A relative request from
 // api/ into packages/api/src (a spec's `jest.mock`, `requireActual` or `require`) resolves under
 // a symlinked mirror instead, and the mirror's own relative imports stay in the mirror. Jest keys
 // modules and explicit mocks by resolved path, so a spec that mocks a packages/api/src file no
-// longer replaces that file inside `jest.requireActual('@librechat/api')`.
+// longer replaces that file inside `jest.requireActual('@pico/api')`.
 //
 // `--listTests` resolves without the mirror: related-test selection walks Jest's file map, which
 // has no mirror files, so a spec that imports packages/api/src directly stays related to it.

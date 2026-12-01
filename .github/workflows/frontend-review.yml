@@ -381,7 +381,7 @@ jobs:
         working-directory: client
 
   test-packages-chat:
-    name: 'Tests: @librechat/chat'
+    name: 'Tests: @pico/chat'
     needs: build
     if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
@@ -436,7 +436,7 @@ jobs:
         working-directory: packages/chat
 
   test-packages-client:
-    name: 'Tests: @librechat/client'
+    name: 'Tests: @pico/client'
     needs: [build, codegraph_select]
     if: >-
       !cancelled() && needs.build.result == 'success' &&

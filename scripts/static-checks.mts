@@ -185,7 +185,7 @@ const FILTERS = {
     'packages/chat/**',
     // Every workspace manifest PACKAGE_JSON_FILES validates, plus the ones
     // whose dependencies feed the unused-package calculation through
-    // api/package.json's @librechat/data-schemas entry.
+    // api/package.json's @pico/data-schemas entry.
     'packages/data-provider/package.json',
     'packages/data-schemas/package.json',
     'package.json',
@@ -1614,7 +1614,7 @@ function designMetadataIsFresh(): boolean {
 /**
  * The bundle paths `packages/client/package.json` promises: its entry fields and
  * every string leaf of `exports`, kept to the ones inside `dist`. These are what
- * a caller — and so the design rules, resolving `@librechat/client` — actually
+ * a caller — and so the design rules, resolving `@pico/client` — actually
  * loads, which is what makes their absence a build that did not happen rather
  * than a build that is merely old. A subpath pattern (`./dist/fonts/*`) names no
  * file a caller loads as an entry, so it is not one of them.
@@ -1672,7 +1672,7 @@ function newestModification(directory: string, skip?: (path: string) => boolean)
 
 /**
  * The design rules read each primitive's `cva` variants through the
- * `@librechat/client` entry point, which resolves to `packages/client/dist`. With
+ * `@pico/client` entry point, which resolves to `packages/client/dist`. With
  * no build present the rules cannot classify what a primitive owns and report
  * strictly fewer violations — a lint that passes for the wrong reason, and a
  * recorded baseline that disagrees with the same tree on a machine that did
@@ -1942,7 +1942,7 @@ const TYPECHECK_PROJECTS = [
     requires: ['build:data-provider', 'build:client-package'],
   },
   // The workspace's `npm run typecheck`, which CI runs, checks its consumer
-  // specs under a second config that maps @librechat/chat to the sources.
+  // specs under a second config that maps @pico/chat to the sources.
   {
     project: 'packages/chat/test/tsconfig.json',
     paths: CHAT_TYPECHECK_PATHS,
@@ -1990,7 +1990,7 @@ function runTypecheck(context: CheckContext): CheckOutcome {
     output: failures.join('\n\n'),
     hints: [
       'Missing properties on a workspace type usually mean a stale build: run npm run build:packages.',
-      'In a git worktree, librechat-data-provider resolves to the main checkout, whose dist may predate your branch.',
+      'In a git worktree, pico-data-provider resolves to the main checkout, whose dist may predate your branch.',
     ],
   };
 }

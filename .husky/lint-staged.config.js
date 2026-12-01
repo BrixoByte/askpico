@@ -3,7 +3,7 @@ module.exports = {
     'node scripts/sort-imports.mts',
     'prettier --write',
     // The design rules read each primitive's `cva` variants through
-    // @librechat/client, which resolves to packages/client/dist, so the metadata
+    // @pico/client, which resolves to packages/client/dist, so the metadata
     // has to exist before the fixing pass below reads it: run first, that pass
     // would classify against a stale build and report counts neither the runner
     // nor CI agrees with — and its failure aborts lint-staged before the runner

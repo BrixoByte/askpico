@@ -71,15 +71,15 @@ jobs:
           node-version: '24.22.3'
           cache: npm
       - name: Install gateway and shared contracts
-        run: npm ci --ignore-scripts --no-audit --workspace @librechat/channel-gateway --workspace librechat-data-provider --include-workspace-root=false
+        run: npm ci --ignore-scripts --no-audit --workspace @pico/channel-gateway --workspace pico-data-provider --include-workspace-root=false
       - name: Build shared contracts
-        run: npm run build --workspace librechat-data-provider
+        run: npm run build --workspace pico-data-provider
       - name: Typecheck gateway
-        run: npm run typecheck --workspace @librechat/channel-gateway
+        run: npm run typecheck --workspace @pico/channel-gateway
       - name: Test gateway
-        run: npm run test:ci --workspace @librechat/channel-gateway
+        run: npm run test:ci --workspace @pico/channel-gateway
       - name: Build gateway
-        run: npm run build --workspace @librechat/channel-gateway
+        run: npm run build --workspace @pico/channel-gateway
       - name: Verify release image provenance
         run: node .github/scripts/test-channel-release.mjs
       - name: Install Helm

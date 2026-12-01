@@ -324,7 +324,7 @@ if (values.check === 'risk') {
   let coverageScope = nativeLabel;
 
   // packages/api source also gets coverage from api/ specs via a source alias, since those specs
-  // only ever import the built `@librechat/api` package, never packages/api/src directly.
+  // only ever import the built `@pico/api` package, never packages/api/src directly.
   if (workspace.name === 'api') {
     const aliasConfig = fileURLToPath(new URL('./jest.source.cjs', import.meta.url));
     const aliasCwd = process.cwd();

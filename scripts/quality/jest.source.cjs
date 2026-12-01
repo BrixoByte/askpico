@@ -1,4 +1,4 @@
-// Source-alias pass: runs `api/`'s own specs with `@librechat/api` (and its subpaths) aliased to
+// Source-alias pass: runs `api/`'s own specs with `@pico/api` (and its subpaths) aliased to
 // `packages/api/src`, so changed source there gets coverage evidence from specs that only import
 // the built package. Must run from the repo root with `cwd` set to the measured checkout: Jest's
 // `rootDir` and this file's own requires resolve relative to `process.cwd()` at load time.
@@ -40,7 +40,7 @@ const {
   ...moduleNameMapper
 } = base.moduleNameMapper ?? {};
 
-// `roots` must include `SRC`, or related-test selection can never see `@librechat/api`'s alias
+// `roots` must include `SRC`, or related-test selection can never see `@pico/api`'s alias
 // target; `testPathIgnorePatterns` then stops its own specs from re-running as `api/` specs.
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&');
 
@@ -64,9 +64,9 @@ module.exports = {
         typeof value === 'string' ? value.replace('<rootDir>', API) : value,
       ]),
     ),
-    '^@librechat/api$': path.join(SRC, 'index.ts'),
-    '^@librechat/api/telemetry$': path.join(SRC, 'telemetry.ts'),
-    '^@librechat/api/credentials$': path.join(SRC, 'credentials.ts'),
+    '^@pico/api$': path.join(SRC, 'index.ts'),
+    '^@pico/api/telemetry$': path.join(SRC, 'telemetry.ts'),
+    '^@pico/api/credentials$': path.join(SRC, 'credentials.ts'),
   },
   // packages/api/src compiles to loose CommonJS: plain `exports.x = x` assignments, as in the
   // built dist bundle. Babel's default output defines re-exports as non-configurable getters,

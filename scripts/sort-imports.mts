@@ -9,7 +9,7 @@
  *   4. Local value imports       — longest line to shortest
  *
  * "Local" covers relative paths (`./`, `../`) and the workspace path aliases
- * (`~/`, `src/`, `test/`). Workspace packages such as `librechat-data-provider`
+ * (`~/`, `src/`, `test/`). Workspace packages such as `pico-data-provider`
  * and `@librechat/*` are treated as package imports, not local.
  *
  * Runs on Node 24+ via native type-stripping (`.mts` keeps ESM semantics under

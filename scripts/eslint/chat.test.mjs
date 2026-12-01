@@ -8,7 +8,7 @@ RuleTester.describe = describe;
 RuleTester.it = it;
 
 const root = path.resolve(import.meta.dirname, '../..');
-const options = [{ sourceRoot: 'packages/chat/src', packageName: '@librechat/chat' }];
+const options = [{ sourceRoot: 'packages/chat/src', packageName: '@pico/chat' }];
 const at = (file) => path.join(root, 'packages/chat/src', file);
 
 const tester = new RuleTester({
@@ -52,8 +52,8 @@ const uiSpellings = [
   'jotai',
   'jotai/utils',
   '@tanstack/react-query',
-  '@librechat/client',
-  '@librechat/client/theme.css',
+  '@pico/client',
+  '@pico/client/theme.css',
 ];
 
 const appSpellings = [
@@ -61,14 +61,14 @@ const appSpellings = [
   'src/client/src',
   '~/store',
   '~',
-  '@librechat/frontend',
-  '@librechat/frontend/src/store/filesDialog',
+  '@pico/frontend',
+  '@pico/frontend/src/store/filesDialog',
   '../../../../client/src/hooks',
   '../../../client/src',
   '../../package.json',
 ];
 
-const selfSpellings = ['@librechat/chat', '@librechat/chat/react', '@librechat/chat/components'];
+const selfSpellings = ['@pico/chat', '@pico/chat/react', '@pico/chat/components'];
 
 const cases = (file, specifiers, messageId) =>
   specifiers.flatMap((specifier) =>
@@ -88,7 +88,7 @@ const allowed = (file, specifiers) =>
 tester.run('chat/boundary', chat.rules.boundary, {
   valid: [
     ...allowed('core/streaming/probe.ts', [
-      'librechat-data-provider',
+      'pico-data-provider',
       './types',
       '../types.js',
       '../../core/types',
@@ -104,7 +104,7 @@ tester.run('chat/boundary', chat.rules.boundary, {
       '../core',
       '../components',
     ]),
-    ...allowed('components/Probe.tsx', ['react', '@librechat/client', '../react']),
+    ...allowed('components/Probe.tsx', ['react', '@pico/client', '../react']),
     ...allowed('__tests__/core.spec.ts', ['react']),
     {
       code: "const name = 'react'; export const load = () => import(name);",
@@ -113,20 +113,20 @@ tester.run('chat/boundary', chat.rules.boundary, {
     },
     { code: "import x from '~/store';", filename: path.join(root, 'client/src/x.ts'), options },
     ...[
-      "import { cn } from '@librechat/client'; export const C = () => cn('a');",
-      "import { cn } from '@librechat/client'; export function f() { return cn('a'); }",
-      "import { cn } from '@librechat/client'; export const C = memo(function C() { return cn('a'); });",
-      "import { cn } from '@librechat/client'; class A { value = cn('a'); }",
-      "import type { TShowToast } from '@librechat/client'; export const t = TShowToast;",
+      "import { cn } from '@pico/client'; export const C = () => cn('a');",
+      "import { cn } from '@pico/client'; export function f() { return cn('a'); }",
+      "import { cn } from '@pico/client'; export const C = memo(function C() { return cn('a'); });",
+      "import { cn } from '@pico/client'; class A { value = cn('a'); }",
+      "import type { TShowToast } from '@pico/client'; export const t = TShowToast;",
       "import { cn } from './utils'; export const classes = cn('a');",
-      "import { cn } from '@librechat/client'; export const f = (cn: (v: string) => string) => cn('a');",
+      "import { cn } from '@pico/client'; export const f = (cn: (v: string) => string) => cn('a');",
       "import { memo, createContext } from 'react'; export const C = memo(() => null); export const Ctx = createContext(null);",
       "import { atom } from 'jotai'; import { atomFamily } from 'jotai/utils'; export const a = atom(0); export const f = atomFamily(() => a);",
-      "import { FileSources } from 'librechat-data-provider'; export const icon = (s: string) => ({ [FileSources.local]: 'x' })[s];",
+      "import { FileSources } from 'pico-data-provider'; export const icon = (s: string) => ({ [FileSources.local]: 'x' })[s];",
       "import { Search } from 'lucide-react'; export const icons = { search: Search, list: [Search] };",
     ].map((code) => ({ code, filename: at('components/Probe.tsx'), options })),
     {
-      code: "import { cn } from '@librechat/client'; const classes = cn('a');",
+      code: "import { cn } from '@pico/client'; const classes = cn('a');",
       filename: at('components/__tests__/Probe.spec.tsx'),
       options,
     },
@@ -136,7 +136,7 @@ tester.run('chat/boundary', chat.rules.boundary, {
       options,
     },
     {
-      code: "import { cn } from '@librechat/client'; export const classes = cn('a');",
+      code: "import { cn } from '@pico/client'; export const classes = cn('a');",
       filename: at('components/__mocks__/Probe.tsx'),
       options,
     },
@@ -166,26 +166,26 @@ tester.run('chat/boundary', chat.rules.boundary, {
       code: "import x from 'react';",
       filename: at('core/probe.ts'),
       options: [
-        { sourceRoot: path.join(root, 'packages/chat/src'), packageName: '@librechat/chat' },
+        { sourceRoot: path.join(root, 'packages/chat/src'), packageName: '@pico/chat' },
       ],
       errors: [{ messageId: 'ui' }],
     },
     ...[
-      ["import { cn } from '@librechat/client'; export const classes = cn('a');", 'cn'],
-      ["import { cn as join } from '@librechat/client'; export const classes = join('a');", 'join'],
+      ["import { cn } from '@pico/client'; export const classes = cn('a');", 'cn'],
+      ["import { cn as join } from '@pico/client'; export const classes = join('a');", 'join'],
       [
-        "import * as Client from '@librechat/client'; export const c = Client['cn']('a');",
+        "import * as Client from '@pico/client'; export const c = Client['cn']('a');",
         'Client',
       ],
-      ["import { cva } from '@librechat/client'; export const variants = cva('a', {});", 'cva'],
-      ["import { Store } from '@librechat/client'; export const store = new Store();", 'Store'],
-      ["import { css } from '@librechat/client'; export const rule = css`color: red;`;", 'css'],
-      ["import { cn } from '@librechat/client'; class A { static value = cn('a'); }", 'cn'],
-      ["export const classes = cn('a'); import { cn } from '@librechat/client';", 'cn'],
+      ["import { cva } from '@pico/client'; export const variants = cva('a', {});", 'cva'],
+      ["import { Store } from '@pico/client'; export const store = new Store();", 'Store'],
+      ["import { css } from '@pico/client'; export const rule = css`color: red;`;", 'css'],
+      ["import { cn } from '@pico/client'; class A { static value = cn('a'); }", 'cn'],
+      ["export const classes = cn('a'); import { cn } from '@pico/client';", 'cn'],
       [
-        "import { FileSources } from 'librechat-data-provider'; export const icons = { [FileSources.local]: 'x' };",
+        "import { FileSources } from 'pico-data-provider'; export const icons = { [FileSources.local]: 'x' };",
         'FileSources',
-        'librechat-data-provider',
+        'pico-data-provider',
       ],
       ["import { v4 } from 'uuid'; export const id = v4();", 'v4', 'uuid'],
       [
@@ -194,7 +194,7 @@ tester.run('chat/boundary', chat.rules.boundary, {
         'jotai',
         { loadSafe: [] },
       ],
-    ].flatMap(([code, name, source = '@librechat/client', extra = {}]) =>
+    ].flatMap(([code, name, source = '@pico/client', extra = {}]) =>
       ['components/Probe.tsx', 'react/probe.ts'].map((file) => ({
         code,
         filename: at(file),
