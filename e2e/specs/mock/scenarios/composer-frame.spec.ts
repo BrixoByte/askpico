@@ -13,7 +13,7 @@ test.describe('composer frame', () => {
     page,
   }) => {
     await page.addInitScript(() => {
-      window.addEventListener('librechat:welcome-greeting-settled', () => {
+      window.addEventListener('pico:welcome-greeting-settled', () => {
         document.documentElement.dataset.greetingSettled = 'true';
       });
     });
