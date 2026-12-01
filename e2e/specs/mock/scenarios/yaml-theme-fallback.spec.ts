@@ -94,7 +94,7 @@ test.describe('interface.theme in librechat.yaml', () => {
     expect(outcome.exited).toBeUndefined();
     expect(outcome.interface).toEqual({ modelSelect: true });
     expect(log).toContain(
-      'interface.theme: Unknown bundled theme "clickhous", expected one of: librechat, clickhouse',
+      'interface.theme: Unknown bundled theme "clickhous", expected one of: pico, librechat, clickhouse',
     );
     expect(loadFixture('bundled').outcome.interface?.theme).toBe('clickhouse');
   });

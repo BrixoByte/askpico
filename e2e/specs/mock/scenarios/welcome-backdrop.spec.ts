@@ -15,7 +15,7 @@ test.use({ viewport: { width: 1280, height: 800 } });
 
 const COMPOSER = '#prompt-textarea';
 const BAND = '[data-composer-band]';
-const GREETING_SETTLED = 'librechat:welcome-greeting-settled';
+const GREETING_SETTLED = 'pico:welcome-greeting-settled';
 
 type ThemeChoice = 'clickhouse' | 'default';
 
