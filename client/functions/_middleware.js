@@ -10,7 +10,7 @@
  * Only HTML responses are rewritten; assets pass through untouched.
  */
 
-const DEFAULT_API_ORIGIN = 'https://askpico-newapi-production.up.railway.app';
+const DEFAULT_API_ORIGIN = 'https://back.askpico.app';
 const API_ORIGIN_META_NAMES = ['pico-api-origin', 'librechat-api-origin'];
 const NONCEABLE_TAG_PATTERN = /<(script|link)\b([^>]*)>/gi;
 const NONCE_ATTRIBUTE_PATTERN = /\snonce\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi;
