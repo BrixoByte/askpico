@@ -1,12 +1,12 @@
 # Final split plan: beta deploy
 
-Status date: 2026-11-30. Source of truth for task status: `docs/split/todo.html`. This document turns that checklist into a single deploy plan. It does not replace `IMPLEMENTATION_PLAN.md`, which holds the long-form analysis and risk register.
+Status date: 2026-11-30, revised 2026-12-02. Source of truth for task status: `docs/split/todo.html`. This document turns that checklist into a single deploy plan. It does not replace `IMPLEMENTATION_PLAN.md`, which holds the long-form analysis and risk register.
 
 ## 1. Decided architecture
 
 Owner decisions already recorded in `todo.html`:
 
-- **Direct cross-domain, no proxy** (`D1-04`, 2026-11-29). The browser on `go.askpico.app` calls `api.askpico.app` directly with explicit CORS origins and credentials. No same-site proxy.
+- **Direct cross-domain, no proxy** (`D1-04`, 2026-11-29). The browser on `go.askpico.app` calls `api.askpico.app` directly with explicit CORS origins and credentials. No same-site proxy. **Exception in the repo today:** `client/functions/api/[[path]].js` is a Cloudflare Pages function that proxies `/api/*` to the Railway origin. Early live checks on `askpico-beta.pages.dev` ran through it, so those results do not verify the direct cross-domain path. Before production, either delete this function or record an owner decision to keep it; if it stays, the D1-04 decision and the security docs must be updated together.
 - **Domains** (`D1-05`): frontend `go.askpico.app`, API `api.askpico.app`, admin panel `admin.askpico.app`. The old `chat` subdomain is retired.
 - **Beta scope** (`D1-01`): 107 features ON, 93 OFF (owner confirmed 2026-11-29).
 - **Branch flow** (`D1-02`): test on `beta-test`, then merge tested work into `beta-quick`.
@@ -41,9 +41,10 @@ From `todo.html`:
 
 - **`D3-04`** model selector tiers: blocked on owner decision `O-05`. Tier routing (MOD-02) and quota code are not in the repo.
 - **`D4-01`** Beta OFF gating: done by hand, not by config flag. Code environments still open. The flag registry (`docs/split/phase-4b1-plan.md`) is planned only.
-- **`D3-06`** CSP: no `Content-Security-Policy` header on the Railway API or on `askpico-beta.pages.dev` (2026-11-30). Frontend CSP must be checked on `go.askpico.app` after deploy. `connect-src https:` is broad; tighten later.
+- **`D3-06`** CSP: as of 2026-11-30 no `Content-Security-Policy` header was present on the Railway API or on `askpico-beta.pages.dev`. On 2026-12-02 a per-request CSP nonce middleware for the Pages shell landed (`client/functions/_middleware.js`, commit `9b4ddcd0d`), mirroring the server-side policy in `packages/api/src/security/csp.ts`. Remaining work: verify the served header on the live Pages deployment and on `go.askpico.app` after deploy. `connect-src 'self' https: wss:` is broad; tighten later.
 - **`D4-05`** admin panel points at `api.askpico.app`: separate repo, separate session.
-- **Baseline record:** `todo.html` records B-01 to B-08 as done, but `docs/split/baseline.md` does not exist. `beta-preconditions.md` still says it is missing. Either create `baseline.md` from the B-items or mark the precondition resolved.
+- **Test subdomains:** live testing currently uses temporary subdomains — frontend `wow.askpico.app`, backend `back.askpico.app` (2026-12-02, `todo.html` D5-06). They are test-only and will be replaced by the final three domains.
+- ~~**Baseline record:** `docs/split/baseline.md` does not exist~~ — **resolved.** `docs/split/baseline.md` now exists and records the passing baseline: install, builds, lint, API tests (318 suites, 7430 passed, 0 failed with `MONGOMS_SYSTEM_BINARY` set), backend start, email login, streamed chat (stub and real provider), and admin route checks. `beta-preconditions.md` has been updated to match.
 
 ## 4. Deploy sequence
 
@@ -116,5 +117,5 @@ Pass: each check is recorded in `todo.html` with evidence, or left unchecked wit
 
 - All items in `todo.html` Days 2 to 6 that are in beta scope are checked with evidence.
 - Items not run are left unchecked with the reason.
-- `docs/split/baseline.md` exists or the precondition is marked resolved.
+- `docs/split/baseline.md` exists (done — records the passing baseline).
 - Owner has approved beta scope, branch base, and restore tag.

@@ -119,3 +119,43 @@ These are on the client↔server boundary or persisted state. Renaming without s
 - **B:** spot-check 5 locales; theme picker labels; no stray `LibreChat` in non-test `client/src` grep.
 - **C:** fresh browser profile AND a profile with old `librechat.*` keys both boot fine; `librechat.yaml` still loads; old `LIBRECHAT_*` env still honored; nginx meta injection works with new tag.
 - **D:** `npm run build` root; `npx tsc --noEmit` in `api`, `packages/api`, `packages/client`, `packages/chat`, `packages/data-provider`, `packages/data-schemas`, `client`; `npm run test:client`, `api` jest suites, e2e smoke; grep `librechat` in `src` returns only `@librechat/agents` + intentional compat shims.
+
+## 7. Rebrand verification audit (2026-12-02)
+
+Full-repo audit against every layer above. Result: **core rebrand done; infra and docs layers not done.** Evidence gathered by grep over source, config, CI, and docs.
+
+### Done
+
+| Area | Evidence |
+| --- | --- |
+| Workspace package names | All renamed: `@pico/api`, `@pico/client`, `@pico/chat`, `@pico/data-schemas`, `@pico/channel-gateway`, `pico-data-provider`, `@pico/backend` (api), `@pico/frontend` (client), root `Pico` |
+| Source imports (incl. tests) | Zero `@librechat/*` / `librechat-data-provider` imports in `api`, `client`, `packages` source and spec/test files |
+| Meta tag (Tier C-1) | `pico-api-origin` read first, `librechat-api-origin` legacy fallback (`packages/data-provider/src/api-endpoints.ts`) |
+| Config file (Tier C-5) | `pico.yaml` primary, `librechat.yaml` legacy fallback (`api/server/services/Config/loadCustomConfig.js:10-11`); admin write target is `pico.yaml` |
+| Env vars (Tier C-6) | Dual-read confirmed: `process.env.PICO_*` first, `process.env.LIBRECHAT_*` fallback (e.g. `packages/api/src/agents/execution.ts:283`) |
+| localStorage keys (Tier C-3) | Migration pairs in `client/src/polyfills/storage.ts` (`['librechat', 'pico']`) |
+| Theme (Tier C-4) | `pico` bundled theme, `librechat` kept as lookup alias (`packages/data-provider/src/theme.ts:10`) — intentional shim |
+| Boot globals / index.html | `<title>Pico</title>`, meta description Pico; `__picoBootLang`/`__picoRumQueue` primary with `__lc*` dual assignment |
+| Locale strings | Zero `LibreChat` in `en/translation.json` and all other locale files |
+| Email templates | No `LibreChat` found in email template code |
+| Visible UI | No user-visible `LibreChat` strings in non-test `client/src` (remaining matches are code comments) |
+| `x-librechat-*` headers | Present only as `LEGACY_*` constants alongside new `x-pico-*` names — intentional shim |
+
+### Not done
+
+| Area | Current state | Notes |
+| --- | --- | --- |
+| `README.md` / `README.zh.md` | Full LibreChat branding: librechat.ai links, Discord, YouTube badges | Repo-facing; upstream content never rewritten |
+| `docker-compose.yml` | `registry.librechat.ai/*` images, `librechat-data` volume, `MONGO_URI=.../LibreChat` | DB name stays intentionally (locked decision); registry images are upstream's, but the compose file itself is still upstream-branded dev wiring |
+| `helm/librechat/` | Directory and chart names unchanged | Layer 4 infra, never started |
+| CI workflows | Image names `librechat-dev`/`librechat-dev-api`, artifacts `librechat_api_deps.txt`/`librechat_client_deps.txt`, helm path refs (`dev-images.yml` and others) | Tier D item 3 partially done |
+| Example config | Only `librechat.example.yaml` exists; no `pico.example.yaml` | Config loader accepts both names, but the shipped example still uses the legacy name |
+| MCP config placeholders | `{{LIBRECHAT_USER_ID}}`, `{{LIBRECHAT_BODY_*}}`, `{{LIBRECHAT_OPENID_*}}` are LibreChat-only; no `{{PICO_*}}` dual support | Not in original Tier C scope — needs an owner decision (wire identifier inside user config files) |
+| Code comments | ~24 `LibreChat` mentions in non-test `client/src` | Cosmetic (Layer 5), opportunistic per plan |
+| `docs/` content | LibreChat references throughout | Cosmetic (Layer 5), opportunistic per plan |
+
+### Intentionally kept (locked decisions — do not "fix")
+
+- `@librechat/agents` external npm dependency (v4.2.12, MIT, owned by the LibreChat org).
+- Mongo DB name `LibreChat` in `MONGO_URI` (rename would orphan existing data).
+- `librechat.yaml` fallback loading, `LIBRECHAT_*` env fallback, `x-librechat-*` legacy headers, `librechat` theme alias, `librechat.*` storage-key reads — these are the Tier C compat shims working as designed.
