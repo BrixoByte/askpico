@@ -1,6 +1,6 @@
 # Rebrand plan: LibreChat → Pico
 
-Status: planning doc (read-only audit complete, no code changed yet). Companion files: `docs/split/final-license-commercial.md` (license clearance — **zero blockers**), `docs/split/final-split.md` (deployment split).
+Status: **implemented — Tiers A–D done** on `beta-quick` (visible brand `bfd9719`, package wiring `ab30308`, compat shims + specifier codemod `13c9550`, Tier C compat gap fixes `9eaaa91`, e2e expectation updates `6171bcc`). Verification of the tier checklist below is in progress; deployment split items remain — see `docs/split/todo.html`. Companion files: `docs/split/final-license-commercial.md` (license clearance — **zero blockers**), `docs/split/final-split.md` (deployment split).
 
 ## 0. Audit scale — measured counts
 
@@ -64,7 +64,7 @@ These are on the client↔server boundary or persisted state. Renaming without s
 | **C** | Wire identifiers with **backward-compat shims**: meta tag, `x-librechat-*` headers, localStorage keys (+ migration), `data-theme`, `librechat.yaml` filename (accept both), `LIBRECHAT_*` env vars (read both old + new) | 2–3 days | Medium — needs migration code, else user data breaks |
 | **D** | Package renames `@librechat/*` → `@pico/*`: ~3,500+ import sites via codemod, all manifests/aliases/lockfile, Docker, CI, full regression | 4–7 days | High regression surface |
 
-**Beta plan (decided):** do **Tier A + B now** (low risk, high visibility). **Tier C + D after beta** — purely internal, invisible to users, biggest regression risk.
+**Beta plan (superseded):** the original sequencing was Tier A + B before beta, Tier C + D after. In execution all four tiers landed together on `beta-quick` ahead of the beta deploy, so the compatibility shims Tier C required are already live: `pico.yaml` primary with `librechat.yaml` fallback, `PICO_*` envs preferred with `LIBRECHAT_*` fallback, dual `x-pico-*`/`x-librechat-*` headers, storage-key migration at boot, dual service-worker/RUM/OAuth channel names, and the `pico` bundled theme with `librechat` as a lookup alias.
 
 ## 3. Per-tier work list
 

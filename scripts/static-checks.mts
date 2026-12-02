@@ -1392,6 +1392,31 @@ async function unusedCapacity(target: string, context: CheckContext): Promise<st
 }
 
 /**
+ * The package specifiers the Pico rebrand rewrote without changing what they
+ * resolve to. A base revision still imports the old names, and the old
+ * packages no longer resolve — so linting it verbatim either misses the
+ * design violations the file carried or names components after unresolved
+ * JSX identifiers instead of their dist declarations, and every pre-existing
+ * violation reads as introduced. The comparison asks what the file's
+ * violations were, not what its imports were spelled as, so the base text is
+ * normalized to the specifier the head uses. `@librechat/agents` is
+ * deliberately absent: it is an external package the rebrand kept.
+ */
+const RENAMED_SPECIFIERS: [from: string, to: string][] = [
+  ['@librechat/client', '@pico/client'],
+  ['@librechat/api-client', '@pico/api-client'],
+  ['librechat-data-provider', 'pico-data-provider'],
+];
+
+function normalizeRenamedSpecifiers(source: string): string {
+  let normalized = source;
+  for (const [from, to] of RENAMED_SPECIFIERS) {
+    normalized = normalized.split(from).join(to);
+  }
+  return normalized;
+}
+
+/**
  * The design-rule violations this diff adds to a file that already records some
  * and does not grow its record to cover them. The record is a budget per file
  * and rule, so swapping one raw colour for another keeps the total equal and
@@ -1459,7 +1484,10 @@ async function introducedWithinAllowance(
     const relative = reportedPath(file.filePath);
     const path = renames.get(relative) ?? relative;
     const source = runCommand(GIT, ['show', `${baseRef}:${path}`]);
-    before.set(relative, source.status === 0 ? { path, source: source.stdout } : undefined);
+    before.set(
+      relative,
+      source.status === 0 ? { path, source: normalizeRenamedSpecifiers(source.stdout) } : undefined,
+    );
   }
 
   let lintText: (source: string, options: { filePath: string }) => Promise<LintReport[]>;
