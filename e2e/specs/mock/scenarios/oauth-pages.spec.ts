@@ -1,11 +1,16 @@
 import { expect, test } from '@playwright/test';
-import type { Page } from '@playwright/test';
+import type { BrowserContext, Page } from '@playwright/test';
 
 /**
  * The pages an OAuth popup lands on after an MCP, action or pull request sign-in. The success
  * page counts down and closes itself, so the clock is frozen wherever a test needs the page to
  * stay open.
  */
+
+async function freezeClock(context: BrowserContext): Promise<void> {
+  await context.clock.install();
+  await context.clock.pauseAt(Date.now() + 5000);
+}
 
 /** Opens a page the way a sign-in does: as a popup of the app window, so `window.close` works. */
 async function openPopup(page: Page, path: string) {
@@ -36,7 +41,7 @@ test('the success page names the server and its Close button closes the popup @s
   page,
   context,
 }) => {
-  await context.clock.install();
+  await freezeClock(context);
   const popup = await openPopup(page, '/oauth/success?serverName=GitHub&flow=flow-a');
 
   await expect(popup.getByRole('heading', { level: 1 })).toBeVisible();
@@ -57,7 +62,7 @@ test('the success page shows no server badge when the redirect names none @scena
   page,
   context,
 }) => {
-  await context.clock.install();
+  await freezeClock(context);
   const popup = await openPopup(page, '/oauth/success?flow=flow-a');
 
   await expect(popup.getByRole('heading', { level: 1 })).toBeVisible();
@@ -69,7 +74,7 @@ test('a long server name stays inside the page @scenario:oauth-success-long-name
   page,
   context,
 }) => {
-  await context.clock.install();
+  await freezeClock(context);
   const name = `Ünïcödé 服务器 ${'very-long-action-name-'.repeat(8)}`;
   const popup = await openPopup(page, `/oauth/success?serverName=${encodeURIComponent(name)}`);
 

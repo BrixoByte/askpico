@@ -121,6 +121,7 @@ async function cleanupCredentials(user: User): Promise<void> {
     const doc = await db.collection('users').findOne({ email: user.email });
     if (doc) {
       await db.collection('pluginauths').deleteMany({ userId: doc._id.toString() });
+      await db.collection('keys').deleteMany({ userId: doc._id });
     }
   });
   await cleanupUser(user);
@@ -314,13 +315,17 @@ test.describe('stored credential encryption', () => {
   }) => {
     test.setTimeout(120000);
     const user = newUser('legacy-format');
+    const keyUser = newUser('legacy-key-admin');
     const adminToken = await loginAdmin(request);
     const adminHeaders = { Authorization: `Bearer ${adminToken}` };
     let userId: string | undefined;
+    let keyUserId: string | undefined;
     try {
       const login = await registerAndLogin(request, user);
       userId = login.userId;
       const { token } = login;
+      const keyLogin = await registerAndLogin(request, keyUser);
+      keyUserId = keyLogin.userId;
 
       /** Per-user override, so only this fresh user's writes change format. */
       const put = await request.put(`/api/admin/config/user/${userId}`, {
@@ -352,28 +357,69 @@ test.describe('stored credential encryption', () => {
       expect(await mcpVarIsSet(request, token)).toBe(true);
       await expectMcpConnects(request, token);
 
-      /** The user provider key route reads the same override. */
+      /** Provider keys are admin-only; a non-admin write is rejected before the format path. */
       const keyName = `e2e-legacy-key-${randomUUID()}`;
-      const keyPut = await request.put('/api/keys', {
+      const userKeyPut = await request.put('/api/keys', {
         headers: { Authorization: `Bearer ${token}` },
         data: { name: keyName, value: 'e2e-provider-key' },
       });
-      expect(keyPut.status()).toBe(201);
+      expect(userKeyPut.status()).toBe(403);
+
+      const promoted = await withMongo(async (db) => {
+        const result = await db
+          .collection('users')
+          .updateOne({ _id: new ObjectId(keyLogin.userId) }, { $set: { role: 'ADMIN' } });
+        return result.modifiedCount;
+      });
+      expect(promoted).toBe(1);
+
+      const keyOverride = await request.put(`/api/admin/config/user/${keyUserId}`, {
+        headers: adminHeaders,
+        data: { overrides: { credentials: { writeFormat: 'legacy' } } },
+      });
+      expect([200, 201], await keyOverride.text()).toContain(keyOverride.status());
+
+      /** The key route reads the same override once its cache invalidation lands. */
+      await expect
+        .poll(
+          async () => {
+            const keyPut = await request.put('/api/keys', {
+              headers: { Authorization: `Bearer ${keyLogin.token}` },
+              data: { name: keyName, value: 'e2e-provider-key' },
+            });
+            if (keyPut.status() !== 201) {
+              return keyPut.status();
+            }
+            const value = await withMongo(async (db) => {
+              const doc = await db
+                .collection('keys')
+                .findOne({ userId: new ObjectId(keyLogin.userId), name: keyName });
+              return (doc as { value?: string } | null)?.value ?? '';
+            });
+            return LEGACY_FORMAT.test(value) ? 'legacy' : value;
+          },
+          { timeout: 30000, intervals: [500, 1000, 2000] },
+        )
+        .toBe('legacy');
+
       const keyValue = await withMongo(async (db) => {
         const doc = await db
           .collection('keys')
-          .findOne({ userId: new ObjectId(userId), name: keyName });
+          .findOne({ userId: new ObjectId(keyLogin.userId), name: keyName });
         return (doc as { value?: string } | null)?.value ?? '';
       });
       expect(keyValue).toMatch(LEGACY_FORMAT);
     } finally {
-      if (userId) {
-        const del = await request.delete(`/api/admin/config/user/${userId}`, {
-          headers: adminHeaders,
-        });
-        expect([200, 204, 404]).toContain(del.status());
+      for (const principal of [userId, keyUserId]) {
+        if (principal) {
+          const del = await request.delete(`/api/admin/config/user/${principal}`, {
+            headers: adminHeaders,
+          });
+          expect([200, 204, 404]).toContain(del.status());
+        }
       }
       await cleanupCredentials(user);
+      await cleanupCredentials(keyUser);
     }
   });
 });
