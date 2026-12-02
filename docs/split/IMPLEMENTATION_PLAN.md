@@ -6,6 +6,8 @@ Status of this document: read-only analysis. No source, config, or dependency fi
 
 Line numbers refer to the files as they exist on branch `main` at commit `4700c44`.
 
+Note (2026-12-02): this analysis predates the Pico rebrand. Package names in the repo are now `@pico/api`, `@pico/client`, `@pico/chat`, `@pico/data-schemas` and `pico-data-provider` (see `docs/split/changetopico.md`); the `@librechat/*` and `librechat-data-provider` names below refer to the same packages. Wire identifiers now prefer `pico-*` names with `librechat-*` fallback.
+
 ---
 
 ## Repository inventory
