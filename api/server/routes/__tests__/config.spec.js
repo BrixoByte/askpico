@@ -394,6 +394,15 @@ describe('GET /api/config', () => {
       expect(response.body).toHaveProperty('serverDomain');
     });
 
+    it('should default the app title to Pico', async () => {
+      mockGetAppConfig.mockResolvedValue(baseAppConfig);
+      const app = createApp(null);
+
+      const response = await request(app).get('/api/config');
+
+      expect(response.body.appTitle).toBe('Pico');
+    });
+
     it('should expose the effective two-factor enforcement policy', async () => {
       mockGetAppConfig.mockResolvedValue(baseAppConfig);
       process.env.ENFORCE_TWO_FACTOR_AUTHENTICATION = 'true';
