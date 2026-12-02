@@ -1,5 +1,5 @@
 /**
- * Pages middleware: per-request CSP nonce for the SPA shell.
+ * Pages middleware: per-request CSP nonce and runtime API origin for the SPA shell.
  *
  * Mirrors the server-side policy in packages/api/src/security/csp.ts so the
  * statically hosted frontend gets the same protection the Express shell would
@@ -7,14 +7,59 @@
  * and module preload links, with 'strict-dynamic' covering the module graph
  * those bootstrap scripts pull in.
  *
- * Only HTML responses are rewritten; assets and proxied API responses pass
- * through untouched.
+ * Only HTML responses are rewritten; assets pass through untouched.
  */
 
+const DEFAULT_API_ORIGIN = 'https://askpico-newapi-production.up.railway.app';
+const API_ORIGIN_META_NAMES = ['pico-api-origin', 'librechat-api-origin'];
 const NONCEABLE_TAG_PATTERN = /<(script|link)\b([^>]*)>/gi;
 const NONCE_ATTRIBUTE_PATTERN = /\snonce\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi;
 const REL_PATTERN = /\srel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i;
 const AS_SCRIPT_PATTERN = /\sas\s*=\s*(?:"script"|'script'|script\b)/i;
+
+function escapeHtmlAttribute(value) {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function resolveApiOrigin(value) {
+  const raw = value?.trim();
+  if (!raw) {
+    return undefined;
+  }
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error(`API_ORIGIN is not a valid URL: ${raw}`);
+  }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+    throw new Error(`API_ORIGIN must be http(s): ${raw}`);
+  }
+  if (url.pathname !== '/' && url.pathname !== '') {
+    throw new Error(`API_ORIGIN must not include a path: ${raw}`);
+  }
+  url.search = '';
+  url.hash = '';
+  return url.toString().replace(/\/$/, '');
+}
+
+function injectApiOrigin(html, value) {
+  const origin = resolveApiOrigin(value);
+  if (!origin) {
+    return html;
+  }
+  if (API_ORIGIN_META_NAMES.some((name) => html.includes(`name="${name}"`))) {
+    return html;
+  }
+  const tags = API_ORIGIN_META_NAMES.map(
+    (name) => `<meta name="${name}" content="${escapeHtmlAttribute(origin)}">`,
+  ).join('');
+  return html.replace(/<head([^>]*)>/i, `<head$1>${tags}`);
+}
 
 function isScriptPreload(attributes) {
   const match = REL_PATTERN.exec(attributes);
@@ -77,7 +122,8 @@ export async function onRequest(context) {
   }
 
   const nonce = generateNonce();
-  const html = applyCspNonce(await response.text(), nonce);
+  const apiOrigin = context.env?.API_ORIGIN || DEFAULT_API_ORIGIN;
+  const html = injectApiOrigin(applyCspNonce(await response.text(), nonce), apiOrigin);
 
   const headers = new Headers(response.headers);
   headers.set('Content-Security-Policy', buildCspHeader(nonce));
