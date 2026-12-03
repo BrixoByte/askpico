@@ -38,6 +38,32 @@ jobs:
           compression-level: 0
           if-no-files-found: error
 
+      - name: Upload to Cloudflare R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          set -euo pipefail
+          aws s3 cp "$BACKUP_FILE" "s3://askpico-backups/mongo/$BACKUP_FILE" --endpoint-url "$R2_ENDPOINT" --no-progress
+          echo "uploaded to r2: mongo/$BACKUP_FILE"
+
+      - name: Prune R2 backups older than 60 days
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: https://${{ secrets.CLOUDFLARE_ACCOUNT_ID }}.r2.cloudflarestorage.com
+        run: |
+          set -euo pipefail
+          cutoff="$(date -u -d '60 days ago' +%Y-%m-%d)"
+          aws s3 ls "s3://askpico-backups/mongo/" --endpoint-url "$R2_ENDPOINT" | awk '{print $4}' | grep '^librechat-' | while read -r f; do
+            day="$(echo "$f" | sed -E 's/librechat-([0-9]{4}-[0-9]{2}-[0-9]{2}).*/\1/')"
+            if [[ "$day" < "$cutoff" ]]; then
+              aws s3 rm "s3://askpico-backups/mongo/$f" --endpoint-url "$R2_ENDPOINT" && echo "pruned $f"
+            fi
+          done
+          echo "r2 prune complete"
+
       - name: Prune artifacts older than 30 days
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
