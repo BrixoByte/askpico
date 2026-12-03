@@ -1,0 +1,52 @@
+name: MongoDB Backup
+
+on:
+  schedule:
+    # 07:00 PKT / 07:30 IST = 02:00 UTC daily
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install mongodb-database-tools
+        run: |
+          curl -fsSL "https://fastdl.mongodb.org/tools/db/mongodb-database-tools-ubuntu2204-x86_64-100.10.0.tgz" -o tools.tgz
+          tar xzf tools.tgz
+          sudo cp mongodb-database-tools-ubuntu2204-x86_64-100.10.0/bin/mongodump /usr/local/bin/
+          mongodump --version | head -1
+
+      - name: Dump LibreChat database
+        env:
+          MONGO_BACKUP_URI: ${{ secrets.MONGO_BACKUP_URI }}
+        run: |
+          set -euo pipefail
+          stamp="$(date -u +%Y-%m-%dT%H%MZ)"
+          echo "backup stamp: $stamp"
+          mongodump --uri="$MONGO_BACKUP_URI" --db=LibreChat --gzip --archive="librechat-$stamp.gz"
+          ls -lh "librechat-$stamp.gz"
+          echo "BACKUP_FILE=librechat-$stamp.gz" >> "$GITHUB_ENV"
+
+      - name: Upload artifact (30 day retention)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_FILE }}
+          path: ${{ env.BACKUP_FILE }}
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Prune artifacts older than 30 days
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cutoff="$(date -u -d '30 days ago' +%Y-%m-%dT%H:%M:%SZ)"
+          gh api "repos/${{ github.repository }}/actions/artifacts?per_page=100" --paginate \
+            --jq '.artifacts[] | select(.name | startswith("librechat-")) | select(.created_at < "'"$cutoff"'") | .id' \
+          | while read -r id; do
+              [ -n "$id" ] && gh api --method DELETE "repos/${{ github.repository }}/actions/artifacts/$id" || true
+            done
+          echo "prune complete"
