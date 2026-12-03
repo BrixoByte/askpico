@@ -22,6 +22,11 @@ jest.mock('pico-data-provider', () => {
   return { ...actual, dataService: { ...actual.dataService } };
 });
 
+jest.mock('~/hooks/Roles/useHasAccess', () => ({
+  __esModule: true,
+  default: () => true,
+}));
+
 const ready: TCodeEnvironmentStatusResponse = {
   environmentId: 'vm',
   status: 'ready',
