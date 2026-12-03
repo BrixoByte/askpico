@@ -203,3 +203,7 @@ scripts/activity-labels/results/
 
 # Mutation testing sandboxes
 .stryker-tmp/
+
+# Owner scratch-planning docs (local working copies, not shipped)
+docs/Temp-Docs/
+docs/Temp Docs/
