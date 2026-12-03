@@ -39,6 +39,7 @@ jest.mock('~/server/middleware', () => ({
   promptResolveLimiter: jest.fn((_req, _res, next) => next()),
   requireJwtAuth: jest.fn((_req, _res, next) => next()),
   configMiddleware: jest.fn((_req, _res, next) => next()),
+  requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
 }));
 
 describe('Prompts consumers', () => {

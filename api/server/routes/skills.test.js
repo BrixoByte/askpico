@@ -101,6 +101,7 @@ jest.mock('~/models', () => {
 jest.mock('~/server/middleware', () => ({
   requireJwtAuth: (req, res, next) => next(),
   canAccessSkillResource: jest.requireActual('~/server/middleware').canAccessSkillResource,
+  requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
 }));
 
 let app;

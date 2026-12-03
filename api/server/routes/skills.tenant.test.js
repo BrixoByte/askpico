@@ -81,6 +81,7 @@ jest.mock('~/server/middleware', () => {
       tenantStorage.run({ tenantId }, async () => next());
     },
     canAccessSkillResource: actual.canAccessSkillResource,
+    requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
   };
 });
 
