@@ -134,6 +134,14 @@ COPY --from=api-package-build /app/packages/api/dist ./packages/api/dist
 
 # API-only image: no client dist. Run with SERVE_FRONTEND=false.
 FROM api-base AS api-only
+# The `/images/` route serves uploads through `client/public/images` even when the
+# frontend is disabled, so the upload volume needs the same symlink and ownership
+# handoff the full image gets from the classic Dockerfile.
+RUN apk add --no-cache su-exec && \
+    mkdir -p /app/client/public /app/uploads /app/logs && \
+    ln -s /app/uploads/images /app/client/public/images
+COPY utils/docker/entrypoint.sh /usr/local/bin/pico-entrypoint
+RUN chmod 755 /usr/local/bin/pico-entrypoint
 # Propagate build metadata into runtime env so /api/config can expose it.
 # Declared here (after the heavy install/copy steps) so that commit/date
 # changing on every CI run does not bust the cache for those layers.
@@ -146,6 +154,7 @@ ENV BUILD_DATE=${BUILD_DATE}
 WORKDIR /app/api
 EXPOSE 3080
 ENV HOST=0.0.0.0
+ENTRYPOINT ["/usr/local/bin/pico-entrypoint"]
 CMD ["node", "server/index.js"]
 
 # Production API image (includes client dist). Must stay the last stage: it is the default build target.
