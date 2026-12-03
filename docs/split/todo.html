@@ -242,7 +242,7 @@
   <div class="phase-head"><div><h2>Phase C: Beta Launch hardening</h2><p class="sub">Branch <code>beta-launch</code>. Only tested builds.</p></div><span class="sub">about 8 days (WS-5)</span></div>
   <ul class="tasks">
     <li><input type="checkbox" id="c-1" checked><label for="c-1"><span class="id">C-01</span>Mongo Atlas or Railway Mongo production setup<span class="tag minor">Minor</span></label></li>
-    <li><input type="checkbox" id="c-2"><label for="c-2"><span class="id">C-02</span>Monitoring and alerting basics<span class="tag normal">Normal</span></label></li>
+    <li><input type="checkbox" id="c-2"><label for="c-2"><span class="id">C-02</span>Monitoring and alerting basics<span class="tag normal">Normal</span><span class="note">2026-12-03 partial: API Prometheus metrics endpoint live — <code>/metrics</code> returns 959 metric lines (process CPU/memory/event-loop plus app metrics) with Bearer auth; <code>METRICS_SECRET</code> configured on Railway, unauthorized requests get 401. Railway dashboard covers CPU/memory/restart/deploy observability. Open: alerting — no alertmanager/uptime consumer wired yet; post-launch decide whether Railway notifications suffice or an external uptime ping on /health is wanted.</span></label></li>
     <li><input type="checkbox" id="c-3"><label for="c-3"><span class="id">C-03</span>Backup schedule (automatic) and restore test<span class="tag normal">Normal</span></label></li>
     <li><input type="checkbox" id="c-4"><label for="c-4"><span class="id">C-04</span>Go or no-go gate against roadmap Gate 6<span class="tag minor">Minor</span></label></li>
   </ul>
