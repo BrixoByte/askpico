@@ -220,6 +220,38 @@ jobs:
           tags: librechat-api-only-smoke:ci
           cache-from: type=gha,scope=docker-smoke-api
 
+      - name: Boot api-only image against MongoDB and poll /readyz
+        run: |
+          set -u
+          docker network create lc-smoke-api-only
+          docker run -d --name lc-mongo-api-only --network lc-smoke-api-only mongo:8.0.20
+          docker run -d --name lc-api-only --network lc-smoke-api-only -p 3081:3080             -e HOST=0.0.0.0 -e PORT=3080             -e NODE_ENV=production             -e SERVE_FRONTEND=false             -e MONGO_URI=mongodb://lc-mongo-api-only:27017/LibreChat             -e CREDS_KEY=0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef             -e CREDS_IV=0123456789abcdef0123456789abcdef             -e JWT_SECRET=docker-smoke-jwt-secret             -e JWT_REFRESH_SECRET=docker-smoke-jwt-refresh-secret             -e SEARCH=false             librechat-api-only-smoke:ci
+
+          healthy=""
+          for i in $(seq 1 60); do
+            if [ "$(docker inspect -f '{{.State.Running}}' lc-api-only 2>/dev/null)" != "true" ]; then
+              echo "::error::api-only container exited during startup (exit code $(docker inspect -f '{{.State.ExitCode}}' lc-api-only 2>/dev/null))"
+              break
+            fi
+            if [ "$(curl -sS -o /dev/null -w '%{http_code}' http://localhost:3081/readyz 2>/dev/null || true)" = "200" ]; then
+              healthy="yes"
+              echo "api-only /readyz returned 200 — split image boots standalone."
+              break
+            fi
+            sleep 2
+          done
+
+          echo "----- last 60 lines of api-only container logs -----"
+          docker logs lc-api-only 2>&1 | tail -60 || true
+          echo "------------------------------------------------------"
+          docker rm -f lc-api-only lc-mongo-api-only >/dev/null 2>&1 || true
+          docker network rm lc-smoke-api-only >/dev/null 2>&1 || true
+
+          if [ -z "$healthy" ]; then
+            echo "::error::api-only image failed to reach a ready /readyz within timeout"
+            exit 1
+          fi
+
       - name: Verify api-only image ships no client dist
         run: |
           if docker run --rm --entrypoint ls librechat-api-only-smoke:ci /app/client/public 2>/dev/null | grep -q '^images$'; then
