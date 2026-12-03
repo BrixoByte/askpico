@@ -18,6 +18,11 @@ jest.mock('pico-data-provider', () => {
   };
 });
 
+jest.mock('~/hooks/Roles/useHasAccess', () => ({
+  __esModule: true,
+  default: () => true,
+}));
+
 /**
  * Root feeds this map straight into `AgentsMapContext.Provider`, so its
  * referential stability decides whether every consumer — message rows,
