@@ -4,7 +4,7 @@
 FROM docker.io/library/node:24.22.3-alpine AS node
 
 RUN apk upgrade --no-cache
-RUN apk add --no-cache bash jemalloc
+RUN apk add --no-cache bash jemalloc su-exec
 RUN apk add --no-cache python3 py3-pip uv
 
 # Set environment variable to use jemalloc
@@ -39,7 +39,7 @@ RUN \
     # Allow mounting of these files, which have no default
     touch .env ; \
     # Create directories for the volumes to inherit the correct permissions
-    mkdir -p /app/client/public/images /app/logs /app/uploads /app/skill /app/data ; \
+    mkdir -p /app/logs /app/uploads /app/skill /app/data ; \
     chmod 1777 /app/data ; \
     npm config set fetch-retry-maxtimeout 600000 ; \
     npm config set fetch-retries 5 ; \
@@ -78,6 +78,12 @@ ENV BUILD_BRANCH=${BUILD_BRANCH}
 ENV BUILD_DATE=${BUILD_DATE}
 
 # Node API setup
+USER root
+RUN rm -rf /app/client/public/images && \
+    ln -s /app/uploads/images /app/client/public/images && \
+    cp /app/utils/docker/entrypoint.sh /usr/local/bin/pico-entrypoint && \
+    chmod 755 /usr/local/bin/pico-entrypoint
+ENTRYPOINT ["/usr/local/bin/pico-entrypoint"]
 EXPOSE 3080
 ENV HOST=0.0.0.0
 CMD ["npm", "run", "backend"]
