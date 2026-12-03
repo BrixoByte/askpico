@@ -684,11 +684,13 @@ describe('createDeploymentSkillMethods', () => {
 
   it('waits to return older deployment rows until the DB page boundary advances', async () => {
     const root = await makeTempRoot();
-    await writeDeploymentSkill(root, {
+    const skillDir = await writeDeploymentSkill(root, {
       skillsDir: 'config/skills',
       name: 'analysis-kit',
       alwaysApply: false,
     });
+    const deploymentMtime = new Date('2026-11-01T00:00:00.000Z');
+    await fs.promises.utimes(path.join(skillDir, 'SKILL.md'), deploymentMtime, deploymentMtime);
     await initializeDeploymentSkills({
       projectRoot: root,
       env: { [DEPLOYMENT_SKILLS_DIR_ENV]: 'config/skills' },

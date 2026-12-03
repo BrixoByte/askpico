@@ -52,6 +52,7 @@ jest.mock('~/server/middleware', () => ({
   checkBan: (_req, _res, next) => next(),
   uaParser: (_req, _res, next) => next(),
   canAccessResource: jest.requireActual('~/server/middleware').canAccessResource,
+  requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
 }));
 
 const { configMiddleware } = require('~/server/middleware');
