@@ -12,6 +12,11 @@ jest.mock('pico-data-provider', () => {
   return { ...actual, dataService: { ...actual.dataService, listAgents: jest.fn() } };
 });
 
+jest.mock('~/hooks/Roles/useHasAccess', () => ({
+  __esModule: true,
+  default: () => true,
+}));
+
 const config = {
   modelSpecs: {
     list: [
