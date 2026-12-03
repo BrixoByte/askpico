@@ -79,7 +79,7 @@ api/tsconfig.json
 .flooignore
 
 #config file
-librechat.yaml
+pico.yaml
 librechat.yml
 
 # Environment

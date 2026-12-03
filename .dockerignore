@@ -10,7 +10,7 @@
 data-node
 meili_data*
 librechat*
-!librechat.yaml
+!pico.yaml
 Dockerfile*
 docs
 

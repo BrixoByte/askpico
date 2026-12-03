@@ -4,7 +4,7 @@ services:
   api:
     image: ghcr.io/librechat-ai/librechat:${LIBRECHAT_IMAGE_TAG:-latest}
     volumes:
-      - ./librechat.yaml:/app/librechat.yaml:ro
+      - ./pico.yaml:/app/pico.yaml:ro
     healthcheck:
       test:
         [
