@@ -1,12 +1,12 @@
 # Final split plan: beta deploy
 
-Status date: 2026-11-30, revised 2026-12-02. Source of truth for task status: `docs/split/todo.html`. This document turns that checklist into a single deploy plan. It does not replace `IMPLEMENTATION_PLAN.md`, which holds the long-form analysis and risk register.
+Status date: 2026-12-03. Source of truth for task status: `docs/split/todo.html`. This document turns that checklist into a single deploy plan. It does not replace `IMPLEMENTATION_PLAN.md`, which holds the long-form analysis and risk register.
 
 ## 1. Decided architecture
 
 Owner decisions already recorded in `todo.html`:
 
-- **Direct cross-domain, no proxy** (`D1-04`, 2026-11-29). The browser on `go.askpico.app` calls `api.askpico.app` directly with explicit CORS origins and credentials. No same-site proxy. The former Cloudflare Pages `/api/*` proxy was removed on 2026-12-02; the Pages middleware now injects the runtime API-origin meta tags into the shell. Verified on `askpico-beta.pages.dev` on 2026-12-03: the shell points at `https://api.askpico.app`, browser resource loading calls `https://api.askpico.app/api/*` directly, and the API returns credentialed CORS for the Pages origin.
+- **Direct cross-domain, no proxy** (`D1-04`, 2026-11-29). The browser on `go.askpico.app` calls `api.askpico.app` directly with explicit CORS origins and credentials. No same-site proxy. The former Cloudflare Pages `/api/*` proxy was removed on 2026-12-02; the Pages middleware now injects the runtime API-origin meta tags into the shell. Verified on `go.askpico.app` on 2026-12-03: the shell points at `https://api.askpico.app`, browser resource loading calls `https://api.askpico.app/api/config`, `/api/auth/refresh` and `/api/banner` directly, and no Pages `/api/*` proxy is used.
 - **Domains** (`D1-05`): frontend `go.askpico.app`, API `api.askpico.app`, admin panel `admin.askpico.app`. The old `chat` subdomain is retired.
 - **Beta scope** (`D1-01`): 107 features ON, 93 OFF (owner confirmed 2026-11-29).
 - **Branch flow** (`D1-02`): test on `beta-test`, then merge tested work into `beta-quick`.
@@ -16,7 +16,7 @@ Target topology:
 | Component | Host | Built from | Serves |
 | --- | --- | --- | --- |
 | API (Express) | `api.askpico.app` (Railway) | `Dockerfile.multi`, target `api-only`, `SERVE_FRONTEND=false` | `/api/*`, `/oauth`, `/health`, `/livez`, `/readyz`, `/metrics`. Returns 404 for `/` |
-| Frontend (static SPA) | `go.askpico.app` (static host, currently `askpico-beta.pages.dev` as a test target) | `client/dist` | Vite SPA. Reads API origin at runtime |
+| Frontend (static SPA) | `go.askpico.app` (Cloudflare Pages project `askpico-beta`) | `client/dist` | Vite SPA. Reads API origin at runtime |
 | Admin panel | `admin.askpico.app` (separate repo `f:\Developer\Temp\admin-panel`) | Its own build | Calls `api.askpico.app` admin routes |
 | MongoDB | Atlas or Railway | n/a | All persistent data (`MONGO_URI`) |
 
@@ -36,14 +36,14 @@ From `todo.html`:
   - `D3-05` Beta OFF UI entries hidden in `registry.tsx`. Registry spec 44/44. Not checked in browser.
   - `D3-07` login, send, stop, regenerate, edit pass locally. Not run on `go.askpico.app`.
 - **Day 4:** `D4-01` partial. `USER.MCP_SERVERS.USE` off in DB, `/api/keys` admin-only in code, agents return 403 for USER.
+- **2026-12-03 production cutover:** `go.askpico.app` is attached to the correct Pages project and serves the current Pico shell; `auth.askpico.app` remains on the separate auth project. The admin panel is deployed on Railway at `admin.askpico.app` and points server-side at `https://api.askpico.app`. Railway volume `askpico-newapi-volume` is attached at `/app/uploads` with status Ready. Production CORS is hardened to only `https://go.askpico.app` and `https://admin.askpico.app`; `DOMAIN_CLIENT=https://go.askpico.app`.
 
 ## 3. Open items (blocking or pending)
 
 - **`D3-04`** model selector tiers: blocked on owner decision `O-05`. Tier routing (MOD-02) and quota code are not in the repo.
 - **`D4-01`** Beta OFF gating: done by hand, not by config flag. Code environments still open. The flag registry (`docs/split/phase-4b1-plan.md`) is planned only.
-- **`D3-06`** CSP: as of 2026-11-30 no `Content-Security-Policy` header was present on the Railway API or on `askpico-beta.pages.dev`. On 2026-12-02 a per-request CSP nonce middleware for the Pages shell landed (`client/functions/_middleware.js`, commit `9b4ddcd0d`), mirroring the server-side policy in `packages/api/src/security/csp.ts`. Verified on the live Pages deployment: the header is present, the HTML script nonce matches the header nonce, and the nonce rotates per request. Remaining work: verify on `go.askpico.app` after deploy. `connect-src 'self' https: wss:` is broad; tighten later.
-- **`D4-05`** admin panel points at `api.askpico.app`: separate repo, separate session.
-- **Test subdomains:** live testing currently uses the temporary frontend subdomain `wow.askpico.app` and the beta Pages hostname `askpico-beta.pages.dev`. The backend test subdomain `back.askpico.app` was retired on 2026-12-03; the API now uses the final domain `https://api.askpico.app`, with a valid Railway certificate and `serverDomain` verified.
+- **Real authenticated SSE:** verified on 2026-12-03 with OpenRouter `anthropic/claude-haiku-5.5` from `go.askpico.app`; `/api/agents/chat/stream/...` returned 200 as `text/event-stream` with progressive XHR growth, and the final answer rendered in the browser.
+- **Resolved 2026-12-03:** `go.askpico.app` CSP and direct API access are verified; the admin panel is deployed and pointed at `api.askpico.app`; the upload volume exists; production CORS is hardened. The backend test subdomain `back.askpico.app` was retired, and the API uses the final domain `https://api.askpico.app` with a valid Railway certificate and `serverDomain` verified. `wow.askpico.app` and `askpico-beta.pages.dev` are no longer allowed CORS origins.
 - ~~**Baseline record:** `docs/split/baseline.md` does not exist~~ — **resolved.** `docs/split/baseline.md` now exists and records the passing baseline: install, builds, lint, API tests (318 suites, 7430 passed, 0 failed with `MONGOMS_SYSTEM_BINARY` set), backend start, email login, streamed chat (stub and real provider), and admin route checks. `beta-preconditions.md` has been updated to match.
 
 ## 4. Deploy sequence
