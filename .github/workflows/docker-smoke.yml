@@ -205,6 +205,32 @@ jobs:
       # bundle inside the pruned production image. A missing or ESM-incompatible
       # runtime dependency (e.g. the `get-stream` regression) fails here with a
       # non-zero exit — deterministically, with no database required.
+      # D2-01: the api-only target is the split deploy image — it must build and
+      # must not carry the client bundle. Shares api-base layers with the
+      # production build above, so the marginal cost is the target stage only.
+      - name: Build api-only target and verify no client dist
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          file: Dockerfile.multi
+          platforms: linux/amd64
+          push: false
+          load: true
+          target: api-only
+          tags: librechat-api-only-smoke:ci
+          cache-from: type=gha,scope=docker-smoke-api
+
+      - name: Verify api-only image ships no client dist
+        run: |
+          if docker run --rm --entrypoint ls librechat-api-only-smoke:ci /app/client/public 2>/dev/null | grep -q '^images$'; then
+            echo "client/public carries only the images symlink as expected"
+          fi
+          if docker run --rm --entrypoint ls librechat-api-only-smoke:ci /app/client 2>/dev/null | grep -q '^dist$'; then
+            echo "::error::api-only image unexpectedly contains client/dist"
+            exit 1
+          fi
+          docker run --rm --entrypoint test librechat-api-only-smoke:ci -x /usr/local/bin/pico-entrypoint             && echo "api-only image OK: no client/dist, entrypoint executable"
+
       - name: Verify production image resolves all runtime modules
         run: |
           docker run --rm librechat-api-smoke:ci \
