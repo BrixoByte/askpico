@@ -4894,6 +4894,29 @@ export const persistenceConfigSchema = z
 export const DEFAULT_CONFIG_CACHE_MAX_BYTES = 16 * 1024 * 1024;
 export const DEFAULT_CONFIG_CACHE_MAX_ENTRIES = 1000;
 
+/** Beta feature-gate overrides. Every flag is optional and unset means no change:
+ * the resolver falls back to the registry betaDefault. Managed through the admin
+ * config API (section-based overrides), not edited by hand. Unknown keys are
+ * rejected so a typo cannot silently look like a gate that is off. */
+export const featuresSchema = z
+  .object({
+    agents: z.boolean().optional(),
+    mcpServers: z.boolean().optional(),
+    webSearch: z.boolean().optional(),
+    stt: z.boolean().optional(),
+    tts: z.boolean().optional(),
+    channels: z.boolean().optional(),
+    imageGen: z.boolean().optional(),
+    socialLogin: z.boolean().optional(),
+    ldapSaml: z.boolean().optional(),
+    vectorMemory: z.boolean().optional(),
+    codeInterpreter: z.boolean().optional(),
+    userApiKeys: z.boolean().optional(),
+    customEndpoints: z.boolean().optional(),
+    projects: z.boolean().optional(),
+  })
+  .strict();
+
 export const configSchema = z.object({
   persistence: persistenceConfigSchema,
   version: z.string(),
@@ -4907,6 +4930,7 @@ export const configSchema = z.object({
     })
     .optional(),
   cache: z.boolean().default(true),
+  features: featuresSchema.optional(),
   roleCache: roleCacheConfigSchema.optional(),
   configCache: z
     .object({
