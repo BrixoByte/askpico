@@ -22,6 +22,8 @@ Target topology:
 
 Note: the monolith image (`api-build` target) remains the fallback. It is not the beta target.
 
+Current implementation note: Railway currently builds the root `Dockerfile` with `SERVE_FRONTEND=false`; the optimized `Dockerfile.multi` `api-only` target is still the follow-up tracked by `D5-02`. Since 2026-12-03 the root image starts through `utils/docker/entrypoint.sh`, which prepares `/app/uploads`, maps `/app/client/public/images` into that volume, and drops the application process to `node` with `su-exec`.
+
 ## 2. What is already done
 
 From `todo.html`:
@@ -36,14 +38,13 @@ From `todo.html`:
   - `D3-05` Beta OFF UI entries hidden in `registry.tsx`. Registry spec 44/44. Not checked in browser.
   - `D3-07` login, send, stop, regenerate, edit pass locally. Not run on `go.askpico.app`.
 - **Day 4:** `D4-01` partial. `USER.MCP_SERVERS.USE` off in DB, `/api/keys` admin-only in code, agents return 403 for USER.
-- **2026-12-03 production cutover:** `go.askpico.app` is attached to the correct Pages project and serves the current Pico shell; `auth.askpico.app` remains on the separate auth project. The admin panel is deployed on Railway at `admin.askpico.app` and points server-side at `https://api.askpico.app`. Railway volume `askpico-newapi-volume` is attached at `/app/uploads` with status Ready; after setting Railway's documented `RAILWAY_RUN_UID=0` volume-permission override, a production upload smoke returned 200 and the file survived an API restart. Production CORS is hardened to only `https://go.askpico.app` and `https://admin.askpico.app`; `DOMAIN_CLIENT=https://go.askpico.app`.
+- **2026-12-03 production cutover:** `go.askpico.app` is attached to the correct Pages project and serves the current Pico shell; `auth.askpico.app` remains on the separate auth project. The admin panel is deployed on Railway at `admin.askpico.app` and points server-side at `https://api.askpico.app`. Railway volume `askpico-newapi-volume` is attached at `/app/uploads` with status Ready. Text and image uploads now persist across redeploys: image output is symlinked into the volume, the entrypoint migrates the root-owned mount to `node` ownership and then drops privileges, and `RAILWAY_RUN_UID` has been removed. Production CORS is hardened to only `https://go.askpico.app` and `https://admin.askpico.app`; `DOMAIN_CLIENT=https://go.askpico.app`.
 
 ## 3. Open items (blocking or pending)
 
 - **`D3-04`** model selector tiers: blocked on owner decision `O-05`. Tier routing (MOD-02) and quota code are not in the repo.
-- **Runtime user hardening:** Railway volumes mount root-owned, so `RAILWAY_RUN_UID=0` is currently set on `askpico-newapi` to make `/app/uploads` writable. This is Railway's documented workaround, but it runs the main process as UID 0. A safer follow-up is a container entrypoint that starts as root only long enough to chown the mount and then drops to `node`.
 - **`D4-01`** Beta OFF gating: done by hand, not by config flag. Code environments still open. The flag registry (`docs/split/phase-4b1-plan.md`) is planned only.
-- **Resolved 2026-12-03:** `go.askpico.app` CSP and direct API access are verified; real authenticated SSE is verified with OpenRouter `anthropic/claude-haiku-5.5`; the admin panel is deployed and pointed at `api.askpico.app`; the upload volume is writable and persistence is verified across an API restart; production CORS is hardened. The backend test subdomain `back.askpico.app` was retired, and the API uses the final domain `https://api.askpico.app` with a valid Railway certificate and `serverDomain` verified. `wow.askpico.app` and `askpico-beta.pages.dev` are no longer allowed CORS origins.
+- **Resolved 2026-12-03:** `go.askpico.app` CSP and direct API access are verified; real authenticated SSE is verified with OpenRouter `anthropic/claude-haiku-5.5`; the admin panel is deployed and pointed at `api.askpico.app`; the upload volume is writable, both text and image uploads are verified persistent across an API redeploy, and the runtime UID-0 workaround has been replaced by an entrypoint that drops to `node`; production CORS is hardened. The backend test subdomain `back.askpico.app` was retired, and the API uses the final domain `https://api.askpico.app` with a valid Railway certificate and `serverDomain` verified. `wow.askpico.app` and `askpico-beta.pages.dev` are no longer allowed CORS origins.
 - ~~**Baseline record:** `docs/split/baseline.md` does not exist~~ — **resolved.** `docs/split/baseline.md` now exists and records the passing baseline: install, builds, lint, API tests (318 suites, 7430 passed, 0 failed with `MONGOMS_SYSTEM_BINARY` set), backend start, email login, streamed chat (stub and real provider), and admin route checks. `beta-preconditions.md` has been updated to match.
 
 ## 4. Deploy sequence
