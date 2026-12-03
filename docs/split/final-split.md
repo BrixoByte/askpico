@@ -40,6 +40,14 @@ From `todo.html`:
 - **Day 4:** `D4-01` partial. `USER.MCP_SERVERS.USE` off in DB, `/api/keys` admin-only in code, agents return 403 for USER.
 - **2026-12-03 production cutover:** `go.askpico.app` is attached to the correct Pages project and serves the current Pico shell; `auth.askpico.app` remains on the separate auth project. The admin panel is deployed on Railway at `admin.askpico.app` and points server-side at `https://api.askpico.app`. Railway volume `askpico-newapi-volume` is attached at `/app/uploads` with status Ready. Text and image uploads now persist across redeploys: image output is symlinked into the volume, the entrypoint migrates the root-owned mount to `node` ownership and then drops privileges, and `RAILWAY_RUN_UID` has been removed. Production CORS is hardened to only `https://go.askpico.app` and `https://admin.askpico.app`; `DOMAIN_CLIENT=https://go.askpico.app`.
 
+## 2b. Launch evidence (2026-12-03 production verification)
+
+- **Load smoke (D6-09):** 10 concurrent chats against `api.askpico.app` from a real browser context, generation protocol v2, model `anthropic/claude-haiku-5.5` via OpenRouter. 10/10 admitted (median 1.3s), 10/10 streams completed with correct output — completion min 4.2s, median 4.7s, max 5.2s on one Railway replica. No server errors in Railway logs.
+- **Beta OFF enforcement re-verified in production:** as USER, `/api/mcp/servers` 403, `/api/keys` 403, `/api/code-environments` 403, `/api/agents` forbidden with browser-genuine CORS headers.
+- **Health (D7-02):** `api/health` + `/readyz` 200, `go` 200, `admin/health` 200. TLS certs valid into 2027 on all three domains.
+- **Frontend unit tests fixed:** the fork's `useHasAccess` gate on `useListAgentsInfiniteQuery` broke upstream tests that render without `AuthContext`; both suites now mock the access hook (repo-established pattern) — 17/17 pass locally.
+- **`Dockerfile.multi` `api-only` target** now mirrors the classic Dockerfile runtime contract: entrypoint prepares `/app/uploads`, symlinks `/app/client/public/images`, drops to `node` via `su-exec`. Split-image migration itself remains post-launch.
+
 ## 3. Open items (blocking or pending)
 
 - **`D3-04`** model selector tiers: blocked on owner decision `O-05`. Tier routing (MOD-02) and quota code are not in the repo.
