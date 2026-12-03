@@ -1,7 +1,7 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen, act, fireEvent } from '@testing-library/react';
-import type { TSetOption, SettingRange } from 'librechat-data-provider';
+import type { TSetOption, SettingRange } from 'pico-data-provider';
 import DynamicInput from '../DynamicInput';
 import { ChatContext } from '~/Providers';
 

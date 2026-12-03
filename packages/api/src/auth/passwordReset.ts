@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { CREDENTIAL_RETIREMENT_INCOMPLETE_CODE } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { PasswordResetUpdate } from './passwordResetUpdate';
 import { createPasswordResetUpdate } from './passwordResetUpdate';
@@ -255,7 +255,7 @@ export async function sendPasswordResetNotice(
     email: user.email,
     subject: 'Password Reset Successfully',
     payload: {
-      appName: deps.appTitle || 'LibreChat',
+      appName: deps.appTitle || 'Pico',
       name: user.name || user.username || user.email,
       year: new Date().getFullYear(),
     },

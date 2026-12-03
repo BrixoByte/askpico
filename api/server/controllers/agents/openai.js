@@ -1,5 +1,5 @@
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { Callback, formatAgentMessages } = require('@librechat/agents');
 const {
   EModelEndpoint,
@@ -7,7 +7,7 @@ const {
   PermissionBits,
   hasPermissions,
   AgentCapabilities,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   writeSSE,
   createRun,
@@ -80,7 +80,7 @@ const {
   isTemporaryTurn,
   getModelEndUsage,
   hasEntityEmbeddings,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   buildSummarizationHandlers,
   contextualizeModelUsage,
@@ -285,7 +285,7 @@ function handleExecutionError({ error, res, context, appConfig }) {
  * Runs a validated chat-completions envelope in the current process.
  * Express remains runtime-only state while the envelope is the portable run input.
  *
- * @param {import('@librechat/api').ChatCompletionRunEnvelope} envelope
+ * @param {import('@pico/api').ChatCompletionRunEnvelope} envelope
  * @param {{req: import('express').Request, res: import('express').Response}} runtime
  */
 const executeOpenAIChatCompletion = async (envelope, { req, res }) => {
@@ -394,7 +394,7 @@ const executeOpenAIChatCompletion = async (envelope, { req, res }) => {
   });
   const created = Math.floor(Date.now() / 1000);
 
-  /** @type {import('@librechat/api').OpenAIResponseContext} — key must be `requestId` to match the type used by createChunk/buildNonStreamingResponse */
+  /** @type {import('@pico/api').OpenAIResponseContext} — key must be `requestId` to match the type used by createChunk/buildNonStreamingResponse */
   const context = {
     created,
     requestId: responseId,
@@ -406,7 +406,7 @@ const executeOpenAIChatCompletion = async (envelope, { req, res }) => {
   );
 
   const conversationId = request.conversation_id ?? nanoid();
-  /** @type {Promise<import('librechat-data-provider').TAttachment | null>[]} */
+  /** @type {Promise<import('pico-data-provider').TAttachment | null>[]} */
   const artifactPromises = [];
   let artifactWritesCovered = false;
   return executeAgentRun({
@@ -700,7 +700,7 @@ const executeOpenAIChatCompletion = async (envelope, { req, res }) => {
        * @type {Map<string, {
        *   agent: object,
        *   toolRegistry?: import('@librechat/agents').LCToolRegistry,
-       *   requestScopedConnections?: import('@librechat/api').RequestScopedMCPConnectionStore,
+       *   requestScopedConnections?: import('@pico/api').RequestScopedMCPConnectionStore,
        *   userMCPAuthMap?: Record<string, Record<string, string>>,
        *   tool_resources?: object,
        *   actionsEnabled?: boolean,

@@ -4,7 +4,7 @@ const mockGetAppConfig = jest.fn();
 const mockPromptServiceInstance = { marker: 'promptService' };
 const mockCreatePromptService = jest.fn(() => mockPromptServiceInstance);
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createPromptService: mockCreatePromptService,
 }));
 

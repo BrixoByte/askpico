@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { scheduledMCPFailureReasonSchema } from 'librechat-data-provider';
+import { scheduledMCPFailureReasonSchema } from 'pico-data-provider';
 import type { IScheduleRunDocument } from '~/types/schedule';
 
 const SCHEDULE_RUN_TTL_SECONDS = 90 * 24 * 60 * 60;

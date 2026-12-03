@@ -1,19 +1,19 @@
 import { z } from 'zod';
 import { createHash, randomBytes } from 'node:crypto';
-import { getTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
-import { SLACK_CHANNEL_BOT_SCOPES, configureSlackAppSchema } from 'librechat-data-provider';
+import { getTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
+import { SLACK_CHANNEL_BOT_SCOPES, configureSlackAppSchema } from 'pico-data-provider';
 import type {
   ChannelConfig,
   SlackWorkspace,
   SlackWorkspaceConnect,
   ConfigureSlackApp,
   SlackAppRegistration,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SlackWorkspaceStorage,
   SlackInstallRecord,
   SlackClaimedInstall,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 
 export const SLACK_WORKSPACE_CALLBACK_PATH = '/api/channels/workspaces/oauth/callback';
 

@@ -1,13 +1,13 @@
 const { randomUUID } = require('crypto');
 const { isDeepStrictEqual } = require('util');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   Constants,
   ResourceType,
   EModelEndpoint,
   ViolationTypes,
   PermissionBits,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   checkAccess,
   GenerationJobManager,
@@ -60,7 +60,7 @@ const {
   applyForcedTemporaryRequest,
   persistForcedTemporaryMetadata,
   announceReply,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { disposeClient } = require('~/server/cleanup');
 const { decryptMetadata } = require('~/server/services/ActionService');
 const { checkPermission } = require('~/server/services/PermissionService');
@@ -108,17 +108,19 @@ const {
   isScheduleLive,
 } = require('~/server/services/Schedules');
 const {
-  GENERATION_PROTOCOL_HEADER,
+  GENERATION_PROTOCOL_HEADERS,
   negotiateNewGenerationProtocol,
   negotiateExistingGenerationProtocol,
 } = require('./protocol');
 const { promoteUnappliedSteers } = require('./promotion');
 
 function sendGenerationJson(res, status, body, generationProtocolVersion) {
-  if (typeof res.set === 'function') {
-    res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
-  } else if (typeof res.setHeader === 'function') {
-    res.setHeader(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  for (const name of GENERATION_PROTOCOL_HEADERS) {
+    if (typeof res.set === 'function') {
+      res.set(name, String(generationProtocolVersion));
+    } else if (typeof res.setHeader === 'function') {
+      res.setHeader(name, String(generationProtocolVersion));
+    }
   }
   return res.status(status).json({ ...body, generationProtocolVersion });
 }

@@ -1,5 +1,5 @@
-import type { AppConfig, IConversation, IUser } from '@librechat/data-schemas';
-import type { TFile } from 'librechat-data-provider';
+import type { AppConfig, IConversation, IUser } from '@pico/data-schemas';
+import type { TFile } from 'pico-data-provider';
 import type { ResolvedChatProjectContext } from '../projects/context';
 import type { RequestBody, ServerRequest } from '~/types';
 

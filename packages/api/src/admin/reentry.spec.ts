@@ -1,6 +1,6 @@
-import { encryptV3, setConfigFields, toConfigOverrideState } from '@librechat/data-schemas';
-import type { AppConfig, ConfigFieldWrite } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { encryptV3, setConfigFields, toConfigOverrideState } from '@pico/data-schemas';
+import type { AppConfig, ConfigFieldWrite } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import {
   SECRET_BINDINGS,
   getAzureGroupFingerprint,
@@ -11,9 +11,9 @@ import {
 import { findSecretReentry, getBoundKeyReentryIssues, getAzureGroupReentryIssues } from './reentry';
 
 /** Encryption reads `CREDS_KEY` when data-schemas loads, before any spec code runs. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const STORED_KEY = 'v3:00000000000000000000000000000000:abcdef';

@@ -3,11 +3,11 @@ import type {
   ToolApprovalRequest as SdkToolApprovalRequest,
   ToolApprovalDecisionType as SdkToolApprovalDecisionType,
 } from '@librechat/agents';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 
 /**
  * Compile-time contract between the SDK's HITL wire types and LibreChat's
- * `Agents.*` mirror in `librechat-data-provider`. The mirror is hand-maintained
+ * `Agents.*` mirror in `pico-data-provider`. The mirror is hand-maintained
  * (data-provider can't depend on `@librechat/agents`), so these assignability
  * checks are the seam that fails the build when the two drift.
  *
@@ -17,7 +17,7 @@ import type { Agents } from 'librechat-data-provider';
  * file stops compiling — caught here instead of silently dropped on the Redis
  * round-trip. The runtime `expect`s exist only so Jest sees real tests.
  */
-describe('HITL type contract: @librechat/agents ↔ librechat-data-provider', () => {
+describe('HITL type contract: @librechat/agents ↔ pico-data-provider', () => {
   test('the SDK interrupt payload is persistable as the LC mirror', () => {
     // Direction that matters most: `Run.getInterrupt()` returns the SDK payload,
     // which `approvals.pause()` persists as `Agents.PendingAction.payload`.

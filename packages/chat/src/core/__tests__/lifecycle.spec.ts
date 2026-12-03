@@ -1,5 +1,5 @@
-import { StepEvents } from 'librechat-data-provider';
-import type { TMessage, TPayload, ChatEvent } from 'librechat-data-provider';
+import { StepEvents } from 'pico-data-provider';
+import type { TMessage, TPayload, ChatEvent } from 'pico-data-provider';
 import type { ChatStream, ChatStatus, ChatTransport, ChatConnection } from '../types';
 import type { ChatState, ChatFinishResult } from '../chat';
 import { Chat } from '../chat';

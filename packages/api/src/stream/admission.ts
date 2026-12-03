@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { GenerationPredecessorState, JobStatus } from './interfaces/IJobStore';
 import { JobPredecessorMismatchError } from './interfaces/IJobStore';
 import { getSafeErrorText } from '../utils/errors';

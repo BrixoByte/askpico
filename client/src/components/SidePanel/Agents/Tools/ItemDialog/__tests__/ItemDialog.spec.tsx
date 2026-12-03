@@ -14,7 +14,7 @@ jest.mock('react-hook-form', () => ({
 
 const mockOpenAutoFocus: { current?: (event: Event) => void } = {};
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual('react');
   return {
     OGDialog: ({

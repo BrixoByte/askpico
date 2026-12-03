@@ -1,10 +1,6 @@
 import { useEffect } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
-import {
-  AuthTypeEnum,
-  AuthorizationTypeEnum,
-  TokenExchangeMethodEnum,
-} from 'librechat-data-provider';
+import { AuthTypeEnum, AuthorizationTypeEnum, TokenExchangeMethodEnum } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -14,7 +10,7 @@ import {
   useToastContext,
   TooltipAnchor,
   OGDialogTemplate,
-} from '@librechat/client';
+} from '@pico/client';
 import type { ActionAuthForm } from '~/common';
 import ActionsAuth from '~/components/SidePanel/Builder/ActionsAuth';
 import { useAgentPanelContext } from '~/Providers/AgentPanelContext';

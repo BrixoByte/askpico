@@ -2,10 +2,10 @@
  * @jest-environment jsdom
  */
 import { Provider, createStore } from 'jotai';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { TFile, TMessage } from 'librechat-data-provider';
+import type { TFile, TMessage } from 'pico-data-provider';
 import type { MessagesHost } from '../../../../react/messages/host';
 import type { ChatContract } from '../../../../react/chat/contract';
 import type { MessagePartsHost } from '../../../../react/host';

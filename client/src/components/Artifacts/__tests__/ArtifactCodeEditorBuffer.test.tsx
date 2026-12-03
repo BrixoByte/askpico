@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ThemeContext } from '@librechat/client';
+import { ThemeContext } from '@pico/client';
 import { render, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { editor } from 'monaco-editor';
@@ -38,8 +38,8 @@ jest.mock('~/Providers', () => ({
   useArtifactsContext: () => ({ isSubmitting: false }),
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: { editArtifact: (vars: unknown) => mockEditArtifact(vars) },
 }));
 

@@ -1,21 +1,21 @@
 import { useContext, useRef } from 'react';
 import { useStore } from 'jotai';
 import { useRecoilCallback } from 'recoil';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import {
   ForkOptions,
   ContentTypes,
   findMessageById,
   messageCarriesFiles,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   pendingQuotesByConvoId,
   getReasoningStateKey,
   pendingManualSkillsByConvoId,
   pendingReasoningOverrideFamily,
-} from '@librechat/chat/react';
-import type { TMessage } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TMessage } from 'pico-data-provider';
 import type { AttachmentRecovery } from './attachments';
 import type { TranslationKeys } from '~/hooks';
 import {

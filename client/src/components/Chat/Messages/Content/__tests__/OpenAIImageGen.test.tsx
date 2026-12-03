@@ -15,8 +15,8 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initialProgress: number) => (initialProgress >= 1 ? 1 : initialProgress),
 }));
 
@@ -27,7 +27,7 @@ jest.mock('~/components/Chat/Messages/Content/Image', () => ({
   ),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   PixelCard: ({ progress }: { progress: number }) => (
     <div data-testid="pixel-card" data-progress={progress} />
   ),

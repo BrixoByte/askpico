@@ -2,9 +2,9 @@ import { useRef, useState, useEffect, useCallback, useMemo } from 'react';
 import { useAtom } from 'jotai';
 import copy from 'copy-to-clipboard';
 import * as Tabs from '@radix-ui/react-tabs';
-import { CopyButton } from '@librechat/chat/components';
+import { CopyButton } from '@pico/chat/components';
 import { useSetRecoilState, useResetRecoilState } from 'recoil';
-import { Button, Spinner, useMediaQuery, Radio, useToastContext } from '@librechat/client';
+import { Button, Spinner, useMediaQuery, Radio, useToastContext } from '@pico/client';
 import {
   Code,
   Maximize2,

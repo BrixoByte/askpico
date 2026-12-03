@@ -1,11 +1,11 @@
 import mongoose, { FilterQuery } from 'mongoose';
-import { AUTH_USER_DOC_MAX_AGE_MS } from 'librechat-data-provider';
+import { AUTH_USER_DOC_MAX_AGE_MS } from 'pico-data-provider';
 import type {
   ChannelStorageConfig,
   BalanceRefillMode,
   RefillIntervalUnit,
   StatefulCodeEnvironment,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   IUser,
   BalanceConfig,
@@ -157,9 +157,9 @@ export function createUserMethods(
       termsAccepted?: boolean;
       personalization?: {
         memories?: boolean;
-        statefulCodeEnvironment?: import('librechat-data-provider').StatefulCodeEnvironment;
+        statefulCodeEnvironment?: import('pico-data-provider').StatefulCodeEnvironment;
       };
-      favorites?: import('librechat-data-provider').TUserFavorite[];
+      favorites?: import('pico-data-provider').TUserFavorite[];
       skillStates?: Record<string, boolean>;
       createdAt?: Date;
       updatedAt?: Date;
@@ -1077,9 +1077,9 @@ export function createUserMethods(
       termsAccepted?: boolean;
       personalization?: {
         memories?: boolean;
-        statefulCodeEnvironment?: import('librechat-data-provider').StatefulCodeEnvironment;
+        statefulCodeEnvironment?: import('pico-data-provider').StatefulCodeEnvironment;
       };
-      favorites?: import('librechat-data-provider').TUserFavorite[];
+      favorites?: import('pico-data-provider').TUserFavorite[];
       skillStates?: Record<string, boolean>;
       createdAt?: Date;
       updatedAt?: Date;

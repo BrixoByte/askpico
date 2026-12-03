@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { SquareSlash } from 'lucide-react';
-import { replaceSpecialVars } from 'librechat-data-provider';
-import type { TPromptGroup } from 'librechat-data-provider';
+import { replaceSpecialVars } from 'pico-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import { useLocalize, useAuthContext, usePromptContent } from '~/hooks';
 import LangfusePromptMeta from './LangfusePromptMeta';
 import PromptDetailHeader from './PromptDetailHeader';

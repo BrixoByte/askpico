@@ -1,5 +1,5 @@
 import { SocketModeClient } from '@slack/socket-mode';
-import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'pico-data-provider';
 import type { ChannelBundle } from './types';
 import { loadConfig, resolveGatewayConfig } from './config';
 import { BoundSocket, connectSocket } from './socket';

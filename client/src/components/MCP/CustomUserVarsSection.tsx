@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { useForm, Controller } from 'react-hook-form';
-import { Label, Input, Button, SecretInput } from '@librechat/client';
+import { Label, Input, Button, SecretInput } from '@pico/client';
 import type { Control, FieldErrors } from 'react-hook-form';
 import {
   CONFIG_HTML_INLINE_TAGS,

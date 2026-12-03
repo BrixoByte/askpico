@@ -1,4 +1,4 @@
-import { CacheKeys } from 'librechat-data-provider';
+import { CacheKeys } from 'pico-data-provider';
 import type { Span } from '@opentelemetry/api';
 import {
   createRedisRequestTelemetry,

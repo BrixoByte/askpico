@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Mirrors the healthy schedule row: a state marker, a title line with its trailing
  *  state, and one detail line beside the row's always-present actions. A healthy

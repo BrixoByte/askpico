@@ -3,13 +3,13 @@ import type {
   MCPGrantEnrollment,
   ScheduledMCPIdentity,
   ScheduledMCPTarget,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   MCPConsentStorage,
   ScheduleMCPConsentStorage,
   ScheduleConsentSnapshot,
   IUser,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { ParsedServerConfig } from '~/mcp/types';
 import { getScheduledMCPConfigurationRevision } from './configuration';

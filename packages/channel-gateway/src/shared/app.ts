@@ -1,5 +1,5 @@
-import { SLACK_CHANNEL_LIFECYCLE_EVENTS } from 'librechat-data-provider';
-import type { SharedSlackGatewayBootstrap } from 'librechat-data-provider';
+import { SLACK_CHANNEL_LIFECYCLE_EVENTS } from 'pico-data-provider';
+import type { SharedSlackGatewayBootstrap } from 'pico-data-provider';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { SharedGatewayConfig } from '../config';
 import type { Logger } from '../types';

@@ -1,4 +1,4 @@
-const { getInvite: getInviteFn } = require('@librechat/api');
+const { getInvite: getInviteFn } = require('@pico/api');
 const { createToken, findToken } = require('~/models');
 
 const getInvite = (encodedToken, email) =>

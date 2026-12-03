@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Wrench } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import { useUpdateUserPluginsMutation } from 'librechat-data-provider/react-query';
+import { useUpdateUserPluginsMutation } from 'pico-data-provider/react-query';
 import {
   Button,
   OGDialog,
@@ -10,8 +10,8 @@ import {
   useToastContext,
   OGDialogTrigger,
   OGDialogTemplate,
-} from '@librechat/client';
-import type { TPlugin } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TPlugin } from 'pico-data-provider';
 import type { AgentForm } from '~/common';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

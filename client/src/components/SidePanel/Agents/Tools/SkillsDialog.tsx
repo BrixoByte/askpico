@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, useCallback, useEffect } from 'react';
 import { Plus } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import {
   Radio,
   FilterInput,
@@ -12,8 +12,8 @@ import {
   OGDialogContent,
   OGDialogDescription,
   useMediaQuery,
-} from '@librechat/client';
-import type { TSkill, TSkillSummary } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TSkill, TSkillSummary } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { CategoryOption } from './CategoryFilter';
 import type { AgentItem } from './items/types';

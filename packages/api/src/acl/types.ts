@@ -1,4 +1,4 @@
-import type { PrincipalType } from 'librechat-data-provider';
+import type { PrincipalType } from 'pico-data-provider';
 
 export type PermissionSnapshot = {
   permBits: number;

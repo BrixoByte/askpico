@@ -1,7 +1,7 @@
 import React from 'react';
 import axios from 'axios';
 import { RecoilRoot } from 'recoil';
-import { ToastProvider } from '@librechat/client';
+import { ToastProvider } from '@pico/client';
 import { act, renderHook } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -10,13 +10,8 @@ import {
   FileSources,
   EModelEndpoint,
   defaultOrderQuery,
-} from 'librechat-data-provider';
-import type {
-  Assistant,
-  AssistantListResponse,
-  Action,
-  TFileUpload,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Assistant, AssistantListResponse, Action, TFileUpload } from 'pico-data-provider';
 import {
   useUpdateAction,
   useDeleteAction,

@@ -1,11 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, useToastContext } from '@librechat/client';
+import { Button, useToastContext } from '@pico/client';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   readTwoFactorSetupToken,
   clearTwoFactorSetupToken,
   subscribeTwoFactorSetupToken,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   useAcknowledgeTwoFactorSetupMutation,
   useCancelTwoFactorSetupMutation,

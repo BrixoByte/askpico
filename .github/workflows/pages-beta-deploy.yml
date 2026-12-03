@@ -1,0 +1,71 @@
+name: Deploy Beta Frontend to Cloudflare Pages
+
+# Automatically builds and deploys the client to the askpico-beta Pages
+# project whenever beta-quick changes. Replaces the manual
+# `npx wrangler pages deploy` step. Requires two repo secrets:
+#   CLOUDFLARE_API_TOKEN  — API token with "Cloudflare Pages: Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID — visible via `npx wrangler whoami`
+# The Pages project is direct-upload (not git-connected), so this workflow
+# is the only automated deployment path.
+
+on:
+  push:
+    branches:
+      - beta-quick
+    paths:
+      - 'client/**'
+      - 'packages/**'
+      - '.github/workflows/pages-beta-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-beta-deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24.22.3'
+          cache: npm
+
+      - name: Install workspace dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build workspace packages
+        run: npm run build:packages
+
+      - name: Build frontend
+        working-directory: client
+        run: npm run build
+
+      - name: Deploy to Cloudflare Pages
+        working-directory: client
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler pages deploy dist --project-name askpico-beta --branch main --commit-dirty=true
+
+      - name: Verify deployment
+        run: |
+          sleep 10
+          TITLE=$(curl -s https://askpico-beta.pages.dev | grep -oP '(?<=<title>)[^<]+' || echo 'missing')
+          echo "Deployed title: $TITLE"
+          if [ "$TITLE" != "Pico" ]; then
+            echo "::warning::Unexpected title '$TITLE' — deployment may be stale"
+          fi
+          CSP=$(curl -sI https://askpico-beta.pages.dev | grep -i '^content-security-policy' || echo '')
+          if [ -z "$CSP" ]; then
+            echo "::warning::CSP header missing on deployed shell"
+          else
+            echo "CSP header present"
+          fi

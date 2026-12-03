@@ -1,7 +1,7 @@
 import { getDefaultStore } from 'jotai';
 import { act, renderHook } from '@testing-library/react';
 import { RecoilRoot, useRecoilValue, useSetRecoilState } from 'recoil';
-import { isSubmittingFamily, useIsSubmitting, resetSubmitting } from '@librechat/chat/react';
+import { isSubmittingFamily, useIsSubmitting, resetSubmitting } from '@pico/chat/react';
 import type { ReactNode } from 'react';
 import store from '~/store';
 

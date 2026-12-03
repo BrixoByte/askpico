@@ -1,11 +1,11 @@
 import express from 'express';
 import request from 'supertest';
-import { logger } from '@librechat/data-schemas';
-import { ErrorTypes } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ErrorTypes } from 'pico-data-provider';
 import { createSameOriginGuard } from './origin';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 

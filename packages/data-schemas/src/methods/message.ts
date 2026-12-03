@@ -3,9 +3,9 @@ import {
   HITL_MESSAGE_FILTER_FIELDS,
   isForcedTemporaryRetention,
   RetentionMode,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ClientSession, DeleteResult, FilterQuery, Model, Types, UpdateQuery } from 'mongoose';
-import type { UserSubmittedMessageFieldPath } from 'librechat-data-provider';
+import type { UserSubmittedMessageFieldPath } from 'pico-data-provider';
 import type { SearchParams } from 'meilisearch';
 import type { SchemaWithMeiliMethods } from '~/models/plugins/mongoMeili';
 import type { ISubagentContentChunk } from '~/models/subagentContent';

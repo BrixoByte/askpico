@@ -13,8 +13,8 @@ const {
   getRemoteFileFetchTimeoutMs,
   assertRemoteFileContentLength,
   saveLocalBuffer: saveBufferToLocalPath,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const { resizeImageBuffer } = require('~/server/services/Files/images/resize');
 const { getBufferMetadata } = require('~/server/utils');
 const paths = require('~/config/paths');

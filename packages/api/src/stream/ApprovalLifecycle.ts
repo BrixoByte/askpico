@@ -1,9 +1,9 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type {
   IAgentEventActorContextMeta,
   ICompactionSemanticIndexProjection,
-} from '@librechat/data-schemas';
-import type { Agents } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { Agents } from 'pico-data-provider';
 import type {
   IJobStoreV2,
   JobMetadataPatch,

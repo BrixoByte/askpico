@@ -1,8 +1,8 @@
 import {
   DEFAULT_CONFIG_CACHE_MAX_BYTES,
   DEFAULT_CONFIG_CACHE_MAX_ENTRIES,
-} from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 
 interface Entry {
   value: string;

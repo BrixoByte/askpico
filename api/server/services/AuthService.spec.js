@@ -1,6 +1,6 @@
 /** Installed packages need real module IDs when Jest reuses a resolver across suites. */
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     logger: { info: jest.fn(), warn: jest.fn(), debug: jest.fn(), error: jest.fn() },
     runAsSystem: (callback) => callback(),
@@ -11,9 +11,9 @@ jest.mock(
   { virtual: false },
 );
 jest.mock(
-  'librechat-data-provider',
+  'pico-data-provider',
   () => ({
-    ...jest.requireActual('librechat-data-provider'),
+    ...jest.requireActual('pico-data-provider'),
     ErrorTypes: {},
     SystemRoles: { USER: 'USER', ADMIN: 'ADMIN' },
     errorsToString: jest.fn(),
@@ -22,7 +22,7 @@ jest.mock(
   { virtual: false },
 );
 jest.mock(
-  '@librechat/api',
+  '@pico/api',
   () => {
     const shouldUseSecureCookie = jest.fn(() => false);
     return {
@@ -30,8 +30,8 @@ jest.mock(
       /** Real bcrypt on the test thread; the worker pool has its own spec in packages/api. */
       hashSecret: jest.fn((plain) => require('bcryptjs').hash(plain, 4)),
       compareSecret: jest.fn((plain, hash) => require('bcryptjs').compare(plain, hash)),
-      getOpenIDBearerAudiences: jest.requireActual('@librechat/api').getOpenIDBearerAudiences,
-      getOpenIDAppAccessToken: jest.requireActual('@librechat/api').getOpenIDAppAccessToken,
+      getOpenIDBearerAudiences: jest.requireActual('@pico/api').getOpenIDBearerAudiences,
+      getOpenIDAppAccessToken: jest.requireActual('@pico/api').getOpenIDAppAccessToken,
       checkEmailConfig: jest.fn(),
       isEmailDomainAllowed: jest.fn(),
       getSafeErrorMetadata: jest.fn((error) => ({ type: error?.name ?? 'UnknownError' })),
@@ -209,10 +209,10 @@ jest.isolateModules(() => {
     getCloudFrontConfig,
     parseCloudFrontCookieScope,
     storeOpenIdSession,
-  } = require('@librechat/api'));
+  } = require('@pico/api'));
   jwt = require('jsonwebtoken');
   ({ registerSchema } = require('~/strategies/validators'));
-  ({ logger, getTenantId } = require('@librechat/data-schemas'));
+  ({ logger, getTenantId } = require('@pico/data-schemas'));
   ({
     findUser,
     findToken,
@@ -1186,7 +1186,7 @@ describe('requestPasswordReset', () => {
 
 describe('resetPassword', () => {
   /** The reset policy itself (address binding, the compare-and-set, the email change
-   *  sweep) lives in `@librechat/api` and is covered by passwordReset.spec.ts. What
+   *  sweep) lives in `@pico/api` and is covered by passwordReset.spec.ts. What
    *  remains here is this file's wiring: which token lookup it injects, and which token
    *  it deletes once the policy has committed. The double runs the injected lookup so
    *  that wiring is still exercised, and decides nothing else. */

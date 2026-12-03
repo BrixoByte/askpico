@@ -8,7 +8,7 @@ import {
   PrincipalType,
   PermissionBits,
   SKILL_BODY_MAX_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   partitionIssues,
   validateSkillName,

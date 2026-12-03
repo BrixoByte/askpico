@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
+import { CopyButton } from '@pico/chat/components';
 import { ExternalLink, Settings2 } from 'lucide-react';
-import { CopyButton } from '@librechat/chat/components';
 import {
   Button,
   IconButton,
@@ -9,8 +9,8 @@ import {
   OGDialog,
   OGDialogTemplate,
   TooltipAnchor,
-} from '@librechat/client';
-import type { SlackAppPage, SlackAppRegistration } from 'librechat-data-provider';
+} from '@pico/client';
+import type { SlackAppPage, SlackAppRegistration } from 'pico-data-provider';
 import { useCopyToClipboard, useLocalize } from '~/hooks';
 
 type ConfigurationProps = {

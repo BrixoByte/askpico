@@ -1,10 +1,10 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createHash, randomUUID } from 'node:crypto';
 import {
   createSchedulePayloadSchema,
   updateSchedulePayloadSchema,
   isCronCadence,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TScheduleCadence,
   TCreateSchedule,
@@ -14,8 +14,8 @@ import type {
   ScheduleAuthorization,
   ScheduledMCPEnrollment,
   ConfirmScheduleMCPConsent,
-} from 'librechat-data-provider';
-import type { ScheduleMethods, ISchedule, IScheduleRun } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { ScheduleMethods, ISchedule, IScheduleRun } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type {
   ScheduleDeleteResult,

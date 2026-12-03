@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 
 interface DragDropOverlayProps {

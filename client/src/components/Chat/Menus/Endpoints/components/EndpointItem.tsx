@@ -1,17 +1,22 @@
 import { useCallback, useMemo } from 'react';
 import { VisuallyHidden } from '@ariakit/react';
-import { Spinner, TooltipAnchor } from '@librechat/client';
+import { Spinner, TooltipAnchor } from '@pico/client';
 import { CheckCircle2, MousePointerClick, SettingsIcon } from 'lucide-react';
-import { EModelEndpoint, isAgentsEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
-import type { TModelSpec } from 'librechat-data-provider';
+import {
+  EModelEndpoint,
+  SystemRoles,
+  isAgentsEndpoint,
+  isAssistantsEndpoint,
+} from 'pico-data-provider';
+import type { TModelSpec } from 'pico-data-provider';
 import type { Endpoint } from '~/common';
 import { CustomMenu as Menu, CustomMenuItem as MenuItem, CustomMenuSeparator } from '../CustomMenu';
 import { renderEndpointModels, VIRTUALIZE_THRESHOLD } from './EndpointModelItem';
 import MarketplaceItem, { marketplaceSearchMatches } from './Marketplace';
 import { filterModels, shouldRenderEndpointOption } from '../utils';
+import { useAuthContext, useFavorites, useLocalize } from '~/hooks';
 import { useModelSelectorContext } from '../ModelSelectorContext';
 import VirtualizedModelList from './VirtualizedModelList';
-import { useFavorites, useLocalize } from '~/hooks';
 import { ModelSpecItem } from './ModelSpecItem';
 import { cn } from '~/utils';
 
@@ -276,11 +281,13 @@ export function EndpointItem({ endpoint, endpointIndex }: EndpointItemProps) {
     endpointRequiresUserKey,
   } = useModelSelectorContext();
   const { endpoint: selectedEndpoint, modelSpec: selectedSpec } = selectedValues;
+  const { user } = useAuthContext();
+  const isAdmin = user?.role === SystemRoles.ADMIN;
 
   const searchValue = endpointSearchValues[endpoint.value] || '';
   const isUserProvided = useMemo(
-    () => endpointRequiresUserKey(endpoint.value),
-    [endpointRequiresUserKey, endpoint.value],
+    () => isAdmin && endpointRequiresUserKey(endpoint.value),
+    [isAdmin, endpointRequiresUserKey, endpoint.value],
   );
 
   const isAssistantsNotLoaded =
@@ -348,7 +355,7 @@ export function EndpointItem({ endpoint, endpointIndex }: EndpointItemProps) {
       >
         {renderIconLabel()}
         <div className="flex shrink-0 items-center gap-2">
-          {endpointRequiresUserKey(endpoint.value) && (
+          {isUserProvided && (
             <SettingsButton endpoint={endpoint} handleOpenKeyDialog={handleOpenKeyDialog} />
           )}
           {isAssistantsNotLoaded && (

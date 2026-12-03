@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import type { ScheduledMCPResourceBinding } from 'librechat-data-provider';
+import type { ScheduledMCPResourceBinding } from 'pico-data-provider';
 import type { ParsedServerConfig } from '~/mcp/types';
 import { processMCPEnv, isPluginSourced } from '~/utils/env';
 import { ScheduleMCPConsentError } from './service';

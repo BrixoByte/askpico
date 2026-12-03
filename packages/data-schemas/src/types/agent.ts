@@ -9,7 +9,7 @@ import type {
   AgentGitIdentity,
   AgentInstructionsPrompt,
   SdkRuntimeBinding,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export interface ISupportContact {
   name?: string;

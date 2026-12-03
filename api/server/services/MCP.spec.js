@@ -1,8 +1,8 @@
 // Mock all dependencies - define mocks before imports
 const mockGetTenantId = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     error: jest.fn(),
@@ -29,8 +29,8 @@ const mockIsMCPDomainAllowed = jest.fn(() => Promise.resolve(true));
 
 const mockGetAppConfig = jest.fn(() => Promise.resolve({}));
 
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   return {
     ...actual,
     sendEvent: jest.fn(),
@@ -43,14 +43,14 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   MCPOAuthHandler,
   GenerationJobManager,
   MCP_APPS_CAPABILITY_PROFILE,
   STANDARD_MCP_CAPABILITY_PROFILE,
-} = require('@librechat/api');
-const { CacheKeys, Constants, Permissions, PermissionTypes } = require('librechat-data-provider');
+} = require('@pico/api');
+const { CacheKeys, Constants, Permissions, PermissionTypes } = require('pico-data-provider');
 const D = Constants.mcp_delimiter;
 const {
   createMCPTool,
@@ -1798,7 +1798,7 @@ describe('User parameter passing tests', () => {
         createScheduleMCPExecution,
         createMCPRequestContext,
         ScheduledMCPPolicyError,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const user = { id: 'scheduled-owner', tenantId: 'tenant', role: 'USER' };
       const identity = {
         scheduleId: 'schedule',
@@ -1829,7 +1829,7 @@ describe('User parameter passing tests', () => {
       let completed = false;
       const persist = jest.fn(async () => durable);
       receipt.mockImplementationOnce((input) =>
-        require('@librechat/api').recordScheduledMCPToolAuthFailure(input, () => persist),
+        require('@pico/api').recordScheduledMCPToolAuthFailure(input, () => persist),
       );
 
       require('~/models').getRoleByName.mockResolvedValue({
@@ -2235,7 +2235,7 @@ describe('User parameter passing tests', () => {
     });
 
     it('preserves OpenIDReauthRequiredError through the OAuth error classification', async () => {
-      const { OpenIDReauthRequiredError } = require('@librechat/api');
+      const { OpenIDReauthRequiredError } = require('@pico/api');
       const mockUser = { id: 'reauth-user', role: 'USER' };
       const mockRes = { write: jest.fn(), flush: jest.fn() };
       const { getRoleByName } = require('~/models');
@@ -2617,7 +2617,7 @@ describe('User parameter passing tests', () => {
         const streamId = 'epoch-tool-stream';
         const controller = new AbortController();
         const { GenerationJobManagerClass, InMemoryJobStore, InMemoryEventTransport } =
-          jest.requireActual('@librechat/api');
+          jest.requireActual('@pico/api');
         const manager = new GenerationJobManagerClass();
         manager.configure({
           jobStore: new InMemoryJobStore({ ttlAfterComplete: 60000 }),
@@ -3443,7 +3443,7 @@ describe('User parameter passing tests', () => {
     });
 
     it('still fails closed when the URL itself carries an unresolvable OpenID credential', async () => {
-      const { OpenIDReauthRequiredError } = require('@librechat/api');
+      const { OpenIDReauthRequiredError } = require('@pico/api');
       const mockUser = {
         id: 'no-session-user',
         role: 'user',

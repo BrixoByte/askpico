@@ -8,7 +8,7 @@ import {
   askAnswerCheckedAtom,
   askAnswerTextAtom,
   releasedComposerTextAtom,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 
 const mockSubmitAskAnswer = jest.fn();
 const mockResetComposer = jest.fn();
@@ -48,7 +48,7 @@ jest.mock('~/utils', () => ({
 
 import { useCachedMessages } from '~/data-provider';
 import useAskAnswerMode from './useAskAnswerMode';
-import { findLiveAskUserQuestion } from '@librechat/chat';
+import { findLiveAskUserQuestion } from '@pico/chat';
 
 const mockUseGetMessages = useCachedMessages as jest.Mock;
 

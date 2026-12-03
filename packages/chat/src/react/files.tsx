@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { EModelEndpoint, EToolResources, TAttachment, TFile } from 'librechat-data-provider';
+import type { EModelEndpoint, EToolResources, TAttachment, TFile } from 'pico-data-provider';
 import type { Dispatch, MouseEvent, ReactNode, SetStateAction } from 'react';
 import type { ExtendedFile } from '../core/files';
 

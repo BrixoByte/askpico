@@ -6,7 +6,7 @@ const {
   continueAfterOptionalAuth,
   tenantContextMiddleware,
   isTwoFactorEnrollmentRequired,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const hasPassportStrategy = (strategy) =>
   typeof passport._strategy === 'function' && passport._strategy(strategy) != null;

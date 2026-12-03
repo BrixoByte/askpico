@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
-import { usesReasoningCapabilities } from '@librechat/chat';
-import { resolveModelReasoning } from 'librechat-data-provider';
-import type { TEndpointsConfig, TModelReasoning } from 'librechat-data-provider';
+import { usesReasoningCapabilities } from '@pico/chat';
+import { resolveModelReasoning } from 'pico-data-provider';
+import type { TEndpointsConfig, TModelReasoning } from 'pico-data-provider';
 import { useReasoningCapabilitiesQuery } from '~/data-provider';
 
 export { usesReasoningCapabilities };

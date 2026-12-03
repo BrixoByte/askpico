@@ -3,7 +3,7 @@ import {
   buildServerNameAliases,
   splitMCPToolKey,
   scheduledMCPResourceBindingSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TModelsConfig,
   MCPGrantIdentity,
@@ -11,13 +11,8 @@ import type {
   ScheduledMCPIdentity,
   ScheduledMCPToolSelection,
   ScheduledMCPResourceBinding,
-} from 'librechat-data-provider';
-import type {
-  AgentGraphAccessContext,
-  AgentGraphNode,
-  IUser,
-  AppConfig,
-} from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AgentGraphAccessContext, AgentGraphNode, IUser, AppConfig } from '@pico/data-schemas';
 import type {
   ScheduleToolsResolver,
   ScheduleServersResolver,

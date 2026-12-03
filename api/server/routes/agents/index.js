@@ -31,9 +31,9 @@ const {
   generationRetryProbeLimiter,
   generationRetryLimiter,
   startSseKeepalive,
-} = require('@librechat/api');
-const { createSseStreamTelemetry } = require('@librechat/api/telemetry');
-const { logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { createSseStreamTelemetry } = require('@pico/api/telemetry');
+const { logger } = require('@pico/data-schemas');
 const {
   uaParser,
   checkBan,
@@ -53,11 +53,11 @@ const {
   AgentQueuedTurnCancelController,
 } = require('~/server/controllers/agents/queuedTurns');
 const {
-  GENERATION_PROTOCOL_HEADER,
   GENERATION_PROTOCOL_V2,
   getRequestedGenerationProtocol,
   getServerGenerationProtocol,
   negotiateExistingGenerationProtocol,
+  setGenerationProtocolHeader,
 } = require('~/server/controllers/agents/protocol');
 const {
   getFiles,
@@ -108,7 +108,7 @@ function negotiateRequestGenerationProtocol(req) {
  * the body survives auth-refresh adapters and is the client's fail-closed
  * source of truth. */
 function sendGenerationJson(res, status, body, generationProtocolVersion) {
-  res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  setGenerationProtocolHeader(res, generationProtocolVersion);
   return res.status(status).json({ ...body, generationProtocolVersion });
 }
 
@@ -129,7 +129,7 @@ async function sendJoblessStatus(req, res, conversationId) {
     requestedProtocolVersion,
     claimed.steers.length > 0 ? claimed.generationProtocolVersion : getServerGenerationProtocol(),
   );
-  res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  setGenerationProtocolHeader(res, generationProtocolVersion);
   return res.json({
     active: false,
     generationProtocolVersion,
@@ -311,7 +311,7 @@ router.get('/chat/stream/:streamId', async (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-transform');
   res.setHeader('Connection', 'keep-alive');
   res.setHeader('X-Accel-Buffering', 'no');
-  res.setHeader(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  setGenerationProtocolHeader(res, generationProtocolVersion);
   res.flushHeaders();
   streamTelemetry.recordHeadersFlushed();
   /** Started only for an authorized attachment, and never awaited: the keepalive runs at
@@ -564,7 +564,7 @@ router.get('/chat/status/:conversationId', async (req, res) => {
     );
   }
   let generationProtocolVersion = negotiateExistingGenerationProtocol(req, job);
-  res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  setGenerationProtocolHeader(res, generationProtocolVersion);
 
   // A job paused for human review is still active (consistent with /chat/active),
   // so the client resumes/subscribes rather than treating it as finished — but
@@ -592,7 +592,7 @@ router.get('/chat/status/:conversationId', async (req, res) => {
         generationProtocolVersion,
         claimed.generationProtocolVersion,
       );
-      res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+      setGenerationProtocolHeader(res, generationProtocolVersion);
       unrecoveredSteers = claimed.steers;
     }
   }
@@ -739,7 +739,7 @@ router.post('/chat/abort', chatConfigMiddleware, async (req, res, next) => {
       }
       const generationProtocolVersion = negotiateExistingGenerationProtocol(req, job);
       responseProtocolVersion = generationProtocolVersion;
-      res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+      setGenerationProtocolHeader(res, generationProtocolVersion);
       if (generationCreatedAt != null && job.createdAt !== generationCreatedAt) {
         return res.status(409).json({ code: 'RUN_REPLACED', generationProtocolVersion });
       }
@@ -830,7 +830,7 @@ router.post('/chat/abort', chatConfigMiddleware, async (req, res, next) => {
             hasPersistableAbortContent(content) || jobData?.createdEventEmitted === true;
           /** The stopped turn's persistence plan (which rows to write, and
            *  whether the normal FINAL must be withheld for a reconciliation
-           *  frame instead) comes from @librechat/api, decided from the
+           *  frame instead) comes from @pico/api, decided from the
            *  compaction anchor this route reads. */
           const abortPersistencePlan = await resolveAbortedTurnPersistence(
             jobData,

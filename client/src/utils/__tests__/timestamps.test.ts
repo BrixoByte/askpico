@@ -1,4 +1,4 @@
-import { LocalStorageKeys } from 'librechat-data-provider';
+import { LocalStorageKeys } from 'pico-data-provider';
 import { setTimestamp, getTimestampedValue, cleanupTimestampedStorage } from '../timestamps';
 
 describe('timestamps', () => {

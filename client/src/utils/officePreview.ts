@@ -1,5 +1,5 @@
-import { highContrastDarkTheme, highContrastLightTheme } from '@librechat/client';
-import type { IThemeRGB } from '@librechat/client';
+import { highContrastDarkTheme, highContrastLightTheme } from '@pico/client';
+import type { IThemeRGB } from '@pico/client';
 
 /**
  * Re-declares the backend document's palette tokens for the selected contrast

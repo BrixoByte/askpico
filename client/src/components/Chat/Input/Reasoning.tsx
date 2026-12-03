@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react';
+import { submissionByIndex } from '@pico/chat/react';
 import { useAtom, useStore, useAtomValue } from 'jotai';
-import { submissionByIndex } from '@librechat/chat/react';
-import { getReasoningStateKey, pendingReasoningOverrideFamily } from '@librechat/chat/react';
+import { getReasoningStateKey, pendingReasoningOverrideFamily } from '@pico/chat/react';
 import {
   Constants,
   ReasoningParameterFormat,
@@ -12,21 +12,21 @@ import {
   isReasoningOverrideSupported,
   resolveReasoningSettingForTarget,
   getReasoningParamDefinitions,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TMessage,
   SettingDefinition,
   TConversation,
   TReasoningOverride,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { useGetAgentByIdQuery, useGetEndpointsQuery } from '~/data-provider';
 import { useModelReasoning } from '~/hooks/Endpoint/useModelReasoning';
 import { useAgentsMapContext } from '~/Providers';
 import { resolveAgentTarget } from '~/utils';
 
-/** The budget control renders from @librechat/chat; the composer and specs import it from here. */
-export { ReasoningControl } from '@librechat/chat/components';
+/** The budget control renders from @pico/chat; the composer and specs import it from here. */
+export { ReasoningControl } from '@pico/chat/components';
 
 /** Override keys whose level also turns thinking on. */
 const THINKING_LEVEL_KEYS: ReadonlySet<string> = new Set([

@@ -2,10 +2,10 @@
  * @jest-environment jsdom
  */
 import React, { useState } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { Provider as JotaiProvider, createStore, useAtom } from 'jotai';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { ActiveSubagentPanel } from '../../../react/subagents/state';
 import type { ChatSurface } from '../../../react/subagents/surface';
 import type { SubagentsHost } from '../../../react/subagents/host';
@@ -21,8 +21,8 @@ import { MessagePartsHostProvider } from '../../../react/host';
 import { emptyToolCallChrome } from '../../../react/host';
 import SharedSubagentActivityDialog from '../shared';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLanguage: () => 'en',
   useLocalize: () => (key: string) => key,
 }));

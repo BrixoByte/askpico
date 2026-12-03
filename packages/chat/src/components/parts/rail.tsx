@@ -6,7 +6,7 @@ import {
   useLayoutEffect,
   useSyncExternalStore,
 } from 'react';
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import { CircleMinus } from 'lucide-react';
 import type { ReactNode, RefObject } from 'react';
 import { ROW_GLYPH_SLOT, FOLD_GLYPH_SELECTOR } from './rows';

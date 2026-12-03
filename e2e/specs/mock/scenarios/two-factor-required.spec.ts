@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Route } from '@playwright/test';
-import type { TStartupConfig, TUser } from 'librechat-data-provider';
+import type { TStartupConfig, TUser } from 'pico-data-provider';
 import { NEW_CHAT_PATH } from '../helpers';
 import { seedConversations, seedMessages } from '../db';
 import { loginAdmin } from '../content-filters.helpers';

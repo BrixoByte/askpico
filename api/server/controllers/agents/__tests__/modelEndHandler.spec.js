@@ -1,13 +1,13 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), debug: jest.fn(), info: jest.fn() },
 }));
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   const {
     getModelRefusalInfo,
     getModelEndUsage,
     captureResponseAccountingUsage,
     collectGoogleThoughtSignatures,
-  } = jest.requireActual('@librechat/api');
+  } = jest.requireActual('@pico/api');
   return {
     sendEvent: jest.fn(),
     emitEvent: jest.fn(),

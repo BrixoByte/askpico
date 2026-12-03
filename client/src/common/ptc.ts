@@ -1,1 +1,1 @@
-export type { PtcTrace, PtcTraceEntry, PtcTraceStatus } from '@librechat/chat';
+export type { PtcTrace, PtcTraceEntry, PtcTraceStatus } from '@pico/chat';

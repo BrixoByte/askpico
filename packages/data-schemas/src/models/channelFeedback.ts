@@ -4,7 +4,7 @@ import type {
   ChannelReactionEvent,
   ChannelRating,
   ChannelFeedbackVote,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import { applyTenantIsolation } from './plugins/tenantIsolation';
 

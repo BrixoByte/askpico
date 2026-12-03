@@ -1,5 +1,5 @@
-import { Button } from '@librechat/client';
-import { Constants } from 'librechat-data-provider';
+import { Button } from '@pico/client';
+import { Constants } from 'pico-data-provider';
 import type { CSSProperties, ReactElement } from 'react';
 
 export type ChatStartersProps = {

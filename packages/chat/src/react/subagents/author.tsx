@@ -1,7 +1,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { EModelEndpoint, QueryKeys, ContentTypes } from 'librechat-data-provider';
-import type { AgentDisplay, TMessage } from 'librechat-data-provider';
+import { EModelEndpoint, QueryKeys, ContentTypes } from 'pico-data-provider';
+import type { AgentDisplay, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { findSubagentDispatch, isDocumentId } from '../../core';
 import { MessageIconSlot } from '../messages/host';

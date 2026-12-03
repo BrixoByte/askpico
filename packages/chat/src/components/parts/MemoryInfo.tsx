@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { Alert, useLocalize } from '@librechat/client';
-import type { MemoryArtifact } from 'librechat-data-provider';
+import { Alert, useLocalize } from '@pico/client';
+import type { MemoryArtifact } from 'pico-data-provider';
 
 export default function MemoryInfo({
   memoryArtifacts,

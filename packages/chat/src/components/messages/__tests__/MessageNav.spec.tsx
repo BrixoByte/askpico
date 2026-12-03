@@ -23,8 +23,8 @@ const mockUseMessagesConversation = jest.fn();
 const mockUseMessagesSubmission = jest.fn();
 let mockRemScale = 1;
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize:
     () =>
     (key: string, opts?: Record<string, string | number>): string =>
@@ -114,7 +114,7 @@ if (typeof (global as { PointerEvent?: unknown }).PointerEvent === 'undefined') 
     PointerEventPolyfill;
 }
 
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { createChatContract } from '../../../__fixtures__/chat';
 import RealMessageNav, {
   buildEntry,

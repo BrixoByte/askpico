@@ -13,8 +13,8 @@ const express = require('express');
 const request = require('supertest');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createModels } = require('@librechat/data-schemas');
-const { Constants } = require('librechat-data-provider');
+const { createModels } = require('@pico/data-schemas');
+const { Constants } = require('pico-data-provider');
 
 const mockAdmin = { id: new mongoose.Types.ObjectId().toString(), role: 'ADMIN' };
 

@@ -1,4 +1,4 @@
-const { createRemoteSdkServer, createRedisRuntimeJournal } = require('@librechat/api/sdk');
+const { createRemoteSdkServer, createRedisRuntimeJournal } = require('@pico/api/sdk');
 const { createExampleRun } = require('./agent.cjs');
 const { createMinimalRun } = require('./minimal.cjs');
 

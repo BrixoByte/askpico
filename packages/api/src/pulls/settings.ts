@@ -1,5 +1,5 @@
-import { PULL_REQUEST_PROVIDERS } from 'librechat-data-provider';
-import type { PullRequestProvider, TAgentsEndpoint } from 'librechat-data-provider';
+import { PULL_REQUEST_PROVIDERS } from 'pico-data-provider';
+import type { PullRequestProvider, TAgentsEndpoint } from 'pico-data-provider';
 
 export type PullRequestSettings = NonNullable<TAgentsEndpoint['pullRequests']>;
 

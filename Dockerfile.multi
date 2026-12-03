@@ -104,8 +104,8 @@ ARG NODE_MAX_OLD_SPACE_SIZE
 ENV NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}"
 RUN npm run build
 
-# API setup (including client dist)
-FROM base-min AS api-build
+# API setup (shared by api-only and api-build; no client dist)
+FROM base-min AS api-base
 ARG NPM_CI_TIMEOUT_SECONDS=1500
 ARG NPM_CI_ATTEMPTS=2
 RUN mkdir -p /app/data && chmod 1777 /app/data
@@ -131,6 +131,34 @@ COPY skill ./skill
 COPY --from=data-provider-build /app/packages/data-provider/dist ./packages/data-provider/dist
 COPY --from=data-schemas-build /app/packages/data-schemas/dist ./packages/data-schemas/dist
 COPY --from=api-package-build /app/packages/api/dist ./packages/api/dist
+
+# API-only image: no client dist. Run with SERVE_FRONTEND=false.
+FROM api-base AS api-only
+# The `/images/` route serves uploads through `client/public/images` even when the
+# frontend is disabled, so the upload volume needs the same symlink and ownership
+# handoff the full image gets from the classic Dockerfile.
+RUN apk add --no-cache su-exec && \
+    mkdir -p /app/client/public /app/uploads /app/logs && \
+    ln -s /app/uploads/images /app/client/public/images
+COPY utils/docker/entrypoint.sh /usr/local/bin/pico-entrypoint
+RUN chmod 755 /usr/local/bin/pico-entrypoint
+# Propagate build metadata into runtime env so /api/config can expose it.
+# Declared here (after the heavy install/copy steps) so that commit/date
+# changing on every CI run does not bust the cache for those layers.
+ARG BUILD_COMMIT
+ARG BUILD_BRANCH
+ARG BUILD_DATE
+ENV BUILD_COMMIT=${BUILD_COMMIT}
+ENV BUILD_BRANCH=${BUILD_BRANCH}
+ENV BUILD_DATE=${BUILD_DATE}
+WORKDIR /app/api
+EXPOSE 3080
+ENV HOST=0.0.0.0
+ENTRYPOINT ["/usr/local/bin/pico-entrypoint"]
+CMD ["node", "server/index.js"]
+
+# Production API image (includes client dist). Must stay the last stage: it is the default build target.
+FROM api-base AS api-build
 COPY --from=client-build /app/client/dist ./client/dist
 COPY --from=client-build /app/client/public/mcp-sandbox.html ./client/public/mcp-sandbox.html
 # Propagate build metadata into runtime env so /api/config can expose it.

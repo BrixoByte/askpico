@@ -6,8 +6,8 @@ import {
   getCodeEnvRefs,
   getCodeEnvRefForProfile,
   resolveSandboxFilename,
-} from 'librechat-data-provider';
-import type { CodeEnvRef, TFile } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeEnvRef, TFile } from 'pico-data-provider';
 import type { AxiosInstance } from 'axios';
 import type { CodeExecutionRoute } from '../provision/service';
 import type { CodeExecutionContext } from '~/agents/execution';

@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo } from 'react';
-import type { EModelEndpoint } from 'librechat-data-provider';
+import type { EModelEndpoint } from 'pico-data-provider';
 import useAgentUploadTarget from '~/hooks/Agents/useAgentUploadTarget';
 import { useChatContext } from './ChatContext';
 

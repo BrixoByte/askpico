@@ -1,12 +1,12 @@
 import { SSE } from 'sse.js';
-import { request } from 'librechat-data-provider';
+import { request } from 'pico-data-provider';
 import type {
   ChatFrame,
   ChatEvent,
   ChatTransport,
   ChatErrorData,
   ChatStreamConnection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { normalizeFrame } from './frames';
 
 type StreamErrorEvent = MessageEvent & { responseCode?: number };

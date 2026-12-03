@@ -1,4 +1,4 @@
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
@@ -56,7 +56,7 @@ describe('buildLangfuseConfig', () => {
 
   it('uses a stored connection directly for every run in single-tenant mode', async () => {
     delete process.env.TENANT_ISOLATION_STRICT;
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -149,7 +149,7 @@ describe('buildLangfuseConfig', () => {
     process.env.LANGFUSE_PUBLIC_KEY = 'pk-env';
     process.env.LANGFUSE_SECRET_KEY = 'sk-env';
     process.env.LANGFUSE_BASE_URL = 'https://env.langfuse.example';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -177,7 +177,7 @@ describe('buildLangfuseConfig', () => {
     process.env.LANGFUSE_SECRET_KEY = 'sk-env';
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://collector-from-env:4318';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -239,7 +239,7 @@ describe('buildLangfuseConfig', () => {
 
   it('does not trace a disabled stored connection in single-tenant mode', async () => {
     delete process.env.TENANT_ISOLATION_STRICT;
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -296,7 +296,7 @@ describe('buildLangfuseConfig', () => {
     delete process.env.TENANT_ISOLATION_STRICT;
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://langfuse-fanout-collector:4318';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     const config = buildLangfuseConfig({
@@ -409,7 +409,7 @@ describe('buildLangfuseConfig', () => {
   it('records when an enabled tenant connection has an unknown destination', async () => {
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://collector-from-env:4318';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -480,7 +480,7 @@ describe('buildLangfuseConfig', () => {
   it('routes encrypted tenant credentials while marking central export disabled', async () => {
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://collector-from-env:4318';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -516,7 +516,7 @@ describe('buildLangfuseConfig', () => {
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://collector-from-env:4318';
     process.env.LANGFUSE_FANOUT_TENANT_EXPORT_DISABLED = 'true';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -547,7 +547,7 @@ describe('buildLangfuseConfig', () => {
   it('keeps central collector export when the tenant connection is disabled', async () => {
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://collector-from-env:4318';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -574,7 +574,7 @@ describe('buildLangfuseConfig', () => {
   it('keeps central collector export when tenant enabled is missing', async () => {
     process.env.LANGFUSE_FANOUT_ENABLED = 'true';
     process.env.LANGFUSE_FANOUT_COLLECTOR_URL = 'http://collector-from-env:4318';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -687,7 +687,7 @@ describe('buildLangfuseConfig', () => {
   it('sends configured headers with a stored tenant connection', async () => {
     delete process.env.TENANT_ISOLATION_STRICT;
     process.env.LANGFUSE_FANOUT_TENANT_US_BASE_URL = 'https://us.langfuse.internal';
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     expect(
@@ -715,7 +715,7 @@ describe('buildLangfuseConfig', () => {
 
   it('withholds headers from an origin the deployment never configured', async () => {
     delete process.env.TENANT_ISOLATION_STRICT;
-    const { encryptV3 } = await import('@librechat/data-schemas');
+    const { encryptV3 } = await import('@pico/data-schemas');
     const { buildLangfuseConfig } = await import('./config');
 
     /** The destination here is the built-in Langfuse Cloud default. A proxy

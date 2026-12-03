@@ -3,9 +3,9 @@ import { act, render, renderHook } from '@testing-library/react';
 import { getDefaultStore, useAtomValue, useSetAtom } from 'jotai';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { RecoilRoot, useSetRecoilState, type MutableSnapshot } from 'recoil';
-import { queuedMessagesByConvoId, resetQueueFamilies } from '@librechat/chat/react';
-import { ComposerRestoreProvider, useComposerRestoreHost } from '@librechat/chat/react';
-import { useSteerRecovery, isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
+import { queuedMessagesByConvoId, resetQueueFamilies } from '@pico/chat/react';
+import { ComposerRestoreProvider, useComposerRestoreHost } from '@pico/chat/react';
+import { useSteerRecovery, isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
 import {
   pendingSteerCancelClientIdsFamily,
   acceptedSteerClientIdsByConvoId,
@@ -13,8 +13,8 @@ import {
   appliedSteerIdsByConvoId,
   pendingSteersByConvoId,
   resetSteerFamilies,
-} from '@librechat/chat/react';
-import type { RewakeDrain } from '@librechat/chat/react';
+} from '@pico/chat/react';
+import type { RewakeDrain } from '@pico/chat/react';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';
 import { usePaneConversations } from '~/routes/ChatSettings';
 import { SteerHostTestProvider } from 'test/steerHost';

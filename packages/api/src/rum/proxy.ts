@@ -1,8 +1,8 @@
+import { logger } from '@pico/data-schemas';
 import { validateHeaderValue } from 'node:http';
-import { logger } from '@librechat/data-schemas';
-import { RUM_COLLECTOR_ACK_HEADER } from 'librechat-data-provider';
+import { LEGACY_RUM_COLLECTOR_ACK_HEADER, RUM_COLLECTOR_ACK_HEADER } from 'pico-data-provider';
 import type { Request, Response, RequestHandler } from 'express';
-import type { TTelemetryConfig } from 'librechat-data-provider';
+import type { TTelemetryConfig } from 'pico-data-provider';
 import type { RumProxyEndpoint, RumProxyResult } from '~/app/metrics';
 import type { RumRequest } from './policy';
 import { recordRumProxyRequest } from '~/app/metrics';
@@ -284,6 +284,7 @@ export async function proxyRumRequest(
     recordRumProxyRequest(endpoint, getRumCollectorResult(response.status));
     if (response.status >= 200 && response.status < 300) {
       res.set(RUM_COLLECTOR_ACK_HEADER, 'true');
+      res.set(LEGACY_RUM_COLLECTOR_ACK_HEADER, 'true');
     }
     res.status(response.status).send(responseBody);
   } catch (error) {

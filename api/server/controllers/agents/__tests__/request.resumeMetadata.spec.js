@@ -253,58 +253,56 @@ const mockCleanupMCPRequestContextForReq = jest.fn(async (req) => {
   }
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
-  createChatExpirationDate: jest.requireActual('@librechat/data-schemas').createChatExpirationDate,
-  redactMessage: jest.requireActual('@librechat/data-schemas').redactMessage,
+  createChatExpirationDate: jest.requireActual('@pico/data-schemas').createChatExpirationDate,
+  redactMessage: jest.requireActual('@pico/data-schemas').redactMessage,
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   getTrustedNewConversationId: (...args) =>
-    jest.requireActual('@librechat/api').getTrustedNewConversationId(...args),
+    jest.requireActual('@pico/api').getTrustedNewConversationId(...args),
   buildGenerationStartedResponse: (...args) =>
-    jest.requireActual('@librechat/api').buildGenerationStartedResponse(...args),
-  describeCreatedTurn: (...args) =>
-    jest.requireActual('@librechat/api').describeCreatedTurn(...args),
+    jest.requireActual('@pico/api').buildGenerationStartedResponse(...args),
+  describeCreatedTurn: (...args) => jest.requireActual('@pico/api').describeCreatedTurn(...args),
   getPreliminaryResponseMessageId: jest.requireActual(
     '../../../../../packages/api/src/utils/message',
   ).getPreliminaryResponseMessageId,
   savePrivateTextMessage: (save, _req, ...args) => save(...args),
   savePrivateTextErrorTurn: (...args) =>
-    jest.requireActual('@librechat/api').savePrivateTextErrorTurn(...args),
+    jest.requireActual('@pico/api').savePrivateTextErrorTurn(...args),
   getUserFacingGenerationError: (...args) =>
-    jest.requireActual('@librechat/api').getUserFacingGenerationError(...args),
+    jest.requireActual('@pico/api').getUserFacingGenerationError(...args),
   stampPreliminaryPrivateTextMessage: (_req, message) => message,
   getSteerRecoveryFailure: jest.requireActual(
     '../../../../../packages/api/src/stream/SteerRecovery',
   ).getSteerRecoveryFailure,
   getAgentErrorMetadata: (...args) =>
-    jest.requireActual('@librechat/api').getAgentErrorMetadata(...args),
+    jest.requireActual('@pico/api').getAgentErrorMetadata(...args),
   applyForcedTemporaryRequest: jest.fn(),
-  resolveResumableRetention: jest.requireActual('@librechat/api').resolveResumableRetention,
+  resolveResumableRetention: jest.requireActual('@pico/api').resolveResumableRetention,
   planDisconnectSnapshot: (...args) =>
-    jest.requireActual('@librechat/api').planDisconnectSnapshot(...args),
+    jest.requireActual('@pico/api').planDisconnectSnapshot(...args),
   createDisconnectSnapshotQueue: (...args) =>
-    jest.requireActual('@librechat/api').createDisconnectSnapshotQueue(...args),
+    jest.requireActual('@pico/api').createDisconnectSnapshotQueue(...args),
   announceDisconnectSnapshot: (...args) =>
-    jest.requireActual('@librechat/api').announceDisconnectSnapshot(...args),
+    jest.requireActual('@pico/api').announceDisconnectSnapshot(...args),
   settleExistingRowsBeforeErrorTurn: (...args) =>
-    jest.requireActual('@librechat/api').settleExistingRowsBeforeErrorTurn(...args),
+    jest.requireActual('@pico/api').settleExistingRowsBeforeErrorTurn(...args),
   sendEvent: jest.fn(),
   /** Real, because whether a skipped-persistence turn may raise an indicator is under test. */
-  isAnnounceableReply: jest.requireActual('@librechat/api').isAnnounceableReply,
-  announceReply: jest.requireActual('@librechat/api').announceReply,
-  announceErrorTurn: jest.requireActual('@librechat/api').announceErrorTurn,
+  isAnnounceableReply: jest.requireActual('@pico/api').isAnnounceableReply,
+  announceReply: jest.requireActual('@pico/api').announceReply,
+  announceErrorTurn: jest.requireActual('@pico/api').announceErrorTurn,
   persistedReasoningOverrideFields:
-    jest.requireActual('@librechat/api').persistedReasoningOverrideFields,
+    jest.requireActual('@pico/api').persistedReasoningOverrideFields,
   logAgentMemorySnapshot: jest.fn(),
   isScheduleFireRequest: (...args) => mockIsScheduleFireRequest(...args),
   createScheduleExecutionContext: (...args) =>
-    jest.requireActual('@librechat/api').createScheduleExecutionContext(...args),
+    jest.requireActual('@pico/api').createScheduleExecutionContext(...args),
   exemptFromConcurrencyLimiter: (...args) => mockExemptFromConcurrencyLimiter(...args),
   toPendingSteer: jest.fn((item) => item),
-  promoteDrainedSteers: (...args) =>
-    jest.requireActual('@librechat/api').promoteDrainedSteers(...args),
+  promoteDrainedSteers: (...args) => jest.requireActual('@pico/api').promoteDrainedSteers(...args),
   /** Recorded onto the job so the steer route can honour the OWNING replica's
    *  seal capability rather than its own probe. */
   isSteerPreemptSupported: jest.fn(() => true),
@@ -322,27 +320,27 @@ jest.mock('@librechat/api', () => ({
   getViolationInfo: (...args) => mockGetViolationInfo(...args),
   buildMessageFiles: jest.fn(() => []),
   resolveTitleTiming: jest.fn(() => 'immediate'),
-  createConvoPersistenceSignal: jest.requireActual('@librechat/api').createConvoPersistenceSignal,
-  recoverTurnMessageReference: jest.requireActual('@librechat/api').recoverTurnMessageReference,
-  resolveConversationAnchor: jest.requireActual('@librechat/api').resolveConversationAnchor,
-  resolveRunCodeWorkspaces: jest.requireActual('@librechat/api').resolveRunCodeWorkspaces,
-  AttachmentStorageError: jest.requireActual('@librechat/api').AttachmentStorageError,
-  encodeAndFormatImages: jest.requireActual('@librechat/api').encodeAndFormatImages,
+  createConvoPersistenceSignal: jest.requireActual('@pico/api').createConvoPersistenceSignal,
+  recoverTurnMessageReference: jest.requireActual('@pico/api').recoverTurnMessageReference,
+  resolveConversationAnchor: jest.requireActual('@pico/api').resolveConversationAnchor,
+  resolveRunCodeWorkspaces: jest.requireActual('@pico/api').resolveRunCodeWorkspaces,
+  AttachmentStorageError: jest.requireActual('@pico/api').AttachmentStorageError,
+  encodeAndFormatImages: jest.requireActual('@pico/api').encodeAndFormatImages,
   getCodeWorkspaceSelectionErrorDetails:
-    jest.requireActual('@librechat/api').getCodeWorkspaceSelectionErrorDetails,
+    jest.requireActual('@pico/api').getCodeWorkspaceSelectionErrorDetails,
   shouldPersistCodeWorkspaceInitializationError:
-    jest.requireActual('@librechat/api').shouldPersistCodeWorkspaceInitializationError,
+    jest.requireActual('@pico/api').shouldPersistCodeWorkspaceInitializationError,
   resolvePersistableCodeEnvironmentDecision: (...args) =>
-    jest.requireActual('@librechat/api').resolvePersistableCodeEnvironmentDecision(...args),
-  getSafeErrorMetadata: jest.requireActual('@librechat/api').getSafeErrorMetadata,
-  logGenerationStartFailure: jest.requireActual('@librechat/api').logGenerationStartFailure,
-  resolveFailedTurnContent: jest.requireActual('@librechat/api').resolveFailedTurnContent,
+    jest.requireActual('@pico/api').resolvePersistableCodeEnvironmentDecision(...args),
+  getSafeErrorMetadata: jest.requireActual('@pico/api').getSafeErrorMetadata,
+  logGenerationStartFailure: jest.requireActual('@pico/api').logGenerationStartFailure,
+  resolveFailedTurnContent: jest.requireActual('@pico/api').resolveFailedTurnContent,
   getFailedTurnTraceFields: (...args) => mockGetFailedTurnTraceFields(...args),
-  isTemporaryTurn: jest.requireActual('@librechat/api').isTemporaryTurn,
+  isTemporaryTurn: jest.requireActual('@pico/api').isTemporaryTurn,
   startAgentProjectContextResolution:
-    jest.requireActual('@librechat/api').startAgentProjectContextResolution,
-  assertChatProjectInstructions: jest.requireActual('@librechat/api').assertChatProjectInstructions,
-  getChatProjectTurnFailure: jest.requireActual('@librechat/api').getChatProjectTurnFailure,
+    jest.requireActual('@pico/api').startAgentProjectContextResolution,
+  assertChatProjectInstructions: jest.requireActual('@pico/api').assertChatProjectInstructions,
+  getChatProjectTurnFailure: jest.requireActual('@pico/api').getChatProjectTurnFailure,
   GenerationJobManager: mockGenerationJobManager,
   getReferencedQuotes: jest.fn((quotes) => {
     if (!Array.isArray(quotes)) {
@@ -469,8 +467,8 @@ jest.mock('~/server/services/Agents/triggers', () => ({
 }));
 
 const AgentController = require('../request');
-const { AttachmentStorageError, encodeAndFormatImages } = require('@librechat/api');
-const { ErrorTypes } = require('librechat-data-provider');
+const { AttachmentStorageError, encodeAndFormatImages } = require('@pico/api');
+const { ErrorTypes } = require('pico-data-provider');
 const { disposeClient: mockDisposeClient } = require('~/server/cleanup');
 const { getMCPRequestContext } = require('~/server/services/MCPRequestContext');
 
@@ -1162,7 +1160,7 @@ describe('ResumableAgentController resume metadata', () => {
 
     await AgentController(req, res, jest.fn(), initializeClient, null);
 
-    expect(require('@librechat/api').applyForcedTemporaryRequest).toHaveBeenCalledWith(req);
+    expect(require('@pico/api').applyForcedTemporaryRequest).toHaveBeenCalledWith(req);
     const [, , , options] = mockGenerationJobManager.createJob.mock.calls.at(-1);
     expect(options.initialMetadata.isTemporary).toBe(true);
     expect(new Date(options.initialMetadata.retentionExpiresAt).getTime()).toBeGreaterThan(
@@ -1549,7 +1547,7 @@ describe('ResumableAgentController resume metadata', () => {
 
   it('defers a continuation that loses the create fence to a sibling and logs a warning', async () => {
     mockGetMessages.mockResolvedValue([{ _id: 'persisted-parent' }]);
-    const { JobPredecessorMismatchError } = jest.requireActual('@librechat/api');
+    const { JobPredecessorMismatchError } = jest.requireActual('@pico/api');
     mockGenerationJobManager.createJob.mockRejectedValue(
       new JobPredecessorMismatchError({
         createdAt: 2000,
@@ -4108,7 +4106,7 @@ describe('ResumableAgentController resume metadata', () => {
     it.each(['history', 'exact-model'])(
       'does not persist a protected turn rejected by %s policy during terminal recovery',
       async (boundary) => {
-        const api = jest.requireActual('@librechat/api');
+        const api = jest.requireActual('@pico/api');
         const req = createFailedRequest({
           text: 'alice@example.com',
           clientRequestId: `private-error-${boundary}`,
@@ -4937,19 +4935,19 @@ describe('ResumableAgentController resume metadata', () => {
   });
 
   it.each([
-    new (jest.requireActual('@librechat/api').OpenIDReauthRequiredError)(
+    new (jest.requireActual('@pico/api').OpenIDReauthRequiredError)(
       'Please sign in again to continue using this MCP server.',
     ),
-    new (jest.requireActual('@librechat/api').MCPAuthenticationRejectedError)('private-mcp', false),
-    new (jest.requireActual('@librechat/api').MCPAuthenticationRefreshError)(
+    new (jest.requireActual('@pico/api').MCPAuthenticationRejectedError)('private-mcp', false),
+    new (jest.requireActual('@pico/api').MCPAuthenticationRefreshError)(
       new Error('upstream refresh unavailable'),
     ),
-    new (jest.requireActual('@librechat/api').OboTokenResolutionError)(
+    new (jest.requireActual('@pico/api').OboTokenResolutionError)(
       'session_refresh_failed',
       'Please sign in again',
       false,
     ),
-    new (jest.requireActual('@librechat/api').OboTokenResolutionError)(
+    new (jest.requireActual('@pico/api').OboTokenResolutionError)(
       'exchange_failed',
       'Temporary exchange failure',
       true,
@@ -5002,7 +5000,7 @@ describe('ResumableAgentController resume metadata', () => {
   );
 
   it('never copies a preparation dependency diagnostic into the stream or scheduled outcome', async () => {
-    const { initializeWithScheduleMCPExecution } = jest.requireActual('@librechat/api');
+    const { initializeWithScheduleMCPExecution } = jest.requireActual('@pico/api');
     const privateError = new Error('PRIVATE schedule database query');
     const provider = jest.fn();
     const req = {
@@ -7055,7 +7053,7 @@ describe('ResumableAgentController resume metadata', () => {
   });
 
   describe('immediate title persistence gate', () => {
-    const { Constants } = require('librechat-data-provider');
+    const { Constants } = require('pico-data-provider');
 
     /**
      * Starts a first turn that stays mid-run until the returned `release` is
@@ -7356,8 +7354,8 @@ describe('ResumableAgentController resume metadata', () => {
   });
 
   describe('preempt-incomplete title gating', () => {
-    const { Constants } = require('librechat-data-provider');
-    const { resolveTitleTiming } = require('@librechat/api');
+    const { Constants } = require('pico-data-provider');
+    const { resolveTitleTiming } = require('@pico/api');
 
     /** An empty preempt boundary ends the turn truncated — the response is
      *  persisted `unfinished`, so it must follow the abort title contract. */

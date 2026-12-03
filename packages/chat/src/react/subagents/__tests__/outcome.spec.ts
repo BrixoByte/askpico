@@ -1,7 +1,7 @@
 import { File } from 'node:buffer';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { ReadableStream, TransformStream, WritableStream } from 'node:stream/web';
-import type { SubagentThreadMessage, TMessageContentParts } from 'librechat-data-provider';
+import type { SubagentThreadMessage, TMessageContentParts } from 'pico-data-provider';
 import { hasTerminalOutcome } from '../outcome';
 
 const outcome = (text: string, textTruncated = false): SubagentThreadMessage => ({

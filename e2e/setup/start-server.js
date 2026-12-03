@@ -162,7 +162,7 @@ async function requireRedisStreams() {
   if (process.env.E2E_REQUIRE_REDIS_STREAMS !== 'true') {
     return;
   }
-  const { ioredisClient } = require('@librechat/api');
+  const { ioredisClient } = require('@pico/api');
   if (!ioredisClient) {
     throw new Error('[e2e] Redis stream mode was required but no Redis client was configured');
   }
@@ -186,7 +186,7 @@ async function verifyRedisStreams() {
   if (process.env.E2E_REQUIRE_REDIS_STREAMS !== 'true') {
     return;
   }
-  const { GenerationJobManager } = require('@librechat/api');
+  const { GenerationJobManager } = require('@pico/api');
   const deadline = Date.now() + REDIS_STREAM_STARTUP_TIMEOUT_MS;
   while (Date.now() < deadline) {
     if (GenerationJobManager.isRedis) {

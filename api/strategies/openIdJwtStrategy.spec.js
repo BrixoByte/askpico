@@ -1,4 +1,4 @@
-const { SystemRoles } = require('librechat-data-provider');
+const { SystemRoles } = require('pico-data-provider');
 
 // --- Capture JwtStrategy inputs ---
 let capturedStrategyOptions;
@@ -27,31 +27,30 @@ jest.mock('jwks-rsa', () => ({
 jest.mock('https-proxy-agent', () => ({
   HttpsProxyAgent: jest.fn(),
 }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn(), warn: jest.fn(), debug: jest.fn(), error: jest.fn() },
   getTenantId: mockGetTenantId,
   runAsSystem: mockRunAsSystem,
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   isEnabled: jest.fn(() => false),
-  isTokenRetired: jest.requireActual('@librechat/api').isTokenRetired,
-  continueAfterBearerRetirement: jest.requireActual('@librechat/api').continueAfterBearerRetirement,
+  isTokenRetired: jest.requireActual('@pico/api').isTokenRetired,
+  continueAfterBearerRetirement: jest.requireActual('@pico/api').continueAfterBearerRetirement,
   findOpenIDUser: jest.fn(),
-  getOpenIdEmail: jest.requireActual('@librechat/api').getOpenIdEmail,
+  getOpenIdEmail: jest.requireActual('@pico/api').getOpenIdEmail,
   getOpenIdIssuer: jest.fn(() => 'https://issuer.example.com'),
-  normalizeOpenIdIssuer: jest.requireActual('@librechat/api').normalizeOpenIdIssuer,
+  normalizeOpenIdIssuer: jest.requireActual('@pico/api').normalizeOpenIdIssuer,
   buildAuthUserDocCacheKey: jest.fn(() => 'auth-user-doc-key'),
   getAuthUserDocCacheMode: jest.fn(() => 'off'),
   getCurrentCachedAuthUserDoc: jest.fn(),
-  isAuthUserAdmissible: (...args) =>
-    jest.requireActual('@librechat/api').isAuthUserAdmissible(...args),
+  isAuthUserAdmissible: (...args) => jest.requireActual('@pico/api').isAuthUserAdmissible(...args),
   getValidOpenIdReuseUserId: jest.fn(),
   invalidateCachedAuthUserDoc: jest.fn(),
   setCachedAuthUserDoc: jest.fn(),
-  timeAuthUserLookup: jest.requireActual('@librechat/api').timeAuthUserLookup,
+  timeAuthUserLookup: jest.requireActual('@pico/api').timeAuthUserLookup,
   getHttpsProxyAgent: jest.fn(() => undefined),
-  isAccessTokenJwt: jest.requireActual('@librechat/api').isAccessTokenJwt,
-  getOpenIDBearerAudiences: jest.requireActual('@librechat/api').getOpenIDBearerAudiences,
+  isAccessTokenJwt: jest.requireActual('@pico/api').isAccessTokenJwt,
+  getOpenIDBearerAudiences: jest.requireActual('@pico/api').getOpenIDBearerAudiences,
   math: jest.fn((val, fallback) => fallback),
 }));
 jest.mock('~/models', () => ({
@@ -77,7 +76,7 @@ const {
   getValidOpenIdReuseUserId,
   invalidateCachedAuthUserDoc,
   setCachedAuthUserDoc,
-} = require('@librechat/api');
+} = require('@pico/api');
 const openIdJwtLogin = require('./openIdJwtStrategy');
 const { findUser, updateUser, isAgentTriggerPrincipalActive } = require('~/models');
 
@@ -991,7 +990,7 @@ describe('openIdJwtStrategy – OPENID_EMAIL_CLAIM', () => {
     delete process.env.OPENID_EMAIL_CLAIM;
 
     // Use real findOpenIDUser so it delegates to the findUser mock
-    const realFindOpenIDUser = jest.requireActual('@librechat/api').findOpenIDUser;
+    const realFindOpenIDUser = jest.requireActual('@pico/api').findOpenIDUser;
     findOpenIDUser.mockImplementation(realFindOpenIDUser);
 
     findUser.mockResolvedValue(null);

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useAtomValue } from 'jotai';
-import type { TReplyNotificationsConfig } from 'librechat-data-provider';
+import type { TReplyNotificationsConfig } from 'pico-data-provider';
 import { createStorageAtom } from '~/store/jotai-utils';
 import { useGetStartupConfig } from '~/data-provider';
 

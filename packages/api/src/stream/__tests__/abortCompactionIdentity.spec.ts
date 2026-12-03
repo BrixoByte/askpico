@@ -5,8 +5,8 @@
  * keeps that message's rerun controls: on a branch ending in a user message,
  * Regenerate would answer the user turn behind the compaction.
  */
-import { ContentTypes, ErrorTypes } from 'librechat-data-provider';
-import type { Agents } from 'librechat-data-provider';
+import { ContentTypes, ErrorTypes } from 'pico-data-provider';
+import type { Agents } from 'pico-data-provider';
 
 /** Suppress winston Console transport output (survives jest.resetModules) */
 jest.spyOn(console, 'log').mockImplementation();

@@ -1,6 +1,6 @@
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { XCircle, PlusCircleIcon, Wrench } from 'lucide-react';
-import type { TPlugin, AgentToolType } from 'librechat-data-provider';
+import type { TPlugin, AgentToolType } from 'pico-data-provider';
 import { useLocalize } from '~/hooks';
 
 type ToolItemProps = {

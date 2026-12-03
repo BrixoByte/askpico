@@ -4,7 +4,7 @@
 import { render, screen } from '@testing-library/react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { RevealedQueuedTurn } from '../../../react/steer/rows';
 import type { ChatContract } from '../../../react/chat/contract';
 import type { PendingSteer } from '../../../core';

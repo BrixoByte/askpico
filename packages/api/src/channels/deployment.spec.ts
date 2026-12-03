@@ -3,9 +3,9 @@ import mongoose from 'mongoose';
 import { resolve } from 'node:path';
 import { parseEnv } from 'node:util';
 import { readFileSync } from 'node:fs';
-import { agentsEndpointSchema } from 'librechat-data-provider';
-import { AppService, createSlackWorkspaceStorage } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { agentsEndpointSchema } from 'pico-data-provider';
+import { AppService, createSlackWorkspaceStorage } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import { createSlackWorkspaceSettingsReader } from './workspaceRuntime';
 import { applySlackWorkspaceEnvironment } from './deployment';
 

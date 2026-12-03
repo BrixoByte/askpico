@@ -1,6 +1,6 @@
 import { createContext, useRef, useContext, RefObject, ReactNode } from 'react';
-import { ThemeContext, isDark, readThemeColor } from '@librechat/client';
-import { completeProgressiveRowMounts, revealOffscreenRows } from '@librechat/chat/react';
+import { ThemeContext, isDark, readThemeColor } from '@pico/client';
+import { completeProgressiveRowMounts, revealOffscreenRows } from '@pico/chat/react';
 import { importWithRecovery } from '~/lib/assets/lazy';
 
 type ScreenshotContextType = {

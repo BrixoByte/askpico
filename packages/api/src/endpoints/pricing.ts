@@ -1,6 +1,6 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TModelsConfig, TTokenConfigMap, TModelTokenomics } from 'librechat-data-provider';
-import type { TxMethods } from '@librechat/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TModelsConfig, TTokenConfigMap, TModelTokenomics } from 'pico-data-provider';
+import type { TxMethods } from '@pico/data-schemas';
 import type { EndpointTokenConfig } from '~/types';
 import { getModelMaxTokens, maxTokensMap } from '~/utils';
 

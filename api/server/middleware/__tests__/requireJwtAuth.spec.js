@@ -48,7 +48,7 @@ jest.mock('passport', () => ({
   }),
 }));
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   const { AsyncLocalStorage } = require('async_hooks');
   const tenantStorage = new AsyncLocalStorage();
   return {
@@ -61,13 +61,13 @@ jest.mock('@librechat/data-schemas', () => {
   };
 });
 
-// Mock @librechat/api — the real tenantContextMiddleware is TS and cannot be
+// Mock @pico/api — the real tenantContextMiddleware is TS and cannot be
 // required directly from CJS tests. This thin wrapper mirrors the real logic
 // (read request context, call tenantStorage.run) using the same data-schemas
 // primitives. The real implementation is covered by packages/api tenant.spec.ts.
-jest.mock('@librechat/api', () => {
-  const { tenantStorage } = require('@librechat/data-schemas');
-  const actualApi = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const { tenantStorage } = require('@pico/data-schemas');
+  const actualApi = jest.requireActual('@pico/api');
   const normalizeContextValue = (value) => {
     const trimmed = value?.trim?.();
     return trimmed || undefined;
@@ -126,7 +126,7 @@ jest.mock('@librechat/api', () => {
 
 const requireJwtAuth = require('../requireJwtAuth');
 const { requireRumProxyAuth } = requireJwtAuth;
-const { getTenantId, getUserId, logger } = require('@librechat/data-schemas');
+const { getTenantId, getUserId, logger } = require('@pico/data-schemas');
 const {
   isEnabled,
   clearCloudFrontCookies,
@@ -134,7 +134,7 @@ const {
   recordRumProxyRequest,
   generateTwoFactorSetupToken,
   isTwoFactorEnrollmentRequired,
-} = require('@librechat/api');
+} = require('@pico/api');
 const passport = require('passport');
 
 const jwtSecret = 'test-refresh-secret';

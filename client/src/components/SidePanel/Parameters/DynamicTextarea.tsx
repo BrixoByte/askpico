@@ -1,6 +1,6 @@
-import { OptionTypes } from 'librechat-data-provider';
-import { Label, TextareaAutosize, HoverCard, HoverCardTrigger } from '@librechat/client';
-import type { DynamicSettingProps } from 'librechat-data-provider';
+import { OptionTypes } from 'pico-data-provider';
+import { Label, TextareaAutosize, HoverCard, HoverCardTrigger } from '@pico/client';
+import type { DynamicSettingProps } from 'pico-data-provider';
 import { useLocalize, useDebouncedInput, useParameterEffects, TranslationKeys } from '~/hooks';
 import { useChatContext } from '~/Providers';
 import OptionHover from './OptionHover';

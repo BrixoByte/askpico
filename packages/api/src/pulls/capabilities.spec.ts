@@ -1,5 +1,5 @@
-import { PULL_REQUEST_BATCH_VERSION } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { PULL_REQUEST_BATCH_VERSION } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { resolvePullRequestCapabilities } from './capabilities';
 
 const configWith = (pullRequests?: Record<string, unknown>) =>

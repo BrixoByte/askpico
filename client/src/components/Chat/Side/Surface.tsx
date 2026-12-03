@@ -1,7 +1,7 @@
 import { useRef, useMemo, useEffect, useLayoutEffect } from 'react';
 import { useForm } from 'react-hook-form';
-import { ChatContext, ComposerRestoreProvider } from '@librechat/chat/react';
-import type { SideChatSurfaceProps } from '@librechat/chat/react';
+import { ChatContext, ComposerRestoreProvider } from '@pico/chat/react';
+import type { SideChatSurfaceProps } from '@pico/chat/react';
 import type { AddedChatContract } from '~/hooks/Chat/contract';
 import type { ChatFormValues } from '~/common';
 import { useComposerPreferences } from '~/Providers/ComposerPreferencesContext';

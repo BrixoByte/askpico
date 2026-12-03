@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
-import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'librechat-data-provider';
-import type { ISession, OIDCTokens } from '@librechat/data-schemas';
+import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'pico-data-provider';
+import type { ISession, OIDCTokens } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { TokenIssuance, TwoFactorAccount } from './twoFactor';
 import {
@@ -11,7 +11,7 @@ import {
   isTwoFactorEnrollmentRequired,
   TOKEN_RETIREMENT_FIELDS,
 } from './twoFactor';
-import { clearSessionHintCookie } from '~/oauth/csrf';
+import { clearAuthCookie, clearSessionHintCookie } from '~/oauth/csrf';
 
 const EXPIRED_REFRESH_MESSAGE = 'Refresh token expired or not found for this user';
 
@@ -143,7 +143,7 @@ export function createLocalRefreshHandler(deps: LocalRefreshDependencies) {
         deps.warn(
           `[refreshController] Refresh token predates enrollment or password reset: userId=${userId}`,
         );
-        res.clearCookie('refreshToken');
+        clearAuthCookie(res, 'refreshToken');
         clearSessionHintCookie(res);
         return res.status(401).send(EXPIRED_REFRESH_MESSAGE);
       }
@@ -157,7 +157,7 @@ export function createLocalRefreshHandler(deps: LocalRefreshDependencies) {
       if (session && session.expiration > new Date()) {
         if (requiresEnrollment(user)) {
           await deps.deleteSession({ sessionId: session._id.toString() });
-          res.clearCookie('refreshToken');
+          clearAuthCookie(res, 'refreshToken');
           clearSessionHintCookie(res);
           deps.clearCloudFrontCookies(res, {
             userId,

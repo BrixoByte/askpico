@@ -6,8 +6,8 @@ import {
   anthropicBaseSchema,
   normalizeServerName,
   reasoningOverrideSchema,
-} from 'librechat-data-provider';
-import type { Agents, TReasoningOverride, TToolApprovalPolicy } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agents, TReasoningOverride, TToolApprovalPolicy } from 'pico-data-provider';
 import type { ToolPolicyConfig } from '@librechat/agents';
 import type { MCPToolAlias } from '~/tools/classification';
 

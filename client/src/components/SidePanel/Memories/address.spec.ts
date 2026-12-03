@@ -1,4 +1,4 @@
-import type { TUserMemory } from 'librechat-data-provider';
+import type { TUserMemory } from 'pico-data-provider';
 import { getMemoryAddress, getMemoryListKey, getMemoryUpdateAddress } from './address';
 
 const memory = (overrides: Partial<TUserMemory> = {}): TUserMemory => ({

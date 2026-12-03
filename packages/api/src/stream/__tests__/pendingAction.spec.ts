@@ -1,4 +1,4 @@
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import {
   GenerationPublicationFencedError,
   PAUSE_PERSISTENCE_TIMEOUT_ERROR,

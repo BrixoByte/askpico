@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ErrorTypes, getEndpointField } from 'librechat-data-provider';
+import { ErrorTypes, getEndpointField } from 'pico-data-provider';
 import type { ErrorRendererProps } from './parts';
 import type { TranslationKeys } from '~/hooks';
 import {

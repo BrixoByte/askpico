@@ -3,15 +3,15 @@ import express from 'express';
 import request from 'supertest';
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PermissionBits, Permissions, PermissionTypes } from 'librechat-data-provider';
+import { PermissionBits, Permissions, PermissionTypes } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   createSkillDeletionPersistenceAdapter,
   tenantStorage,
-} from '@librechat/data-schemas';
-import type { AllMethods, AppConfig, IRole, IUser } from '@librechat/data-schemas';
-import type { FiltersConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { AllMethods, AppConfig, IRole, IUser } from '@pico/data-schemas';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { RequestHandler } from 'express';
 import type { SkillManagementDeps } from './management';
 import type { SkillsHandlers } from './handlers';

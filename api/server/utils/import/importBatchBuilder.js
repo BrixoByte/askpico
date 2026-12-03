@@ -9,14 +9,14 @@ const {
   resolveImportTagCounts,
   getNativeCopyInspectionTokens,
   saveNativeCopyMessages,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   getTenantId,
   logger,
   createFallbackRetentionDate,
   createChatExpirationDate,
-} = require('@librechat/data-schemas');
-const { EModelEndpoint, Constants, openAISettings } = require('librechat-data-provider');
+} = require('@pico/data-schemas');
+const { EModelEndpoint, Constants, openAISettings } = require('pico-data-provider');
 const {
   bulkIncrementTagCounts,
   bulkSaveConvos,
@@ -51,7 +51,7 @@ function createImportBatchBuilder(requestUserId, interfaceConfig, filters, legac
  * @param {object[]} [resolutionContext.trustedLiveFiles] - Server-hydrated canonical rows.
  * @param {object} [resolutionContext.legacyPii] - Legacy messageFilter.pii configuration.
  * @returns {Promise<void>}
- * @throws {ContentFilterError|UninspectableFileError|import('@librechat/api').ContentTraversalLimitError}
+ * @throws {ContentFilterError|UninspectableFileError|import('@pico/api').ContentTraversalLimitError}
  */
 async function assertConversationContentAllowed(filters, snapshot, resolutionContext = {}) {
   return assertConversationImportContentAllowed(filters, snapshot, {

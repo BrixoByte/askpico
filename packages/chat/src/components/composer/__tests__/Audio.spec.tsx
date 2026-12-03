@@ -1,7 +1,7 @@
 /** @jest-environment jsdom */
 import { render } from '@testing-library/react';
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { BrowserAudioProps } from '../Audio';
 import BrowserAudio from '../Audio';
 

@@ -1,15 +1,15 @@
-const { Tools, StepEvents } = require('librechat-data-provider');
+const { Tools, StepEvents } = require('pico-data-provider');
 
 // Mock all dependencies before requiring the module
 jest.mock('nanoid', () => ({
   nanoid: jest.fn(() => 'mock-id'),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   collectGoogleThoughtSignatures: (...args) =>
-    jest.requireActual('@librechat/api').collectGoogleThoughtSignatures(...args),
+    jest.requireActual('@pico/api').collectGoogleThoughtSignatures(...args),
   captureResponseAccountingUsage: (...args) =>
-    jest.requireActual('@librechat/api').captureResponseAccountingUsage(...args),
+    jest.requireActual('@pico/api').captureResponseAccountingUsage(...args),
   writeGuarded: (res, chunk) => {
     if (res.writableEnded === true || res.destroyed === true) {
       return false;
@@ -41,17 +41,17 @@ jest.mock('@librechat/api', () => ({
         }
       : null,
   ),
-  isCodeArtifactToolOutput: jest.requireActual('@librechat/api').isCodeArtifactToolOutput,
-  isCodeSessionToolName: jest.requireActual('@librechat/api').isCodeSessionToolName,
-  collectToolCallIds: jest.requireActual('@librechat/api').collectToolCallIds,
-  getImageAttachmentContent: jest.requireActual('@librechat/api').getImageAttachmentContent,
-  captureSubagentIdentity: jest.requireActual('@librechat/api').captureSubagentIdentity,
-  feedSubagentAggregator: jest.requireActual('@librechat/api').feedSubagentAggregator,
-  createToolTimingAdapter: jest.requireActual('@librechat/api').createToolTimingAdapter,
-  stampCommandExecutor: jest.requireActual('@librechat/api').stampCommandExecutor,
+  isCodeArtifactToolOutput: jest.requireActual('@pico/api').isCodeArtifactToolOutput,
+  isCodeSessionToolName: jest.requireActual('@pico/api').isCodeSessionToolName,
+  collectToolCallIds: jest.requireActual('@pico/api').collectToolCallIds,
+  getImageAttachmentContent: jest.requireActual('@pico/api').getImageAttachmentContent,
+  captureSubagentIdentity: jest.requireActual('@pico/api').captureSubagentIdentity,
+  feedSubagentAggregator: jest.requireActual('@pico/api').feedSubagentAggregator,
+  createToolTimingAdapter: jest.requireActual('@pico/api').createToolTimingAdapter,
+  stampCommandExecutor: jest.requireActual('@pico/api').stampCommandExecutor,
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -122,7 +122,7 @@ describe('resumable event generation fencing', () => {
   });
 
   it('forwards the originating job epoch with run-step events', async () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { GraphEvents } = jest.requireActual('@librechat/agents');
     const { getDefaultHandlers } = require('../callbacks');
     const data = {
@@ -193,7 +193,7 @@ describe('resumable event generation fencing', () => {
   });
 
   it('publishes a hidden sequential agent snapshot without recording or forwarding it', async () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { GraphEvents } = jest.requireActual('@librechat/agents');
     const { getDefaultHandlers } = require('../callbacks');
     const onSnapshot = jest.fn(async () => undefined);
@@ -225,7 +225,7 @@ describe('resumable event generation fencing', () => {
   });
 
   it('records a context snapshot and notifies the sink before forwarding it', async () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { GraphEvents } = jest.requireActual('@librechat/agents');
     const { getDefaultHandlers } = require('../callbacks');
     let releaseSnapshot;
@@ -509,7 +509,7 @@ describe('resumable event generation fencing', () => {
         ...event,
       });
     }
-    expect(jest.requireMock('@librechat/data-schemas').logger.warn).not.toHaveBeenCalled();
+    expect(jest.requireMock('@pico/data-schemas').logger.warn).not.toHaveBeenCalled();
     expect(aggregators.get('parent-call')?.contentParts[0]?.tool_call).toMatchObject({
       id: 'child-call',
       toolPreparationStartedAt: 100,
@@ -593,7 +593,7 @@ describe('resumable event generation fencing', () => {
     expect(aggregator.contentParts[3]).toMatchObject({ type: 'text', text: 'after' });
     expect(aggregator.stepMap.get('after-step').index).toBe(3);
     expect(aggregator.contentParts.filter((content) => content?.type === 'steer')).toHaveLength(1);
-    expect(jest.requireMock('@librechat/data-schemas').logger.warn).not.toHaveBeenCalled();
+    expect(jest.requireMock('@pico/data-schemas').logger.warn).not.toHaveBeenCalled();
   });
 
   it.each([-1, 1.5, NaN, Infinity])('ignores invalid steering index %s', async (index) => {
@@ -616,7 +616,7 @@ describe('resumable event generation fencing', () => {
   });
 
   it('forwards the originating job epoch with deferred attachments', () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { createAttachmentEmitter } = require('../callbacks');
     const attachment = { file_id: 'file-1', status: 'ready' };
     const emitAttachment = createAttachmentEmitter({
@@ -647,7 +647,7 @@ describe('createPtcProgressEmitter', () => {
   beforeEach(() => jest.clearAllMocks());
 
   it('emits the inner tool-call event on the resumable job stream', () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { createPtcProgressEmitter } = require('../callbacks');
     const emit = createPtcProgressEmitter({
       res: { write: jest.fn() },
@@ -665,7 +665,7 @@ describe('createPtcProgressEmitter', () => {
   });
 
   it('writes to the live response when no stream id is in play', () => {
-    const { sendEvent } = require('@librechat/api');
+    const { sendEvent } = require('@pico/api');
     const { createPtcProgressEmitter } = require('../callbacks');
     const res = { write: jest.fn(), headersSent: true, writableEnded: false };
     const emit = createPtcProgressEmitter({ res });
@@ -679,7 +679,7 @@ describe('createPtcProgressEmitter', () => {
   });
 
   it('absorbs a rejected resumable emit instead of leaving an unhandled rejection', async () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { createPtcProgressEmitter } = require('../callbacks');
     GenerationJobManager.emitChunk.mockRejectedValueOnce(new Error('transport down'));
     const unhandled = jest.fn();
@@ -699,7 +699,7 @@ describe('createPtcProgressEmitter', () => {
   });
 
   it('drops the event once the response has closed', () => {
-    const { sendEvent } = require('@librechat/api');
+    const { sendEvent } = require('@pico/api');
     const { createPtcProgressEmitter } = require('../callbacks');
     const emit = createPtcProgressEmitter({
       res: { write: jest.fn(), headersSent: true, writableEnded: true },
@@ -719,7 +719,7 @@ describe('createToolEndCallback', () => {
     jest.clearAllMocks();
 
     // Get the mocked logger
-    logger = require('@librechat/data-schemas').logger;
+    logger = require('@pico/data-schemas').logger;
 
     // Now require the module after all mocks are set up
     const callbacks = require('../callbacks');
@@ -838,7 +838,7 @@ describe('createToolEndCallback', () => {
   it.each(['createToolEndCallback', 'createResponsesToolEndCallback'])(
     '%s preserves distinct UI owners when provider tool-call IDs repeat',
     async (factoryName) => {
-      const { getAttachmentOwnership, writeAttachmentEvent } = require('@librechat/api');
+      const { getAttachmentOwnership, writeAttachmentEvent } = require('@pico/api');
       const tracker = { nextSequence: jest.fn().mockReturnValueOnce(1).mockReturnValueOnce(2) };
       res.headersSent = true;
       res.writableEnded = false;
@@ -1518,7 +1518,7 @@ describe('createToolEndCallback', () => {
     });
 
     it('preserves stateful workspace changes in Open Responses attachment events', async () => {
-      const { writeAttachmentEvent } = require('@librechat/api');
+      const { writeAttachmentEvent } = require('@pico/api');
       const { createResponsesToolEndCallback } = require('../callbacks');
       res.headersSent = true;
       res.writableEnded = false;
@@ -1661,7 +1661,7 @@ describe('createToolEndCallback', () => {
 describe('tool dispatch timing', () => {
   it('forwards the SDK handoff and stores preparation and result intervals independently', async () => {
     const { GraphEvents, createContentAggregator } = jest.requireActual('@librechat/agents');
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     const { getDefaultHandlers } = require('../callbacks');
     const { contentParts, stepMap, aggregateContent } = createContentAggregator();
     const handlers = getDefaultHandlers({

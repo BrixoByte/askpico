@@ -1,4 +1,4 @@
-import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'librechat-data-provider';
+import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'pico-data-provider';
 import { maskAgentInsightsBit, validateInsightsPermissionUpdates } from './insightsPermissions';
 
 describe('Insights permissions', () => {

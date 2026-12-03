@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import { StepEvents, StepTypes } from 'librechat-data-provider';
+import { StepEvents, StepTypes } from 'pico-data-provider';
 import type { PrimitiveAtom } from 'jotai';
 import type { StepEvent, StreamState } from '../../core';
 import { toolTimingKey } from '../../core/stream/state';

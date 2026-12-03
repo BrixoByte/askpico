@@ -1,7 +1,7 @@
 import { Constants } from '@librechat/agents';
-import { FileSources, FileContext, EToolResources } from 'librechat-data-provider';
-import type { FileProvisionCommit, FileStorageClaim } from '@librechat/data-schemas';
-import type { CodeEnvRef, TFile } from 'librechat-data-provider';
+import { FileSources, FileContext, EToolResources } from 'pico-data-provider';
+import type { FileProvisionCommit, FileStorageClaim } from '@pico/data-schemas';
+import type { CodeEnvRef, TFile } from 'pico-data-provider';
 import type { ProvisionCallbackDeps, ProvisionToolContext } from './callback';
 import type { ProvisionState } from '~/agents/resources';
 import type { CodeFileAgent } from '../code/queued';
@@ -12,7 +12,7 @@ import { prepareQueuedCodeFileContext } from '../code/queued';
 import { createSubagentCodeRouting } from '~/code/targets';
 import { createProvisionFilesCallback } from './callback';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), warn: jest.fn(), debug: jest.fn(), info: jest.fn() },
 }));
 

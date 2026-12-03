@@ -1,6 +1,6 @@
-import { digestMCPAuthorityValue } from '@librechat/data-schemas';
-import type { ToolApprovalAuthKind } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import { digestMCPAuthorityValue } from '@pico/data-schemas';
+import type { ToolApprovalAuthKind } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { ParsedServerConfig } from './types';
 import type { RequestBody } from '~/types';
 import { isOAuthServer, hasRuntimeUrlPlaceholders } from './utils';

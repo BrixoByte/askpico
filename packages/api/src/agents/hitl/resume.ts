@@ -7,7 +7,7 @@ import type {
   EventHandler,
   RunStep,
 } from '@librechat/agents';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import { ASK_USER_QUESTION_TOOL_NAME } from './askUserQuestionTool';
 import { isToolApprovalPayloadValid } from './policy';
 

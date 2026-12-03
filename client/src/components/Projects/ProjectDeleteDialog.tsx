@@ -8,8 +8,8 @@ import {
   OGDialogHeader,
   OGDialogContent,
   useToastContext,
-} from '@librechat/client';
-import type { TChatProject } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TChatProject } from 'pico-data-provider';
 import type { ComponentProps } from 'react';
 import { useDeleteProjectMutation } from '~/data-provider';
 import { NotificationSeverity } from '~/common';

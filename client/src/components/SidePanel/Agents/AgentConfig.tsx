@@ -1,4 +1,4 @@
-import { Input, Label, TooltipAnchor } from '@librechat/client';
+import { Input, Label, TooltipAnchor } from '@pico/client';
 import { Controller, useWatch, useFormContext } from 'react-hook-form';
 import type { ReactNode } from 'react';
 import type { InstructionsPromptStatus } from './Instructions';

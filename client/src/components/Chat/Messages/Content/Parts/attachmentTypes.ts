@@ -1,4 +1,4 @@
-import type { TAttachment, TFile, TAttachmentMetadata } from 'librechat-data-provider';
+import type { TAttachment, TFile, TAttachmentMetadata } from 'pico-data-provider';
 import type { ToolArtifactType } from '~/utils/artifacts';
 import { detectArtifactTypeFromFile } from '~/utils/artifacts';
 
@@ -11,7 +11,7 @@ export {
   isInternalSandboxArtifact,
   isTextAttachment,
   renderAttachmentKey,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 
 /**
  * The artifact MIME type a tool-output attachment maps to, or `null` when the

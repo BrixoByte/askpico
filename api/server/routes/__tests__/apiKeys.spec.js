@@ -4,7 +4,7 @@
  */
 const express = require('express');
 const request = require('supertest');
-const { PermissionTypes, Permissions } = require('librechat-data-provider');
+const { PermissionTypes, Permissions } = require('pico-data-provider');
 
 const mockKeys = [{ id: 'key-1', name: 'CI', keyPrefix: 'sk-abc', createdAt: '1970-01-01' }];
 

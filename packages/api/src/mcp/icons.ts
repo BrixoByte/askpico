@@ -3,7 +3,7 @@ import {
   SVG_SANITIZE_CONFIG,
   restrictSvgReferences,
   finalizeSvgMarkup,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { DOMPurify } from 'dompurify';
 import type { JSDOM } from 'jsdom';
 

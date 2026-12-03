@@ -1,8 +1,8 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn() },
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   inspectContent: jest.fn(),
   extractFileContent: jest.fn((input) => [input]),
   contentFilterBlockResponse: jest.fn((finding) => ({
@@ -74,7 +74,7 @@ const {
   contentFilterBlockResponse,
   contentFilterUninspectableResponse,
   getBlockedUninspectableFileField,
-} = require('@librechat/api');
+} = require('@pico/api');
 const db = require('~/models');
 const { filterFile, uploadImageBuffer } = require('~/server/services/Files/process');
 const { getOpenAIClient } = require('./assistants/helpers');

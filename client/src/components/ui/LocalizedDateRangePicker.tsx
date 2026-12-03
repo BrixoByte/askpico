@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import * as Popover from '@radix-ui/react-popover';
 import { CalendarDays, ChevronDown } from 'lucide-react';
 

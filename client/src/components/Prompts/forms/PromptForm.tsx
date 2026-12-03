@@ -4,9 +4,9 @@ import { useRecoilValue } from 'recoil';
 import { useParams } from 'react-router-dom';
 import { Menu, Rocket, Info, X } from 'lucide-react';
 import { useForm, FormProvider } from 'react-hook-form';
-import { Button, Skeleton, useToastContext } from '@librechat/client';
-import { Permissions, PermissionTypes, replaceSpecialVars } from 'librechat-data-provider';
-import type { TCreatePrompt, TPrompt, TPromptGroup } from 'librechat-data-provider';
+import { Button, Skeleton, useToastContext } from '@pico/client';
+import { Permissions, PermissionTypes, SystemRoles, replaceSpecialVars } from 'pico-data-provider';
+import type { TCreatePrompt, TPrompt, TPromptGroup } from 'pico-data-provider';
 import {
   useGetPrompts,
   useGetPromptGroup,
@@ -273,6 +273,7 @@ const PromptForm = ({ promptId: promptIdProp }: { promptId?: string }) => {
   const localize = useLocalize();
   const { showToast } = useToastContext();
   const { hasAccess, groupsQuery } = usePromptGroupsContext() ?? {};
+  const { user } = useAuthContext();
   const alwaysMakeProd = useRecoilValue(store.alwaysMakeProd);
   const promptId = promptIdProp || params.promptId || '';
 
@@ -306,8 +307,10 @@ const PromptForm = ({ promptId: promptIdProp }: { promptId?: string }) => {
     isExternal,
     canView,
     canEdit,
-    canDelete,
+    canDelete: hasDeleteBit,
   } = usePromptGroupPermissions(group);
+  const canDelete =
+    hasDeleteBit && (user?.role === SystemRoles.ADMIN || group?.author === user?.id);
 
   const methods = useForm({
     defaultValues: {

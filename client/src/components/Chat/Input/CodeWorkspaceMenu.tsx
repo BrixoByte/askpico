@@ -1,7 +1,7 @@
-import { useToastContext } from '@librechat/client';
-import { CodeWorkspaceMenu as WorkspaceMenu } from '@librechat/chat/components';
-import type { WorkspaceMachineQuery } from '@librechat/chat/components';
-import type { TConversation } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import { CodeWorkspaceMenu as WorkspaceMenu } from '@pico/chat/components';
+import type { WorkspaceMachineQuery } from '@pico/chat/components';
+import type { TConversation } from 'pico-data-provider';
 import type { SetterOrUpdater } from 'recoil';
 import type { CodeWorkspaceResult, TranslationKeys } from '~/hooks';
 import {

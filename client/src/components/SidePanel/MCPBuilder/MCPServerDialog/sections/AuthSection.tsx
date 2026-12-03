@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Copy, CopyCheck } from 'lucide';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { Permissions, PermissionTypes, TokenExchangeMethodEnum } from 'librechat-data-provider';
+import { Permissions, PermissionTypes, TokenExchangeMethodEnum } from 'pico-data-provider';
 import {
   Label,
   Input,
@@ -10,7 +10,7 @@ import {
   MorphIcon,
   SecretInput,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type { MCPServerFormData } from '../hooks/useMCPServerForm';
 import { AuthTypeEnum, AuthorizationTypeEnum } from '../hooks/useMCPServerForm';
 import { useLocalize, useCopyToClipboard, useHasAccess } from '~/hooks';

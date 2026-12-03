@@ -44,11 +44,11 @@ jest.mock('react-speech-recognition', () => {
   };
 });
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetCustomConfigSpeechQuery: () => ({ data: { sttExternal: false } }),
 }));
 

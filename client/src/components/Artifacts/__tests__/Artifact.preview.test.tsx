@@ -2,7 +2,7 @@ import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { RecoilRoot, useRecoilValue } from 'recoil';
 import { act, render } from '@testing-library/react';
-import { PartsPreviewContext } from '@librechat/chat/react';
+import { PartsPreviewContext } from '@pico/chat/react';
 import type { ReactNode } from 'react';
 import { MessageContext, ArtifactProvider } from '~/Providers';
 import { artifactsState } from '~/store/artifacts';

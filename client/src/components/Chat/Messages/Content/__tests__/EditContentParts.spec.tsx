@@ -1,8 +1,8 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
-import { Constants, ContentTypes } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { FileCitation, TMessage, TMessageContentParts } from 'librechat-data-provider';
+import type { FileCitation, TMessage, TMessageContentParts } from 'pico-data-provider';
 import { chatDirectionAtom } from '~/store/chatDirection';
 import EditContentParts from '../EditContentParts';
 
@@ -36,7 +36,7 @@ const parentMessage = {
 /** The rows the editor resolves this message and its parent from. */
 let mockThread: TMessage[] = [parentMessage, message];
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useUpdateMessageContentMutation: () => ({
     mutateAsync: mockMutateAsync,
     isLoading: false,

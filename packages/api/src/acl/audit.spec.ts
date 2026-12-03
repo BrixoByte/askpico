@@ -1,4 +1,4 @@
-import { PrincipalType, ResourceType } from 'librechat-data-provider';
+import { PrincipalType, ResourceType } from 'pico-data-provider';
 import type { PermissionChange } from './types';
 import type { ServerRequest } from '~/types';
 import { runAuditedPermissionUpdate } from './audit';

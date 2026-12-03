@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
-import { EModelEndpoint, PULL_REQUEST_BATCH_MAX } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { EModelEndpoint, PULL_REQUEST_BATCH_MAX } from 'pico-data-provider';
 import type {
   TAgentsEndpoint,
   TConversationPullRequest,
   TConversationPullRequestsEntry,
   TConversationPullRequestResponse,
   TConversationPullRequestsResponse,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { AppConfigUserLike, GetAppConfigOptions } from '~/app/service';
 import type { PullRequestErrorCode, PullRequestLookup } from './types';

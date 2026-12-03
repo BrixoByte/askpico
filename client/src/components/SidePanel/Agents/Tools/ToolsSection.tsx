@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { Plus } from 'lucide-react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { Label, OGDialog, OGDialogTemplate, useToastContext } from '@librechat/client';
+import { Label, OGDialog, OGDialogTemplate, useToastContext } from '@pico/client';
 import {
   PermissionTypes,
   Permissions,
@@ -9,8 +9,8 @@ import {
   AgentCapabilities,
   resolveAgentSkillsScope,
   removeCodeExecutionCaller,
-} from 'librechat-data-provider';
-import type { TPlugin } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TPlugin } from 'pico-data-provider';
 import type { CapabilityFileCounts } from './items/capabilities';
 import type { AgentItem } from './items/types';
 import type { AgentForm } from '~/common';

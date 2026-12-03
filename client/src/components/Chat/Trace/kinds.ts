@@ -1,5 +1,5 @@
 import { Bot, Tag, Zap, Wrench, Sparkles, Workflow } from 'lucide-react';
-import type { TTraceRecord, TTraceRecordKind, TTraceStatus } from 'librechat-data-provider';
+import type { TTraceRecord, TTraceRecordKind, TTraceStatus } from 'pico-data-provider';
 import type { LucideIcon } from 'lucide-react';
 import type { TranslationKeys } from '~/hooks';
 

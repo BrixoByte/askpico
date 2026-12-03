@@ -1,5 +1,5 @@
-import { AgentCapabilities } from 'librechat-data-provider';
-import type { TPlugin, TSkillSummary, Action } from 'librechat-data-provider';
+import { AgentCapabilities } from 'pico-data-provider';
+import type { TPlugin, TSkillSummary, Action } from 'pico-data-provider';
 import type { AgentItem, SkillItem, BuiltinId } from './types';
 import type { MCPServerInfo } from '~/common';
 import { pluginNeedsAuth } from './auth';

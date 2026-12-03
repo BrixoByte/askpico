@@ -3,7 +3,7 @@ import {
   GitHubCompareToolName,
   GitHubCompareToolDefinition,
 } from '@librechat/agents';
-import type { TCustomConfig, TPlugin } from 'librechat-data-provider';
+import type { TCustomConfig, TPlugin } from 'pico-data-provider';
 import type { LCToolRegistry } from '@librechat/agents';
 import type { Dispatcher } from 'undici';
 

@@ -1,13 +1,13 @@
 import React from 'react';
 import userEvent from '@testing-library/user-event';
+import { dataService, QueryKeys, request } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { dataService, QueryKeys, request } from 'librechat-data-provider';
 import { act, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import type { ComponentProps } from 'react';
 import Apps from './Apps';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -217,9 +217,7 @@ test('prevents dismissal and repeated submission while removing, then updates th
 test('failed registration retains no submitted secrets in mutation variables or errors', async () => {
   jest
     .spyOn(dataService, 'configureSlackApp')
-    .mockImplementation(
-      jest.requireActual('librechat-data-provider').dataService.configureSlackApp,
-    );
+    .mockImplementation(jest.requireActual('pico-data-provider').dataService.configureSlackApp);
   jest.spyOn(request, 'put').mockRejectedValue(
     Object.assign(new Error('private-provider-error'), {
       isAxiosError: true,

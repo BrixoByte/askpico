@@ -10,11 +10,11 @@ const mockLogger = {
   warn: jest.fn(),
 };
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: mockLogger,
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   validateChatMessageIds: jest.requireActual(
     '../../../../../packages/api/src/middleware/messageIds',
   ).validateChatMessageIds,
@@ -60,7 +60,7 @@ describe('agents chat content filtering', () => {
   });
 
   it('logs only bounded metadata when resume context restoration fails', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const router = require('../chat');
     const app = express();
     app.use(express.json());
@@ -111,7 +111,7 @@ describe('agents chat message-ID ingress', () => {
       const app = createAuthenticatedApp();
       const controller = require('~/server/controllers/agents/request');
       const resumeController = require('~/server/controllers/agents/resume');
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const payload = '_'.repeat(80_000) + 'X';
       for (const field of ['messageId', 'responseMessageId']) {
         const response = await request(app)
@@ -183,7 +183,7 @@ describe('agents chat message-ID ingress', () => {
     expect(response.body.code).toBe('INVALID_MESSAGE_ID');
     expect(response.body.error).toContain(field);
     expect(require('~/server/controllers/agents/request')).not.toHaveBeenCalled();
-    expect(require('@librechat/api').GenerationJobManager.getJob).not.toHaveBeenCalled();
+    expect(require('@pico/api').GenerationJobManager.getJob).not.toHaveBeenCalled();
   });
 
   it.each([

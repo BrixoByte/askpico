@@ -6,8 +6,8 @@ const {
   createGitHubSkillSyncRunner,
   createSkillSyncTriggerOrchestrator,
   startGitHubSkillSyncScheduler,
-} = require('@librechat/api');
-const { logger, runAsSystem } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger, runAsSystem } = require('@pico/data-schemas');
 const db = require('~/models');
 const { getAppConfig } = require('~/server/services/Config');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');

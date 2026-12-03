@@ -6,8 +6,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import CollapsibleText from '../CollapsibleText';
 
 let mockRemScale = 1;
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useRemScale: () => mockRemScale,
   useLocalize: () => (key: string) => key,
 }));

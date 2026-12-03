@@ -3,12 +3,12 @@ import type {
   SubagentControlReceipt,
   SubagentControlRequest,
   SubagentControlResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ConversationMethods,
   ISubagentTaskControlReceipt,
   MessageMethods,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { SubagentTaskControlCommand, SubagentTaskControlResult } from '@librechat/agents';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';

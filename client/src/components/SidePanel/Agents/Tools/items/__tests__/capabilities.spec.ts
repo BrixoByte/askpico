@@ -1,4 +1,4 @@
-import { AgentCapabilities, EToolResources, Tools } from 'librechat-data-provider';
+import { AgentCapabilities, EToolResources, Tools } from 'pico-data-provider';
 import type { AgentForm, TAgentOption } from '~/common';
 import {
   countCapabilityFiles,

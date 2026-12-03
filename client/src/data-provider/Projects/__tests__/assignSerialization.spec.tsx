@@ -1,12 +1,12 @@
 import { RecoilRoot } from 'recoil';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { dataService, QueryKeys, setTokenHeader } from 'librechat-data-provider';
+import { dataService, QueryKeys, setTokenHeader } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useAssignConversationToProjectMutation, getPendingAssignment } from '../mutations';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { ...actual.dataService, assignConversationToProject: jest.fn() },

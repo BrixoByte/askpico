@@ -1,12 +1,12 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   FileContext,
   FileSources,
   EModelEndpoint,
   mergeFileConfig,
   getEndpointFileConfig,
-} from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { TokenCountFn } from '~/utils/text';
 import type { ServerRequest } from '~/types';
 import { filterFilesByEndpointRuntimeConfig } from '~/files/filter';

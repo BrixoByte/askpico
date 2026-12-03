@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useStore } from 'jotai';
-import type { TPendingSteer, TPromotedSteer, TSteerUpdatedEvent } from 'librechat-data-provider';
+import type { TPendingSteer, TPromotedSteer, TSteerUpdatedEvent } from 'pico-data-provider';
 import type { GenerationProtocolVersion, PendingSteer } from '../../core';
 import {
   seedPendingSteers,

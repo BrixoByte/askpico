@@ -1,4 +1,4 @@
-const { createProxyAwareFetch, createPullRequestConnectionRouter } = require('@librechat/api');
+const { createProxyAwareFetch, createPullRequestConnectionRouter } = require('@pico/api');
 const requireJwtAuth = require('~/server/middleware/requireJwtAuth');
 const { markOAuthNavigation } = require('~/server/middleware/oauthNavigation');
 const { loginLimiter } = require('~/server/middleware/limiters');

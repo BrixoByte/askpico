@@ -1,7 +1,7 @@
 import { Types } from 'mongoose';
 import { createHash } from 'crypto';
-import { ResourceType, MAX_AGENT_CODE_ENVIRONMENT_CHOICES } from 'librechat-data-provider';
-import type { CodeEnvironmentUserSettings } from 'librechat-data-provider';
+import { ResourceType, MAX_AGENT_CODE_ENVIRONMENT_CHOICES } from 'pico-data-provider';
+import type { CodeEnvironmentUserSettings } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import type {
   CodeEnvironmentSetupBinding,

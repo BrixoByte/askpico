@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'react';
-import { Label, Button, Spinner, ControlCombobox } from '@librechat/client';
+import { Label, Button, Spinner, ControlCombobox } from '@pico/client';
 import type { MutableRefObject } from 'react';
 import type { GrantCopy } from '~/components/MCP/GrantDialog';
 import {

@@ -9,7 +9,7 @@ import {
   themeColorTokens,
   themeDerivedColorTokens,
   renamedThemeColorTokens,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** Tailwind's compiler clones its theme with `structuredClone`, which jsdom does not provide.
  *  V8 serialization is the same structured-clone algorithm Node's global uses. */

@@ -1,5 +1,5 @@
 import { createStore } from 'jotai';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { sideChatAtom, sideChatDraftFamily, sideChatDraftTakenAtom } from '../state';
 
 const conversation = { conversationId: 'destination' } as TConversation;

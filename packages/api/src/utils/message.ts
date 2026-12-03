@@ -1,5 +1,5 @@
-import { Constants, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { TFile, TMessage } from 'librechat-data-provider';
+import { Constants, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { TFile, TMessage } from 'pico-data-provider';
 
 /** Shared wire bounds, not deployment settings. */
 export const MAX_MESSAGE_ID_LENGTH: number = Constants.MAX_MESSAGE_ID_LENGTH;

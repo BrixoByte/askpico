@@ -1,12 +1,7 @@
 import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import {
-  ResourceType,
-  AccessRoleIds,
-  PrincipalType,
-  PermissionBits,
-} from 'librechat-data-provider';
+import { ResourceType, AccessRoleIds, PrincipalType, PermissionBits } from 'pico-data-provider';
 import type { AccessRole as TAccessRole, AclEntry as TAclEntry } from '..';
 import type { Types } from 'mongoose';
 import { createAclEntryMethods } from './aclEntry';

@@ -1,6 +1,6 @@
 import { memo } from 'react';
+import { useLocalize } from '@pico/client';
 import { Pin, ScrollText } from 'lucide-react';
-import { useLocalize } from '@librechat/client';
 import type { ReactNode, NamedExoticComponent } from 'react';
 
 /**

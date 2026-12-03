@@ -1,11 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import {
-  CANCEL_RATE,
-  createMethods,
-  balanceSchema,
-  transactionSchema,
-} from '@librechat/data-schemas';
+import { CANCEL_RATE, createMethods, balanceSchema, transactionSchema } from '@pico/data-schemas';
 import type { PricingFns, TxMetadata, PreparedEntry } from './transactions';
 import {
   prepareStructuredTokenSpend,
@@ -13,8 +8,8 @@ import {
   prepareTokenSpend,
 } from './transactions';
 
-jest.mock('@librechat/data-schemas', () => {
-  const actual = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     logger: {

@@ -1,6 +1,6 @@
 import { useMemo, useState, useCallback } from 'react';
 import { useSetAtom } from 'jotai';
-import type { TMessage, TAttachment, TConversation } from 'librechat-data-provider';
+import type { TMessage, TAttachment, TConversation } from 'pico-data-provider';
 import type { ChatContract } from './contract';
 import type { FollowedChat } from '../follow';
 import { useBranchTailId, useBranchTailSelect } from '../latest';

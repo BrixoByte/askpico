@@ -1,7 +1,7 @@
 import { useContext, useId, useState } from 'react';
-import { Button, TooltipAnchor, useLocalize } from '@librechat/client';
+import { Button, TooltipAnchor, useLocalize } from '@pico/client';
 import { FastForward, Gauge, MessageSquareText, X } from 'lucide-react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { ChatContext } from '../../react/chat/context';
 
 /**

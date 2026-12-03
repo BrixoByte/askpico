@@ -4,8 +4,8 @@ import type {
   KnownFilesQuery,
   AttachmentPreview,
   AttachmentDownloadTarget,
-} from '@librechat/chat/react';
-import type { TAttachment, TFile } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TAttachment, TFile } from 'pico-data-provider';
 import {
   classifyAttachment,
   renderAttachmentArtifact,
@@ -76,7 +76,7 @@ function useKnownFiles({ enabled, fileIds }: KnownFilesQuery): TFile[] {
   return data;
 }
 
-/** The app's capabilities for the attachment components in `@librechat/chat`. */
+/** The app's capabilities for the attachment components in `@pico/chat`. */
 export const appFilesHost: FilesHost = {
   renderEndpointIcon: (endpoint) => (
     <MinimalIcon endpoint={endpoint} size={14} isCreatedByUser={false} iconClassName="h-3 w-3" />
@@ -90,4 +90,4 @@ export const appFilesHost: FilesHost = {
   renderAttachmentArtifact,
 };
 
-export { FilesHostProvider, useFilesHost } from '@librechat/chat/react';
+export { FilesHostProvider, useFilesHost } from '@pico/chat/react';

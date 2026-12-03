@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useAtomValue, useSetAtom, useStore } from 'jotai';
-import { DEFAULT_QUEUED_TURN_RECONCILIATION_TIMEOUT_MS } from 'librechat-data-provider';
-import type { TAgentQueuedTurnReceipt as AgentQueuedTurnReceipt } from 'librechat-data-provider';
+import { DEFAULT_QUEUED_TURN_RECONCILIATION_TIMEOUT_MS } from 'pico-data-provider';
+import type { TAgentQueuedTurnReceipt as AgentQueuedTurnReceipt } from 'pico-data-provider';
 import type { QueuedTurnReceiptSource } from '../../core';
 import {
   queuedTurnLookupIds,

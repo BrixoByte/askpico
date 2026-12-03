@@ -1,8 +1,8 @@
 import React from 'react';
+import { ToastContext } from '@pico/client';
 import { Provider, createStore } from 'jotai';
-import { ToastContext } from '@librechat/client';
-import { sideChatAtom, sideChatBesideAtom, sideChatRequestAtom } from '@librechat/chat/react';
-import type { TConversation } from 'librechat-data-provider';
+import { sideChatAtom, sideChatBesideAtom, sideChatRequestAtom } from '@pico/chat/react';
+import type { TConversation } from 'pico-data-provider';
 import { act, render, screen, waitFor, fireEvent } from 'test/layout-test-utils';
 import { ChatContext } from '~/Providers/ChatContext';
 import ConvoOptions from '../ConvoOptions';
@@ -13,8 +13,8 @@ import ConvoOptions from '../ConvoOptions';
  * record, which each test answers, and the two reads the app's own hooks make on mount.
  */
 const mockGetConversation = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

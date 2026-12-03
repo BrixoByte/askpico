@@ -2,7 +2,7 @@ import React from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import ChatRoute from '../ChatRoute';
 
 const mockSetConversation = jest.fn();
@@ -49,7 +49,7 @@ jest.mock('../useAuthRedirect', () => ({
   __esModule: true,
   default: () => ({ isAuthenticated: true, roles: mockRoles }),
 }));
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetModelsQuery: () => ({ data: mockConfig }),
 }));
 jest.mock('~/data-provider', () => ({
@@ -81,7 +81,7 @@ jest.mock('~/Providers', () => ({
   ToolCallsMapProvider: ({ children }: { children: React.ReactNode }) => children,
   useAgentsMapContext: () => mockConfig,
 }));
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Spinner: () => <span />,
   Button: (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props} />,
   useToastContext: () => ({ showToast: jest.fn() }),

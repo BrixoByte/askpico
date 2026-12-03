@@ -1,7 +1,7 @@
 import mongoose, { Types } from 'mongoose';
-import { ResourceType } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels, tenantStorage } from '@librechat/data-schemas';
+import { createMethods, createModels, tenantStorage } from '@pico/data-schemas';
 import type { CodeEnvironmentSetupInput } from './environments';
 import { AccessControlService } from '~/acl/accessControlService';
 import { createCodeEnvironmentRegistry } from './environments';

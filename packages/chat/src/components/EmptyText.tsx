@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { cn, TooltipAnchor, useLocalize } from '@librechat/client';
+import { cn, TooltipAnchor, useLocalize } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 
 type EmptyTextPartProps = {

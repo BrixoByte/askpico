@@ -1,13 +1,10 @@
 import { randomUUID } from 'node:crypto';
-import {
-  logger,
-  AGENT_TRIGGER_WORKER_CAPABILITY_DETACHED_ACTION_V1,
-} from '@librechat/data-schemas';
+import { logger, AGENT_TRIGGER_WORKER_CAPABILITY_DETACHED_ACTION_V1 } from '@pico/data-schemas';
 import type {
   AgentEventActorDetachedAction,
   AgentTriggerDeliveryMethods,
   IAgentEventActorSuspensionEvidence,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { EventActorInterrupt } from '@librechat/agents';
 import type {
   AgentContinueTriggerEnvelope,

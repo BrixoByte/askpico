@@ -1,14 +1,14 @@
-const { fetchModels } = require('@librechat/api');
+const { fetchModels } = require('@pico/api');
 const loadConfigModels = require('./loadConfigModels');
 const { getAppConfig } = require('./app');
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   fetchModels: jest.fn(),
 }));
 jest.mock('./app');
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn() },
 }));
 jest.mock('~/models', () => ({
@@ -440,7 +440,7 @@ describe('loadConfigModels', () => {
 
     it('falls back to defaults and logs safe metadata when user key lookup fails', async () => {
       const { getUserKeyValues } = require('~/models');
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const secret = 'sk-CANARY-user-key-lookup';
       getUserKeyValues.mockRejectedValueOnce(new Error(`DB connection timeout: ${secret}`));
       getAppConfig.mockResolvedValue({
@@ -471,7 +471,7 @@ describe('loadConfigModels', () => {
 
     it('logs debug (not warn) for NO_USER_KEY errors', async () => {
       const { getUserKeyValues } = require('~/models');
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       getUserKeyValues.mockRejectedValueOnce(new Error(JSON.stringify({ type: 'no_user_key' })));
       getAppConfig.mockResolvedValue({
         endpoints: {

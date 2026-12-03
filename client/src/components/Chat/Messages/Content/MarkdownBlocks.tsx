@@ -1,8 +1,8 @@
 import React, { memo, useMemo, useState, useLayoutEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { createMarkdownSplitter } from '@librechat/chat';
-import { createFadePlugin } from '@librechat/chat/components';
-import type { MarkdownSplitter } from '@librechat/chat';
+import { createMarkdownSplitter } from '@pico/chat';
+import { createFadePlugin } from '@pico/chat/components';
+import type { MarkdownSplitter } from '@pico/chat';
 import type { Options } from 'react-markdown';
 import type { PluggableList } from 'unified';
 import type { ElementType } from 'react';

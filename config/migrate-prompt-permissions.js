@@ -1,7 +1,7 @@
 const path = require('path');
-const { logger, runAsSystem } = require('@librechat/data-schemas');
-const { ensureRequiredCollectionsExist, runResourceMigration } = require('@librechat/api');
-const { AccessRoleIds, ResourceType, PrincipalType } = require('librechat-data-provider');
+const { logger, runAsSystem } = require('@pico/data-schemas');
+const { ensureRequiredCollectionsExist, runResourceMigration } = require('@pico/api');
+const { AccessRoleIds, ResourceType, PrincipalType } = require('pico-data-provider');
 
 require('module-alias')({ base: path.resolve(__dirname, '..', 'api') });
 const connect = require('./connect');

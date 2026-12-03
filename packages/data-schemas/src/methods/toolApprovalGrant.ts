@@ -4,7 +4,7 @@ import type {
   ToolApprovalGrantStorage,
   ToolApprovalGrantScope,
   ToolApprovalGrantBinding,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 interface StoredGrant {
   agentId: string;

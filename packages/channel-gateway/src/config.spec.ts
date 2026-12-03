@@ -1,4 +1,4 @@
-import { DEFAULT_CHANNEL_GATEWAY_POLICY, channelConfigSchema } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY, channelConfigSchema } from 'pico-data-provider';
 import { loadConfig, resolveGatewayConfig } from './config';
 
 const required = {

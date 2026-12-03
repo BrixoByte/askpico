@@ -6,7 +6,7 @@ import type {
   TLangfusePromptListResponse,
   TLangfusePromptGetParams,
   TLangfusePromptGetResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import LangfusePromptsDialog from '../LangfusePromptsDialog';
 
@@ -22,9 +22,8 @@ import LangfusePromptsDialog from '../LangfusePromptsDialog';
 const mockGetLangfusePrompts = jest.fn();
 const mockGetLangfusePrompt = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return {
     ...actual,
     dataService: {

@@ -3,16 +3,16 @@
  * calls and return values. Must be declared before require('./buildEndpointOption')
  * so the destructured reference in the middleware captures the wrapper.
  */
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     parseCompactConvo: jest.fn((...args) => actual.parseCompactConvo(...args)),
   };
 });
 
-jest.mock('@librechat/data-schemas', () => {
-  const actual = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     logger: {
@@ -24,8 +24,8 @@ jest.mock('@librechat/data-schemas', () => {
   };
 });
 
-const { EModelEndpoint, parseCompactConvo } = require('librechat-data-provider');
-const { logger } = require('@librechat/data-schemas');
+const { EModelEndpoint, parseCompactConvo } = require('pico-data-provider');
+const { logger } = require('@pico/data-schemas');
 
 const mockBuildOptions = jest.fn((_endpoint, parsedBody) => ({
   ...parsedBody,
@@ -56,8 +56,8 @@ jest.mock('~/server/services/Config', () => ({
   getEndpointsConfig: (...args) => mockGetEndpointsConfig(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   handleError: jest.fn(),
 }));
 
@@ -193,7 +193,7 @@ describe('buildEndpointOption - defaultParamsEndpoint parsing', () => {
       req.baseUrl = '/api/agents/chat';
       const res = createRes();
       const next = jest.fn();
-      const { handleError } = require('@librechat/api');
+      const { handleError } = require('@pico/api');
 
       await buildEndpointOption(req, res, next);
 
@@ -396,7 +396,7 @@ describe('buildEndpointOption - defaultParamsEndpoint parsing', () => {
     );
     const res = createRes();
     const next = jest.fn();
-    const { handleError } = require('@librechat/api');
+    const { handleError } = require('@pico/api');
 
     await buildEndpointOption(req, res, next);
 
@@ -714,7 +714,7 @@ describe('buildEndpointOption - defaultParamsEndpoint parsing', () => {
       { modelSpecs: null },
     );
     const res = createRes();
-    const { handleError } = require('@librechat/api');
+    const { handleError } = require('@pico/api');
 
     await buildEndpointOption(req, res, jest.fn());
 
@@ -766,7 +766,7 @@ describe('buildEndpointOption - defaultParamsEndpoint parsing', () => {
       },
     );
     const res = createRes();
-    const { handleError } = require('@librechat/api');
+    const { handleError } = require('@pico/api');
 
     await buildEndpointOption(req, res, jest.fn());
 
@@ -789,7 +789,7 @@ describe('buildEndpointOption - enforced server continuations', () => {
     generateAgentTriggerToken,
     isAgentTriggerRequest,
     handleError,
-  } = require('@librechat/api');
+  } = require('@pico/api');
   const savedSpec = {
     name: 'saved-agent',
     label: 'Saved Agent',

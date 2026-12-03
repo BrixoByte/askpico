@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { UIResourceRenderer as LegacyUIResourceRenderer } from '@mcp-ui/client';
-import type { TStartupConfig, UIResource } from 'librechat-data-provider';
+import type { TStartupConfig, UIResource } from 'pico-data-provider';
 import { MCPAppsPolicyProvider } from '~/Providers/MCPAppsPolicyContext';
 import UIResourceRenderer from '../Renderer';
 

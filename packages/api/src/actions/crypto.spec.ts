@@ -5,11 +5,11 @@ process.env.CREDS_KEY =
 // CREDS_KEY is set above (encryptV2 reads the key at module load).
 let encryptSensitiveValue: typeof import('./crypto').encryptSensitiveValue;
 let decryptSensitiveValue: typeof import('./crypto').decryptSensitiveValue;
-let encryptV2: typeof import('@librechat/data-schemas').encryptV2;
+let encryptV2: typeof import('@pico/data-schemas').encryptV2;
 
 beforeAll(async () => {
   ({ encryptSensitiveValue, decryptSensitiveValue } = await import('./crypto'));
-  ({ encryptV2 } = await import('@librechat/data-schemas'));
+  ({ encryptV2 } = await import('@pico/data-schemas'));
 });
 
 describe('action credential encryption', () => {

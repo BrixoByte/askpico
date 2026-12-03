@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState, useRef } from 'react';
 import { useAtomValue } from 'jotai';
 import { useRecoilValue } from 'recoil';
-import { filesFamily } from '@librechat/chat/react';
+import { filesFamily } from '@pico/chat/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { QueryKeys, fileConfig as defaultFileConfig } from 'librechat-data-provider';
-import type { FileSources, TFile } from 'librechat-data-provider';
+import { QueryKeys, fileConfig as defaultFileConfig } from 'pico-data-provider';
+import type { FileSources, TFile } from 'pico-data-provider';
 import type { MouseEvent } from 'react';
 import type { ExtendedFile } from '~/common';
 import type { FilesDraft } from '~/utils';

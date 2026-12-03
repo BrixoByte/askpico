@@ -1,4 +1,4 @@
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 
 export function invalidateAssistantDetails(

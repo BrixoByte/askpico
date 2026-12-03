@@ -13,8 +13,8 @@ jest.mock('react-i18next', () => ({
   Trans: ({ i18nKey }: { i18nKey: string }) => <>{i18nKey}</>,
 }));
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     useMediaQuery: () => mockIsSmallScreen,

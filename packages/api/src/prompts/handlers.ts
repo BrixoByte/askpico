@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { logger, isValidObjectIdString } from '@librechat/data-schemas';
+import { logger, isValidObjectIdString } from '@pico/data-schemas';
 import {
   PermissionBits,
   ResourceType,
   SystemRoles,
   DEFAULT_CACHE_CLEAR_TIMEOUT_MS,
-} from 'librechat-data-provider';
-import type { TPromptGroupSource } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TPromptGroupSource } from 'pico-data-provider';
 import type { Response } from 'express';
 import type {
   PromptGroupRecord,

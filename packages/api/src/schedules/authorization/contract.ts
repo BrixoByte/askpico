@@ -6,16 +6,16 @@ import type {
   ScheduledMCPIdentity,
   ScheduledMCPResource,
   ScheduledMCPToolSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 export type {
   ScheduledMCPCredentialMode,
   ScheduledMCPIdentity,
   ScheduledMCPResource,
   ScheduledMCPConsent,
   ScheduledMCPToolSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
-export type { ScheduledMCPFailureReason } from 'librechat-data-provider';
+export type { ScheduledMCPFailureReason } from 'pico-data-provider';
 
 /** Safe diagnosis projected onto existing schedule statuses. */
 export interface ScheduledMCPFailure {

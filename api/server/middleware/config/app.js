@@ -1,10 +1,10 @@
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   getSafeErrorMetadata,
   loadStrictAppConfig,
   getAppConfigOptionsFromUser,
   createStreamKeepaliveLoader,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getAppConfig } = require('~/server/services/Config');
 
 const configMiddleware = async (req, res, next) => {

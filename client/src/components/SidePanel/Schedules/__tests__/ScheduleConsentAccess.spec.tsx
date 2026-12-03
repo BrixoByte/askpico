@@ -1,8 +1,8 @@
+import { ToastProvider } from '@pico/client';
 import { MemoryRouter } from 'react-router-dom';
-import { ToastProvider } from '@librechat/client';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import type { TSchedule } from 'librechat-data-provider';
+import type { TSchedule } from 'pico-data-provider';
 import ScheduleCard from '../ScheduleCard';
 
 jest.mock('~/hooks', () => ({

@@ -3,8 +3,8 @@ import {
   parseRefillAnchor,
   getNextRefillDate,
   getGrantedAllotment,
-} from 'librechat-data-provider';
-import type { BalanceDisplay, BalanceRefillMode, TBalanceResponse } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { BalanceDisplay, BalanceRefillMode, TBalanceResponse } from 'pico-data-provider';
 import type { CurrencyConfig } from './tokens';
 import { formatCost } from './tokens';
 

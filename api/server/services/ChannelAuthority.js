@@ -3,13 +3,13 @@ const {
   createChannelApplicationPolicy,
   encryptCredential,
   decryptCredential,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   createChannelIdentityStorage,
   createChannelRunStorage,
   createResponseStorage,
   logger,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const mongoose = require('mongoose');
 const { getAppConfig } = require('./Config');
 const { getEffectivePermissions } = require('./PermissionService');

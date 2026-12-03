@@ -1,16 +1,16 @@
 import { useCallback, useMemo } from 'react';
 import { useParams } from 'react-router-dom';
-import { QueryKeys } from 'librechat-data-provider';
-import { useToastContext } from '@librechat/client';
+import { QueryKeys } from 'pico-data-provider';
+import { useToastContext } from '@pico/client';
 import { useQueryClient } from '@tanstack/react-query';
 import type {
   SteerHost,
   SteerSettings,
   SteerNotification,
   SteerRequestCallbacks,
-} from '@librechat/chat/react';
-import type { ChatTransportError, StreamStatusResponse } from '@librechat/chat';
-import type { TAgentQueuedTurnReceipt } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { ChatTransportError, StreamStatusResponse } from '@pico/chat';
+import type { TAgentQueuedTurnReceipt } from 'pico-data-provider';
 import {
   fetchStreamStatus,
   useAgentQueuedTurns,
@@ -125,4 +125,4 @@ export const appSteerHost: SteerHost = {
   useSettings,
 };
 
-export { SteerHostProvider, useSteerHost } from '@librechat/chat/react';
+export { SteerHostProvider, useSteerHost } from '@pico/chat/react';

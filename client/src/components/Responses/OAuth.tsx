@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Button } from '@librechat/client';
-import { apiBaseUrl, dataService } from 'librechat-data-provider';
-import type { ResponseReviewView } from 'librechat-data-provider';
+import { Button } from '@pico/client';
+import { apiBaseUrl, dataService } from 'pico-data-provider';
+import type { ResponseReviewView } from 'pico-data-provider';
 import { useResponseInteraction } from './Controls';
 import { openInNewTab } from '~/utils/links';
 import useDeadline from './useDeadline';

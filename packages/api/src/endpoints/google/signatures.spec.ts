@@ -7,7 +7,7 @@ import {
   restoreGeminiReplayParts,
   formatAgentMessages,
 } from '@librechat/agents';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { GoogleThoughtSignatures } from './signatures';
 import { collectGoogleThoughtSignatures, restoreGoogleThoughtSignatures } from './signatures';
 

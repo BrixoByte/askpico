@@ -1,13 +1,13 @@
 const express = require('express');
 const request = require('supertest');
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   generateCheckAccess: jest.fn(() => (req, res, next) => next()),
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
 jest.mock('~/models', () => ({
@@ -30,7 +30,7 @@ jest.mock('~/server/middleware', () => ({
   configMiddleware: (req, res, next) => next(),
 }));
 
-const { Tokenizer } = require('@librechat/api');
+const { Tokenizer } = require('@pico/api');
 const { createMemory, getUserMemories, setMemory } = require('~/models');
 
 /** Over the tokenizer's 4 KiB slice length, where the cold-start estimate is the byte length. */

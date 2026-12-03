@@ -1,8 +1,8 @@
 import React from 'react';
 import { object, string } from 'zod';
-import { Label } from '@librechat/client';
-import { AuthKeys } from 'librechat-data-provider';
-import { FileUpload } from '@librechat/chat/components';
+import { Label } from '@pico/client';
+import { AuthKeys } from 'pico-data-provider';
+import { FileUpload } from '@pico/chat/components';
 import type { TConfigProps } from '~/common';
 import { useLocalize, useMultipleKeys } from '~/hooks';
 import InputWithLabel from './InputWithLabel';

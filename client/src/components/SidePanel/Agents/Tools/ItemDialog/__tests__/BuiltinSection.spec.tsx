@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/extend-expect';
+import { MemoryScope, ArtifactModes } from 'pico-data-provider';
 import { useForm, FormProvider, useWatch } from 'react-hook-form';
 import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryScope, ArtifactModes } from 'librechat-data-provider';
 import type { ReactNode } from 'react';
 import type { AgentForm } from '~/common';
 import BuiltinSection from '../sections/BuiltinSection';

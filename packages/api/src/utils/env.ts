@@ -1,11 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import {
-  extractEnvVariable,
-  isEphemeralAgentId,
-  stripAgentIdSuffix,
-} from 'librechat-data-provider';
-import type { Agent, MCPOptions } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { extractEnvVariable, isEphemeralAgentId, stripAgentIdSuffix } from 'pico-data-provider';
+import type { Agent, MCPOptions } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { RequestBody } from '~/types';
 import {
   OPENID_TOKEN_FIELDS,

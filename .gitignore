@@ -32,6 +32,9 @@ client/src/localization/languages/*_missing_keys.json
 # Turborepo
 .turbo
 
+# Wrangler local cache
+.wrangler/
+
 # Compiled Dirs (http://nodejs.org/api/addons.html)
 build/
 dist/
@@ -200,3 +203,7 @@ scripts/activity-labels/results/
 
 # Mutation testing sandboxes
 .stryker-tmp/
+
+# Owner scratch-planning docs (local working copies, not shipped)
+docs/Temp-Docs/
+docs/Temp Docs/

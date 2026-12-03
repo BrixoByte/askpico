@@ -1,8 +1,8 @@
 import { Types } from 'mongoose';
-import { SkillsScope, Permissions, PermissionTypes } from 'librechat-data-provider';
-import type { ScheduleMCPConsentStorage, ScheduleConsentSnapshot } from '@librechat/data-schemas';
-import type { IUser, AppConfig, AgentGraphAccessContext } from '@librechat/data-schemas';
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
+import { SkillsScope, Permissions, PermissionTypes } from 'pico-data-provider';
+import type { ScheduleMCPConsentStorage, ScheduleConsentSnapshot } from '@pico/data-schemas';
+import type { IUser, AppConfig, AgentGraphAccessContext } from '@pico/data-schemas';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
 import type { ScheduleMCPEnrollmentDeps } from './enrollment';
 import type { ParsedServerConfig } from '~/mcp/types';
 import { createScheduleMCPEnrollmentResolver, createScheduleMCPOffer } from './enrollment';

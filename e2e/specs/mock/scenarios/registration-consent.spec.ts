@@ -1,4 +1,4 @@
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import type { Browser, Page } from '@playwright/test';
 import { closeContext, expect, test } from '../fixtures';
 

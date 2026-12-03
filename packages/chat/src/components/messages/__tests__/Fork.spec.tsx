@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { useState, useSyncExternalStore } from 'react';
-import { ForkOptions } from 'librechat-data-provider';
+import { ForkOptions } from 'pico-data-provider';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import type { ForkConversation, ForkPreferences } from '../../../react/messages/host';
@@ -12,8 +12,8 @@ import Fork from '../Fork';
 
 const mockShowToast = jest.fn();
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
   useToastContext: () => ({ showToast: mockShowToast }),
 }));

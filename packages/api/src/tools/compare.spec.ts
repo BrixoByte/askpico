@@ -1,6 +1,6 @@
 import { Agent } from 'undici';
 import { GitHubCompareTool, GitHubCompareToolDefinition } from '@librechat/agents';
-import type { TPlugin } from 'librechat-data-provider';
+import type { TPlugin } from 'pico-data-provider';
 import {
   createGitHubCompareTool,
   createGitHubCompareRegistry,

@@ -1,5 +1,5 @@
 import { pipeline } from 'node:stream/promises';
-import { EModelEndpoint, getEndpointFileConfig, mergeFileConfig } from 'librechat-data-provider';
+import { EModelEndpoint, getEndpointFileConfig, mergeFileConfig } from 'pico-data-provider';
 import type { Readable } from 'node:stream';
 import type { AxiosInstance } from 'axios';
 import type { RunArtifactDescriptor } from './publication';

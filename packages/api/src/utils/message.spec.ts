@@ -1,5 +1,5 @@
-import { Tools, Constants, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { TFile, TMessage, TAttachment } from 'librechat-data-provider';
+import { Tools, Constants, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { TFile, TMessage, TAttachment } from 'pico-data-provider';
 import {
   sanitizeMessageForTransmit,
   sanitizeFileForTransmit,

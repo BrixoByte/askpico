@@ -1,7 +1,7 @@
 import { useEffect, useId, useSyncExternalStore } from 'react';
 import { ArrowUp } from 'lucide-react';
 import * as Ariakit from '@ariakit/react';
-import { cn, Button, IconButton, useLocalize } from '@librechat/client';
+import { cn, Button, IconButton, useLocalize } from '@pico/client';
 import { getChatPane, getFocusedChatPane } from '../../core/pane';
 import { useComposerHost } from '../../react/input';
 

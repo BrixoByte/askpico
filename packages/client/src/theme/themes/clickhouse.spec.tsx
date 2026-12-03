@@ -8,8 +8,8 @@ import {
   resolveTheme,
   themeColorTokens,
   validateThemeDefinition,
-} from 'librechat-data-provider';
-import type { ThemeMode, IThemeRGB } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ThemeMode, IThemeRGB } from 'pico-data-provider';
 import { clickHouseDarkTheme, clickHouseLightTheme, clickHouseTheme } from './clickhouse';
 import { ThemeProvider } from '../context/ThemeProvider';
 
@@ -745,7 +745,7 @@ describe('clickhouse theme at runtime', () => {
     rerender(renderProvider('dark', libreChatTheme));
 
     await waitFor(() => {
-      expect(document.documentElement.dataset.theme).toBe('librechat');
+      expect(document.documentElement.dataset.theme).toBe('pico');
     });
     const libreChatDark = resolveTheme(libreChatTheme, 'dark');
     expect(property('--surface-primary')).toBe(libreChatDark.colors['rgb-surface-primary']);

@@ -1,5 +1,5 @@
-import { isCronCadence } from 'librechat-data-provider';
-import type { TScheduleCadence } from 'librechat-data-provider';
+import { isCronCadence } from 'pico-data-provider';
+import type { TScheduleCadence } from 'pico-data-provider';
 import type { WeekStartDay } from '~/utils/clock';
 import type { LocalizeFunction } from '~/common';
 

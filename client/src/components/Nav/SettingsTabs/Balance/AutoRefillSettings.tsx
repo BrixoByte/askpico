@@ -1,11 +1,7 @@
 import React from 'react';
-import { Label, InfoHoverCard, ESide } from '@librechat/client';
+import { Label, InfoHoverCard, ESide } from '@pico/client';
 
-import type {
-  BalanceRefillMode,
-  RefillIntervalUnit,
-  TBalanceResponse,
-} from 'librechat-data-provider';
+import type { BalanceRefillMode, RefillIntervalUnit, TBalanceResponse } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 
 import { useLocalize, useClockFormat } from '~/hooks';

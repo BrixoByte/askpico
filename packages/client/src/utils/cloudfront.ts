@@ -1,5 +1,5 @@
-import { apiBaseUrl, getClientLimit } from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
+import { apiBaseUrl, getClientLimit } from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 
 type CloudFrontCookieRefreshConfig = NonNullable<
   NonNullable<TStartupConfig['cloudFront']>['cookieRefresh']

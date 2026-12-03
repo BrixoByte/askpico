@@ -13,8 +13,8 @@ jest.mock('~/server/services/ActionService', () => ({
   encryptMetadata: mockEncryptMetadata,
   domainParser: mockDomainParser,
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isActionDomainAllowed: jest.fn().mockResolvedValue(true),
 }));
 jest.mock('~/server/controllers/assistants/helpers', () => ({
@@ -30,7 +30,7 @@ jest.mock('~/models', () => ({
 
 const router = require('./actions');
 const db = require('~/models');
-const { CONTENT_TRAVERSAL_MAX_DEPTH } = require('@librechat/api');
+const { CONTENT_TRAVERSAL_MAX_DEPTH } = require('@pico/api');
 
 function createApp(filters) {
   const app = express();

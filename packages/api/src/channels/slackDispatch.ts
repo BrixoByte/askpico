@@ -4,21 +4,21 @@ import {
   runAsSystem,
   tenantStorage,
   TransactionUnavailableError,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   tenantIdSchema,
   sharedSlackRouteLookupSchema,
   channelGatewayWirePolicySchema,
   CHANNEL_GATEWAY_POLICY_VERSION,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SlackWorkspaceStorage,
   SlackDispatchStorage,
   SlackRouteStorage,
   AgentChannelMethods,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Request, Response, RequestHandler } from 'express';
-import type { SharedSlackRoute } from 'librechat-data-provider';
+import type { SharedSlackRoute } from 'pico-data-provider';
 import type { createSlackWorkspaceSettingsReader } from './workspaceRuntime';
 import type { SlackWorkspaceFetch } from './workspaces';
 import { decryptCredential } from '~/crypto/credentials';

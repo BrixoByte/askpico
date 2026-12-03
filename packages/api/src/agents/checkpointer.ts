@@ -7,7 +7,7 @@ import {
   CHECKPOINT_WARN_BYTES,
   createMongoCheckpointRepository,
   isCheckpointDatabaseAvailable,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   Checkpoint,
   CheckpointListOptions,
@@ -19,11 +19,11 @@ import type {
   CheckpointRepository,
   CheckpointGeneration,
   CheckpointReference,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { MongoDBSaverParams } from '@langchain/langgraph-checkpoint-mongodb';
 import type { BaseMessage } from '@librechat/agents/langchain/messages';
-import type { TCheckpointerConfig } from 'librechat-data-provider';
 import type { RunnableConfig } from '@langchain/core/runnables';
+import type { TCheckpointerConfig } from 'pico-data-provider';
 import type { OwnedCheckpointSaverOptions } from './checkpoints/saver';
 import type { ResolvedCheckpointerConfig } from './checkpoints/config';
 import {
@@ -52,7 +52,7 @@ export {
   CheckpointTooLargeError,
   CHECKPOINT_HARD_LIMIT_BYTES,
   CHECKPOINT_WARN_BYTES,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 
 /**
  * LangGraph reserves `checkpoint_ns` for nested graph namespaces and forcibly

@@ -1,7 +1,7 @@
 import { Providers } from '@librechat/agents';
-import { AuthKeys, EModelEndpoint } from 'librechat-data-provider';
-import type { Agent } from 'librechat-data-provider';
+import { AuthKeys, EModelEndpoint } from 'pico-data-provider';
 import type { Request, Response } from 'express';
+import type { Agent } from 'pico-data-provider';
 import { getOpenAILLMConfig } from '~/endpoints/openai/llm';
 import { getGoogleConfig } from '~/endpoints/google/llm';
 import { validateAgentModel } from './validation';

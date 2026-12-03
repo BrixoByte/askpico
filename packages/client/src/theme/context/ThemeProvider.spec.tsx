@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom';
 import { useLayoutEffect } from 'react';
 import { act, render, screen, waitFor } from '@testing-library/react';
-import { darkTheme, highContrastDarkTheme, highContrastLightTheme } from 'librechat-data-provider';
+import { darkTheme, highContrastDarkTheme, highContrastLightTheme } from 'pico-data-provider';
 import {
   ThemeProvider,
   isDark,

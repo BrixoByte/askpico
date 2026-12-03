@@ -8,7 +8,7 @@ import {
   createChannelIdentityStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { createChannelIdentityHandlers } from './identityHttp';
 import { createSameOriginGuard } from '~/middleware/origin';
 import { createChannelIdentityService } from './identity';

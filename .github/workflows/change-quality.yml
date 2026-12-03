@@ -325,7 +325,7 @@ jobs:
           QUALITY_CHECK: ${{ matrix.task.check }}
           QUALITY_SHARD: ${{ matrix.task.shard }}
           # The api/+risk run also executes api/'s specs against packages/api/src (coverage.mts's
-          # cross-workspace evidence) through the @librechat/api barrel, which related-test
+          # cross-workspace evidence) through the @pico/api barrel, which related-test
           # selection reaches broadly; instrument and run more suites than the job default budgets.
           NODE_OPTIONS: ${{ matrix.workspace == 'api' && matrix.task.check == 'risk' && '--max-old-space-size=8192' || '--max-old-space-size=6144' }}
         run: |

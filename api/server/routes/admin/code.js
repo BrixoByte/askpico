@@ -1,6 +1,6 @@
 const express = require('express');
-const { createAdminCodeEnvironmentHandlers, isAuditFailClosed } = require('@librechat/api');
-const { SystemCapabilities } = require('@librechat/data-schemas');
+const { createAdminCodeEnvironmentHandlers, isAuditFailClosed } = require('@pico/api');
+const { SystemCapabilities } = require('@pico/data-schemas');
 const { requireCapability } = require('~/server/middleware/roles/capabilities');
 const { getAppConfig } = require('~/server/services/Config');
 const { requireJwtAuth } = require('~/server/middleware');

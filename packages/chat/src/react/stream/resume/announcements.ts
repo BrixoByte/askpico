@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react';
 import { useAtom } from 'jotai';
-import { Constants } from 'librechat-data-provider';
-import type { TSubmission } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { MutableRefObject } from 'react';
 import type { OwedSuccessorState } from './successor';
 import { resumeRequestsAtom } from '../../chat/resume';

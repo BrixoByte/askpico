@@ -19,7 +19,7 @@ const {
   InMemoryJobStore,
   InMemoryEventTransport,
   GenerationJobManagerClass,
-} = require('@librechat/api');
+} = require('@pico/api');
 const StreamRunManager = require('./StreamRunManager');
 
 const flush = () => new Promise((resolve) => setImmediate(resolve));

@@ -1,12 +1,12 @@
 import { setMaxListeners } from 'node:events';
-import { PrincipalType } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
 import type {
   AppConfig,
   PermissionPrincipalStorage,
   PermissionPrincipalChange,
   PermissionPrincipalData,
-} from '@librechat/data-schemas';
-import type { TPrincipal, TGraphPerson, TGraphGroup } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TPrincipal, TGraphPerson, TGraphGroup } from 'pico-data-provider';
 import { PRINCIPAL_PREPARATION_FAILED, DIRECTORY_VERIFICATION_UNAVAILABLE } from './codes';
 import { mapWithConcurrency, createConcurrencyLimiter } from '~/utils/promise';
 import { getLookupConcurrency } from '~/utils/concurrency';

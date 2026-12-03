@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 const SKELETON_ROWS = 3;

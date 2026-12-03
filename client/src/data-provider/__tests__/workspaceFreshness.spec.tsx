@@ -7,12 +7,8 @@ import {
   EModelEndpoint,
   PermissionBits,
   QueryKeys,
-} from 'librechat-data-provider';
-import type {
-  Agent,
-  AgentListResponse,
-  TCodeEnvironmentStatusResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, AgentListResponse, TCodeEnvironmentStatusResponse } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   useCodeWorkspaceRefresh,
@@ -21,11 +17,15 @@ import {
 } from '../CodeEnvironments';
 import { useGetAgentByIdQuery, useListAgentsQuery } from '../Agents/queries';
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
+
+jest.mock('~/hooks/Roles/useHasAccess', () => ({
+  __esModule: true,
+  default: () => true,
+}));
 
 const ready: TCodeEnvironmentStatusResponse = {
   environmentId: 'vm',

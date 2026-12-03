@@ -8,8 +8,8 @@ import {
   themeBrandTokens,
   themeColorTokens,
   validateThemeDefinition,
-} from 'librechat-data-provider';
-import type { IThemeRGB } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeRGB } from 'pico-data-provider';
 
 type Rgb = [number, number, number];
 

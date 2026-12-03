@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { inferMimeType } from 'librechat-data-provider';
+import { inferMimeType } from 'pico-data-provider';
 import type { PreparedCodeOutput } from './preflight';
 import { extractCodeArtifactRawText, extractCodeArtifactInspectionText } from './extract';
 import { sanitizeArtifactPath } from '~/utils/files';

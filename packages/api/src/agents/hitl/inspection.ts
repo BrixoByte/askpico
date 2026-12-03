@@ -5,9 +5,9 @@ import {
   STORED_MESSAGE_FILTER_FIELDS,
   hasActivePiiFields,
   hasActivePiiPatterns,
-} from 'librechat-data-provider';
-import type { Agent, FiltersConfig, UserSubmittedMessageFieldPath } from 'librechat-data-provider';
-import type { AppConfig, IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { Agent, FiltersConfig, UserSubmittedMessageFieldPath } from 'pico-data-provider';
+import type { AppConfig, IUser } from '@pico/data-schemas';
 import type { StoredMessageContentInput } from '~/protection/adapters/submissions';
 import type { LocatorTraversalReporter } from '../../protection/diagnostics';
 import type { ExternalChatMessage } from '~/protection/adapters/messages';

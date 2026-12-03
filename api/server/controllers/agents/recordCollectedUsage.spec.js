@@ -2,11 +2,11 @@
  * Tests for AgentClient.recordCollectedUsage
  *
  * This is a critical function that handles token spending for agent LLM calls.
- * The client now delegates to the TS recordCollectedUsage from @librechat/api,
+ * The client now delegates to the TS recordCollectedUsage from @pico/api,
  * passing pricing and bulkWriteOps deps.
  */
 
-const { ContentTypes, EModelEndpoint } = require('librechat-data-provider');
+const { ContentTypes, EModelEndpoint } = require('pico-data-provider');
 
 const mockSpendTokens = jest.fn().mockResolvedValue();
 const mockSpendStructuredTokens = jest.fn().mockResolvedValue();
@@ -49,8 +49,8 @@ jest.mock('@librechat/agents', () => ({
   }),
 }));
 
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   return {
     ...actual,
     recordCollectedUsage: (...args) => mockRecordCollectedUsage(...args),

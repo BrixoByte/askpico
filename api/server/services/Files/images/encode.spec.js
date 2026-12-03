@@ -1,9 +1,9 @@
-jest.mock('@librechat/api', () => ({ encodeAndFormatImages: jest.fn() }));
+jest.mock('@pico/api', () => ({ encodeAndFormatImages: jest.fn() }));
 jest.mock('~/server/services/Files/strategies', () => ({ getStrategyFunctions: jest.fn() }));
 
 const axios = require('axios');
 const { Readable } = require('node:stream');
-const { encodeAndFormatImages } = require('@librechat/api');
+const { encodeAndFormatImages } = require('@pico/api');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { encodeAndFormat } = require('./encode');
 
@@ -27,9 +27,7 @@ it('wires the existing callers to the typed image encoder without interpreting i
 });
 
 it('encodes canonical storage keys through the built package and the existing CJS entry point', async () => {
-  encodeAndFormatImages.mockImplementation(
-    jest.requireActual('@librechat/api').encodeAndFormatImages,
-  );
+  encodeAndFormatImages.mockImplementation(jest.requireActual('@pico/api').encodeAndFormatImages);
   const bytes = Buffer.from('stored-image-bytes');
   const getDownloadStream = jest.fn().mockResolvedValue(Readable.from(bytes));
   const prepareImagePayload = jest.fn();

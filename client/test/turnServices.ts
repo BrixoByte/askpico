@@ -1,4 +1,4 @@
-import type { TurnServices } from '@librechat/chat/react';
+import type { TurnServices } from '@pico/chat/react';
 
 /** Turn services with no app behind them, for specs that mock `~/hooks/Chat/services` because
  *  they exercise the chat hooks without a router, query client or agent settings. */

@@ -1,6 +1,6 @@
-import { getTenantId } from '@librechat/data-schemas';
-import type { TCustomConfig, TLangfusePromptErrorBody } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { getTenantId } from '@pico/data-schemas';
+import type { TCustomConfig, TLangfusePromptErrorBody } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { LangfusePromptConnection, LangfusePromptRequestErrorCode } from './prompts';
 import {
   resolveLangfusePromptConnection,

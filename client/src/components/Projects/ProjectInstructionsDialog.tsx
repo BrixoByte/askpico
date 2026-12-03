@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import { Info } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useQueryClient } from '@tanstack/react-query';
-import { MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH, QueryKeys } from 'librechat-data-provider';
+import { MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH, QueryKeys } from 'pico-data-provider';
 import {
   Button,
   Label,
@@ -12,8 +12,8 @@ import {
   Textarea,
   TooltipAnchor,
   useToastContext,
-} from '@librechat/client';
-import type { TChatProject } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TChatProject } from 'pico-data-provider';
 import type { RefObject } from 'react';
 import { useUpdateProjectMutation, useGetStartupConfig } from '~/data-provider';
 import { NotificationSeverity } from '~/common';

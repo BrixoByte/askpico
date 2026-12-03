@@ -1,4 +1,4 @@
-import { hasToolCallErrorPrefix, stripToolCallErrorPrefix } from 'librechat-data-provider';
+import { hasToolCallErrorPrefix, stripToolCallErrorPrefix } from 'pico-data-provider';
 
 /** The feedback a call gets when its input fails schema validation: the SDK
  *  returns it to the model as a plain `Error:` block closed by this sentence,

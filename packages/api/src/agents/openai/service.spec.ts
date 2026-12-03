@@ -1,14 +1,14 @@
 import { GraphEvents } from '@librechat/agents';
 import { SystemMessage } from '@langchain/core/messages';
 import { FakeChatModel } from '@langchain/core/utils/testing';
-import { ErrorTypes, Permissions, PermissionTypes } from 'librechat-data-provider';
+import { ErrorTypes, Permissions, PermissionTypes } from 'pico-data-provider';
 import type { CallbackHandlerMethods } from '@langchain/core/callbacks/base';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { ChatCompletionDependencies } from './service';
 import type { ChatCompletionChunk } from './types';
 import { createAgentChatCompletion, validateRequest } from './service';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     error: jest.fn(),

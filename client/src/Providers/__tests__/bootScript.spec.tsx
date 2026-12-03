@@ -1,19 +1,14 @@
 import { resolve } from 'path';
 import { readFileSync } from 'fs';
 import { render } from '@testing-library/react';
-import {
-  ThemeProvider,
-  resolveTheme,
-  clickHouseTheme,
-  applyResolvedTheme,
-} from '@librechat/client';
+import { ThemeProvider, resolveTheme, clickHouseTheme, applyResolvedTheme } from '@pico/client';
 import {
   formatSessionHint,
   SESSION_HINT_COOKIE,
   DEPLOYMENT_THEME_BOOT_ID,
-} from 'librechat-data-provider';
-import type { DeploymentThemeBoot } from 'librechat-data-provider';
-import type { ThemeDefinition } from '@librechat/client';
+} from 'pico-data-provider';
+import type { DeploymentThemeBoot } from 'pico-data-provider';
+import type { ThemeDefinition } from '@pico/client';
 import {
   isPublicRoute,
   setThemeOwner,

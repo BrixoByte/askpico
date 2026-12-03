@@ -1,12 +1,7 @@
-import { ResourceCapabilityMap } from '@librechat/data-schemas';
-import {
-  Permissions,
-  PermissionBits,
-  ResourceType,
-  PermissionTypes,
-} from 'librechat-data-provider';
+import { ResourceCapabilityMap } from '@pico/data-schemas';
+import { Permissions, PermissionBits, ResourceType, PermissionTypes } from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
-import type { IAgent, IUser } from '@librechat/data-schemas';
+import type { IAgent, IUser } from '@pico/data-schemas';
 import type { CheckAccessParams } from '../middleware/access';
 import { checkAccess } from '../middleware/access';
 

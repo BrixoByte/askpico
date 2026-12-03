@@ -1,9 +1,9 @@
 import { RE2Set } from 're2js';
-import type { MessageFilterPiiConfig } from 'librechat-data-provider';
+import type { MessageFilterPiiConfig } from 'pico-data-provider';
 import type { TextContentFragment } from '../types';
 import { createPatternContentInspector, PatternConfigurationError } from './pattern';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

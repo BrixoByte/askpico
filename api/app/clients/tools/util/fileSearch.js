@@ -1,13 +1,13 @@
 const axios = require('axios');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { tool } = require('@librechat/agents/langchain/tools');
 const {
   logAxiosError,
   selectFileCitationSources,
   generateShortLivedToken,
   executeFileSearchQuery,
-} = require('@librechat/api');
-const { Tools, EToolResources } = require('librechat-data-provider');
+} = require('@pico/api');
+const { Tools, EToolResources } = require('pico-data-provider');
 const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
 const { getFiles } = require('~/models');
 

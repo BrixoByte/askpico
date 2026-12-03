@@ -3,7 +3,7 @@
  * Tests that recordCollectedUsage is called correctly for token spending
  */
 
-const { ErrorTypes, ResourceType } = require('librechat-data-provider');
+const { ErrorTypes, ResourceType } = require('pico-data-provider');
 
 const mockProcessStream = jest.fn().mockResolvedValue(undefined);
 const mockSpendTokens = jest.fn().mockResolvedValue({});
@@ -155,7 +155,7 @@ jest.mock('nanoid', () => ({
   nanoid: jest.fn(() => 'mock-nanoid-123'),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -179,23 +179,22 @@ jest.mock('~/server/services/ApiKeys/grants', () => ({
   prepare: (...args) => mockPrepareKeyGrant(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createChatCompletionToolProjection: (...args) =>
-    jest.requireActual('@librechat/api').createChatCompletionToolProjection(...args),
-  getModelEndUsage: (...args) => jest.requireActual('@librechat/api').getModelEndUsage(...args),
+    jest.requireActual('@pico/api').createChatCompletionToolProjection(...args),
+  getModelEndUsage: (...args) => jest.requireActual('@pico/api').getModelEndUsage(...args),
   createApiModelCallbacks: (...args) =>
-    jest.requireActual('@librechat/api').createApiModelCallbacks(...args),
-  createFileProvisionRecovery: () =>
-    jest.requireActual('@librechat/api').createFileProvisionRecovery(),
+    jest.requireActual('@pico/api').createApiModelCallbacks(...args),
+  createFileProvisionRecovery: () => jest.requireActual('@pico/api').createFileProvisionRecovery(),
   getAgentErrorMetadata: (...args) =>
-    jest.requireActual('@librechat/api').getAgentErrorMetadata(...args),
-  loadSkillAccess: (...args) => jest.requireActual('@librechat/api').loadSkillAccess(...args),
-  isTemporaryTurn: (...args) => jest.requireActual('@librechat/api').isTemporaryTurn(...args),
+    jest.requireActual('@pico/api').getAgentErrorMetadata(...args),
+  loadSkillAccess: (...args) => jest.requireActual('@pico/api').loadSkillAccess(...args),
+  isTemporaryTurn: (...args) => jest.requireActual('@pico/api').isTemporaryTurn(...args),
   /* Provisioning moved into this package; the controllers build the callback from it. */
   createProvisionFilesCallback: () => async () => {},
   createAgentExecutionContext: (context) => context,
   resolveApiConversationProject: jest.fn((...args) =>
-    jest.requireActual('@librechat/api').resolveApiConversationProject(...args),
+    jest.requireActual('@pico/api').resolveApiConversationProject(...args),
   ),
   /** Grants both by default; the capability set is what these specs vary. */
   resolveToolRoleGrants: jest.fn(async () => ({
@@ -230,24 +229,24 @@ jest.mock('@librechat/api', () => ({
     processStream: mockProcessStream,
   }),
   createTerminalRunErrorObserver: (...args) =>
-    jest.requireActual('@librechat/api').createTerminalRunErrorObserver(...args),
+    jest.requireActual('@pico/api').createTerminalRunErrorObserver(...args),
   applyContextToAgent: (...args) => mockApplyContextToAgent(...args),
   buildAgentScopedContext: (...args) => mockBuildAgentScopedContext(...args),
   buildInlineMemoryContext: (...args) => mockBuildInlineMemoryContext(...args),
   buildAgentContextAttachmentsByAgentId: (...args) =>
     mockBuildAgentContextAttachmentsByAgentId(...args),
   createChunk: jest.fn().mockReturnValue({}),
-  completeOpenAIToolCalls: jest.requireActual('@librechat/api').completeOpenAIToolCalls,
+  completeOpenAIToolCalls: jest.requireActual('@pico/api').completeOpenAIToolCalls,
   buildRunToolSet: jest.fn().mockReturnValue(new Set()),
   buildInitialToolSessions: jest.fn().mockReturnValue(mockInitialSessions),
   AgentRunEnvelopeError: MockAgentRunEnvelopeError,
   createAgentRunEnvelope: (...args) => mockCreateAgentRunEnvelope(...args),
   createRemoteExecutionContext: jest.fn((...args) =>
-    jest.requireActual('@librechat/api').createRemoteExecutionContext(...args),
+    jest.requireActual('@pico/api').createRemoteExecutionContext(...args),
   ),
-  getRemoteRunKeyId: (...args) => jest.requireActual('@librechat/api').getRemoteRunKeyId(...args),
+  getRemoteRunKeyId: (...args) => jest.requireActual('@pico/api').getRemoteRunKeyId(...args),
   resolveAdmittedCodeEnvironmentDecision: (...args) =>
-    jest.requireActual('@librechat/api').resolveAdmittedCodeEnvironmentDecision(...args),
+    jest.requireActual('@pico/api').resolveAdmittedCodeEnvironmentDecision(...args),
   createMCPRuntimeRequestBody: ({
     messageId,
     conversationId,
@@ -441,7 +440,7 @@ jest.mock('~/server/services/ToolService', () => ({
   loadAgentTools: jest.fn().mockResolvedValue([]),
   loadToolsForExecution: jest.fn().mockResolvedValue([]),
   isFatalAgentInitializationError: jest.fn((...args) =>
-    jest.requireActual('@librechat/api').isFatalAgentInitializationError(...args),
+    jest.requireActual('@pico/api').isFatalAgentInitializationError(...args),
   ),
 }));
 
@@ -551,8 +550,8 @@ describe('OpenAIChatCompletionController', () => {
         blocked,
         usage: { input_tokens: 100, output_tokens: 50, total_tokens: 150 },
       });
-      const api = require('@librechat/api');
-      const actual = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const actual = jest.requireActual('@pico/api');
       const names = [
         'createRun',
         'recordCollectedUsage',
@@ -622,8 +621,8 @@ describe('OpenAIChatCompletionController', () => {
   it.each([true, false])(
     'keeps SDK- and provider-executed calls out of the mounted endpoint (stream=%s)',
     async (streaming) => {
-      const api = require('@librechat/api');
-      const actual = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const actual = jest.requireActual('@pico/api');
       const names = [
         'createChunk',
         'writeSSE',
@@ -687,8 +686,8 @@ describe('OpenAIChatCompletionController', () => {
   it.each([true, false])(
     'includes completed server results without advertising execution requests (stream=%s)',
     async (streaming) => {
-      const api = require('@librechat/api');
-      const actual = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const actual = jest.requireActual('@pico/api');
       const names = [
         'createChunk',
         'writeSSE',
@@ -772,8 +771,8 @@ describe('OpenAIChatCompletionController', () => {
   it.each([true, false])(
     'publishes accepted client calls after text and a model claim (stream=%s)',
     async (streaming) => {
-      const api = require('@librechat/api');
-      const actual = jest.requireActual('@librechat/api');
+      const api = require('@pico/api');
+      const actual = jest.requireActual('@pico/api');
       const names = [
         'createChunk',
         'writeSSE',
@@ -870,7 +869,7 @@ describe('OpenAIChatCompletionController', () => {
   );
 
   it('discards client delegation on failure and ignores late accepted responses', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     api.validateRequest.mockReturnValueOnce({ request: req.body });
     mockProcessStream.mockImplementationOnce(async () => {
       const { customHandlers: handlers } = api.createRun.mock.calls.at(-1)[0];
@@ -900,7 +899,7 @@ describe('OpenAIChatCompletionController', () => {
   });
 
   it('fails closed on an invalid accepted client call without returning its arguments', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     api.validateRequest.mockReturnValueOnce({ request: req.body });
     mockProcessStream.mockImplementationOnce(async () => {
       const { customHandlers: handlers } = api.createRun.mock.calls.at(-1)[0];
@@ -934,7 +933,7 @@ describe('OpenAIChatCompletionController', () => {
     );
     expect(mockExecution.beginProviderExecution).toHaveBeenCalledTimes(1);
     expect(mockExecution.beginProviderExecution.mock.invocationCallOrder[0]).toBeLessThan(
-      require('@librechat/api').initializeAgent.mock.invocationCallOrder[0],
+      require('@pico/api').initializeAgent.mock.invocationCallOrder[0],
     );
     expect(mockExecution.beginProviderExecution.mock.invocationCallOrder[0]).toBeLessThan(
       mockProcessStream.mock.invocationCallOrder[0],
@@ -980,7 +979,7 @@ describe('OpenAIChatCompletionController', () => {
 
     expect(mockExecution.abort).toHaveBeenCalledTimes(1);
     expect(mockExecution.beginProviderExecution).toHaveBeenCalledTimes(1);
-    expect(require('@librechat/api').initializeAgent).not.toHaveBeenCalled();
+    expect(require('@pico/api').initializeAgent).not.toHaveBeenCalled();
     expect(mockExecution.settle).toHaveBeenCalledWith(
       expect.objectContaining({ code: 'RUN_REPLACED' }),
     );
@@ -996,8 +995,8 @@ describe('OpenAIChatCompletionController', () => {
   });
 
   it('includes persistent-memory guidance in an inline agent with no saved memories', async () => {
-    const api = require('@librechat/api');
-    const { memoryInstructions, buildInlineMemoryContext } = jest.requireActual('@librechat/api');
+    const api = require('@pico/api');
+    const { memoryInstructions, buildInlineMemoryContext } = jest.requireActual('@pico/api');
     const agent = {
       id: 'agent-123',
       model: 'gpt-4',
@@ -1028,7 +1027,7 @@ describe('OpenAIChatCompletionController', () => {
       initializeAgent,
       resolveSubagentGraphs,
       createSubagentUsageSink,
-    } = require('@librechat/api');
+    } = require('@pico/api');
     const primaryConfig = {
       id: 'agent-123',
       model: 'gpt-4',
@@ -1089,7 +1088,7 @@ describe('OpenAIChatCompletionController', () => {
     expect(mockBuildInlineMemoryContext).toHaveBeenCalledWith(
       expect.objectContaining({ agent: memberConfig, memoryAvailable: true }),
     );
-    const { createRun } = require('@librechat/api');
+    const { createRun } = require('@pico/api');
     expect(createRun).toHaveBeenCalledWith(
       expect.objectContaining({
         initialSessions: mockInitialSessions,
@@ -1101,7 +1100,7 @@ describe('OpenAIChatCompletionController', () => {
   });
 
   it('runs a temporary conversation as temporary for Langfuse', async () => {
-    const { createRun } = require('@librechat/api');
+    const { createRun } = require('@pico/api');
     req.resolvedConversation = { isTemporary: true };
 
     await OpenAIChatCompletionController(req, res);
@@ -1110,7 +1109,7 @@ describe('OpenAIChatCompletionController', () => {
   });
 
   it('uses collected usage for the non-streaming response', async () => {
-    const { buildNonStreamingResponse } = require('@librechat/api');
+    const { buildNonStreamingResponse } = require('@pico/api');
 
     await OpenAIChatCompletionController(req, res);
 
@@ -1128,7 +1127,7 @@ describe('OpenAIChatCompletionController', () => {
   });
 
   it('uses collected usage in the final streaming chunk', async () => {
-    const { validateRequest, sendFinalChunk } = require('@librechat/api');
+    const { validateRequest, sendFinalChunk } = require('@pico/api');
     validateRequest.mockReturnValueOnce({
       request: { model: 'agent-123', messages: [], stream: true },
     });
@@ -1144,7 +1143,7 @@ describe('OpenAIChatCompletionController', () => {
   });
 
   it('validates handoff agents through a loader that reads only their own provider models', async () => {
-    const api = require('@librechat/api');
+    const api = require('@pico/api');
     const { getEndpointModelsConfig } = require('~/server/controllers/ModelController');
     api.initializeAgent.mockResolvedValueOnce({
       id: 'agent-123',
@@ -1166,7 +1165,7 @@ describe('OpenAIChatCompletionController', () => {
 
   describe('content filtering', () => {
     it('blocks opaque inline media before text inspection or agent loading', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       const messages = [
         {
@@ -1198,7 +1197,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('returns a raw-free error when nested message inspection exhausts its budget', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       req.config.filters = { messages: { pii: { starterPatterns: [] } } };
       api.extractMessageContent.mockImplementationOnce(() => {
@@ -1225,7 +1224,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('preserves field granularity when the exhausted nested field is not selected', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       req.config.filters = {
         messages: { pii: { fields: ['text'], starterPatterns: [] } },
@@ -1255,7 +1254,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('continues when exhausted model parameters are outside the active policy', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       api.extractModelParameterContent.mockImplementationOnce(() => {
         throw {
@@ -1282,7 +1281,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('blocks submitted messages and model parameters before loading the agent', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       api.validateRequest.mockReturnValueOnce({
         request: {
@@ -1316,7 +1315,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('blocks manually selected skill names before resolving the skill', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const db = require('~/models');
       req.body.manualSkills = ['PRIVATE-SKILL'];
       api.extractManualSkills.mockReturnValueOnce(['PRIVATE-SKILL']);
@@ -1340,7 +1339,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('rejects filtered model-bound context before starting a streaming response', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       api.validateRequest.mockReturnValueOnce({
         request: {
           model: 'agent-123',
@@ -1376,7 +1375,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('preflights file-derived content from every reachable agent under a files-only policy', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const primaryRequestFile = { filename: 'primary-request.txt', content: 'primary request' };
       const primaryContextFile = { filename: 'primary-context.txt', content: 'primary context' };
       const handoffRequestFile = { filename: 'handoff-request.txt', content: 'handoff request' };
@@ -1477,7 +1476,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('preflights the exact synthesized dynamic tool context as file content', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const blockedError = Object.assign(new Error('Submitted file content was blocked.'), {
         code: 'content_filter_block',
         statusCode: 400,
@@ -1528,8 +1527,8 @@ describe('OpenAIChatCompletionController', () => {
 
   describe('safe error logging', () => {
     it('does not classify a client disconnect as an upstream model error', async () => {
-      const api = require('@librechat/api');
-      const { logger } = require('@librechat/data-schemas');
+      const api = require('@pico/api');
+      const { logger } = require('@pico/data-schemas');
       const abortError = Object.assign(new Error('request aborted'), { name: 'AbortError' });
       mockProcessStream.mockImplementationOnce(async () => {
         const modelCallback = api.createRun.mock.calls
@@ -1550,8 +1549,8 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('logs bounded metadata and returns a raw-free provider error', async () => {
-      const api = require('@librechat/api');
-      const { logger } = require('@librechat/data-schemas');
+      const api = require('@pico/api');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-OPENAI-PROVIDER-PAYLOAD';
       const providerError = Object.assign(new Error(`Provider echoed ${rawValue}`), {
         code: 'ERR_REMOTE',
@@ -1597,8 +1596,8 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('streams a raw-free provider error after headers are sent', async () => {
-      const api = require('@librechat/api');
-      const { logger } = require('@librechat/data-schemas');
+      const api = require('@pico/api');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-OPENAI-STREAM-PAYLOAD';
       const providerError = new Error(`Provider echoed ${rawValue}`);
       api.validateRequest.mockReturnValueOnce({
@@ -1639,7 +1638,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('preserves the legacy provider error when protection is inactive', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const rawValue = 'LEGACY-OPENAI-PROVIDER-ERROR';
       mockProcessStream.mockRejectedValueOnce(
         Object.assign(new Error(rawValue), { code: 'ERR_LEGACY_REMOTE' }),
@@ -1658,7 +1657,7 @@ describe('OpenAIChatCompletionController', () => {
       ['a management-only prompt', { prompts: { pii: {} } }],
       ['an inert message', { messages: { pii: { starterPatterns: [] } } }],
     ])('preserves the legacy provider error for %s policy', async (_policy, filters) => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const rawValue = 'LEGACY-OPENAI-CONFIGURED-PROVIDER-ERROR';
       req.config.filters = filters;
       mockProcessStream.mockRejectedValueOnce(new Error(rawValue));
@@ -1669,7 +1668,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('preserves the legacy streamed provider error when protection is inactive', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const rawValue = 'LEGACY-OPENAI-STREAM-ERROR';
       api.validateRequest.mockReturnValueOnce({
         request: {
@@ -1693,7 +1692,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('logs bounded metadata for tool callback failures', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const rawValue = 'PRIVATE-OPENAI-TOOL-PAYLOAD';
       const toolError = Object.assign(new Error(`Tool echoed ${rawValue}`), {
         code: 'ERR_TOOL',
@@ -1726,7 +1725,7 @@ describe('OpenAIChatCompletionController', () => {
     ])(
       'propagates explicit or owned persisted workspaces: continuation=%s moves=%s',
       async (continuation, movesEnabled) => {
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const selections = [{ environmentId: 'machine', workspaceId: 'project' }];
         req.config.endpoints.agents.statefulCodeSessions = {
           conversationMoves: { enabled: movesEnabled },
@@ -1770,7 +1769,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('should return 400 when conversation_id is not a string', async () => {
-      const { validateRequest } = require('@librechat/api');
+      const { validateRequest } = require('@pico/api');
       validateRequest.mockReturnValueOnce({
         request: { model: 'agent-123', messages: [], stream: false, conversation_id: { $gt: '' } },
       });
@@ -1780,7 +1779,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('should return 404 when conversation is not owned by user', async () => {
-      const { validateRequest } = require('@librechat/api');
+      const { validateRequest } = require('@pico/api');
       const { getConvo, getAgent } = require('~/models');
       validateRequest.mockReturnValueOnce({
         request: {
@@ -1797,7 +1796,7 @@ describe('OpenAIChatCompletionController', () => {
       expect(res.status).toHaveBeenCalledWith(404);
     });
     it('starts the agent read while owner-scoped conversation validation is in flight', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const models = require('~/models');
       models.getConvo.mockResolvedValueOnce({ conversationId: 'convo-abc', user: 'user-123' });
       let resolveAgent;
@@ -1810,7 +1809,7 @@ describe('OpenAIChatCompletionController', () => {
       api.resolveApiConversationProject.mockImplementationOnce(async (...args) => {
         expect(models.getAgent).toHaveBeenCalledWith({ id: 'agent-123' });
         resolveAgent({ id: 'agent-123', name: 'Test Agent' });
-        return jest.requireActual('@librechat/api').resolveApiConversationProject(...args);
+        return jest.requireActual('@pico/api').resolveApiConversationProject(...args);
       });
       api.validateRequest.mockReturnValueOnce({
         request: {
@@ -1830,7 +1829,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('keeps Project-unavailable errors as client not-found responses', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const models = require('~/models');
       api.validateRequest.mockReturnValueOnce({
         request: {
@@ -1858,7 +1857,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('rechecks conversation existence after enrollment before initializing a provider', async () => {
-      const api = require('@librechat/api');
+      const api = require('@pico/api');
       const models = require('~/models');
       api.validateRequest.mockReturnValueOnce({
         request: {
@@ -1887,7 +1886,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('should proceed when conversation is owned by user', async () => {
-      const { validateRequest } = require('@librechat/api');
+      const { validateRequest } = require('@pico/api');
       const { getConvo } = require('~/models');
       validateRequest.mockReturnValueOnce({
         request: {
@@ -1905,7 +1904,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('should return 500 when getConvo throws a DB error', async () => {
-      const { validateRequest, createErrorResponse } = require('@librechat/api');
+      const { validateRequest, createErrorResponse } = require('@pico/api');
       const { getConvo } = require('~/models');
       validateRequest.mockReturnValueOnce({
         request: {
@@ -1925,7 +1924,7 @@ describe('OpenAIChatCompletionController', () => {
 
   describe('remote-agent file authorization', () => {
     it('passes on what the execution context says about attendance, not an answer of its own', async () => {
-      const { initializeAgent, createRemoteExecutionContext } = require('@librechat/api');
+      const { initializeAgent, createRemoteExecutionContext } = require('@pico/api');
       const { loadAgentTools } = require('~/server/services/ToolService');
       createRemoteExecutionContext.mockReturnValueOnce({
         principal: { userId: 'user-123' },
@@ -1949,7 +1948,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('puts a personal key run under its grant before any tool is loaded', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       req.apiKeyId = 'key-1';
       let initialized = false;
       mockPrepareKeyGrant.mockImplementationOnce(async () => {
@@ -1982,7 +1981,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('names no key for a key issued to an integration, and loads nothing when the grant check fails', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       req.apiKeyId = 'key-1';
       req.apiKeyBound = true;
       initializeAgent.mockClear();
@@ -2003,7 +2002,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('threads the remote-agent permission boundary through initialization and tool loading', async () => {
-      const { initializeAgent, createToolExecuteHandler } = require('@librechat/api');
+      const { initializeAgent, createToolExecuteHandler } = require('@pico/api');
       const { loadAgentTools, loadToolsForExecution } = require('~/server/services/ToolService');
       const { filterFilesByAgentAccess } = require('~/server/services/Files/permissions');
 
@@ -2078,7 +2077,7 @@ describe('OpenAIChatCompletionController', () => {
         MCPAuthenticationRejectedError,
         MCPAuthenticationRefreshError,
         OboTokenResolutionError,
-      } = jest.requireActual('@librechat/api');
+      } = jest.requireActual('@pico/api');
       return [
         [new OpenIDReauthRequiredError('Please sign in again'), 401, undefined],
         [
@@ -2106,7 +2105,7 @@ describe('OpenAIChatCompletionController', () => {
     it.each(credentialCases())(
       'preserves remote chat credential response metadata: %s',
       async (error, status, code) => {
-        const { initializeAgent, createErrorResponse } = require('@librechat/api');
+        const { initializeAgent, createErrorResponse } = require('@pico/api');
         const { loadAgentTools } = require('~/server/services/ToolService');
         loadAgentTools.mockRejectedValueOnce(error);
         initializeAgent.mockImplementationOnce(async ({ req, res, loadTools, agent }) => {
@@ -2130,7 +2129,7 @@ describe('OpenAIChatCompletionController', () => {
     );
 
     it('returns 503 when an agent expects MCP tools but resolves none', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       const { loadAgentTools } = require('~/server/services/ToolService');
       const toolError = Object.assign(new Error('Expected MCP tools are unavailable'), {
         code: 'AGENT_EXPECTED_MCP_TOOLS_UNAVAILABLE',
@@ -2158,7 +2157,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('returns the resource recovery status and code before model invocation', async () => {
-      const { createErrorResponse, initializeAgent } = require('@librechat/api');
+      const { createErrorResponse, initializeAgent } = require('@pico/api');
       const { loadAgentTools } = require('~/server/services/ToolService');
       const toolError = Object.assign(new Error('resource recovery required'), {
         code: ErrorTypes.RESOURCE_RECOVERY_REQUIRED,
@@ -2204,7 +2203,7 @@ describe('OpenAIChatCompletionController', () => {
         timezone: 'America/New_York',
       };
       req.body = requestBody;
-      const { validateRequest, initializeAgent } = require('@librechat/api');
+      const { validateRequest, initializeAgent } = require('@pico/api');
       validateRequest.mockReturnValueOnce({ request: requestBody });
 
       await OpenAIChatCompletionController(req, res);
@@ -2242,7 +2241,7 @@ describe('OpenAIChatCompletionController', () => {
 
     it('returns a protocol 400 when the envelope rejects a non-JSON payload', async () => {
       const message = 'payload.max_tokens must contain only finite numbers';
-      const { createErrorResponse, initializeAgent } = require('@librechat/api');
+      const { createErrorResponse, initializeAgent } = require('@pico/api');
       mockCreateAgentRunEnvelope.mockImplementationOnce(() => {
         throw new MockAgentRunEnvelopeError(message);
       });
@@ -2324,7 +2323,7 @@ describe('OpenAIChatCompletionController', () => {
 
   describe('recursionLimit resolution', () => {
     it('threads the OpenAI parent message id through both MCP execution bodies', async () => {
-      const { validateRequest, createRun, initializeAgent } = require('@librechat/api');
+      const { validateRequest, createRun, initializeAgent } = require('@pico/api');
       const { getConvo } = require('~/models');
       validateRequest.mockReturnValueOnce({
         request: {
@@ -2377,7 +2376,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('does not synthesize an MCP parent for a continuation that omits it', async () => {
-      const { validateRequest, initializeAgent } = require('@librechat/api');
+      const { validateRequest, initializeAgent } = require('@pico/api');
       const { getConvo } = require('~/models');
       validateRequest.mockReturnValueOnce({
         request: {
@@ -2401,7 +2400,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('should pass resolveRecursionLimit result to processStream config', async () => {
-      const { resolveRecursionLimit } = require('@librechat/api');
+      const { resolveRecursionLimit } = require('@pico/api');
       resolveRecursionLimit.mockReturnValueOnce(75);
 
       await OpenAIChatCompletionController(req, res);
@@ -2414,7 +2413,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('should call resolveRecursionLimit with agentsEConfig and agent', async () => {
-      const { resolveRecursionLimit } = require('@librechat/api');
+      const { resolveRecursionLimit } = require('@pico/api');
       const { getAgent } = require('~/models');
       const mockAgent = { id: 'agent-123', name: 'Test', recursion_limit: 200 };
       getAgent.mockResolvedValueOnce(mockAgent);
@@ -2437,7 +2436,7 @@ describe('OpenAIChatCompletionController', () => {
         initializeAgent,
         discoverConnectedAgents,
         createToolExecuteHandler,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const { loadToolsForExecution } = require('~/server/services/ToolService');
       const subAgent = { id: 'agent-sub', name: 'Sub Agent' };
       const subConfig = {
@@ -2520,7 +2519,7 @@ describe('OpenAIChatCompletionController', () => {
     };
 
     it('reports file search available when the capability and the grant agree', async () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       setCapabilities(['file_search']);
 
       await OpenAIChatCompletionController(req, res);
@@ -2535,7 +2534,7 @@ describe('OpenAIChatCompletionController', () => {
      *  flag, so a denied role must reach it — dropping the tool downstream still
      *  leaves the files read, their usage bumped and their resources primed. */
     it('withholds it when the role is denied FILE_SEARCH', async () => {
-      const { initializeAgent, resolveToolRoleGrants } = require('@librechat/api');
+      const { initializeAgent, resolveToolRoleGrants } = require('@pico/api');
       resolveToolRoleGrants.mockResolvedValueOnce({ runCode: true, fileSearch: false });
       setCapabilities(['file_search']);
 
@@ -2550,7 +2549,7 @@ describe('OpenAIChatCompletionController', () => {
     /** Both flags are false without their capability, so the role read would be
      *  pure load on every request. */
     it('reads no role at all when neither capability is enabled', async () => {
-      const { initializeAgent, resolveToolRoleGrants } = require('@librechat/api');
+      const { initializeAgent, resolveToolRoleGrants } = require('@pico/api');
       setCapabilities([]);
 
       await OpenAIChatCompletionController(req, res);
@@ -2565,7 +2564,7 @@ describe('OpenAIChatCompletionController', () => {
     /** One lookup answers both grants, so enabling either capability pays for
      *  the other's pairing too. */
     it('pairs both flags from a single role read', async () => {
-      const { initializeAgent, resolveToolRoleGrants } = require('@librechat/api');
+      const { initializeAgent, resolveToolRoleGrants } = require('@pico/api');
       setCapabilities(['file_search', 'execute_code']);
 
       await OpenAIChatCompletionController(req, res);
@@ -2584,7 +2583,7 @@ describe('OpenAIChatCompletionController', () => {
     };
 
     const passedResolver = () => {
-      const { initializeAgent } = require('@librechat/api');
+      const { initializeAgent } = require('@pico/api');
       return initializeAgent.mock.calls[0][0].resolveWebSearchGrant;
     };
 
@@ -2592,7 +2591,7 @@ describe('OpenAIChatCompletionController', () => {
      *  so the resolver is handed over whatever the capabilities — but it reads
      *  nothing until the initializer finds native search in the built config. */
     it('hands initializeAgent a grant resolver without reading the role', async () => {
-      const { resolveToolRoleGrants } = require('@librechat/api');
+      const { resolveToolRoleGrants } = require('@pico/api');
       setCapabilities([]);
 
       await OpenAIChatCompletionController(req, res);
@@ -2602,7 +2601,7 @@ describe('OpenAIChatCompletionController', () => {
     });
 
     it('resolves the WEB_SEARCH grant against this request when called', async () => {
-      const { resolveToolRoleGrants } = require('@librechat/api');
+      const { resolveToolRoleGrants } = require('@pico/api');
       resolveToolRoleGrants.mockResolvedValueOnce({
         runCode: true,
         fileSearch: true,

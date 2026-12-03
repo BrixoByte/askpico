@@ -1,4 +1,4 @@
-import { Constants, EModelEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
+import { Constants, EModelEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
 
 export type TUseGenerations = {
   error?: boolean;

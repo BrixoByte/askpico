@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
-import { logger, type AppConfig } from '@librechat/data-schemas';
-import { EModelEndpoint, isCodeWorkspaceCheckoutAvailable } from 'librechat-data-provider';
-import type { CodeEnvironmentMode, CodeWorkspaceSelection } from 'librechat-data-provider';
+import { logger, type AppConfig } from '@pico/data-schemas';
+import { EModelEndpoint, isCodeWorkspaceCheckoutAvailable } from 'pico-data-provider';
+import type { CodeEnvironmentMode, CodeWorkspaceSelection } from 'pico-data-provider';
 import type { Response } from 'express';
 import type {
   CodeEnvironmentLifecycleTarget,
@@ -68,7 +68,7 @@ type Registry = {
   updateSettings?: (params: {
     actor: CodeEnvironmentPrincipalContext;
     environmentId: string;
-    settings: import('librechat-data-provider').CodeEnvironmentUserSettings;
+    settings: import('pico-data-provider').CodeEnvironmentUserSettings;
   }) => Promise<CodeEnvironmentSummary | null>;
   remove: (params: {
     actor: CodeEnvironmentPrincipalContext;

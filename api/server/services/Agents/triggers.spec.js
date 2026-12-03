@@ -17,7 +17,7 @@ const mockQueuedTurnLifecycle = {
   cancel: jest.fn(),
 };
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createCheckpointDeletionReclaimer: jest.fn((getJobs) => () => getJobs('owner', 'tenant')),
   createBackgroundToolDeadClaimRecovery: jest.fn(() => jest.fn()),
   createAgentTriggerService: (...args) => mockCreateAgentTriggerService(...args),

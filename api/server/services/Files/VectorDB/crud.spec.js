@@ -2,7 +2,7 @@ const os = require('node:os');
 const path = require('node:path');
 const axios = require('axios');
 const { mkdtemp, writeFile, rm } = require('node:fs/promises');
-const { RagEmbeddingError, isDefinitiveFileStorageFailure } = require('@librechat/api');
+const { RagEmbeddingError, isDefinitiveFileStorageFailure } = require('@pico/api');
 const { uploadVectors } = require('./crud');
 
 let directory;

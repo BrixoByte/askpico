@@ -12,7 +12,7 @@ import type { SeedMessage } from '../db';
 import { getAccessToken, messagesView, requestJson } from '../helpers';
 
 /**
- * The attachment row and the file search row live in `@librechat/chat` and read download,
+ * The attachment row and the file search row live in `@pico/chat` and read download,
  * preview, known files and artifact viewers from the files host the app mounts. Each scenario
  * drives a row where the host members it reads must resolve: the chat route and a public shared
  * link, which sits outside the chat shell.

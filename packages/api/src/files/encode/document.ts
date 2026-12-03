@@ -1,5 +1,5 @@
+import { logger } from '@pico/data-schemas';
 import { Providers } from '@librechat/agents';
-import { logger } from '@librechat/data-schemas';
 import {
   isOpenAILikeProvider,
   isBedrockDocumentType,
@@ -7,8 +7,8 @@ import {
   isAnthropicDocumentType,
   isDocumentSupportedProvider,
   isAnthropicTextDocumentType,
-} from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type {
   DocumentBlock,
   AnthropicDocumentBlock,

@@ -1,5 +1,5 @@
+import { Button } from '@pico/client';
 import { ChevronLeft } from 'lucide-react';
-import { Button } from '@librechat/client';
 import { useLocalize } from '~/hooks';
 
 interface BackButtonProps {

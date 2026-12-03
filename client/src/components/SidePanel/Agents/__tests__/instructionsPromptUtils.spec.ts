@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import type { TPromptRevisionChoicesResponse } from 'librechat-data-provider';
+import type { TPromptRevisionChoicesResponse } from 'pico-data-provider';
 import {
   isRestrictedInstructionsPrompt,
   buildPromptVersionOptions,

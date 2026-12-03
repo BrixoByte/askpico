@@ -1,7 +1,7 @@
 const fs = require('fs').promises;
 const os = require('os');
 const path = require('path');
-const { EModelEndpoint } = require('librechat-data-provider');
+const { EModelEndpoint } = require('pico-data-provider');
 const { bulkIncrementTagCounts, bulkSaveConvos, bulkSaveMessages } = require('~/models');
 const { getImporter } = require('./importers');
 const importConversations = require('./importConversations');

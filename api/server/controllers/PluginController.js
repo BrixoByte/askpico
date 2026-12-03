@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { listAvailableTools } = require('@librechat/api');
+const { logger } = require('@pico/data-schemas');
+const { listAvailableTools } = require('@pico/api');
 const { getCachedTools, setCachedTools } = require('~/server/services/Config');
 const { availableTools, toolkits } = require('~/app/clients/tools');
 const { getAppConfig } = require('~/server/services/Config');

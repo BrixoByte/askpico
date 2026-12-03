@@ -3,8 +3,8 @@ const mockIdentityStorage = { readChannelIdentity: jest.fn(), saveChannelIdentit
 const mockResponseStorage = {};
 const mockGetChannelMetadata = jest.fn();
 const mockGetConfig = jest.fn();
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   createChannelIdentityStorage: () => mockIdentityStorage,
   createChannelRunStorage: () => mockRunStorage,
   createResponseStorage: () => mockResponseStorage,

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { useFormContext } from 'react-hook-form';
-import { imageGenTools } from 'librechat-data-provider';
-import { Button, useToastContext } from '@librechat/client';
-import { useUpdateUserPluginsMutation } from 'librechat-data-provider/react-query';
-import type { TError, TPluginAction } from 'librechat-data-provider';
+import { imageGenTools } from 'pico-data-provider';
+import { Button, useToastContext } from '@pico/client';
+import { useUpdateUserPluginsMutation } from 'pico-data-provider/react-query';
+import type { TError, TPluginAction } from 'pico-data-provider';
 import type { ToolItem } from '../../items/types';
 import type { AgentForm } from '~/common';
 import PluginAuthForm from '~/components/Plugins/Store/PluginAuthForm';

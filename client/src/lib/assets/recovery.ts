@@ -1,8 +1,10 @@
 declare global {
   interface Window {
     /** Defined in `index.html`: unregisters the service worker and reloads, guarded against loops. */
+    __picoRecoverStaleAssets?: () => boolean;
     __lcRecoverStaleAssets?: () => boolean;
     /** Set by `index.html` once a recovery reload is underway in this page. */
+    __picoStaleAssetRecoveryPending?: boolean;
     __lcStaleAssetRecoveryPending?: boolean;
   }
 }
@@ -60,14 +62,22 @@ export function isChunkLoadError(error: unknown): boolean {
 }
 
 export function isStaleAssetRecoveryPending(): boolean {
-  return typeof window !== 'undefined' && window.__lcStaleAssetRecoveryPending === true;
+  return (
+    typeof window !== 'undefined' &&
+    (window.__picoStaleAssetRecoveryPending === true ||
+      window.__lcStaleAssetRecoveryPending === true)
+  );
 }
 
 const outcomes = new WeakMap<object, boolean>();
 
 function startRecovery(): boolean {
   try {
-    return window.__lcRecoverStaleAssets?.() === true;
+    const picoRecover = window.__picoRecoverStaleAssets;
+    const legacyRecover = window.__lcRecoverStaleAssets;
+    return (
+      picoRecover?.() === true || (legacyRecover !== picoRecover && legacyRecover?.() === true)
+    );
   } catch {
     return false;
   }

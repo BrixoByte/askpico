@@ -12,7 +12,7 @@ let mockSelectAgent: ((agentId: string) => void) | undefined;
 let mockGetValues: UseFormReturn<AgentForm>['getValues'] | undefined;
 const mockSubmit = jest.fn();
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Switch: () => null,
 }));
 

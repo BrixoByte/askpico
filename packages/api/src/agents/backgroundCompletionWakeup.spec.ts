@@ -1,9 +1,9 @@
 import {
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_BATCH_V3,
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_RECEIPT_V2,
-} from '@librechat/data-schemas';
-import type { AgentTriggerProducerLeaseStatus } from '@librechat/data-schemas';
-import type { CodeApprovalMode } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { AgentTriggerProducerLeaseStatus } from '@pico/data-schemas';
+import type { CodeApprovalMode } from 'pico-data-provider';
 import type { EnqueueBackgroundToolCompletion } from './backgroundCompletionWakeup';
 import {
   BACKGROUND_TOOL_WAKEUP_INPUT_MAX_CHARS,

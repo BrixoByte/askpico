@@ -1,6 +1,6 @@
 require('dotenv').config();
-const { optionalEnabled, instrumentMongooseQueryMetrics } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { optionalEnabled, instrumentMongooseQueryMetrics } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 
 const mongoose = require('mongoose');
 const MONGO_URI = process.env.MONGO_URI;

@@ -1,16 +1,16 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { ToastProvider } from '@librechat/client';
-import { dataService } from 'librechat-data-provider';
+import { ToastProvider } from '@pico/client';
+import { dataService } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen, fireEvent, waitFor } from '@testing-library/react';
-import type { ToolCallResponse } from 'librechat-data-provider';
+import type { ToolCallResponse } from 'pico-data-provider';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';
 import { MessageContext } from '~/Providers/MessageContext';
 import RunCode from '../RunCode';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, callTool: jest.fn() } };
 });
 

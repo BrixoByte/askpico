@@ -1,5 +1,5 @@
+import { cn, Button, useLocalize } from '@pico/client';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { cn, Button, useLocalize } from '@librechat/client';
 import type { ReactElement } from 'react';
 
 type TSiblingSwitchProps = {

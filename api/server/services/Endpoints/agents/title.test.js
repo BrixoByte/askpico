@@ -9,13 +9,13 @@ const mockCache = {
 const mockSaveConvo = jest.fn();
 const mockGetConvo = jest.fn();
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: (val) => val === true || val === 'true',
   sanitizeTitle: (title) => title,
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 

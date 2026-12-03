@@ -1,9 +1,9 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
-import { ReasoningEffort } from 'librechat-data-provider';
+import { ReasoningEffort } from 'pico-data-provider';
 import { render, screen, waitFor, act } from '@testing-library/react';
-import { getReasoningStateKey, pendingReasoningOverrideFamily } from '@librechat/chat/react';
-import type { TConversation, TStartupConfig } from 'librechat-data-provider';
+import { getReasoningStateKey, pendingReasoningOverrideFamily } from '@pico/chat/react';
+import type { TConversation, TStartupConfig } from 'pico-data-provider';
 import Thinking from '../Thinking';
 
 const mockEndpoints = {};
@@ -31,8 +31,8 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useReducedMotion: () => true,
 }));
 

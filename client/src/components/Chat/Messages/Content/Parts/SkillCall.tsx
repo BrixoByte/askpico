@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
+import { parseJsonField } from '@pico/chat';
 import { useNavigate } from 'react-router-dom';
-import { parseJsonField } from '@librechat/chat';
+import { Button, TooltipAnchor } from '@pico/client';
 import { ArrowUpRight, ScrollText } from 'lucide-react';
-import { Button, TooltipAnchor } from '@librechat/client';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
-import { TOOL_ROW_CLASSES, BareStatus, Stdout } from '@librechat/chat/components';
-import { toolPanelSpacingClassName, useToolCallIntent } from '@librechat/chat/react';
-import type { TAttachment, PartMetadata } from 'librechat-data-provider';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
+import { TOOL_ROW_CLASSES, BareStatus, Stdout } from '@pico/chat/components';
+import { toolPanelSpacingClassName, useToolCallIntent } from '@pico/chat/react';
+import type { TAttachment, PartMetadata } from 'pico-data-provider';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import { useGetSkillQuery, useSkillsInfiniteQuery } from '~/data-provider';
 import { useShareContext } from '~/Providers/ShareContext';

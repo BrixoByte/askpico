@@ -1,9 +1,9 @@
 import crypto from 'crypto';
 import { Readable, pipeline } from 'stream';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { getSignedUrl } from '@aws-sdk/cloudfront-signer';
 import { CloudFrontClient, CreateInvalidationCommand } from '@aws-sdk/client-cloudfront';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type {
   SaveBufferParams,
   GetURLParams,

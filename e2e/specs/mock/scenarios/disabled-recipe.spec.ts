@@ -20,7 +20,7 @@ test.describe('the disabled-recipe design rule', () => {
 
     const probe = 'client/src/__disabled_recipe_probe__.tsx';
     const probePath = join(repoRoot, probe);
-    const header = "import { cn, Button, disabledFillClasses } from '@librechat/client';\n";
+    const header = "import { cn, Button, disabledFillClasses } from '@pico/client';\n";
     const lint = (body: string): LintMessage[] => {
       writeFileSync(probePath, `${header}${body}`);
       const result = run(ESLINT, ['--format', 'json', '--no-warn-ignored', '--', probe]);
@@ -68,7 +68,7 @@ test.describe('the disabled-recipe design rule', () => {
     const probe = 'client/src/__disabled_recipe_spelled_probe__.tsx';
     const probePath = join(repoRoot, probe);
     const lint = (body: string): LintMessage[] => {
-      writeFileSync(probePath, `import { cn } from '@librechat/client';\n${body}`);
+      writeFileSync(probePath, `import { cn } from '@pico/client';\n${body}`);
       const result = run(ESLINT, ['--format', 'json', '--no-warn-ignored', '--', probe]);
       const [report] = JSON.parse(result.stdout) as { messages: LintMessage[] }[];
       return report.messages.filter((message) => message.ruleId === RULE);

@@ -5,8 +5,9 @@
  */
 export const THEME_VERSION = 1 as const;
 
-/** The names `interface.theme` may give instead of an inline definition. */
-export const bundledThemeNames = Object.freeze(['librechat', 'clickhouse'] as const);
+/** The names `interface.theme` may give instead of an inline definition. `librechat`
+ * stays accepted so a deployment configured before the rebrand still resolves. */
+export const bundledThemeNames = Object.freeze(['pico', 'librechat', 'clickhouse'] as const);
 
 export type BundledThemeName = (typeof bundledThemeNames)[number];
 
@@ -605,7 +606,7 @@ export function parseSessionHint(value: string): SessionHint | undefined {
  * Bumped by hand when a release changes what resolving a theme emits without changing its roles
  * (a palette value, a fallback derivation, an emitted attribute), so cached entries are rebuilt.
  */
-export const THEME_CACHE_EPOCH = 6 as const;
+export const THEME_CACHE_EPOCH = 7 as const;
 
 /**
  * Names the role set a stored resolved theme was built against: any color, brand or appearance

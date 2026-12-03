@@ -1,6 +1,6 @@
 import { Suspense, useRef } from 'react';
 import { useAtomValue } from 'jotai';
-import { cn, Spinner } from '@librechat/client';
+import { cn, Spinner } from '@pico/client';
 import type { ReactElement, ReactNode, RefObject } from 'react';
 import type { ChatPaneColumn, ChatPaneView } from './view';
 import { composerLiftFamily } from '../../react/lift';

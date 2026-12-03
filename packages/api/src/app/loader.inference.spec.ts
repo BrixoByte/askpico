@@ -1,7 +1,7 @@
 import yaml from 'js-yaml';
 import { ChatOpenAI } from '@librechat/agents/llm/openai';
-import { SettingTypes, ComponentTypes, endpointSchema } from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
+import { SettingTypes, ComponentTypes, endpointSchema } from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
 import { createCustomConfigLoader, ConfigReloadError } from './loader';
 import { resolveAgentInferenceParameters } from '../agents/inference';
 import { getOpenAIConfig } from '../endpoints/openai/config';

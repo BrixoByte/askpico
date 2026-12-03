@@ -1,9 +1,9 @@
 import { Keyv } from 'keyv';
-import { logger, tenantStorage } from '@librechat/data-schemas';
+import { logger, tenantStorage } from '@pico/data-schemas';
 import { FlowStateManager } from './manager';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

@@ -1,5 +1,5 @@
-import { parseToolName } from '@librechat/chat';
-import type { Agent, TTraceRecord, TTraceRecordRole } from 'librechat-data-provider';
+import { parseToolName } from '@pico/chat';
+import type { Agent, TTraceRecord, TTraceRecordRole } from 'pico-data-provider';
 import type { ActivityIndex, ToolCallPreview } from './preview';
 import type { TranslationKeys } from '~/hooks';
 import type { TraceNode } from './model';

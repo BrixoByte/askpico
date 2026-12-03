@@ -1,5 +1,5 @@
-import { canToolResourceConsume, EToolResources, FileSources } from 'librechat-data-provider';
-import type { RunFileProvenance, TFile } from 'librechat-data-provider';
+import { canToolResourceConsume, EToolResources, FileSources } from 'pico-data-provider';
+import type { RunFileProvenance, TFile } from 'pico-data-provider';
 
 export interface RunFileScope {
   userId: string;

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
-import { OGDialog, OGDialogTitle, OGDialogHeader, OGDialogContent } from '@librechat/client';
-import type { TChatProject } from 'librechat-data-provider';
+import { OGDialog, OGDialogTitle, OGDialogHeader, OGDialogContent } from '@pico/client';
+import type { TChatProject } from 'pico-data-provider';
 import type { ComponentProps } from 'react';
 import { useUpdateProjectMutation } from '~/data-provider';
 import ProjectEditor from './ProjectEditor';

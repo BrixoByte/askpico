@@ -14,8 +14,8 @@ import {
   layerRoleSources,
   themeColorTokens,
   validateThemeDefinition,
-} from 'librechat-data-provider';
-import type { IThemeAppearance, IThemeRGB, ThemeDefinition } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeAppearance, IThemeRGB, ThemeDefinition } from 'pico-data-provider';
 import { describeResolvedTheme } from './utils/applyTheme';
 import { clickHouseTheme } from './themes/clickhouse';
 import * as themeEntry from './index';

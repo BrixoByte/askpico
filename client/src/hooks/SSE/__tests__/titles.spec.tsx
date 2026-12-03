@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { Provider } from 'jotai';
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
+import { useEventHandlers } from '@pico/chat/react';
 import { act, renderHook } from '@testing-library/react';
-import { useEventHandlers } from '@librechat/chat/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Constants, EModelEndpoint, QueryKeys } from 'librechat-data-provider';
-import type { EventSubmission, TConversation } from 'librechat-data-provider';
+import { Constants, EModelEndpoint, QueryKeys } from 'pico-data-provider';
+import type { EventSubmission, TConversation } from 'pico-data-provider';
 import { markTitleGenerationProcessed } from '~/data-provider/SSE/queries';
 import { StreamHostTestProvider } from 'test/streamHost';
 

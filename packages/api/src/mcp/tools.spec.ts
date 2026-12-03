@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants, normalizeServerName } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Constants, normalizeServerName } from 'pico-data-provider';
 import type { LCAvailableTools, ParsedServerConfig } from './types';
 import type { MCPToolCacheDeps, MCPToolInput } from './tools';
 import { getMCPToolCatalogGeneration } from './toolsChanged';

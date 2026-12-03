@@ -2,15 +2,15 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const multer = require('multer');
-const { sanitizeFilename, createCustomError } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { sanitizeFilename, createCustomError } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const {
   mergeFileConfig,
   inferMimeType,
   isAgentsEndpoint,
   getEndpointFileConfig,
   fileConfig: defaultFileConfig,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { getAppConfig } = require('~/server/services/Config');
 
 const createStorage = ({ uniqueTempPath = false } = {}) =>
@@ -81,7 +81,7 @@ const normalizeUploadMimeType = (file) => {
 
 /**
  *
- * @param {import('librechat-data-provider').FileConfig | undefined} customFileConfig
+ * @param {import('pico-data-provider').FileConfig | undefined} customFileConfig
  */
 const createFileFilter = (customFileConfig, resolveEndpoint) => {
   /**

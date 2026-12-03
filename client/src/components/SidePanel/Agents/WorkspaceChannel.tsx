@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { isAxiosError } from 'axios';
 import { Trans } from 'react-i18next';
 import { ExternalLink, Info, Plus } from 'lucide-react';
-import { dataService, QueryKeys, MutationKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys, MutationKeys } from 'pico-data-provider';
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Alert,
@@ -16,8 +16,8 @@ import {
   Radio,
   Separator,
   Tag,
-} from '@librechat/client';
-import type { AgentChannel, SlackWorkspaceRouteTarget } from 'librechat-data-provider';
+} from '@pico/client';
+import type { AgentChannel, SlackWorkspaceRouteTarget } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { channelErrorLabel } from '~/utils/channelErrors';
 import { useLocalize, useDebounce } from '~/hooks';

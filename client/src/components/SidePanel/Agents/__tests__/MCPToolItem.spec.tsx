@@ -1,13 +1,13 @@
 import '@testing-library/jest-dom/extend-expect';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { AgentToolType } from 'librechat-data-provider';
+import type { AgentToolType } from 'pico-data-provider';
 import MCPToolItem from '../MCPToolItem';
 
 jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   TooltipAnchor: ({ render }: { render: React.ReactElement }) => render,
   Button: ({
     children,

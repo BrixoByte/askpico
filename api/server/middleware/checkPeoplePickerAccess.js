@@ -1,4 +1,4 @@
-const { createPeoplePickerAccess } = require('@librechat/api');
+const { createPeoplePickerAccess } = require('@pico/api');
 const { getRoleByName } = require('~/models');
 
 const checkPeoplePickerAccess = createPeoplePickerAccess({ getRoleByName });

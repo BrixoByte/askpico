@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { TextQuote } from 'lucide-react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import type { ReactNode, NamedExoticComponent } from 'react';
 
 /**

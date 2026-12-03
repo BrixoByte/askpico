@@ -1,17 +1,17 @@
 import { randomUUID } from 'node:crypto';
-import { backgroundResultMetadata, isEphemeralAgentId } from 'librechat-data-provider';
+import { backgroundResultMetadata, isEphemeralAgentId } from 'pico-data-provider';
 import {
   AGENT_BACKGROUND_TOOL_RESULT_STORAGE_MAX_CHARS,
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_BATCH_V3,
   AGENT_TRIGGER_WORKER_CAPABILITY_BACKGROUND_COMPLETION_RECEIPT_V2,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   AgentTriggerProducerLeaseStatus,
   AgentTriggerDeliveryMethods,
   ConversationMethods,
   IMessage,
   MessageMethods,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   BackgroundToolDeadClaimRecovery,
   PendingBackgroundCompletion,

@@ -53,15 +53,15 @@ const mockMongoFavorites = {
 
 jest.mock('../connect', () => jest.fn(async () => undefined));
 jest.mock('mongoose', () => ({ disconnect: jest.fn(async () => undefined) }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   createModels: () => new Proxy({}, { get: (_target, prop) => mockModelFor(prop) }),
   createMethods: (_mongoose, deps) => ({ ...mockMethods, ...deps.toolFavorites }),
   createToolFavoriteMethods: () => mockMongoFavorites,
   runAsSystem: (operation) => operation(),
   tenantStorage: mockTenantStorage,
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   waitForKeyvRedisClient: jest.fn(async () => undefined),
   createStreamServices: jest.fn(() => ({ isRedis: true })),
   GenerationJobManager: {

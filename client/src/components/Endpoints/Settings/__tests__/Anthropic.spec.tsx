@@ -1,6 +1,6 @@
 import React from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TSetOption } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TSetOption } from 'pico-data-provider';
 import type { TModelSelectProps } from '~/common';
 import { render, screen, fireEvent, waitFor } from 'test/layout-test-utils';
 import AnthropicSettings from '../Anthropic';

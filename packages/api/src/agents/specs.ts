@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
-import { Constants, EModelEndpoint, tModelSpecSchema } from 'librechat-data-provider';
+import { Constants, EModelEndpoint, tModelSpecSchema } from 'pico-data-provider';
 import type {
   Agent,
   GraphEdge,
   TModelSpec,
   DeepPartial,
   ModelSpecHandoffTarget,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 import { getCustomEndpointConfig } from '../app/config';

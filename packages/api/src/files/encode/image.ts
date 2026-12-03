@@ -6,9 +6,9 @@ import {
   EModelEndpoint,
   mergeFileConfig,
   getEndpointFileConfig,
-} from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
-import type { Agents } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
+import type { Agents } from 'pico-data-provider';
 import type { AxiosInstance } from 'axios';
 import type { ServerRequest, StrategyFunctions } from '~/types';
 import type { MissingAttachmentHandler } from './utils';

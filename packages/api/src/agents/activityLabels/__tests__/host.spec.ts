@@ -1,4 +1,4 @@
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { EndpointDbMethods, ServerRequest } from '~/types';
 import {
   mapCollectedMetadataToUsage,

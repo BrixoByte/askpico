@@ -1,7 +1,7 @@
 /**
- * Icon sizes, status row type and the in-flight label sweep that `@librechat/client` and
- * `@librechat/chat` components render. They ship here rather than in the SPA's stylesheet so a
- * consumer that imports only `@librechat/client/style.css` gets the sizes and motion the app shows.
+ * Icon sizes, status row type and the in-flight label sweep that `@pico/client` and
+ * `@pico/chat` components render. They ship here rather than in the SPA's stylesheet so a
+ * consumer that imports only `@pico/client/style.css` gets the sizes and motion the app shows.
  */
 .icon-sm {
   stroke-width: 2;
@@ -54,7 +54,7 @@
 }
 
 /* The sweep every in-flight label shares: a running tool call, streaming
-   reasoning, the elapsed timer. `Shimmer` in `@librechat/client` renders the
+   reasoning, the elapsed timer. `Shimmer` in `@pico/client` renders the
    elements below; a bare `.shimmer` with no band inside it is plain text.
 
    Painted from theme roles rather than fixed black/white keyed off `.dark`, so
@@ -154,7 +154,7 @@
 }
 
 /**
- * Type scale of the tool and status rows `@librechat/chat` renders. The label
+ * Type scale of the tool and status rows `@pico/chat` renders. The label
  * follows the chat font setting (`--markdown-font-size`) at nine tenths, the
  * same as the message text around it. It ships here rather than in the SPA's
  * stylesheet so a consumer rendering the package's parts without the app's
@@ -227,7 +227,7 @@
 
 /**
  * Message body typography for the package's message text, steers and queued turns. Following the
- * chat font setting, it ships here so a consumer with only `@librechat/client/style.css` gets it.
+ * chat font setting, it ships here so a consumer with only `@pico/client/style.css` gets it.
  */
 .message-content {
   font-size: var(--markdown-font-size, var(--font-size-base, 1rem));
@@ -446,7 +446,7 @@
 
    Custom CSS exception: this indicator is a `::after` pseudo-element on the
    `.result-thinking` hook, shown only while an ancestor carries `.submitting`
-   and the hook itself is `:empty`. No `@librechat/client` primitive can
+   and the hook itself is `:empty`. No `@pico/client` primitive can
    express "render only while an ancestor is in state X and I have no
    children"; a component would have to own that state, which the streaming
    markdown path deliberately keeps in the DOM so the dot costs no React

@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { tool } from '@librechat/agents/langchain/tools';
-import { CODE_ENVIRONMENT_REQUEST_TIMEOUT_HARD_MAX_MS } from 'librechat-data-provider';
+import { CODE_ENVIRONMENT_REQUEST_TIMEOUT_HARD_MAX_MS } from 'pico-data-provider';
 import {
   BashExecutionToolDefinition,
   BashToolOutputReferencesGuide,
@@ -10,7 +10,7 @@ import type {
   AgentGitIdentity,
   CodeEnvironmentUserConfigSchema,
   CodeWorkspaceDescriptor,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { createBashProgrammaticToolCallingSchema } from '@librechat/agents';
 import type { DynamicStructuredTool } from '@librechat/agents/langchain/tools';
 import type { LCTool } from '@librechat/agents';

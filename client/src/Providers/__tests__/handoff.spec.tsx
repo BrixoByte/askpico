@@ -1,7 +1,7 @@
 import { resolve } from 'path';
 import { readFileSync } from 'fs';
 import { act, render } from '@testing-library/react';
-import { ThemeProvider, useTheme } from '@librechat/client';
+import { ThemeProvider, useTheme } from '@pico/client';
 import { injectThemeCacheVersion } from '../bootVersion';
 
 /** The inline shell script in `client/index.html` that paints the colour mode. */

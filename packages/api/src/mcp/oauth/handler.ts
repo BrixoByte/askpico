@@ -1,7 +1,7 @@
 import { randomBytes } from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { TokenExchangeMethodEnum, type MCPOptions } from 'pico-data-provider';
 import { OAuthMetadataSchema } from '@modelcontextprotocol/sdk/shared/auth.js';
-import { TokenExchangeMethodEnum, type MCPOptions } from 'librechat-data-provider';
 import {
   checkResourceAllowed,
   resourceUrlFromServerUrl,
@@ -14,7 +14,7 @@ import {
   discoverOAuthProtectedResourceMetadata,
 } from '@modelcontextprotocol/sdk/client/auth.js';
 import type { FetchLike } from '@modelcontextprotocol/sdk/shared/transport';
-import type { TokenMethods } from '@librechat/data-schemas';
+import type { TokenMethods } from '@pico/data-schemas';
 import type {
   OAuthClientInformation,
   OAuthProtectedResourceMetadata,

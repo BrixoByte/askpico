@@ -1,4 +1,4 @@
-import type { ExtendedFile } from '@librechat/chat';
+import type { ExtendedFile } from '@pico/chat';
 import { stagedForHandoff } from '../handoff';
 
 const file = (file_id: string, progress: number): ExtendedFile =>

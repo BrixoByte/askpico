@@ -1,5 +1,5 @@
 import React, { Profiler, useMemo, useState } from 'react';
-import { filesFamily, isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
+import { filesFamily, isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
 import '@testing-library/jest-dom';
 import axios from 'axios';
 import { DndProvider } from 'react-dnd';
@@ -7,14 +7,14 @@ import { useForm } from 'react-hook-form';
 import { getDefaultStore, useAtom } from 'jotai';
 import { RecoilRoot, useRecoilState } from 'recoil';
 import userEvent from '@testing-library/user-event';
+import { FileContainer } from '@pico/chat/components';
 import { HTML5Backend } from 'react-dnd-html5-backend';
+import { pendingQuotesByConvoId } from '@pico/chat/react';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { FileContainer } from '@librechat/chat/components';
-import { pendingQuotesByConvoId } from '@librechat/chat/react';
-import { QueryKeys, FileSources, EModelEndpoint } from 'librechat-data-provider';
+import { QueryKeys, FileSources, EModelEndpoint } from 'pico-data-provider';
 import { render, screen, within, waitFor, fireEvent } from '@testing-library/react';
 import { QueryClient, QueryClientProvider, useQueryClient } from '@tanstack/react-query';
-import type { TMessage, TFile, TFileUpload, TConversation } from 'librechat-data-provider';
+import type { TMessage, TFile, TFileUpload, TConversation } from 'pico-data-provider';
 import type { ChatFormValues, TAskFunction } from '~/common';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import { createMessageCache } from '~/Providers/ChatHostContext';
@@ -47,8 +47,8 @@ const mockUpload = jest.fn();
 const mockAsk = jest.fn();
 
 // Production keeps `t` stable between language changes; the global test double does not.
-jest.mock('@librechat/chat/components', () => {
-  const actual = jest.requireActual('@librechat/chat/components');
+jest.mock('@pico/chat/components', () => {
+  const actual = jest.requireActual('@pico/chat/components');
   return { ...actual, FileContainer: jest.fn(actual.FileContainer) };
 });
 
@@ -68,8 +68,8 @@ jest.mock('react-i18next', () => {
   };
 });
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

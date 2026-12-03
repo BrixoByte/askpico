@@ -1,5 +1,5 @@
 import mongoose from 'mongoose';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import type { Collection } from 'mongodb';
 import type { CredentialFingerprintRecord, CredentialName } from '~/credentials';

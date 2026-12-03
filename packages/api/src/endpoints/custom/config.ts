@@ -6,8 +6,8 @@ import {
   reasoningSettingKeys,
   hasExplicitReasoningEffort,
   ReasoningParameterFormat,
-} from 'librechat-data-provider';
-import type { TCustomEndpoints, TEndpoint } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TCustomEndpoints, TEndpoint } from 'pico-data-provider';
 import type { TCustomEndpointsConfig } from '~/types/endpoints';
 import { resolveEndpointProviderId, providerFromBaseURL } from './providers';
 import { isUserProvided } from '~/utils';

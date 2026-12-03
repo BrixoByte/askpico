@@ -1,9 +1,9 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { useAtomValue } from 'jotai';
-import { activeSubagentPanel } from '@librechat/chat/react';
+import { activeSubagentPanel } from '@pico/chat/react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { ParentSubagentSummary } from 'librechat-data-provider';
+import type { ParentSubagentSummary } from 'pico-data-provider';
 import { ChatSurfaceHarness } from 'test/harness';
 import Wakeup from '../Wakeup';
 
@@ -45,8 +45,8 @@ jest.mock('lucide-react', () => ({
   XCircle: () => null,
 }));
 
-jest.mock('@librechat/client', () => ({
-  cn: jest.requireActual('@librechat/client').cn,
+jest.mock('@pico/client', () => ({
+  cn: jest.requireActual('@pico/client').cn,
   Button: ({ children, ...props }: React.ComponentProps<'button'>) => (
     <button {...props}>{children}</button>
   ),
@@ -67,8 +67,8 @@ const child: ParentSubagentSummary = {
   title: 'Subagent: self',
 } as ParentSubagentSummary;
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useParentSubagents: () => ({
     byThreadId: new Map([['thread-1', child]]),
     byMessageId: new Map(),

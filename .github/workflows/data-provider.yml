@@ -1,4 +1,4 @@
-name: Publish `librechat-data-provider` to NPM
+name: Publish `pico-data-provider` to NPM
 
 on:
   push:
@@ -33,7 +33,7 @@ jobs:
         working-directory: packages/data-provider
         run: |
           PACKAGE_VERSION=$(node -p "require('./package.json').version")
-          if npm view "librechat-data-provider@$PACKAGE_VERSION" version 2>/dev/null | grep -q .; then
+          if npm view "pico-data-provider@$PACKAGE_VERSION" version 2>/dev/null | grep -q .; then
             echo "Version $PACKAGE_VERSION is already published, skipping publish"
             echo "skip=true" >> $GITHUB_OUTPUT
           else
@@ -50,7 +50,7 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         uses: actions/upload-artifact@v6
         with:
-          name: librechat-data-provider-package
+          name: pico-data-provider-package
           path: npm-package/*.tgz
           if-no-files-found: error
           retention-days: 2
@@ -75,7 +75,7 @@ jobs:
       - name: Download package
         uses: actions/download-artifact@v7
         with:
-          name: librechat-data-provider-package
+          name: pico-data-provider-package
           path: npm-package
 
       - name: Publish package

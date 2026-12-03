@@ -1,6 +1,6 @@
 const axios = require('axios');
-const { logAxiosError } = require('@librechat/api');
-const { EModelEndpoint } = require('librechat-data-provider');
+const { logAxiosError } = require('@pico/api');
+const { EModelEndpoint } = require('pico-data-provider');
 
 /**
  * @typedef {Object} RetrieveOptions

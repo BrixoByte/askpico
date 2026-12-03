@@ -7,12 +7,13 @@ const {
   codeEnvironmentPairingLimiter,
   codeEnvironmentStatusIpLimiter,
   codeEnvironmentStatusLimiter,
-} = require('@librechat/api');
-const { SystemCapabilities, createBrowserSetupBackend } = require('@librechat/data-schemas');
+  requireAdmin,
+} = require('@pico/api');
+const { SystemCapabilities, createBrowserSetupBackend } = require('@pico/data-schemas');
 const { requireCapability } = require('~/server/middleware/roles/capabilities');
 const { getAppConfig, getCodeEnvironmentRegistry } = require('~/server/services/Config');
 const { requireJwtAuth, requireSameOrigin, checkBan } = require('~/server/middleware');
-const { ViolationTypes } = require('librechat-data-provider');
+const { ViolationTypes } = require('pico-data-provider');
 const getLogStores = require('~/cache/getLogStores');
 const db = require('~/models');
 
@@ -48,6 +49,7 @@ router.use(
   }),
 );
 router.use(requireJwtAuth);
+router.use(requireAdmin);
 router.get('/', (req, res, next) => getHandlers().list(req, res, next));
 router.post('/pairings', codeEnvironmentPairingLimiter, (req, res, next) =>
   getHandlers().pair(req, res, next),

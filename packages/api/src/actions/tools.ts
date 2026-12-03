@@ -1,6 +1,6 @@
-import { actionDelimiter, validateAndParseOpenAPISpec } from 'librechat-data-provider';
+import { actionDelimiter, validateAndParseOpenAPISpec } from 'pico-data-provider';
 
-export { normalizeActionToolName } from 'librechat-data-provider';
+export { normalizeActionToolName } from 'pico-data-provider';
 
 export type ActionToolLike = {
   function?: {

@@ -1,8 +1,8 @@
 import { createElement } from 'react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { dataService, QueryKeys, EModelEndpoint, PermissionBits } from 'librechat-data-provider';
-import type { AgentListResponse, AgentSortOption, TUserFavorite } from 'librechat-data-provider';
+import { dataService, QueryKeys, EModelEndpoint, PermissionBits } from 'pico-data-provider';
+import type { AgentListResponse, AgentSortOption, TUserFavorite } from 'pico-data-provider';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import {
@@ -13,8 +13,8 @@ import {
 } from '../queries';
 import { useGetFavoritesQuery, useUpdateFavoritesMutation } from '../../Favorites';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -26,6 +26,12 @@ jest.mock('librechat-data-provider', () => {
     },
   };
 });
+
+const mockCanUseAgents = { value: true };
+jest.mock('~/hooks/Roles/useHasAccess', () => ({
+  __esModule: true,
+  default: () => mockCanUseAgents.value,
+}));
 
 const listAgents = dataService.listAgents as jest.MockedFunction<typeof dataService.listAgents>;
 
@@ -75,6 +81,20 @@ const renderListAgents = (params: Parameters<typeof useListAgentsQuery>[0]) => {
 describe('useListAgentsQuery', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  it('does not request the agent list without AGENTS USE permission', async () => {
+    mockCanUseAgents.value = false;
+    try {
+      const { result } = renderListAgents({ requiredPermission: PermissionBits.VIEW });
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+      expect(result.current.fetchStatus).toBe('idle');
+      expect(listAgents).not.toHaveBeenCalled();
+    } finally {
+      mockCanUseAgents.value = true;
+    }
   });
 
   it('bounds the first catalog response without waiting for a whole-list walk', async () => {

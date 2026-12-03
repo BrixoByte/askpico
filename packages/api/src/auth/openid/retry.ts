@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { openIdDiscoverySchema } from 'librechat-data-provider';
-import type { TOpenIdDiscoveryConfig } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { openIdDiscoverySchema } from 'pico-data-provider';
+import type { TOpenIdDiscoveryConfig } from 'pico-data-provider';
 
 type DiscoveryField = 'startupAttempts' | 'retryDelayMs';
 

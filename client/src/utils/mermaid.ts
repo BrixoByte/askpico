@@ -1,7 +1,7 @@
 import dedent from 'dedent';
 import DOMPurify from 'dompurify';
-import { highContrastDarkTheme, highContrastLightTheme } from '@librechat/client';
-import type { IThemeRGB } from '@librechat/client';
+import { highContrastDarkTheme, highContrastLightTheme } from '@pico/client';
+import type { IThemeRGB } from '@pico/client';
 
 interface MermaidButtonStyles {
   bg: string;

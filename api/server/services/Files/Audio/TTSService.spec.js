@@ -1,25 +1,25 @@
 jest.mock('axios');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), debug: jest.fn() },
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   genAzureEndpoint: jest.fn(),
   logAxiosError: jest.fn(),
   applyAxiosProxyConfig: jest.fn(),
   resolveConfigSecret: jest.fn(),
-  capSpeechInput: jest.requireActual('@librechat/api').capSpeechInput,
+  capSpeechInput: jest.requireActual('@pico/api').capSpeechInput,
   pipeSegment: jest.fn(),
   pipeToResponse: jest.fn(),
-  abortOnClose: jest.requireActual('@librechat/api').abortOnClose,
-  createSpeechBudget: jest.requireActual('@librechat/api').createSpeechBudget,
+  abortOnClose: jest.requireActual('@pico/api').abortOnClose,
+  createSpeechBudget: jest.requireActual('@pico/api').createSpeechBudget,
 }));
-jest.mock('librechat-data-provider', () => ({
-  /** Real constants: `validateTTSInput` comes from the built `@librechat/api`, which reads them. */
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  /** Real constants: `validateTTSInput` comes from the built `@pico/api`, which reads them. */
+  ...jest.requireActual('pico-data-provider'),
   extractEnvVariable: jest.fn((value) => value),
   /* Real selection logic: these tests are about which provider a schema resolves to. */
   listConfiguredSpeechProviders:
-    jest.requireActual('librechat-data-provider').listConfiguredSpeechProviders,
+    jest.requireActual('pico-data-provider').listConfiguredSpeechProviders,
   TTSProviders: {
     OPENAI: 'openai',
     AZURE_OPENAI: 'azureOpenAI',
@@ -34,7 +34,7 @@ jest.mock('./streamAudio', () => ({
 }));
 jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));
 
-const { resolveConfigSecret } = require('@librechat/api');
+const { resolveConfigSecret } = require('@pico/api');
 const { TTSService, getProvider } = require('./TTSService');
 
 describe('TTSService provider header construction with an undecryptable apiKey', () => {
@@ -168,7 +168,7 @@ describe('TTSService input cap', () => {
 
 describe('TTSService chunked speech deadlines', () => {
   it('gives each chunk its own deadline and destroys a started response when a later chunk fails', async () => {
-    const { pipeSegment } = require('@librechat/api');
+    const { pipeSegment } = require('@pico/api');
     const { splitTextIntoChunks } = require('./streamAudio');
     const service = new TTSService();
     jest.spyOn(service, 'getVoice').mockResolvedValue('alloy');

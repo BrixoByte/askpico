@@ -1,5 +1,5 @@
-import { readScheduleMCPOutcomes, scheduleMCPOutcomeSchema } from 'librechat-data-provider';
-import type { TSchedule, ScheduleMCPStatus, ScheduleMCPOutcome } from 'librechat-data-provider';
+import { readScheduleMCPOutcomes, scheduleMCPOutcomeSchema } from 'pico-data-provider';
+import type { TSchedule, ScheduleMCPStatus, ScheduleMCPOutcome } from 'pico-data-provider';
 import type { TranslationKeys, useLocalize } from '~/hooks';
 
 export const MCP_STATUS_LABELS: Record<ScheduleMCPStatus, TranslationKeys> = {

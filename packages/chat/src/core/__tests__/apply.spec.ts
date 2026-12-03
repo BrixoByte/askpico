@@ -1,4 +1,4 @@
-import { Constants, StepTypes, StepEvents, ContentTypes } from 'librechat-data-provider';
+import { Constants, StepTypes, StepEvents, ContentTypes } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
@@ -7,7 +7,7 @@ import type {
   ChatStreamRequest,
   ChatTransportOptions,
   ChatTransport as WireTransport,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChatEventContext, ChatState } from '../chat';
 import type { ChatStatus } from '../types';
 import { createGenerationTransport } from '../transport';

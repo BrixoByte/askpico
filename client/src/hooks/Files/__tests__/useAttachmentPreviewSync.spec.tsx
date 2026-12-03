@@ -16,10 +16,10 @@
  */
 
 import { useEffect } from 'react';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { renderHook } from '@testing-library/react';
 import { RecoilRoot, useRecoilValue, useSetRecoilState } from 'recoil';
-import { isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
+import { isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
 import {
   Provider as JotaiProvider,
   getDefaultStore,
@@ -27,12 +27,7 @@ import {
   useSetAtom,
   useAtomValue,
 } from 'jotai';
-import type {
-  TAttachment,
-  TFile,
-  TAttachmentMetadata,
-  TFilePreview,
-} from 'librechat-data-provider';
+import type { TAttachment, TFile, TAttachmentMetadata, TFilePreview } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { MessageContext } from '~/Providers/MessageContext';
 import store from '~/store';

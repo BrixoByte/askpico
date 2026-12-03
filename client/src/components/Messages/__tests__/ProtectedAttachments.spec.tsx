@@ -1,20 +1,20 @@
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
-import { ContentTypes, dataService } from 'librechat-data-provider';
+import { ContentTypes, dataService } from 'pico-data-provider';
+import { ContentRender, MessageRender } from '@pico/chat/components';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ContentRender, MessageRender } from '@librechat/chat/components';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { TMessageChatContext } from '~/common';
 import { OwnerTextProvider } from '~/components/Chat/Messages/PrivateText';
 import '~/Providers/MessagesHostContext';
 import '~/components/Chat/Messages/Content/register';
 import '~/Providers/MessagesHostContext';
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: {
-    ...jest.requireActual('librechat-data-provider').dataService,
+    ...jest.requireActual('pico-data-provider').dataService,
     getOwnerMessageTexts: jest.fn(),
   },
 }));

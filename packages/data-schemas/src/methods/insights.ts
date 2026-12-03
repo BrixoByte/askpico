@@ -2,7 +2,7 @@ import {
   INSIGHTS_MAX_RANGE_DAYS,
   INSIGHTS_SEARCH_MAX_LENGTH,
   INSIGHTS_SEARCH_MIN_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TInsightsAgent,
   TInsightsChurnedUser,
@@ -11,7 +11,7 @@ import type {
   TInsightsParams,
   TInsightsResponse,
   TInsightsUser,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Model, PipelineStage } from 'mongoose';
 import type { IConversation, IMessage, IUser } from '~/types';
 

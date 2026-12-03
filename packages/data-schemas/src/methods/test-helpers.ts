@@ -1,4 +1,4 @@
-import { gptPointReleaseFamily } from 'librechat-data-provider';
+import { gptPointReleaseFamily } from 'pico-data-provider';
 
 /** Fail promptly if an operation settles without reaching the expected pause. */
 export function waitForPause<T>(pause: Promise<void>, operation: Promise<T>): Promise<void> {
@@ -11,7 +11,7 @@ export function waitForPause<T>(pause: Promise<void>, operation: Promise<T>): Pr
 }
 
 /**
- * Inlined utility functions previously imported from @librechat/api.
+ * Inlined utility functions previously imported from @pico/api.
  * These are used only by test files in data-schemas.
  */
 
@@ -51,7 +51,7 @@ function findLongestKey(
  * Finds the longest matching key in a tokens/values map by substring match,
  * preferring the model segment of a vendor-prefixed id.
  *
- * Mirrors @librechat/api findMatchingPattern. Keep the two in step: this is the
+ * Mirrors @pico/api findMatchingPattern. Keep the two in step: this is the
  * function production injects into `createTxMethods`, so a divergence here means
  * the pricing tests stop describing real billing behavior.
  */
@@ -88,7 +88,7 @@ function findVendorAwarePattern(
  * Matches a model name to a canonical key. When no maxTokensMap is available
  * (as in data-schemas tests), returns the model name as-is.
  *
- * Inlined from @librechat/api matchModelName (simplified for test use)
+ * Inlined from @pico/api matchModelName (simplified for test use)
  */
 export function matchModelName(modelName: string, _endpoint?: string): string | undefined {
   if (typeof modelName !== 'string') {

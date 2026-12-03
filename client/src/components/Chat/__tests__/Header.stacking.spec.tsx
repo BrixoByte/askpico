@@ -25,14 +25,13 @@ jest.mock('recoil', () => ({
   useRecoilValue: (selector: string) =>
     selector === 'effectiveEndpoint' ? mockEndpoint.current : false,
 }));
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   getConfigDefaults: () => ({ interface: {} }),
   Constants: { NEW_CONVO: 'new' },
   EModelEndpoint: { agents: 'agents' },
   PermissionTypes: { BOOKMARKS: 'bookmarks', MULTI_CONVO: 'multi_convo', TEMPORARY_CHAT: 'temp' },
   Permissions: { USE: 'use' },
-  isForcedTemporaryRetention:
-    jest.requireActual('librechat-data-provider').isForcedTemporaryRetention,
+  isForcedTemporaryRetention: jest.requireActual('pico-data-provider').isForcedTemporaryRetention,
 }));
 jest.mock('~/data-provider', () => ({
   useGetStartupConfig: () => ({ data: mockStartupConfig.current }),

@@ -34,12 +34,12 @@ jest.mock('readline', () => ({
     close: () => undefined,
   }),
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createPasswordResetUpdate: (password) => ({ password, credentialsChangedAt: mockStampedAt }),
   restampRetirementCutoff: (field, _userId, stampedAt, write) =>
     write({ [field]: new Date() }, { [field]: stampedAt }),
 }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   createModels: () => ({
     User: { findOne: async () => ({ _id: mockUserId }) },
     Passkey: { deleteMany: mockStep('deletePasskeys', { deletedCount: 1 }) },

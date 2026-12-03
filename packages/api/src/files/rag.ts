@@ -1,7 +1,7 @@
 import axios from 'axios';
-import { logger } from '@librechat/data-schemas';
-import type { TFileConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { TFileConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { AxiosInstance } from 'axios';
 import { outboundRequestBudget, getOutboundTimeoutMs } from '~/utils/timeouts';
 import { createConcurrencyLimiter } from '~/utils/promise';

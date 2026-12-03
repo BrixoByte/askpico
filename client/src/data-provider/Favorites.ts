@@ -1,7 +1,7 @@
+import { dataService, MutationKeys, QueryKeys } from 'pico-data-provider';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { dataService, MutationKeys, QueryKeys } from 'librechat-data-provider';
 import type { QueryClient, UseQueryOptions } from '@tanstack/react-query';
-import type { TToolFavorite } from 'librechat-data-provider';
+import type { TToolFavorite } from 'pico-data-provider';
 import type { FavoritesState } from '~/store/favorites';
 import { getSessionPrincipal } from '~/utils/session';
 import { enqueue } from '~/utils';

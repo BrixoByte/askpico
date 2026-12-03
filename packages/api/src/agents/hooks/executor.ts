@@ -1,5 +1,5 @@
-import { Tools } from 'librechat-data-provider';
-import { logger } from '@librechat/data-schemas';
+import { Tools } from 'pico-data-provider';
+import { logger } from '@pico/data-schemas';
 import { spawn, spawnSync } from 'node:child_process';
 import { BashExecutionToolDefinition, ReadFileToolDefinition } from '@librechat/agents';
 import type { HookEvent, HookOutput, ToolDecision, StopDecision } from '@librechat/agents';

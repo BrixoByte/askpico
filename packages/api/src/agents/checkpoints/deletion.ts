@@ -5,14 +5,14 @@ import {
   createCheckpointDeletionJournal,
   checkpointDeletionTarget,
   createActorCheckpointPruning,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   CheckpointCatalog,
   CheckpointDeletionJournal,
   ActorCheckpointPruning,
   CheckpointDeletionTarget,
-} from '@librechat/data-schemas';
-import type { TCheckpointerConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCheckpointerConfig } from 'pico-data-provider';
 import { deleteOwnedAgentCheckpoints, deleteAgentEventCheckpointReferences } from '../checkpointer';
 import { checkpointStorageKey, checkpointStorageConfigs } from './storage';
 import { checkpointOwnerNamespacePrefix } from '../../stream/checkpoints';

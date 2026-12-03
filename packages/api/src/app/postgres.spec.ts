@@ -12,8 +12,8 @@ import {
   createPostgresDatabase,
   fingerprintFavorites,
   readPostgresFavorites,
-} from '@librechat/data-schemas';
-import type { MongoFavoriteStore } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { MongoFavoriteStore } from '@pico/data-schemas';
 import { runPostgresCommand } from './postgres';
 
 describe('PostgreSQL command arguments', () => {

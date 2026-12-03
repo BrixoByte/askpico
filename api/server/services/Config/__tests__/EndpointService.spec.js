@@ -26,14 +26,14 @@ const mockDataProvider = {
   isAssistantsEndpoint: (endpoint) => endpoint === 'assistants' || endpoint === 'azureAssistants',
 };
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   sendEvent: jest.fn(),
   isEnabled: (value) => value === true || value === 'true' || value === '1',
   isUserProvided: (value) => value === 'user_provided',
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   ...mockDataProvider,
 }));
 

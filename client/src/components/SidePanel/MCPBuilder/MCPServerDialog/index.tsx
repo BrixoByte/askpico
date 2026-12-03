@@ -6,7 +6,7 @@ import {
   ResourceType,
   PermissionBits,
   PermissionTypes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   Label,
   Input,
@@ -21,7 +21,7 @@ import {
   OGDialogFooter,
   OGDialogContent,
   OGDialogTemplate,
-} from '@librechat/client';
+} from '@pico/client';
 import { useAuthContext, useHasAccess, useResourcePermissions, MCPServerDefinition } from '~/hooks';
 import { GenericGrantAccessDialog } from '~/components/Sharing';
 import { useMCPServerForm } from './hooks/useMCPServerForm';

@@ -1,11 +1,7 @@
 import copy from 'copy-to-clipboard';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
-import type {
-  SearchResultData,
-  ProcessedOrganic,
-  TMessageContentParts,
-} from 'librechat-data-provider';
+import type { SearchResultData, ProcessedOrganic, TMessageContentParts } from 'pico-data-provider';
 import useCopyToClipboard, { hasCopyableText } from '~/hooks/Messages/useCopyToClipboard';
 
 // Mock the copy-to-clipboard module

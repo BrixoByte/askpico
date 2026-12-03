@@ -1,6 +1,6 @@
-import { PrincipalType } from 'librechat-data-provider';
-import { mergeConfigOverrides } from '@librechat/data-schemas';
-import type { AppConfig, ConfigOverrideLayer } from '@librechat/data-schemas';
+import { PrincipalType } from 'pico-data-provider';
+import { mergeConfigOverrides } from '@pico/data-schemas';
+import type { AppConfig, ConfigOverrideLayer } from '@pico/data-schemas';
 import type { SecretRebinding } from './rebinding';
 import {
   withoutSecretBindings,

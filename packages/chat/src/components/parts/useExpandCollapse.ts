@@ -1,5 +1,5 @@
 import { useRef, useLayoutEffect, useMemo } from 'react';
-import { useMediaQuery } from '@librechat/client';
+import { useMediaQuery } from '@pico/client';
 import type { CSSProperties } from 'react';
 
 export const EXPAND_TRANSITION =

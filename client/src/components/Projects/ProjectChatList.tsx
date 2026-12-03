@@ -11,9 +11,9 @@ import {
 } from 'react';
 import throttle from 'lodash/throttle';
 import { MessagesSquare } from 'lucide-react';
-import { Button, EmptyState, Spinner, useRemScale } from '@librechat/client';
+import { Button, EmptyState, Spinner, useRemScale } from '@pico/client';
 import { AutoSizer, CellMeasurer, CellMeasurerCache, List } from 'react-virtualized';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { MeasuredCellParent } from '~/components/Conversations/Conversations';
 import ConversationEndpointIcon from '~/components/Conversations/ConversationEndpointIcon';
 import { areConversationListItemFieldsEqual } from '~/components/Conversations/utils';

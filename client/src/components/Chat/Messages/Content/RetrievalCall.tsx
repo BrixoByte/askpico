@@ -1,5 +1,5 @@
-import { RetrievalCall as PackageRetrievalCall } from '@librechat/chat/components';
-import type { RetrievalCallProps } from '@librechat/chat/components';
+import { RetrievalCall as PackageRetrievalCall } from '@pico/chat/components';
+import type { RetrievalCallProps } from '@pico/chat/components';
 import { ToolIcon, OutputRenderer } from './ToolOutput';
 import ProgressText from './ProgressText';
 

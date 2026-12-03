@@ -1,4 +1,4 @@
-import type { AgentTriggerDeliveryMethods, MessageMethods } from '@librechat/data-schemas';
+import type { AgentTriggerDeliveryMethods, MessageMethods } from '@pico/data-schemas';
 import { claimBackgroundToolResult } from './backgroundClaims';
 
 describe('manual background receipt arbitration', () => {

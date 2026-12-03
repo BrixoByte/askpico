@@ -1,8 +1,8 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { getDefaultStore } from 'jotai';
+import { QueryKeys, EModelEndpoint } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { QueryKeys, EModelEndpoint } from 'librechat-data-provider';
 import { useQuery, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   ChatHostProvider,
@@ -11,7 +11,7 @@ import {
   contextSnapshotFamily,
   pendingSteersByConvoId,
   queuedMessagesByConvoId,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   TFile,
   TMessage,
@@ -19,8 +19,8 @@ import type {
   ChatStreamRequest,
   ChatTransportOptions,
   TAgentQueuedTurnReceipt,
-} from 'librechat-data-provider';
-import type { ChatHost, SteerHost, StreamHost, SideChatOptions } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { ChatHost, SteerHost, StreamHost, SideChatOptions } from '@pico/chat/react';
 import type { Transport } from '~/hooks/Chat/contract';
 import { findConvoInAllQueries, hasServerFetchedReply, hasLocallyCommittedReply } from '~/utils';
 import { ChatTransportContext, defaultChatTransport } from '../ChatTransportContext';
@@ -28,8 +28,8 @@ import AnnouncerContext from '../AnnouncerContext';
 
 const mockMessages = jest.fn();
 const mockAgent = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

@@ -5,11 +5,11 @@ import {
   isEphemeralAgentId,
   isAssistantsEndpoint,
   defaultAssistantsVersion,
-} from 'librechat-data-provider';
-import type { TConversation, TEndpointsConfig, Agent, Assistant } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation, TEndpointsConfig, Agent, Assistant } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 
-export { isHistoryRevalidating } from '@librechat/chat/react';
+export { isHistoryRevalidating } from '@pico/chat/react';
 
 export function assistantKey(
   endpoint: string,

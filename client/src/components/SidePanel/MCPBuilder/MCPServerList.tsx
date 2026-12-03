@@ -1,5 +1,5 @@
-import { EmptyState, MCPIcon } from '@librechat/client';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { EmptyState, MCPIcon } from '@pico/client';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import type { MCPServerStatusIconProps } from '~/components/MCP/MCPServerStatusIcon';
 import type { MCPServerDefinition } from '~/hooks';
 import { useLocalize, useHasAccess } from '~/hooks';

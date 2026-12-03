@@ -3,7 +3,7 @@ import { useRecoilValue } from 'recoil';
 import { createPortal } from 'react-dom';
 import { useAtom, useSetAtom } from 'jotai';
 import * as RadixToast from '@radix-ui/react-toast';
-import { Toast, ToastViewport } from '@librechat/client';
+import { Toast, ToastViewport } from '@pico/client';
 import {
   mirrorDocumentStyles,
   mirrorDocumentTheme,

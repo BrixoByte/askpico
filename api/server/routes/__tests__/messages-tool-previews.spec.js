@@ -6,8 +6,8 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 
 const mockDb = { methods: null };
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   countTokens: jest.fn().mockResolvedValue(10),
   applyForcedRetention: jest.fn().mockResolvedValue(undefined),
   createContentFilter: jest.fn(() => (_req, _res, next) => next()),
@@ -122,7 +122,7 @@ describe('tool-call previews on the message routes', () => {
 
   beforeAll(async () => {
     mongoServer = await MongoMemoryServer.create();
-    const { createModels, createMethods } = jest.requireActual('@librechat/data-schemas');
+    const { createModels, createMethods } = jest.requireActual('@pico/data-schemas');
     createModels(mongoose);
     mockDb.methods = createMethods(mongoose);
     await mongoose.connect(mongoServer.getUri());
@@ -345,7 +345,7 @@ describe('tool-call previews on the message routes', () => {
   });
 
   describe('a conversation still only live as an active job', () => {
-    const { GenerationJobManager } = require('@librechat/api');
+    const { GenerationJobManager } = require('@pico/api');
     let liveConversationId;
 
     beforeEach(async () => {

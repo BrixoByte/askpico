@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { Cluster, Redis } from 'ioredis';
 import type { ConfigLoadResult } from './loader';
 import { createIoRedisSubscriber, duplicateIoRedisClient } from '~/cache/redisUtils';

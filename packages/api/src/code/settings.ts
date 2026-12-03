@@ -1,8 +1,8 @@
-import { codeEnvironmentUserSettingsSchema } from 'librechat-data-provider';
+import { codeEnvironmentUserSettingsSchema } from 'pico-data-provider';
 import type {
   CodeEnvironmentUserConfigSchema,
   CodeEnvironmentUserSettings,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export class CodeEnvironmentSettingsValidationError extends Error {
   constructor(message: string) {

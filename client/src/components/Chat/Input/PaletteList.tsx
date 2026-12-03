@@ -1,5 +1,5 @@
 import { AutoSizer, List } from 'react-virtualized';
-import type { PaletteListHandle, PaletteListProps } from '@librechat/chat/react';
+import type { PaletteListHandle, PaletteListProps } from '@pico/chat/react';
 
 /** The windowed list is a class component. The palette only needs its row-cache reset, so the
  *  instance is stored as that handle rather than as the list's own type. */

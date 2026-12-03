@@ -3,8 +3,8 @@ import '@testing-library/jest-dom/extend-expect';
 import { render, screen, fireEvent } from '@testing-library/react';
 import McpOAuthDialog from '../McpOAuthDialog';
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   CopyButton: ({ onClick }: { onClick: () => void }) => (
     <button type="button" data-testid="copy-url" onClick={onClick} />
   ),
@@ -15,7 +15,7 @@ jest.mock('~/hooks', () => ({
   useCopyToClipboard: () => jest.fn(),
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual('react');
   const Pass = ({ children }: { children?: ReactNode }) =>
     React.createElement('div', null, children);

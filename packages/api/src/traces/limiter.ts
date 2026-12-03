@@ -1,6 +1,6 @@
 import { rateLimit } from 'express-rate-limit';
-import { resolveTraceViewerConfig } from 'librechat-data-provider';
-import type { TTraceErrorResponse } from 'librechat-data-provider';
+import { resolveTraceViewerConfig } from 'pico-data-provider';
+import type { TTraceErrorResponse } from 'pico-data-provider';
 import type { Store } from 'express-rate-limit';
 import type { RequestHandler } from 'express';
 import type { ServerRequest } from '~/types/http';

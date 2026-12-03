@@ -1,7 +1,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import { Tools, Constants, ContentTypes, ToolCallTypes } from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { Tools, Constants, ContentTypes, ToolCallTypes } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import Part from '../Part';
 
 function mockStub(testId: string) {
@@ -46,8 +46,8 @@ jest.mock('../AgentHandoff', () => ({ __esModule: true, default: mockStub('agent
 jest.mock('../CodeAnalyze', () => ({ __esModule: true, default: mockStub('code-analyze') }));
 jest.mock('../WebSearch', () => ({ __esModule: true, default: mockStub('web-search') }));
 jest.mock('../Image', () => ({ __esModule: true, default: mockStub('image') }));
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: mockPassthrough,
   ToolPreparation: mockPassthrough,
   ToolCall: mockStub('tool-call'),

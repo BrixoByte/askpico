@@ -1,13 +1,13 @@
 import React from 'react';
 import { Provider, createStore } from 'jotai';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider, QueryObserver } from '@tanstack/react-query';
 import type {
   MCPServersResponse,
   MCPReinitializeResponse,
   MCPServerStatus,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { resetMCPStateAtom, mcpConnectResultsAtom } from '~/store/mcp';
 import { useMCPServerManager } from '../useMCPServerManager';
 
@@ -28,8 +28,8 @@ const mockSetMCPValues = jest.fn();
 const mockReinitialize = jest.fn();
 const mockCancelOAuth = jest.fn();
 const mockGetOAuthStatus = jest.fn();
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -49,7 +49,7 @@ const mockUseMCPConnectionStatus = jest.fn(
   }),
 );
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 
@@ -68,7 +68,7 @@ jest.mock('~/data-provider', () => ({
   useMCPToolsQuery: (options: unknown) => mockUseMCPToolsQuery(options),
 }));
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useReinitializeMCPServerMutation: () => ({ mutateAsync: mockReinitialize }),
   useCancelMCPOAuthMutation: () => ({ mutate: mockCancelOAuth }),
   useUpdateUserPluginsMutation: () => ({}),

@@ -1,10 +1,10 @@
-import { hasPermissions } from 'librechat-data-provider/react-query';
-import { InfiniteCollections, QueryKeys, PermissionBits } from 'librechat-data-provider';
+import { hasPermissions } from 'pico-data-provider/react-query';
+import { InfiniteCollections, QueryKeys, PermissionBits } from 'pico-data-provider';
 import type {
   PromptGroupListResponse,
   PromptGroupListData,
   TPromptGroup,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { InfiniteData, QueryClient } from '@tanstack/react-query';
 import {
   addData,

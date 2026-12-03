@@ -10,7 +10,7 @@ import {
   deleteMessagesByConversation,
 } from '../db';
 
-/** A structured reply's row, now drawn by `@librechat/chat`'s `ContentRow`: its header and
+/** A structured reply's row, now drawn by `@pico/chat`'s `ContentRow`: its header and
  *  actions, an error part named after the row's model, and the outcome notice under it. Seeded
  *  straight into Mongo, since the mock model cannot persist these part shapes. */
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import '@testing-library/jest-dom';
 import { render, screen } from '@testing-library/react';
-import { EModelEndpoint, ProviderId } from 'librechat-data-provider';
+import { EModelEndpoint, ProviderId } from 'pico-data-provider';
 import type {
   Agent,
   Assistant,
@@ -9,7 +9,7 @@ import type {
   TAgentsMap,
   TAssistantsMap,
   TEndpointsConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import ConvoIcon from '../ConvoIcon';
 
 const endpointsConfig = {

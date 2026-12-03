@@ -5,7 +5,7 @@ import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import type { ExtendedFile } from '../../../../core/files';
 import type { FilesHost } from '../../../../react/files';
 import { FilesHostProvider } from '../../../../react/files';

@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { tool as structuredTool } from '@librechat/agents/langchain/tools';
 import type { StructuredToolInterface } from '@librechat/agents/langchain/tools';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { BackgroundToolWakeupAdmission } from './backgroundCompletion';
 import type { ToolExecuteOptions } from './handlers';
 import {

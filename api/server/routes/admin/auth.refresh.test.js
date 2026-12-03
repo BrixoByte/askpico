@@ -10,16 +10,16 @@ jest.mock('openid-client', () => ({
   refreshTokenGrant: jest.fn(),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     CacheKeys: { ...actual.CacheKeys, ADMIN_OAUTH_EXCHANGE: 'admin-oauth-exchange' },
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     error: jest.fn(),
@@ -31,7 +31,7 @@ jest.mock('@librechat/data-schemas', () => ({
   tenantStorage: { run: jest.fn((ctx, fn) => fn()) },
 }));
 
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   class AdminRefreshError extends Error {
     constructor(code, status, message) {
       super(message);
@@ -42,7 +42,7 @@ jest.mock('@librechat/api', () => {
   }
 
   return {
-    ...jest.requireActual('@librechat/api'),
+    ...jest.requireActual('@pico/api'),
     isEnabled: jest.fn(),
     getAdminPanelUrl: jest.fn(() => 'http://admin.example.com'),
     exchangeAdminCode: jest.fn(),
@@ -116,14 +116,14 @@ jest.mock('~/server/middleware', () => ({
 
 const passport = require('passport');
 const openIdClient = require('openid-client');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   isEnabled,
   applyAdminRefresh,
   applyGoogleAdminRefresh,
   storeAndStripChallenge,
   buildOpenIDRefreshParams,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getOpenIdConfig } = require('~/strategies');
 const middleware = require('~/server/middleware');
 const adminAuthRouter = require('./auth');
@@ -339,7 +339,7 @@ describe('admin auth Google refresh route', () => {
   });
 
   it('forwards the tenant id from getTenantId() to the helper', async () => {
-    const { getTenantId } = require('@librechat/data-schemas');
+    const { getTenantId } = require('@pico/data-schemas');
     getTenantId.mockReturnValueOnce('tenant-x');
 
     const response = await request(app)
@@ -388,7 +388,7 @@ describe('admin auth Google refresh route', () => {
   });
 
   it('maps AdminRefreshError thrown by the helper to the documented status and code', async () => {
-    const { AdminRefreshError } = require('@librechat/api');
+    const { AdminRefreshError } = require('@pico/api');
     applyGoogleAdminRefresh.mockRejectedValueOnce(
       new AdminRefreshError('GOOGLE_NOT_CONFIGURED', 503, 'Google admin OAuth is not configured'),
     );

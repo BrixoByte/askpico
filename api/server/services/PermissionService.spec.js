@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { RoleBits, createModels, tenantStorage } = require('@librechat/data-schemas');
+const { RoleBits, createModels, tenantStorage } = require('@pico/data-schemas');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const {
   ResourceType,
@@ -7,7 +7,7 @@ const {
   PrincipalType,
   PrincipalModel,
   PermissionBits,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   bulkUpdateResourcePermissions,
   syncUserEntraGroupMemberships,
@@ -23,10 +23,10 @@ const db = require('~/models');
 const { findRoleByIdentifier, getUserPrincipals, seedDefaultRoles } = db;
 
 // Mock the getTransactionSupport function for testing
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   getTransactionSupport: jest.fn().mockResolvedValue(false),
-  createModels: jest.requireActual('@librechat/data-schemas').createModels,
+  createModels: jest.requireActual('@pico/data-schemas').createModels,
 }));
 
 // Mock GraphApiService to prevent config loading issues
@@ -2444,7 +2444,7 @@ describe('syncUserEntraGroupMemberships - $pullAll on Group.memberIds', () => {
   });
 
   it('establishes the user tenant context for the sync when tenantId is present', async () => {
-    const { getTenantId } = require('@librechat/data-schemas');
+    const { getTenantId } = require('@pico/data-schemas');
     const observed = [];
     getUserEntraGroups.mockImplementation(async () => {
       observed.push(getTenantId());

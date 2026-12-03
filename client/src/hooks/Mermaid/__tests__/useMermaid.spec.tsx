@@ -1,7 +1,7 @@
 import React from 'react';
 import mermaid from 'mermaid';
 import { SWRConfig } from 'swr';
-import { ThemeContext } from '@librechat/client';
+import { ThemeContext } from '@pico/client';
 import { renderHook, waitFor } from '@testing-library/react';
 import useMermaid from '../useMermaid';
 

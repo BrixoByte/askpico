@@ -13,8 +13,8 @@ import {
   CollapsibleTrigger,
   useLocalize,
   cn,
-} from '@librechat/client';
-import type { MeterSegment } from '@librechat/client';
+} from '@pico/client';
+import type { MeterSegment } from '@pico/client';
 import type { CurrencyConfig, TokenUsageView } from '../../../core/usage';
 import { groupToolTokens, formatTokens, normalizeTokenCount } from '../../../core/usage';
 import Usage from './Usage';

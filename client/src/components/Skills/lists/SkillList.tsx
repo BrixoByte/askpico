@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { EmptyState } from '@librechat/client';
+import { EmptyState } from '@pico/client';
 import { useSearchParams } from 'react-router-dom';
 import { ChevronRight, Sparkles } from 'lucide-react';
-import type { TSkillSummary } from 'librechat-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 import SkillListItem from './SkillListItem';
 import { Collapse } from '~/components/ui';
 import { useLocalize } from '~/hooks';

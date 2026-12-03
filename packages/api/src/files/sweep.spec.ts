@@ -1,5 +1,5 @@
-import { EModelEndpoint, FileSources } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint, FileSources } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   sweepExpiredFiles,
   startExpiredFileSweep,

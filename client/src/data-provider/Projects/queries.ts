@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import type {
   ProjectAvailableFilesParams,
@@ -8,7 +8,7 @@ import type {
   ProjectListResponse,
   TChatProject,
   TChatProjectFile,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   UseInfiniteQueryOptions,
   QueryObserverResult,

@@ -1,5 +1,5 @@
 import { EventEmitter } from 'events';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { ConfigInvalidationPublisher, ConfigInvalidationSubscriber } from './invalidation';
 import { CONFIG_INVALIDATION_CHANNEL, createConfigCacheInvalidation } from './invalidation';
 

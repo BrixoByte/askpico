@@ -33,7 +33,7 @@
  * @module packages/api/src/agents/background
  */
 
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createHash, randomUUID } from 'node:crypto';
 import { Constants as AgentConstants } from '@librechat/agents';
 import {
@@ -41,7 +41,7 @@ import {
   Constants,
   imageGenTools,
   AGENT_BACKGROUND_SHUTDOWN_INTERRUPT_GRACE_MS_DEFAULT,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   LCTool,
   LCToolRegistry,
@@ -53,15 +53,8 @@ import type {
   SubagentTaskControlResult,
   SubagentTaskStore,
 } from '@librechat/agents';
-import type {
-  SubagentDigest,
-  AgentToolOptions,
-  BackgroundTaskDelivery,
-} from 'librechat-data-provider';
-import type {
-  BackgroundToolResultClaim,
-  BackgroundToolResultRecord,
-} from '@librechat/data-schemas';
+import type { SubagentDigest, AgentToolOptions, BackgroundTaskDelivery } from 'pico-data-provider';
+import type { BackgroundToolResultClaim, BackgroundToolResultRecord } from '@pico/data-schemas';
 import type { BackgroundToolResultState } from './harvest';
 import type { CapabilityToolNames } from './selection';
 import type { DigestRequest } from './digest';

@@ -1,4 +1,4 @@
-import type { TAttachment, TFile } from 'librechat-data-provider';
+import type { TAttachment, TFile } from 'pico-data-provider';
 
 /** The file an attachment stands for: its `file_id`, else its `filepath`. */
 export function attachmentFileKey(attachment: TAttachment): string | undefined {

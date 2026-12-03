@@ -1,4 +1,4 @@
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type {
   TSkill,
@@ -20,7 +20,7 @@ import type {
   UploadSkillFileOptions,
   ImportSkillOptions,
   DeleteSkillFileOptions,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { InfiniteData, QueryKey, UseMutationResult } from '@tanstack/react-query';
 
 function isInfiniteSkillData(

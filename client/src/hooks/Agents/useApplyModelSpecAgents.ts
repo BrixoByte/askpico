@@ -5,8 +5,8 @@ import {
   resolveSpecMcpServers,
   resolveSpecUserToggles,
   resolveSpecSkillsEnabled,
-} from 'librechat-data-provider';
-import type { TStartupConfig, TSubmission } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TStartupConfig, TSubmission } from 'pico-data-provider';
 import { useUpdateEphemeralAgent, useApplyNewAgentTemplate } from '~/store/agents';
 import { getModelSpec, applyModelSpecEphemeralAgent } from '~/utils';
 

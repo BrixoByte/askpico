@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { resolveMCPAppsPolicy } from 'librechat-data-provider';
-import type { MCPReinitializeResponse, TMCPAppsPolicy } from 'librechat-data-provider';
-import type { AppConfig, PluginAuthMethods } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { resolveMCPAppsPolicy } from 'pico-data-provider';
+import type { MCPReinitializeResponse, TMCPAppsPolicy } from 'pico-data-provider';
+import type { AppConfig, PluginAuthMethods } from '@pico/data-schemas';
 import type { Request, RequestHandler, Response } from 'express';
 import type { MCPServerCatalogRecoveryPolicy } from './catalog/recovery';
 import type { MCPServersRegistry } from './registry/MCPServersRegistry';

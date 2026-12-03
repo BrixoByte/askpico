@@ -1,11 +1,11 @@
 const mockGetRetentionExpiry = jest.fn();
 const mockGetAgentFileRetentionExpiry = jest.fn();
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   getRetentionExpiry: (...args) => mockGetRetentionExpiry(...args),
   getAgentFileRetentionExpiry: (...args) => mockGetAgentFileRetentionExpiry(...args),
 }));
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {},
   createChatExpirationDate: jest.fn(),
 }));

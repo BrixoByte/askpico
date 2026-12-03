@@ -2,7 +2,7 @@ import { useId, useRef, useMemo, useState, useCallback } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import { Play, Trash, Pencil, Ellipsis, TriangleAlert } from 'lucide-react';
 import {
   Label,
@@ -13,8 +13,8 @@ import {
   DropdownPopup,
   OGDialogTemplate,
   useToastContext,
-} from '@librechat/client';
-import type { TSchedule, ScheduleDisabledReason } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TSchedule, ScheduleDisabledReason } from 'pico-data-provider';
 import type { ImmediateScheduleMCPFailure } from './errors';
 import type { TranslationKeys } from '~/hooks';
 import type { ScheduleRowTone } from './state';

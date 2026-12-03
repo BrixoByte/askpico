@@ -1,5 +1,5 @@
-import { Constants } from 'librechat-data-provider';
-import type { TPendingSteer } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { TPendingSteer } from 'pico-data-provider';
 import type { StreamStatusResponse, MountContext } from './host';
 import type { StartGenerationResult } from './start';
 import { GENERATION_PROTOCOL_VERSION, supportsGenerationProtocolV2 } from '../protocol';

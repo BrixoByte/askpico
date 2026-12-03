@@ -1,7 +1,7 @@
 import { atom } from 'jotai';
 import { atomFamily, RESET } from 'jotai/utils';
 import type { Getter, PrimitiveAtom, WritableAtom } from 'jotai';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { useStore } from 'jotai';
 import type {
   RunEnd,

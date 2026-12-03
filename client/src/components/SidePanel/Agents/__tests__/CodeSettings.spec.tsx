@@ -1,8 +1,8 @@
 /** @jest-environment jsdom */
 /* eslint-disable i18next/no-literal-string -- Test harness controls are not product UI. */
 import { useState } from 'react';
+import { AgentCapabilities } from 'pico-data-provider';
 import { FormProvider, useForm } from 'react-hook-form';
-import { AgentCapabilities } from 'librechat-data-provider';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import type { AgentForm } from '~/common';
 import CodeSettings from '../Code/Settings';

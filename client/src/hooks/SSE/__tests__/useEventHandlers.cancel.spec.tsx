@@ -1,18 +1,18 @@
 import { createElement } from 'react';
 import { createStore, Provider } from 'jotai';
+import { useEventHandlers } from '@pico/chat/react';
 import { act, renderHook } from '@testing-library/react';
-import { useEventHandlers } from '@librechat/chat/react';
-import { dataService, EModelEndpoint } from 'librechat-data-provider';
+import { dataService, EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { EventSubmission, TConversation, TMessage } from 'librechat-data-provider';
+import type { EventSubmission, TConversation, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useIsReplacingConversationCodeEnvironment } from '~/data-provider/CodeEnvironments';
 import { StreamHostTestProvider } from 'test/streamHost';
 
 let mockConversationId = 'saved';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, getConversationById: jest.fn() } };
 });
 jest.mock('recoil', () => ({

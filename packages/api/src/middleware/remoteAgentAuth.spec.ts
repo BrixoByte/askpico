@@ -1,12 +1,12 @@
-import type { AppConfig, IUser, UserMethods } from '@librechat/data-schemas';
-import type { TAgentsEndpoint } from 'librechat-data-provider';
+import type { AppConfig, IUser, UserMethods } from '@pico/data-schemas';
 import type { JwtPayload, VerifyOptions } from 'jsonwebtoken';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { RequestInit } from 'undici';
 import type { RemoteAgentAuthDeps } from './remoteAgentAuth';
 
-jest.mock('@librechat/data-schemas', () => {
-  const actual = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     logger: {
@@ -51,9 +51,9 @@ jest.mock('../auth/openid', () => {
 
 import jwt from 'jsonwebtoken';
 import jwksRsa from 'jwks-rsa';
-import { SystemRoles } from 'librechat-data-provider';
+import { SystemRoles } from 'pico-data-provider';
 import { fetch as undiciFetch } from 'undici';
-import { getTenantId, logger, tenantStorage } from '@librechat/data-schemas';
+import { getTenantId, logger, tenantStorage } from '@pico/data-schemas';
 import { clearRemoteAgentAuthCache, createRemoteAgentAuth } from './remoteAgentAuth';
 import { findOpenIDUser, getOpenIdEmail } from '../auth/openid';
 import { isEnabled, math } from '~/utils';

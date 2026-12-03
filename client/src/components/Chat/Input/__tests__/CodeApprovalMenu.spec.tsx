@@ -1,8 +1,8 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen, within } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { QueryKeys, Constants, LocalStorageKeys } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { QueryKeys, Constants, LocalStorageKeys } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import CodeApprovalMenu from '../CodeApprovalMenu';
 
 const mockSetConversation = jest.fn();

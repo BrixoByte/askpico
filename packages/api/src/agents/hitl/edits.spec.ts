@@ -11,7 +11,7 @@ import {
   MessagesAnnotation,
 } from '@langchain/langgraph';
 import type { ToolExecuteBatchRequest } from '@librechat/agents';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { ToolApprovalHook } from './hooks';
 import { buildApprovalPreview } from '../../../../chat/src/core/parts/approval';
 import { collectNativeEditFileAgentIds } from './byom';

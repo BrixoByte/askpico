@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TModelSpec } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TModelSpec } from 'pico-data-provider';
 import { excludeHiddenModelSpecs } from './index';
 
 const makeSpec = (name: string, showInMenu?: boolean): TModelSpec => ({

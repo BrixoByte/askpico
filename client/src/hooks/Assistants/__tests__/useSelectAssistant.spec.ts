@@ -1,5 +1,5 @@
+import { EModelEndpoint } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
 
 const mockNewConversation = jest.fn();
 const mockGetDefaultConversation = jest.fn();

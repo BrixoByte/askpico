@@ -6,10 +6,10 @@ import type {
   TEphemeralAgent,
   ChatTransport,
   ChatTransportRequest,
-} from 'librechat-data-provider';
-import type { AbortRunRequest, NewConversationParams } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { AbortRunRequest, NewConversationParams } from '@pico/chat/react';
 import type { SetStateAction, Dispatch } from 'react';
-import type { PendingSteer } from '@librechat/chat';
+import type { PendingSteer } from '@pico/chat';
 import type {
   ArmSteerParams,
   ArmSteerResponse,
@@ -35,7 +35,7 @@ export type {
   NewConversationOptions,
   ChatSubmissionContract,
   ChatConversationContract,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 
 /** Public surface of `useAddedResponse`, served through `AddedChatContext`. */
 export type AddedChatContract = {
@@ -185,7 +185,7 @@ export type {
   MessagePartsMarkdownProps,
   MessagePartsFilePreviewProps,
   MessagePartsUserTextPreferences,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 
 /** The artifact panel as one tool artifact card drives it. */
 export type MessagePartArtifactPanel = {
@@ -207,7 +207,7 @@ export type MessagePartArtifactPanel = {
 };
 
 /** The host members of parts the app still owns, whose types the app still owns too. */
-declare module '@librechat/chat/react' {
+declare module '@pico/chat/react' {
   interface MessagePartsHost {
     /** Live inner-call trace of one programmatic tool call in one message. */
     usePtcTrace: (messageId: string, toolCallId: string) => PtcTrace;

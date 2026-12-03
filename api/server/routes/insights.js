@@ -4,7 +4,7 @@ const {
   createInsightsAgentAccessResolver,
   createInsightsHandler,
   isEnabled,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { requireJwtAuth } = require('~/server/middleware');
 const db = require('~/models');
 

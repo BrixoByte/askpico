@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { FileContext, FileSources } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
 import type { IMongoFile } from '~/types/file';
 import { createFileStorageMethods } from './fileStorage';
 import { createFileMethods } from './file';

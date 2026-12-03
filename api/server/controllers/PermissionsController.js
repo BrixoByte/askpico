@@ -1,10 +1,10 @@
 /**
- * @import { TUpdateResourcePermissionsRequest, TUpdateResourcePermissionsResponse } from 'librechat-data-provider'
+ * @import { TUpdateResourcePermissionsRequest, TUpdateResourcePermissionsResponse } from 'pico-data-provider'
  */
 
 const mongoose = require('mongoose');
-const { logger, getTenantId, SYSTEM_TENANT_ID } = require('@librechat/data-schemas');
-const { ResourceType, PrincipalType, PermissionBits } = require('librechat-data-provider');
+const { logger, getTenantId, SYSTEM_TENANT_ID } = require('@pico/data-schemas');
+const { ResourceType, PrincipalType, PermissionBits } = require('pico-data-provider');
 const {
   enrichRemoteAgentPrincipals,
   createPrincipalSearch,
@@ -15,7 +15,7 @@ const {
   maskAgentInsightsBit,
   sanitizeInsightsPermissionPrincipals,
   validateInsightsPermissionUpdates,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   bulkUpdateResourcePermissions,
   preparePermissionPrincipals,

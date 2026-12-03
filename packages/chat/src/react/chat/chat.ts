@@ -1,5 +1,5 @@
 import { useRef, useMemo, useCallback, useSyncExternalStore } from 'react';
-import type { TMessage, UIMessage } from 'librechat-data-provider';
+import type { TMessage, UIMessage } from 'pico-data-provider';
 import type { UseChatHelpers } from './types';
 import { useRegenerate, useTurnActions } from './actions';
 import { getChatStatus, getErrorText } from './status';

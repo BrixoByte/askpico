@@ -1,7 +1,7 @@
 import React from 'react';
 import { act, renderHook } from '@testing-library/react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
-import { activeGenerationCreatedAtByConvoId } from '@librechat/chat/react';
+import { activeGenerationCreatedAtByConvoId } from '@pico/chat/react';
 import type { ResumeSubmitTransport } from '../ApprovalContext';
 import ApprovalProvider, {
   ResumeSubmitContext,

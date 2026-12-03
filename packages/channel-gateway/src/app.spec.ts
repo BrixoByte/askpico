@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { SocketModeClient } from '@slack/socket-mode';
 import { createServer, request as httpRequest } from 'node:http';
-import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'librechat-data-provider';
+import { DEFAULT_CHANNEL_GATEWAY_POLICY } from 'pico-data-provider';
 import type { AddressInfo } from 'node:net';
 import type { ChannelBundle } from './types';
 import { loadConfig, resolveGatewayConfig } from './config';

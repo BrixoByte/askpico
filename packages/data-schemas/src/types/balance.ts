@@ -1,4 +1,4 @@
-import type { BalanceRefillMode, RefillIntervalUnit } from 'librechat-data-provider';
+import type { BalanceRefillMode, RefillIntervalUnit } from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 
 /** Whole credits held against a balance while the request that reserved them is in flight */

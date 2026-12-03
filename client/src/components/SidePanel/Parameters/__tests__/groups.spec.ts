@@ -1,5 +1,5 @@
-import { ComponentTypes } from 'librechat-data-provider';
-import type { SettingDefinition } from 'librechat-data-provider';
+import { ComponentTypes } from 'pico-data-provider';
+import type { SettingDefinition } from 'pico-data-provider';
 import { countModified, groupParameters, hasControl, isModified, isWideParameter } from '../groups';
 
 const setting = (key: string, over: Partial<SettingDefinition> = {}): SettingDefinition =>

@@ -1,5 +1,5 @@
-import { Constants, actionDelimiter, actionDomainSeparator } from 'librechat-data-provider';
-import type { ActionMetadata } from 'librechat-data-provider';
+import { Constants, actionDelimiter, actionDomainSeparator } from 'pico-data-provider';
+import type { ActionMetadata } from 'pico-data-provider';
 import type { ActionToolLike } from './tools';
 import { mergeActionMetadataForUpdate } from './credentials';
 import { mergeAgentActionTools } from './tools';

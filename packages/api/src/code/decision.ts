@@ -2,13 +2,13 @@ import {
   isCodeEnvironmentMode,
   isCodeWorkspaceSelections,
   canonicalizeCodeWorkspaceSelections,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   CodeEnvironmentMode,
   CodeWorkspaceSelection,
   TConversation,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { CodeWorkspaceSelectionError } from './capabilities';
 import { resolveCodeEnvironmentMoveVersion } from './config';
 

@@ -7,14 +7,14 @@ import {
   getVertexDeploymentName,
   ENV_VAR_REFERENCE_PATTERN,
   VERTEX_PATH_SEGMENT_PATTERN,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TCustomConfig,
   TVertexAISchema,
   TVertexAIConfig,
   TAnthropicEndpoint,
   TVertexModelConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import logger from '~/config/winston';
 
 /**

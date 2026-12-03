@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage, UIMappingOptions } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage, UIMappingOptions } from 'pico-data-provider';
 import { toView } from '../views';
 
 const toolCall = (): TMessage => ({

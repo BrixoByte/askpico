@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { logger, hashToken, getRandomValues } from '@librechat/data-schemas';
+import { logger, hashToken, getRandomValues } from '@pico/data-schemas';
 
 export interface InviteDeps {
   createToken: (data: {

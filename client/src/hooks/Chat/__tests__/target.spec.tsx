@@ -3,20 +3,20 @@ import axios from 'axios';
 import { RecoilRoot } from 'recoil';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { dataService, EModelEndpoint, QueryKeys, defaultOrderQuery } from 'librechat-data-provider';
+import { dataService, EModelEndpoint, QueryKeys, defaultOrderQuery } from 'pico-data-provider';
 import {
   useUserKeyQuery,
   useUpdateUserKeysMutation,
   useRevokeUserKeyMutation,
   useRevokeAllUserKeysMutation,
-} from 'librechat-data-provider/react-query';
+} from 'pico-data-provider/react-query';
 import type {
   TConversation,
   Agent,
   Assistant,
   TModelsConfig,
   TEndpointsConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { startupConfigKey } from '~/data-provider/Endpoints/queries';
 import { assistantKey, isTargetReady } from '../ask/guards';
 import useTarget from '../target';
@@ -24,11 +24,11 @@ import useTarget from '../target';
 jest.mock('../../../../../packages/data-provider/src/data-service', () => ({
   ...jest.requireActual('../../../../../packages/data-provider/src/data-service'),
   getModels: (...args: unknown[]) =>
-    jest.requireMock('librechat-data-provider').dataService.getModels(...args),
+    jest.requireMock('pico-data-provider').dataService.getModels(...args),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

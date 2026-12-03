@@ -1,8 +1,8 @@
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
 import { Providers, getChatModelClass, formatAgentMessages } from '@librechat/agents';
 import type { ConverseStreamCommand, ConverseStreamOutput } from '@aws-sdk/client-bedrock-runtime';
-import type { IMongoFile } from '@librechat/data-schemas';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 import { prependFileContext } from '~/agents/client';
 import { extractFileContext } from '~/files/context';

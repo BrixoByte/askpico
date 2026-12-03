@@ -1,4 +1,4 @@
-import { TStartupConfig } from 'librechat-data-provider';
+import { TStartupConfig } from 'pico-data-provider';
 import {
   GoogleIcon,
   FacebookIcon,
@@ -7,7 +7,7 @@ import {
   DiscordIcon,
   AppleIcon,
   SamlIcon,
-} from '@librechat/client';
+} from '@pico/client';
 
 import PasskeySignIn from './PasskeySignIn';
 import SocialButton from './SocialButton';

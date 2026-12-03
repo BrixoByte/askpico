@@ -4,7 +4,7 @@
 import React, { useState } from 'react';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Provider as JotaiProvider, createStore, useAtomValue, useSetAtom } from 'jotai';
-import type { ParentSubagentSummary } from 'librechat-data-provider';
+import type { ParentSubagentSummary } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ActiveSubagentPanel } from '../../../react/subagents/state';
 import type { ChatSurface } from '../../../react/subagents/surface';
@@ -52,12 +52,12 @@ jest.mock('../../../react/subagents/parents', () => ({
   }),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({ children, ...props }: React.ComponentProps<'button'>) => (
     <button {...props}>{children}</button>
   ),
   cn: (...values: Array<string | false | undefined>) => values.filter(Boolean).join(' '),
-  Shimmer: jest.requireActual('@librechat/client').Shimmer,
+  Shimmer: jest.requireActual('@pico/client').Shimmer,
   useLocalize: () => (key: string) => key,
 }));
 jest.mock('lucide-react', () => ({

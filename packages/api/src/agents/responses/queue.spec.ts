@@ -6,8 +6,8 @@ import {
   createResponseStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
-import type { ResponseStorage, StoredResponseRecord, ResponseOwner } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ResponseStorage, StoredResponseRecord, ResponseOwner } from '@pico/data-schemas';
 import type { AgentTriggerService, AgentTriggerDeliveryPersistence } from '../triggers/service';
 import {
   createBackgroundResponseQueue,

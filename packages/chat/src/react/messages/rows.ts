@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useStore } from 'jotai';
-import type { TFile, TMessage } from 'librechat-data-provider';
+import type { TFile, TMessage } from 'pico-data-provider';
 import type { ThreadIndex, ThreadRow } from '../../core/thread';
 import {
   ROOT_KEY,

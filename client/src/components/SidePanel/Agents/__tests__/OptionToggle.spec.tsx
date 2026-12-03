@@ -4,7 +4,7 @@ import { Circle } from 'lucide-react';
 import { render, screen } from '@testing-library/react';
 import OptionToggle from '../OptionToggle';
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   TooltipAnchor: ({ render }: { render: React.ReactElement }) => render,
   Button: ({
     children,

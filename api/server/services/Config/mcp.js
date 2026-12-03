@@ -1,4 +1,4 @@
-const { createMCPToolCacheService, MCPServersRegistry } = require('@librechat/api');
+const { createMCPToolCacheService, MCPServersRegistry } = require('@pico/api');
 const {
   getCachedTools,
   updateCachedGlobalTools,

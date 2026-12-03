@@ -1,5 +1,5 @@
 {
-  "name": "@librechat/backend",
+  "name": "@pico/backend",
   "version": "v0.8.9",
   "description": "",
   "scripts": {
@@ -41,8 +41,8 @@
     "@google/genai": "^2.8.0",
     "@keyv/redis": "5.1.6",
     "@librechat/agents": "^4.2.12",
-    "@librechat/api": "*",
-    "@librechat/data-schemas": "*",
+    "@pico/api": "*",
+    "@pico/data-schemas": "*",
     "@microsoft/microsoft-graph-client": "^3.0.7",
     "@modelcontextprotocol/sdk": "^1.32.1",
     "@node-saml/passport-saml": "^5.1.0",
@@ -91,7 +91,7 @@
     "keyv": "5.6.0",
     "keyv-file": "^5.1.2",
     "klona": "^2.0.6",
-    "librechat-data-provider": "*",
+    "pico-data-provider": "*",
     "lodash": "^4.17.23",
     "mammoth": "^1.11.0",
     "mathjs": "^15.2.0",

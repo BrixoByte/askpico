@@ -1,12 +1,12 @@
-import { PermissionBits, Permissions, PermissionTypes } from 'librechat-data-provider';
-import { getTenantId, SYSTEM_TENANT_ID, tenantStorage } from '@librechat/data-schemas';
+import { PermissionBits, Permissions, PermissionTypes } from 'pico-data-provider';
+import { getTenantId, SYSTEM_TENANT_ID, tenantStorage } from '@pico/data-schemas';
 import type {
   AppConfig,
   IUser,
   IRole,
   ResponseOwner,
   AgentApiKeyBinding,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { isTwoFactorEnrollmentRequired } from '~/auth/twoFactor';
 import { responseTenantId, isResponseTenantId } from './scope';
 

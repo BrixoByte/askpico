@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import {
   collectReachableAgents,
   resolveCodeWorkspaceLock,
@@ -11,21 +11,21 @@ import {
   resolveCodeWorkspaceSubmission,
   resolveCodeWorkspaceRequirement,
   resolveCodeWorkspaceEnvironments,
-} from '@librechat/chat';
+} from '@pico/chat';
 import type {
   CodeWorkspaceState,
   CodeWorkspaceSubmission,
   CodeWorkspaceTransition,
   CodeWorkspaceEnvironmentResult,
-} from '@librechat/chat';
+} from '@pico/chat';
 import type {
   TConfig,
   TConversation,
   CodeEnvironmentMode,
   CodeWorkspaceSelection,
   TPublicCodeEnvironment,
-} from 'librechat-data-provider';
-import type { CodeWorkspaceInputs } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { CodeWorkspaceInputs } from '@pico/chat';
 import type { CodeEnvironmentReconciliation } from '~/store/codeEnvironmentReconciliation';
 import {
   useGetStartupConfig,
@@ -43,7 +43,7 @@ export type {
   CodeWorkspaceState,
   CodeWorkspaceTransition,
   CodeWorkspaceEnvironmentResult,
-} from '@librechat/chat';
+} from '@pico/chat';
 
 export interface CodeWorkspaceResult {
   recovery?: CodeEnvironmentReconciliation;

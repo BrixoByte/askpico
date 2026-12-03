@@ -1,7 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { HookRegistry, executeHooks } from '@librechat/agents';
 import {
   getDeploymentPluginHookCapabilities,

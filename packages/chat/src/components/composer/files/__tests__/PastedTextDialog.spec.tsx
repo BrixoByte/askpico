@@ -9,8 +9,8 @@ import type { ExtendedFile } from '../../../../core/files';
 import type { PastedTextEdit } from '../PastedTextDialog';
 import PastedTextDialog from '../PastedTextDialog';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

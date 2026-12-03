@@ -1,17 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import {
   dataService,
   clearTwoFactorSetupToken,
   persistTwoFactorSetupToken,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TPasskey,
   TPasskeyTransport,
   TPasskeyAuthenticationResponse,
   TPasskeyRegistrationResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   PublicKeyCredentialCreationOptionsJSON,
   PublicKeyCredentialRequestOptionsJSON,

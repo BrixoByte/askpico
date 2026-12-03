@@ -1,4 +1,4 @@
-import type { NativePromptSelection } from 'librechat-data-provider';
+import type { NativePromptSelection } from 'pico-data-provider';
 import type {
   PromptStore,
   PromptRecord,

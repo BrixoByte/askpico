@@ -5,8 +5,8 @@ import {
   createResponseStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
-import type { ResponseStorage, StoredResponseRecord } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ResponseStorage, StoredResponseRecord } from '@pico/data-schemas';
 import type { BackgroundResponseTransportDependencies } from './transport';
 import type { BoundAddress } from '~/app/origin';
 import { createBackgroundResponseTransport } from './transport';

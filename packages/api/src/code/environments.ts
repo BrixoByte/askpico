@@ -1,18 +1,15 @@
 import { Types } from 'mongoose';
 import { createHash, randomUUID } from 'node:crypto';
-import { createMethods, getTenantId, logger } from '@librechat/data-schemas';
+import { createMethods, getTenantId, logger } from '@pico/data-schemas';
 import {
   AccessRoleIds,
   PermissionBits,
   PrincipalType,
   ResourceType,
   isSecureCodeEnvironmentControlURL,
-} from 'librechat-data-provider';
-import type {
-  CodeEnvironmentSetupBinding,
-  CodeEnvironmentSetupRecord,
-} from '@librechat/data-schemas';
-import type { CodeEnvironmentUserSettings } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { CodeEnvironmentSetupBinding, CodeEnvironmentSetupRecord } from '@pico/data-schemas';
+import type { CodeEnvironmentUserSettings } from 'pico-data-provider';
 import type { ResolvedPrincipal } from '~/types/principal';
 import { AccessControlService } from '~/acl/accessControlService';
 

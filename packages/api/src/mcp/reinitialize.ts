@@ -1,4 +1,4 @@
-import type { MCPReinitializeFailureReason } from 'librechat-data-provider';
+import type { MCPReinitializeFailureReason } from 'pico-data-provider';
 import type { MCPServersRegistry } from '~/mcp/registry/MCPServersRegistry';
 import type { ParsedServerConfig } from '~/mcp/types';
 

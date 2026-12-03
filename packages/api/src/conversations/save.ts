@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { excludedKeys, isAgentsEndpoint, isEphemeralAgentId } from 'librechat-data-provider';
-import type { AppConfig, ConversationMethods, IConversation } from '@librechat/data-schemas';
-import type { TConversation } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { excludedKeys, isAgentsEndpoint, isEphemeralAgentId } from 'pico-data-provider';
+import type { AppConfig, ConversationMethods, IConversation } from '@pico/data-schemas';
+import type { TConversation } from 'pico-data-provider';
 import type { PersistedReply } from './announce';
 import { isAnnounceableReply } from './announce';
 

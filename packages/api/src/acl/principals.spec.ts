@@ -1,4 +1,4 @@
-import { PrincipalType } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
 import { Client, RetryHandlerOptions } from '@microsoft/microsoft-graph-client';
 import {
   ensureDirectoryPrincipalUser,

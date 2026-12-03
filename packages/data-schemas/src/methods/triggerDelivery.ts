@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
-import { backgroundResultMetadata } from 'librechat-data-provider';
+import { backgroundResultMetadata } from 'pico-data-provider';
 import type { FilterQuery, Model, Types } from 'mongoose';
 import type {
   AgentBackgroundToolResultReceipt,

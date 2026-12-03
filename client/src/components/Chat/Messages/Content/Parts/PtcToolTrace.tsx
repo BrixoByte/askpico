@@ -1,7 +1,7 @@
+import { parseToolName } from '@pico/chat';
 import { useTranslation } from 'react-i18next';
-import { parseToolName } from '@librechat/chat';
-import { useFollowScroll } from '@librechat/chat/react';
-import { isReportableRunStepDuration } from 'librechat-data-provider';
+import { useFollowScroll } from '@pico/chat/react';
+import { isReportableRunStepDuration } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import type { PtcTraceEntry } from '~/common';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';

@@ -3,7 +3,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { generateKeyPairSync, randomBytes } from 'node:crypto';
-import { createMethods, createModels, createBrowserSetupBackend } from '@librechat/data-schemas';
+import { createMethods, createModels, createBrowserSetupBackend } from '@pico/data-schemas';
 import {
   browserSetupRequestHash,
   signBrowserSetupProof,
@@ -11,13 +11,13 @@ import {
   isBrowserEnrollmentStatusRequest,
   isBrowserEnrollmentRedemption,
   signBrowserEnrollmentRedemption,
-} from '@librechat/code/browser-enrollment';
+} from '@pico/code/browser-enrollment';
 import type {
   BrowserSetupProof,
   BrowserEnrollmentRequest,
   BrowserEnrollmentApproval,
-} from '@librechat/code/browser-enrollment';
-import type { AppConfig } from '@librechat/data-schemas';
+} from '@pico/code/browser-enrollment';
+import type { AppConfig } from '@pico/data-schemas';
 import { createCodeEnvironmentRegistry } from '../environments';
 import { createSameOriginGuard } from '~/middleware/origin';
 import { createCodeSetupRouter } from './router';

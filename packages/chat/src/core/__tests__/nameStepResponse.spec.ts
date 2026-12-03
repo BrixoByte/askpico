@@ -1,5 +1,5 @@
-import { Constants, StepEvents } from 'librechat-data-provider';
-import type { TSubmission } from 'librechat-data-provider';
+import { Constants, StepEvents } from 'pico-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { StepEvent } from '../reducer';
 import { nameStepResponse } from '../resumable/events';
 

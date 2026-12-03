@@ -1,10 +1,10 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
-import { ChatContext } from '@librechat/chat/react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ChatContext } from '@pico/chat/react';
+import { ContentTypes } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ChatContract } from '../contract';
 import useCompactConversation, { compactingConversationAtom } from '../useCompactConversation';
 

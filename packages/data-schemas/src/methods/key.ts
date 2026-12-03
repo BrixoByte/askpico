@@ -1,6 +1,6 @@
-import { ErrorTypes } from 'librechat-data-provider';
-import type { TCredentialsConfig } from 'librechat-data-provider';
-// Note: checkUserKeyExpiry moved to @librechat/api (utils/key.ts) as it's a pure validation utility
+import { ErrorTypes } from 'pico-data-provider';
+import type { TCredentialsConfig } from 'pico-data-provider';
+// Note: checkUserKeyExpiry moved to @pico/api (utils/key.ts) as it's a pure validation utility
 import { encrypt, decrypt, encryptV3, decryptV3 } from '~/crypto';
 import logger from '~/config/winston';
 

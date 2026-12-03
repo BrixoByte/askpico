@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { useRecoilValue } from 'recoil';
-import { mergeFileConfig } from 'librechat-data-provider';
-import type { FileConfig } from 'librechat-data-provider';
+import { mergeFileConfig } from 'pico-data-provider';
+import type { FileConfig } from 'pico-data-provider';
 import type { ResizeOptions, ResizeResult } from '~/utils/imageResize';
 import { resizeImage, shouldResizeImage, supportsClientResize } from '~/utils/imageResize';
 import { useGetFileConfig } from '~/data-provider';

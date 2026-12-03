@@ -1,5 +1,5 @@
 import React, { Component, ReactNode } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { reportBoundaryError } from '~/lib/rum/logs';
 import { useLocalize } from '~/hooks';
 

@@ -4,7 +4,10 @@ import type * as t from './types';
 import { ResourceType } from './accessPermissions';
 import * as q from './types/queries';
 
-let BASE_URL = '';
+const API_ORIGIN_META_NAME = 'pico-api-origin';
+const LEGACY_API_ORIGIN_META_NAME = 'librechat-api-origin';
+
+let FRONTEND_BASE_URL = '';
 if (
   typeof process === 'undefined' ||
   (process as typeof process & { browser?: boolean }).browser === true
@@ -13,12 +16,30 @@ if (
   // This is to ensure that the BASE_URL is set correctly based on the <base>
   // element in the HTML document, if it exists.
   const baseEl = document.querySelector('base');
-  BASE_URL = baseEl?.getAttribute('href') || '/';
+  FRONTEND_BASE_URL = baseEl?.getAttribute('href') || '/';
 }
 
-if (BASE_URL && BASE_URL.endsWith('/')) {
-  BASE_URL = BASE_URL.slice(0, -1);
+if (FRONTEND_BASE_URL && FRONTEND_BASE_URL.endsWith('/')) {
+  FRONTEND_BASE_URL = FRONTEND_BASE_URL.slice(0, -1);
 }
+
+/** The API origin the server injected into the shell, when the API lives on another host. */
+export const readApiOrigin = (): string | undefined => {
+  if (typeof document === 'undefined') {
+    return undefined;
+  }
+  for (const name of [API_ORIGIN_META_NAME, LEGACY_API_ORIGIN_META_NAME]) {
+    const meta = document.querySelector<HTMLMetaElement>(`meta[name="${name}"]`);
+    const origin = meta?.content?.trim();
+    if (origin) {
+      return origin;
+    }
+  }
+  return undefined;
+};
+
+/** API origin: the injected meta tag when present, otherwise the page's base href. */
+const BASE_URL = readApiOrigin() ?? FRONTEND_BASE_URL;
 
 export const apiBaseUrl = () => BASE_URL;
 export const responseReview = (responseId: string): string =>
@@ -343,8 +364,8 @@ export const requestEmailChange = () => `${BASE_URL}/api/user/email/change`;
 export const confirmEmailChange = () => `${BASE_URL}/api/user/email/verify`;
 
 // Auth page URLs (for client-side navigation and redirects)
-export const loginPage = () => `${BASE_URL}/login`;
-export const registerPage = () => `${BASE_URL}/register`;
+export const loginPage = () => `${FRONTEND_BASE_URL}/login`;
+export const registerPage = () => `${FRONTEND_BASE_URL}/register`;
 
 const REDIRECT_PARAM = 'redirect_to';
 const LOGIN_PATH_RE = /(?:^|\/)login(?:\/|$)/;
@@ -362,8 +383,8 @@ export function buildLoginRedirectUrl(pathname?: string, search?: string, hash?:
   const h = hash ?? window.location.hash;
 
   const stripped =
-    BASE_URL && (p === BASE_URL || p.startsWith(BASE_URL + '/'))
-      ? p.slice(BASE_URL.length) || '/'
+    FRONTEND_BASE_URL && (p === FRONTEND_BASE_URL || p.startsWith(FRONTEND_BASE_URL + '/'))
+      ? p.slice(FRONTEND_BASE_URL.length) || '/'
       : p;
   const currentPath = `${stripped}${s}${h}`;
   if (!currentPath || currentPath === '/') {

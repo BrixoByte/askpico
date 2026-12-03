@@ -6,7 +6,7 @@ import type {
   ChatStreamRequest,
   ChatTransport as WireTransport,
   ChatTransportOptions,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChatConnection, ChatStatus, ChatStreamStatus } from '../types';
 import type { ChatState } from '../chat';
 import { createGenerationTransport } from '../transport';
@@ -108,7 +108,10 @@ describe('createGenerationTransport', () => {
       generationCreatedAt: '2000',
       generationProtocolVersion: '2',
     });
-    expect(attachments[0].request.headers).toEqual({ 'X-LibreChat-Generation-Protocol': '2' });
+    expect(attachments[0].request.headers).toEqual({
+      'X-Pico-Generation-Protocol': '2',
+      'X-LibreChat-Generation-Protocol': '2',
+    });
     expect(stream).toMatchObject({
       streamId: 'thread 1',
       generationCreatedAt: 2000,

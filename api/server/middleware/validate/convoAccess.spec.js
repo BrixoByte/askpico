@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { ViolationTypes } = require('librechat-data-provider');
+const { ViolationTypes } = require('pico-data-provider');
 
 const mockCache = {
   get: jest.fn(),

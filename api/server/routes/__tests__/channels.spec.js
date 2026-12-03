@@ -1,6 +1,6 @@
 const express = require('express');
 const request = require('supertest');
-const { PermissionBits } = require('librechat-data-provider');
+const { PermissionBits } = require('pico-data-provider');
 
 const mockAccess = jest.fn(() => (req, res, next) => {
   if (req.headers['x-test-share'] !== 'yes') return res.sendStatus(403);

@@ -1,4 +1,4 @@
-import type { IAgentEventActorContextMeta } from '@librechat/data-schemas';
+import type { IAgentEventActorContextMeta } from '@pico/data-schemas';
 
 export type ContextMetaWriter = (contextMeta: IAgentEventActorContextMeta) => Promise<void>;
 

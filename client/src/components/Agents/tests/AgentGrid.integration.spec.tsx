@@ -1,17 +1,17 @@
 jest.mock('../ResetApprovals', () => () => null);
 import React, { useRef } from 'react';
 import userEvent from '@testing-library/user-event';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import type { VirtualLayout } from './layout';
 import '@testing-library/jest-dom';
 import { installVirtualLayout, makeAgents } from './layout';
 import AgentGrid from '../AgentGrid';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, getMarketplaceAgents: jest.fn() } };
 });
 jest.mock('~/hooks', () => ({
@@ -34,7 +34,7 @@ jest.mock('../ErrorDisplay', () => ({
 /* The dialog's own rendering belongs to its spec; what matters here is that the grid that
    owns it stays mounted, so this stands in for it without a router or a host context. */
 jest.mock('../AgentDetailContent', () => {
-  const { OGDialogContent, OGDialogTitle, OGDialogClose } = jest.requireActual('@librechat/client');
+  const { OGDialogContent, OGDialogTitle, OGDialogClose } = jest.requireActual('@pico/client');
   return {
     __esModule: true,
     default: ({ agent }: { agent: t.Agent }) => (

@@ -1,5 +1,5 @@
-import { ContentTypes, ASK_USER_QUESTION } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { ContentTypes, ASK_USER_QUESTION } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { hasLiveRunPause, hasLiveToolApproval, selectLiveMessageState } from '../pause';
 import { getSteerErrorCode, isDefiniteSteerRejection } from '../errors';
 

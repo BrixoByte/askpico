@@ -1,6 +1,6 @@
 import React, { memo, useMemo, useRef, useEffect } from 'react';
-import { strongDirection } from '@librechat/chat';
-import { PermissionTypes, Permissions, apiBaseUrl } from 'librechat-data-provider';
+import { strongDirection } from '@pico/chat';
+import { PermissionTypes, Permissions, apiBaseUrl } from 'pico-data-provider';
 import type { Element, ElementContent } from 'hast';
 import {
   handleDoubleClick,

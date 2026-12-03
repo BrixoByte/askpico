@@ -1,5 +1,5 @@
-import { Tools } from 'librechat-data-provider';
-import type { SearchResultData, TAttachment, ValidSource } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import type { SearchResultData, TAttachment, ValidSource } from 'pico-data-provider';
 
 /** Host of a result link, without the scheme or a leading `www.`. */
 export function getCleanDomain(url: string): string {

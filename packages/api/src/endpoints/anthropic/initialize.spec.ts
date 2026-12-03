@@ -1,4 +1,4 @@
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import type { AnthropicClientOptions } from '@librechat/agents';
 import type { BaseInitializeParams, ServerRequest } from '~/types';
 import { FINE_GRAINED_TOOL_STREAMING_BETA } from './helpers';

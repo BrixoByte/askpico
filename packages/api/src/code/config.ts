@@ -1,13 +1,13 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   CODE_ENVIRONMENT_MOVE_VERSION,
   CODE_ENVIRONMENT_TRANSITION_VERSION,
   CODE_WORKSPACE_RECOVERY_VERSION,
   CODE_WORKSPACE_INHERITANCE_VERSION,
   EModelEndpoint,
-} from 'librechat-data-provider';
-import type { TStartupConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type {
   AccessibleCodeEnvironmentConfiguration,
   CodeEnvironmentPrincipalContext,
@@ -238,7 +238,10 @@ export async function mergeAccessibleCodeEnvironments({
     const defaultIndex = mergedEnvironments.findIndex(
       (environment) =>
         isExecutableCodeEnvironment(environment) &&
-        (environment.owner !== 'principal' || !process.env.LIBRECHAT_CODE_BASEURL_STATEFUL?.trim()),
+        (environment.owner !== 'principal' ||
+          !(
+            process.env.PICO_CODE_BASEURL_STATEFUL || process.env.LIBRECHAT_CODE_BASEURL_STATEFUL
+          )?.trim()),
     );
     if (defaultIndex >= 0) {
       mergedEnvironments = mergedEnvironments.map((environment, index) =>

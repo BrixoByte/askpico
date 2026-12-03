@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import type { Artifact } from '~/common';
 import { fileToArtifact, TOOL_ARTIFACT_TYPES } from '~/utils/artifacts';
@@ -32,11 +32,11 @@ const mockShowToast = jest.fn();
 
 /* MorphIcon renders a single morphing <svg> with no per-icon class, so map
  * the lucide icon data it was handed back to a stable name instead. */
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const { createMorphIconMock } = jest.requireActual('~/../test/mockMorphIcon');
   const { Download, CircleCheckBig } = jest.requireActual('lucide');
   return {
-    ...jest.requireActual('@librechat/client'),
+    ...jest.requireActual('@pico/client'),
     useToastContext: () => ({ showToast: mockShowToast }),
     MorphIcon: createMorphIconMock([
       [Download, 'download'],

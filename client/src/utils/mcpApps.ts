@@ -6,14 +6,14 @@ import {
   MCP_APP_CSP_MAX_LENGTH,
   normalizeMCPAppCspDeclaration,
   resolveMCPAppCspLimits,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   CallToolResult,
   ListResourcesResult,
   ReadResourceResult,
   ListResourceTemplatesResult,
 } from '@modelcontextprotocol/sdk/types.js';
-import type { MCPAppCspLimits, TAttachment, UIResource } from 'librechat-data-provider';
+import type { MCPAppCspLimits, TAttachment, UIResource } from 'pico-data-provider';
 
 export type AppToolResult = {
   content: unknown[];

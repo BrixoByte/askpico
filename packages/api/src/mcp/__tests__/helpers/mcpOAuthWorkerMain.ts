@@ -12,8 +12,8 @@
 
 import mongoose from 'mongoose';
 import { createHash } from 'crypto';
-import { createMethods, createModels, decryptV2 } from '@librechat/data-schemas';
-import type { TokenMethods } from '@librechat/data-schemas';
+import { createMethods, createModels, decryptV2 } from '@pico/data-schemas';
+import type { TokenMethods } from '@pico/data-schemas';
 import type {
   MCPOAuthTokens,
   OAuthClientInformation,

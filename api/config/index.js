@@ -1,5 +1,5 @@
 const { EventSource } = require('eventsource');
-const { Time } = require('librechat-data-provider');
+const { Time } = require('pico-data-provider');
 const {
   mcpConfig,
   MCPManager,
@@ -7,7 +7,7 @@ const {
   evalKeyvRedisScript,
   MCPServersRegistry,
   OAuthReconnectionManager,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 global.EventSource = EventSource;
 

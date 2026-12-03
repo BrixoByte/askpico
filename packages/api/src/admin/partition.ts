@@ -1,5 +1,5 @@
-import { getTenantId, tenantStorage, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
-import type { ConfigRecord } from '@librechat/data-schemas';
+import { getTenantId, tenantStorage, SYSTEM_TENANT_ID } from '@pico/data-schemas';
+import type { ConfigRecord } from '@pico/data-schemas';
 
 /**
  * The tenant partitions the admin config API reads and judges in. The config store addresses

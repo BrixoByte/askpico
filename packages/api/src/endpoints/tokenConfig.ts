@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { Providers, EModelEndpoint, normalizeEndpointName } from 'librechat-data-provider';
-import type { TModelsConfig, TTokenConfigMap, TEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { Providers, EModelEndpoint, normalizeEndpointName } from 'pico-data-provider';
+import type { TModelsConfig, TTokenConfigMap, TEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { EndpointTokenConfig, ServerRequest } from '~/types';
 import type { RequestModelsConfigResult } from './config/service';

@@ -7,8 +7,8 @@
 
 import { Keyv } from 'keyv';
 import { inspect } from 'util';
-import { logger } from '@librechat/data-schemas';
-import type { TokenMethods } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { TokenMethods } from '@pico/data-schemas';
 import type { MCPOAuthTokens } from '~/mcp/oauth';
 import type { FlowLease } from '~/flow/manager';
 import {
@@ -42,7 +42,7 @@ function createBoundToken(
   });
 }
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),
@@ -1519,7 +1519,7 @@ describe('MCPTokenStorage', () => {
       'invalid_target',
       'access_denied',
     ])('handles permanent endpoint rejection %s', async (code) => {
-      const { logger } = await import('@librechat/data-schemas');
+      const { logger } = await import('@pico/data-schemas');
 
       await createBoundToken(store, {
         userId: 'u1',
@@ -1612,7 +1612,7 @@ describe('MCPTokenStorage', () => {
     });
 
     it('should return null and log warning on invalid_client when deleteTokens not provided', async () => {
-      const { logger } = await import('@librechat/data-schemas');
+      const { logger } = await import('@pico/data-schemas');
 
       await createBoundToken(store, {
         userId: 'u1',

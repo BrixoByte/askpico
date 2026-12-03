@@ -53,9 +53,9 @@ const {
   GenerationJobManager,
   isStopConfirmed,
   withToolCallPreviews,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys, EModelEndpoint } = require('librechat-data-provider');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys, EModelEndpoint } = require('pico-data-provider');
 const {
   createImportLimiters,
   validateConvoAccess,

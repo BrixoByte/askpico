@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
-import { SESSION_HINT_COOKIE, themeOwnerKey, formatSessionHint } from 'librechat-data-provider';
+import { SESSION_HINT_COOKIE, themeOwnerKey, formatSessionHint } from 'pico-data-provider';
 import type { Request, Response, NextFunction } from 'express';
 import { getOAuthCallbackUrl } from './url';
 import { isEnabled } from '~/utils/common';
@@ -50,6 +50,24 @@ export function shouldUseSecureCookie(): boolean {
   return isProduction && !isLocalhost;
 }
 
+/**
+ * Shared parent domain for the session cookies (for example `.askpico.app`), so the frontend
+ * host can read the session hint and send the refresh cookie to the API host. Unset means host-only.
+ */
+export function getCookieDomain(): string | undefined {
+  return process.env.COOKIE_DOMAIN?.trim() || undefined;
+}
+
+/** Clears an auth cookie on the same domain it was written to. Unset keeps host-only clears. */
+export function clearAuthCookie(res: Response, name: string): void {
+  const domain = getCookieDomain();
+  if (domain) {
+    res.clearCookie(name, { domain });
+    return;
+  }
+  res.clearCookie(name);
+}
+
 export const REFRESH_TOKEN_COOKIE = 'refreshToken';
 export const TOKEN_PROVIDER_COOKIE = 'token_provider';
 export const OPENID_USER_ID_COOKIE = 'openid_user_id';
@@ -66,6 +84,7 @@ export const OPENID_USER_ID_COOKIE = 'openid_user_id';
 export function setRefreshTokenCookie(res: Response, refreshToken: string, expires: Date): void {
   res.cookie(REFRESH_TOKEN_COOKIE, refreshToken, {
     expires,
+    domain: getCookieDomain(),
     httpOnly: true,
     secure: shouldUseSecureCookie(),
     sameSite: 'strict',
@@ -88,12 +107,13 @@ export function setSessionHintCookie(
   { userId, tenantId }: SessionHintOwner,
 ): void {
   if (!userId) {
-    res.clearCookie(SESSION_HINT_COOKIE);
+    clearAuthCookie(res, SESSION_HINT_COOKIE);
     return;
   }
   const owner = themeOwnerKey(userId.toString(), tenantId);
   res.cookie(SESSION_HINT_COOKIE, formatSessionHint({ expires: expires.getTime(), owner }), {
     expires,
+    domain: getCookieDomain(),
     secure: shouldUseSecureCookie(),
     sameSite: 'strict',
   });
@@ -115,6 +135,7 @@ export function setLocalSessionCookies(
   setRefreshTokenCookie(res, refreshToken, expires);
   res.cookie(TOKEN_PROVIDER_COOKIE, 'librechat', {
     expires,
+    domain: getCookieDomain(),
     httpOnly: true,
     secure: shouldUseSecureCookie(),
     sameSite: 'strict',
@@ -124,7 +145,7 @@ export function setLocalSessionCookies(
 
 /** Retires the readable session hint when a request proves there is no session to vouch for. */
 export function clearSessionHintCookie(res: Response): void {
-  res.clearCookie(SESSION_HINT_COOKIE);
+  clearAuthCookie(res, SESSION_HINT_COOKIE);
 }
 
 export interface OpenIDMarkerCookieOptions {
@@ -151,6 +172,7 @@ export function setOpenIDMarkerCookies(
 ): void {
   const cookieOptions = {
     expires,
+    domain: getCookieDomain(),
     httpOnly: true,
     secure: shouldUseSecureCookie(),
     sameSite: 'strict' as const,

@@ -1,9 +1,9 @@
 import { MemoryRouter } from 'react-router-dom';
 import { RecoilRoot, useRecoilValue } from 'recoil';
-import { bindingDisplayString, bindingToString } from '@librechat/chat';
+import { bindingDisplayString, bindingToString } from '@pico/chat';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, act, cleanup, renderHook, fireEvent, screen } from '@testing-library/react';
-import type { SettingDefinition, TConversation } from 'librechat-data-provider';
+import type { SettingDefinition, TConversation } from 'pico-data-provider';
 import type { MutableSnapshot } from 'recoil';
 import type { ReactNode } from 'react';
 import type * as ReasoningModule from '~/components/Chat/Input/Reasoning';
@@ -55,8 +55,8 @@ jest.mock('~/Providers', () => ({
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useReducedMotion: () => true,
   reachRow: (row?: Element | null) => mockReachRow(row),
 }));

@@ -1,4 +1,4 @@
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import type { useLocalize } from '~/hooks';
 import { presentPullRequest } from './status';
 

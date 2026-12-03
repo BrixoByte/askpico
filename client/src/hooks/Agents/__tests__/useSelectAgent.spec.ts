@@ -1,6 +1,6 @@
+import { EModelEndpoint } from 'pico-data-provider';
 import { renderHook, act } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { Agent, TAgentsMap, TConversation } from 'librechat-data-provider';
+import type { Agent, TAgentsMap, TConversation } from 'pico-data-provider';
 
 const mockNewConversation = jest.fn();
 const mockFetchQuery = jest.fn();

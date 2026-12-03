@@ -1,5 +1,5 @@
 import React from 'react';
-import { PasskeyIcon, Spinner } from '@librechat/client';
+import { PasskeyIcon, Spinner } from '@pico/client';
 import { usePasskeySignIn } from '~/hooks/Auth/usePasskey';
 import { useLocalize } from '~/hooks';
 

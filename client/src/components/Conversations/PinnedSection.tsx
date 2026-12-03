@@ -1,8 +1,8 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { useDrag, useDragLayer, useDrop } from 'react-dnd';
-import { Skeleton, useMediaQuery, useToastContext, buttonVariants } from '@librechat/client';
-import type { TConversation, TEndpointsConfig } from 'librechat-data-provider';
+import { Skeleton, useMediaQuery, useToastContext, buttonVariants } from '@pico/client';
+import type { TConversation, TEndpointsConfig } from 'pico-data-provider';
 import type { DropTargetMonitor } from 'react-dnd';
 import type {
   SelectEndpointHandler,

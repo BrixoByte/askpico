@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
-import { Spinner, useToastContext } from '@librechat/client';
+import { Spinner, useToastContext } from '@pico/client';
 import { Check, Folder, FolderInput, FolderX } from 'lucide-react';
 import type * as t from '~/common';
 import { useAssignConversationToProjectMutation, useProjectsInfiniteQuery } from '~/data-provider';

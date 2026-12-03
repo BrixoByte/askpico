@@ -1,4 +1,4 @@
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import { ChevronDown } from 'lucide-react';
 import type { ReactNode, ReactElement } from 'react';
 

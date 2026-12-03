@@ -7,8 +7,8 @@ import {
   ContentTypes,
   ViolationTypes,
   EModelEndpoint,
-} from 'librechat-data-provider';
-import type { Agent, AgentDisplay, TConversation, TMessage } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, AgentDisplay, TConversation, TMessage } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import { AgentsMapContext } from '~/Providers/AgentsMapContext';
 import { MessageContext } from '~/Providers/MessageContext';
@@ -51,8 +51,8 @@ jest.mock('~/hooks', () => ({
   useHasAccess: ({ permission }: { permission: string }) => mockAccess[permission] === true,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   /** Mirrors the real hook's contract — a grid style plus a ref — without pulling `useMediaQuery`
    *  and its `matchMedia` dependency into a spec that asserts copy, not motion. */
   useExpandCollapse: (isExpanded: boolean) => ({

@@ -13,7 +13,7 @@ import {
   useLocalize,
   useToastContext,
   cn,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   Clock,
   Trash2,
@@ -26,7 +26,7 @@ import {
   TriangleAlert,
   MessageSquarePlus,
 } from 'lucide-react';
-import type { MenuItemProps } from '@librechat/client';
+import type { MenuItemProps } from '@pico/client';
 import type { NamedExoticComponent } from 'react';
 import type { SteeringControls } from '../../../react/steering/useSteering';
 import type { RestoreToComposer } from '../../../react/steer/restore';

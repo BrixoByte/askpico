@@ -7,7 +7,7 @@ const {
   getEndpointFileConfig,
   mergeFileConfig,
   resolveEndpointType,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   createAgentUploadLock,
   createAgentManagementCreateHandler,
@@ -20,7 +20,7 @@ const {
   mapAgentManagementError,
   restoreTenantContextFromReq,
   resolveToolRoleGrants,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   checkBan,
   configMiddleware,

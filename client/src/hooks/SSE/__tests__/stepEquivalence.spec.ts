@@ -2,21 +2,15 @@ import React from 'react';
 import { createHash } from 'crypto';
 import { RecoilRoot } from 'recoil';
 import { createStore, Provider } from 'jotai';
-import { useStepHandler } from '@librechat/chat/react';
+import { useStepHandler } from '@pico/chat/react';
 import { renderHook, act } from '@testing-library/react';
-import {
-  Constants,
-  StepTypes,
-  StepEvents,
-  ContentTypes,
-  ToolCallTypes,
-} from 'librechat-data-provider';
+import { Constants, StepTypes, StepEvents, ContentTypes, ToolCallTypes } from 'pico-data-provider';
 import {
   subagentProgressKey,
   subagentProgressByToolCallId,
   takeRegisteredSubagentProgressKeys,
   subagentParentStreamOpenByToolCallId,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   Agents,
   TMessage,
@@ -24,8 +18,8 @@ import type {
   PtcToolCallEvent,
   SubagentUpdateEvent,
   TMessageContentParts,
-} from 'librechat-data-provider';
-import type { StepEvent } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { StepEvent } from '@pico/chat';
 import { ptcTraceByToolCallId, ptcTraceKey } from '~/hooks/SSE/ptc';
 import { sandboxStartingByToolCallId } from '~/hooks/SSE/sandbox';
 

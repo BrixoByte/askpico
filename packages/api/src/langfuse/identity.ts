@@ -1,17 +1,17 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   LANGFUSE_TRACE_CONVERSATION_METADATA_FIELDS,
   LANGFUSE_TRACE_USER_METADATA_FIELDS,
   LANGFUSE_TRACE_USER_ID_FIELDS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   LangfuseTraceConversationMetadataField,
   LangfuseTraceUserMetadataField,
   LangfuseTraceUserIdField,
   LangfuseTraceConfig,
   DeepPartial,
-} from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import { normalizeString } from '~/utils/text';
 
 export type LangfuseTraceUser = Partial<Pick<IUser, LangfuseTraceUserMetadataField>>;

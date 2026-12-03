@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { Button, SquirclePlusIcon } from '@librechat/client';
+import { Button, SquirclePlusIcon } from '@pico/client';
 import CustomIcon from '~/components/ui/CustomIcon';
 import { useLocalize } from '~/hooks';
 

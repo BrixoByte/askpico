@@ -21,16 +21,16 @@ const mockLoggerWarn = jest.fn();
 const mockLoggerError = jest.fn();
 const mockGetTenantId = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { info: mockLoggerInfo, warn: mockLoggerWarn, error: mockLoggerError },
   getTenantId: (...args) => mockGetTenantId(...args),
   webSearchKeys: [],
 }));
 
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   return {
-    ...jest.requireActual('@librechat/api'),
+    ...jest.requireActual('@pico/api'),
     createEmailChangeService: jest.fn(() => ({
       requestEmailChange: jest.fn(),
       confirmEmailChange: jest.fn(),
@@ -63,11 +63,11 @@ jest.mock('@librechat/api', () => {
   };
 });
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   Tools: {},
   Constants: {
-    ...jest.requireActual('librechat-data-provider').Constants,
+    ...jest.requireActual('pico-data-provider').Constants,
     mcp_delimiter: '::',
     mcp_prefix: 'mcp_',
   },

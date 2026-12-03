@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { Constants, EModelEndpoint, ForkOptions } = require('librechat-data-provider');
-const { createModels, runAsSystem, tenantStorage } = require('@librechat/data-schemas');
+const { Constants, EModelEndpoint, ForkOptions } = require('pico-data-provider');
+const { createModels, runAsSystem, tenantStorage } = require('@pico/data-schemas');
 
 jest.mock('~/server/services/Config', () => ({
   getAppConfig: jest.fn().mockResolvedValue({ interfaceConfig: {} }),

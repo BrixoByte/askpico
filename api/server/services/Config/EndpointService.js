@@ -1,5 +1,5 @@
-const { isUserProvided, isEnabled } = require('@librechat/api');
-const { EModelEndpoint } = require('librechat-data-provider');
+const { isUserProvided, isEnabled } = require('@pico/api');
+const { EModelEndpoint } = require('pico-data-provider');
 const { generateConfig } = require('~/server/utils/handleText');
 
 const {

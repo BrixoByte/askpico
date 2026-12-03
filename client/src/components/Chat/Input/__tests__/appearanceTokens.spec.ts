@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const inputRoot = join(__dirname, '..');
 const packageRoot = join(__dirname, '../../../../../../packages/chat/src/components/composer');
-/** Composer modules live in `@librechat/chat` once they move; the rest are still app-side. */
+/** Composer modules live in `@pico/chat` once they move; the rest are still app-side. */
 const source = (file: string): string => {
   const moved = join(packageRoot, file);
   return readFileSync(existsSync(moved) ? moved : join(inputRoot, file), 'utf8');

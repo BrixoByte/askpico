@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import type { AgentChannel } from 'librechat-data-provider';
+import type { AgentChannel } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import { applyTenantIsolation } from './plugins/tenantIsolation';
 

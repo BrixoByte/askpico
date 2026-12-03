@@ -1,7 +1,7 @@
 import { createHash } from 'crypto';
-import { logger, getTenantId, tenantStorage } from '@librechat/data-schemas';
+import { logger, getTenantId, tenantStorage } from '@pico/data-schemas';
 import type { OAuthClientInformation } from '@modelcontextprotocol/sdk/shared/auth.js';
-import type { TokenMethods, TenantContext } from '@librechat/data-schemas';
+import type { TokenMethods, TenantContext } from '@pico/data-schemas';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type {
   MCPOAuthTokens,

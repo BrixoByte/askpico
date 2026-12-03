@@ -1,5 +1,5 @@
 const express = require('express');
-const { createSkillManagementHandlers, mapAgentManagementError } = require('@librechat/api');
+const { createSkillManagementHandlers, mapAgentManagementError } = require('@pico/api');
 const { createFileLimiters } = require('~/server/middleware/limiters/uploadLimiters');
 const { maybeRunGitHubSkillSyncForRequest } = require('~/server/services/Skills/sync');
 const { checkBan, configMiddleware, requireTermsAcceptance } = require('~/server/middleware');

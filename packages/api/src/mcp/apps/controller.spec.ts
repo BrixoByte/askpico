@@ -1,7 +1,7 @@
 import { EventEmitter } from 'events';
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
-import type { MCPOptions } from 'librechat-data-provider';
 import type { RequestHandler, Response } from 'express';
+import type { MCPOptions } from 'pico-data-provider';
 import type { MCPAppsControllerDependencies } from './controller';
 import type { MCPAppsProxyManager } from '../apps';
 import { createMCPAppsController } from './controller';

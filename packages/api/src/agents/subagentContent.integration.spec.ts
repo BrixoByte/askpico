@@ -3,8 +3,8 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { createHash, randomUUID } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
-import type { AllMethods, IMessage, SubagentContentScope } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
+import type { AllMethods, IMessage, SubagentContentScope } from '@pico/data-schemas';
 import type { SubagentTaskRuntime, SubagentUpdateEvent } from '@librechat/agents';
 import type { ServerRequest } from '~/types';
 import {

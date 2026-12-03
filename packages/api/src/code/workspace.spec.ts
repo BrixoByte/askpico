@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { codeEnvironmentAdmissionSchema } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { codeEnvironmentAdmissionSchema } from 'pico-data-provider';
 import type { WorkspaceToolRequest } from './workspace';
 import type { CodeBridgeFetch } from './bridge';
 import {

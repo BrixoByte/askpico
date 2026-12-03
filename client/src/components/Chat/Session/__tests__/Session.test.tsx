@@ -3,9 +3,9 @@ import { RecoilRoot } from 'recoil';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor, within } from '@testing-library/react';
-import { ContentTypes, QueryKeys, dataService } from 'librechat-data-provider';
-import { activeSubagentPanel, ParentSubagentsProvider } from '@librechat/chat/react';
-import type { ParentSubagentSummary, BackgroundTaskIndex, TMessage } from 'librechat-data-provider';
+import { ContentTypes, QueryKeys, dataService } from 'pico-data-provider';
+import { activeSubagentPanel, ParentSubagentsProvider } from '@pico/chat/react';
+import type { ParentSubagentSummary, BackgroundTaskIndex, TMessage } from 'pico-data-provider';
 import type { JotaiStore } from 'test/harness';
 import {
   sessionRailOpen,
@@ -21,15 +21,14 @@ import Session from '../Session';
 
 const mockSheet = { current: false };
 
-jest.mock('librechat-data-provider', () => {
-  const actual =
-    jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 
 const mockTailPart = jest.fn<unknown, [string, boolean]>(() => null);
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   /** The thread followers need the stream host; what they read is the chat package's to test. */
   useThreadTailPart: (threadId: string, live: boolean) => mockTailPart(threadId, live),
 }));

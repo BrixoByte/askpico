@@ -11,7 +11,7 @@ import type {
   TForkConvoRequest,
   TUpdateFeedbackRequest,
   TUpdateFeedbackResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Dispatch, ReactNode, MouseEvent, RefObject, SetStateAction } from 'react';
 import type { WakeupDisplay } from '../../core/parts/wakeup';
 import type { TAskFunction } from '../../core';
@@ -183,7 +183,7 @@ export type MessageAudioProps = {
  * unconditionally, and a host stays the same object for the life of the tree it wraps.
  *
  * It is an interface so an app can declare members of rows it has not handed to this package
- * yet, by augmenting `@librechat/chat/react`.
+ * yet, by augmenting `@pico/chat/react`.
  */
 export interface MessagesHost {
   /** The viewer's clock preference as `hour12`; `undefined` follows the locale's convention. */

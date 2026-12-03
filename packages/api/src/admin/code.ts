@@ -1,6 +1,6 @@
-import { EModelEndpoint, isSecureCodeEnvironmentControlURL } from 'librechat-data-provider';
+import { EModelEndpoint, isSecureCodeEnvironmentControlURL } from 'pico-data-provider';
 
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { GetAppConfigOptions } from '~/app/service';
 import type { ServerRequest } from '~/types/http';

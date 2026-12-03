@@ -2,10 +2,10 @@ import { Provider } from 'jotai';
 import download from 'downloadjs';
 import exportFromJSON from 'export-from-json';
 import { act, renderHook } from '@testing-library/react';
+import { Constants, QueryKeys } from 'pico-data-provider';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { Constants, QueryKeys } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import useExportConversation from '../useExportConversation';
 
@@ -14,8 +14,8 @@ const mockShowToast = jest.fn();
 const mockCaptureScreenshot = jest.fn();
 const mockScreenshotRef = { current: document.createElement('div') };
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -24,8 +24,8 @@ jest.mock('librechat-data-provider', () => {
     },
   };
 });
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));

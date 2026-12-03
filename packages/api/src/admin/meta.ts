@@ -1,4 +1,4 @@
-import { getConfigMergeRules } from '@librechat/data-schemas';
+import { getConfigMergeRules } from '@pico/data-schemas';
 import {
   Constants,
   configSchema,
@@ -12,8 +12,8 @@ import {
   BASE_PRINCIPAL_CONFIG_SECTIONS,
   DEFAULT_CATALOG_MODELS_TTL_MS,
   RUNTIME_CONFIG_INTERFACE_FIELDS,
-} from 'librechat-data-provider';
-import type { AppConfig, AdminConfigFeatures, AdminConfigMeta } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig, AdminConfigFeatures, AdminConfigMeta } from '@pico/data-schemas';
 import { RENAME_HINT_PATHS, getConfigSecretRules } from './secrets';
 
 /**

@@ -1,4 +1,4 @@
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import SharePrompt from '../dialogs/SharePrompt';
 import UsePromptButton from './UsePromptButton';
 

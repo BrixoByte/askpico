@@ -1,4 +1,4 @@
-import type { MCPOptions } from 'librechat-data-provider';
+import type { MCPOptions } from 'pico-data-provider';
 import { MCPApiKeyReentryRequiredError } from '~/mcp/errors';
 import { getChangedApiKeyBindingFields } from './binding';
 

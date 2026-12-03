@@ -1,4 +1,4 @@
-import { SystemCapabilities } from '@librechat/data-schemas';
+import { SystemCapabilities } from '@pico/data-schemas';
 import {
   AssistantIdValidationError,
   getAssistantErrorStatus,

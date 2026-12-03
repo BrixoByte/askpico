@@ -4,9 +4,9 @@ jest.mock('~/admin/secrets', () => ({
   ),
 }));
 
-import { tenantStorage } from '@librechat/data-schemas';
-import type { AppConfig, IConfig } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { tenantStorage } from '@pico/data-schemas';
+import type { AppConfig, IConfig } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { LangfuseSourceGroup } from './promptSync';
 import {
   readStoredLangfuse,

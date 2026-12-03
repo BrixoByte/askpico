@@ -12,8 +12,8 @@ const passport = require('passport');
 const compression = require('compression');
 const cookieParser = require('cookie-parser');
 const mongoSanitize = require('express-mongo-sanitize');
-const { logger, runAsSystem, createRoleChangeSource } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+const { logger, runAsSystem, createRoleChangeSource } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const getLogStores = require('~/cache/getLogStores');
 const {
   isEnabled,
@@ -32,6 +32,7 @@ const {
   excludeRumBodyParser,
   GenerationJobManager,
   QUERY_DEVTOOLS_HEADER,
+  LEGACY_QUERY_DEVTOOLS_HEADER,
   createStreamServices,
   agentStartupIngressMiddleware,
   agentStartupTelemetryMiddleware,
@@ -78,7 +79,10 @@ const {
   createSdkFileHost,
   createRequestSanitizer,
   reportEndpointOverrides,
-} = require('@librechat/api');
+  createCorsOptions,
+  injectApiOrigin,
+  rootStatusHandler,
+} = require('@pico/api');
 const { connectDb, indexSync } = require('~/db');
 const {
   updateAccessPermissions,
@@ -139,9 +143,10 @@ const host = HOST || 'localhost';
 const trusted_proxy = Number(TRUST_PROXY) || 1; /* trust first proxy by default */
 
 const app = express();
+app.disable('x-powered-by');
 app.locals.codeApiUploadRegistry = createCodeApiUploadRegistry();
 let serverReady = false;
-/** @type {import('@librechat/api').ScheduleEngineState} */
+/** @type {import('@pico/api').ScheduleEngineState} */
 let scheduleEngineState = 'starting';
 
 const SERVER_NOT_READY_CODE = 'SERVER_NOT_READY';
@@ -334,67 +339,78 @@ const startServer = async () => {
    * startup checks have applied `rateLimits` from librechat.yaml. */
   const routes = require('./routes');
 
-  const indexPath = path.join(appConfig.paths.dist, 'index.html');
-  let indexHTML = fs.readFileSync(indexPath, 'utf8');
+  const serveFrontend =
+    !process.env.SERVE_FRONTEND?.trim() || isEnabled(process.env.SERVE_FRONTEND);
 
-  // In order to provide support to serving the application in a sub-directory
-  // We need to update the base href if the DOMAIN_CLIENT is specified and not the root path
-  if (process.env.DOMAIN_CLIENT) {
-    const clientUrl = new URL(process.env.DOMAIN_CLIENT);
-    const baseHref = clientUrl.pathname.endsWith('/')
-      ? clientUrl.pathname
-      : `${clientUrl.pathname}/`;
-    if (baseHref !== '/') {
-      logger.info(`Setting base href to ${baseHref}`);
-      indexHTML = indexHTML.replace(/base href="\/"/, `base href="${baseHref}"`);
+  let sendIndexHtml;
+  if (serveFrontend) {
+    const indexPath = path.join(appConfig.paths.dist, 'index.html');
+    let indexHTML = fs.readFileSync(indexPath, 'utf8');
+
+    // In order to provide support to serving the application in a sub-directory
+    // We need to update the base href if the DOMAIN_CLIENT is specified and not the root path
+    if (process.env.DOMAIN_CLIENT) {
+      const clientUrl = new URL(process.env.DOMAIN_CLIENT);
+      const baseHref = clientUrl.pathname.endsWith('/')
+        ? clientUrl.pathname
+        : `${clientUrl.pathname}/`;
+      if (baseHref !== '/') {
+        logger.info(`Setting base href to ${baseHref}`);
+        indexHTML = indexHTML.replace(/base href="\/"/, `base href="${baseHref}"`);
+      }
     }
-  }
+    indexHTML = injectApiOrigin(indexHTML, process.env.API_ORIGIN);
 
-  /* The composer lays out against whether a footer bar sits beneath it, and
-     `/api/config` answers that only after it has painted. One shell serves every
-     request, before there is a caller whose overrides could be resolved, so the
-     answer is the deployment's base configuration; `/api/config` resolves the
-     caller's and the client prefers it. */
-  indexHTML = injectConfiguredFooterBootstrap(indexHTML, {
-    customFooter: process.env.CUSTOM_FOOTER,
-    landingFooter: appConfig?.interfaceConfig?.landingFooter,
-  });
+    /* The composer lays out against whether a footer bar sits beneath it, and
+       `/api/config` answers that only after it has painted. One shell serves every
+       request, before there is a caller whose overrides could be resolved, so the
+       answer is the deployment's base configuration; `/api/config` resolves the
+       caller's and the client prefers it. */
+    indexHTML = injectConfiguredFooterBootstrap(indexHTML, {
+      customFooter: process.env.CUSTOM_FOOTER,
+      landingFooter: appConfig?.interfaceConfig?.landingFooter,
+    });
 
-  indexHTML = injectColorModeHandoff(indexHTML, appConfig.interfaceConfig?.colorModeFromUrl);
-  const indexShell = createDeploymentThemeShell(
-    indexHTML,
-    appConfig.interfaceConfig?.theme,
-    readBundledThemeBoot(appConfig.paths.dist),
-  );
-
-  const cspPolicy = createCspPolicy();
-  const shellCache = shellCacheHeaders(cspPolicy != null);
-
-  const sendIndexHtml = (req, res) => {
-    res.set(shellCache);
-    res.vary(QUERY_DEVTOOLS_HEADER);
-
-    const lang = req.cookies.lang || req.headers['accept-language']?.split(',')[0] || 'en-US';
-    const saneLang = escapeHtmlAttribute(lang);
-    let updatedIndexHtml = indexShell(req, res).replace(
-      /lang="en-US"/g,
-      () => `lang="${saneLang}"`,
+    indexHTML = injectColorModeHandoff(indexHTML, appConfig.interfaceConfig?.colorModeFromUrl);
+    const indexShell = createDeploymentThemeShell(
+      indexHTML,
+      appConfig.interfaceConfig?.theme,
+      readBundledThemeBoot(appConfig.paths.dist),
     );
-    updatedIndexHtml = maybeInjectQueryDevtoolsBootstrap(updatedIndexHtml, req);
 
-    /* Nonce last: every injected script above must be stamped too. */
-    if (cspPolicy) {
-      const csp = issueCsp(cspPolicy);
-      res.set(csp.headerName, csp.headerValue);
-      updatedIndexHtml = applyCspNonce(updatedIndexHtml, csp.nonce);
-    }
+    const cspPolicy = createCspPolicy();
+    const shellCache = shellCacheHeaders(cspPolicy != null);
 
-    res.type('html');
-    res.send(updatedIndexHtml);
-  };
+    sendIndexHtml = (req, res) => {
+      res.set(shellCache);
+      res.vary(QUERY_DEVTOOLS_HEADER);
+      res.vary(LEGACY_QUERY_DEVTOOLS_HEADER);
+
+      const lang = req.cookies.lang || req.headers['accept-language']?.split(',')[0] || 'en-US';
+      const saneLang = escapeHtmlAttribute(lang);
+      let updatedIndexHtml = indexShell(req, res).replace(
+        /lang="en-US"/g,
+        () => `lang="${saneLang}"`,
+      );
+      updatedIndexHtml = maybeInjectQueryDevtoolsBootstrap(updatedIndexHtml, req);
+
+      /* Nonce last: every injected script above must be stamped too. */
+      if (cspPolicy) {
+        const csp = issueCsp(cspPolicy);
+        res.set(csp.headerName, csp.headerValue);
+        updatedIndexHtml = applyCspNonce(updatedIndexHtml, csp.nonce);
+      }
+
+      res.type('html');
+      res.send(updatedIndexHtml);
+    };
+  }
 
   app.get('/health', (_req, res) => res.status(200).send('OK'));
   app.get('/livez', (_req, res) => res.status(200).send('OK'));
+  if (!serveFrontend) {
+    app.get('/', rootStatusHandler);
+  }
   app.get(
     '/readyz',
     createReadinessHandler(() => serverReady, {
@@ -427,7 +443,7 @@ const startServer = async () => {
   });
 
   app.use(createRequestSanitizer(mongoSanitize));
-  app.use(cors());
+  app.use(cors(createCorsOptions(process.env.CORS_ORIGINS)));
   app.use(cookieParser());
 
   if (!isEnabled(DISABLE_COMPRESSION)) {
@@ -436,10 +452,12 @@ const startServer = async () => {
     console.warn('Response compression has been disabled via DISABLE_COMPRESSION.');
   }
 
-  app.get('/index.html', sendIndexHtml);
-  app.use(staticCache(appConfig.paths.dist));
-  app.use(staticCache(appConfig.paths.fonts));
-  app.use(staticCache(appConfig.paths.assets));
+  if (serveFrontend) {
+    app.get('/index.html', sendIndexHtml);
+    app.use(staticCache(appConfig.paths.dist));
+    app.use(staticCache(appConfig.paths.fonts));
+    app.use(staticCache(appConfig.paths.assets));
+  }
 
   if (telemetry.enabled) {
     app.use(telemetry.telemetryMiddleware);
@@ -533,7 +551,9 @@ const startServer = async () => {
   app.use('/api', apiNotFound);
 
   /** SPA fallback - serve index.html for all unmatched routes */
-  app.use(createSpaFallback(sendIndexHtml));
+  if (serveFrontend) {
+    app.use(createSpaFallback(sendIndexHtml));
+  }
 
   /** Record trace errors before the final error controller. */
   if (telemetry.enabled) {

@@ -3,9 +3,9 @@ const { createHash } = require('node:crypto');
 // Configurable file size limit for tests - use a getter so it can be changed per test
 const fileSizeLimitConfig = { value: 20 * 1024 * 1024 }; // Default 20MB
 
-// Mock librechat-data-provider with configurable file size limit
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+// Mock pico-data-provider with configurable file size limit
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     mergeFileConfig: jest.fn((config) => {
@@ -31,14 +31,14 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-const { ErrorTypes, FileContext, ResourceType } = require('librechat-data-provider');
+const { ErrorTypes, FileContext, ResourceType } = require('pico-data-provider');
 
 // Mock uuid
 jest.mock('uuid', () => ({
   v4: jest.fn(() => 'mock-uuid-1234'),
 }));
 
-// Mock axios — process.js now uses createAxiosInstance() from @librechat/api
+// Mock axios — process.js now uses createAxiosInstance() from @pico/api
 const mockAxios = jest.fn();
 mockAxios.post = jest.fn();
 mockAxios.isAxiosError = jest.fn(() => false);
@@ -64,18 +64,18 @@ const mockParseSandboxImageChunk = jest.fn((response) => response);
 /* Pass-through `withTimeout`: tests don't drive timeouts here (those live
  * in promise.spec.ts and the finalizePreview unit tests below). */
 const passthroughWithTimeout = async (promise) => promise;
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   return {
-    withFileProvisioning: jest.requireActual('@librechat/api').withFileProvisioning,
-    confirmFileProvision: jest.requireActual('@librechat/api').confirmFileProvision,
-    processCodeOutput: jest.requireActual('@librechat/api').processCodeOutput,
-    createSandboxTextReader: jest.requireActual('@librechat/api').createSandboxTextReader,
+    withFileProvisioning: jest.requireActual('@pico/api').withFileProvisioning,
+    confirmFileProvision: jest.requireActual('@pico/api').confirmFileProvision,
+    processCodeOutput: jest.requireActual('@pico/api').processCodeOutput,
+    createSandboxTextReader: jest.requireActual('@pico/api').createSandboxTextReader,
     prepareCodeOutputBufferForInspection:
-      jest.requireActual('@librechat/api').prepareCodeOutputBufferForInspection,
-    getCodeFileContextLine: jest.requireActual('@librechat/api').getCodeFileContextLine,
-    appendCodeFileContextLine: jest.requireActual('@librechat/api').appendCodeFileContextLine,
-    createCodeReuploadFailures: jest.requireActual('@librechat/api').createCodeReuploadFailures,
-    openCodeFileSource: jest.requireActual('@librechat/api').openCodeFileSource,
+      jest.requireActual('@pico/api').prepareCodeOutputBufferForInspection,
+    getCodeFileContextLine: jest.requireActual('@pico/api').getCodeFileContextLine,
+    appendCodeFileContextLine: jest.requireActual('@pico/api').appendCodeFileContextLine,
+    createCodeReuploadFailures: jest.requireActual('@pico/api').createCodeReuploadFailures,
+    openCodeFileSource: jest.requireActual('@pico/api').openCodeFileSource,
     resolveDownloadPath: (file) => file.storageKey || file.filepath,
     logAxiosError: jest.fn(),
     /* Behaviourally identical to the real predicate in
@@ -192,16 +192,16 @@ jest.mock('@librechat/api', () => {
       if (version != null) params.set('version', String(version));
       return `?${params.toString()}`;
     }),
-    codeServerHttpAgent: jest.requireActual('@librechat/api').codeServerHttpAgent,
-    codeServerHttpsAgent: jest.requireActual('@librechat/api').codeServerHttpsAgent,
-    selectCodeFiles: jest.requireActual('@librechat/api').selectCodeFiles,
-    getCodeFileInfo: jest.requireActual('@librechat/api').getCodeFileInfo,
-    createCodeFileUploadRef: jest.requireActual('@librechat/api').createCodeFileUploadRef,
-    checkCodeFileActive: jest.requireActual('@librechat/api').checkCodeFileActive,
+    codeServerHttpAgent: jest.requireActual('@pico/api').codeServerHttpAgent,
+    codeServerHttpsAgent: jest.requireActual('@pico/api').codeServerHttpsAgent,
+    selectCodeFiles: jest.requireActual('@pico/api').selectCodeFiles,
+    getCodeFileInfo: jest.requireActual('@pico/api').getCodeFileInfo,
+    createCodeFileUploadRef: jest.requireActual('@pico/api').createCodeFileUploadRef,
+    checkCodeFileActive: jest.requireActual('@pico/api').checkCodeFileActive,
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
     debug: jest.fn(),
@@ -272,13 +272,13 @@ const { getRetentionExpiry } = require('~/server/services/Files/retention');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { convertImage } = require('~/server/services/Files/images/convert');
 const { determineFileType } = require('~/server/utils');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   codeServerHttpAgent,
   codeServerHttpsAgent,
   getCodeApiAuthHeaders,
   getStorageMetadata,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const {
   processCodeOutput,
@@ -319,7 +319,7 @@ describe('Code Process', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockProvisionRecovery = jest.requireActual('@librechat/api').createFileProvisionRecovery();
+    mockProvisionRecovery = jest.requireActual('@pico/api').createFileProvisionRecovery();
     mockAcquireFileProvision.mockReset().mockResolvedValue(true);
     mockReleaseFileProvision.mockReset().mockResolvedValue(true);
     mockCommitFileProvision
@@ -576,7 +576,7 @@ describe('Code Process', () => {
     });
 
     it('cleans a stored publication attempt when classification fails before metadata commit', async () => {
-      const { createRunArtifactPublisher } = jest.requireActual('@librechat/api');
+      const { createRunArtifactPublisher } = jest.requireActual('@pico/api');
       const discard = jest.fn(async () => undefined);
       const publishRunArtifactFile = jest.fn();
       mockClassifyCodeArtifact.mockImplementationOnce(() => {
@@ -610,7 +610,7 @@ describe('Code Process', () => {
     });
 
     it('cleans a generated image cancelled after conversion without publishing it', async () => {
-      const { createRunArtifactPublisher } = jest.requireActual('@librechat/api');
+      const { createRunArtifactPublisher } = jest.requireActual('@pico/api');
       const controller = new AbortController();
       const discard = jest.fn(async () => undefined);
       const publishRunArtifactFile = jest.fn();
@@ -943,7 +943,7 @@ describe('Code Process', () => {
         const mockSaveBuffer = jest.fn().mockResolvedValue('/uploads/saved.bin');
         getStrategyFunctions.mockReturnValue({ saveBuffer: mockSaveBuffer });
 
-        const flattenSpy = require('@librechat/api').flattenArtifactPath;
+        const flattenSpy = require('@pico/api').flattenArtifactPath;
         flattenSpy.mockClear();
 
         await processCodeOutput({ ...baseParams, name: 'a/b/c.csv' });
@@ -2366,14 +2366,14 @@ describe('Code Process', () => {
 
     describe('complete text for ranged reads', () => {
       beforeEach(() => {
-        const actual = jest.requireActual('@librechat/api');
-        require('@librechat/api').readWindowedSandboxImage.mockImplementation(
+        const actual = jest.requireActual('@pico/api');
+        require('@pico/api').readWindowedSandboxImage.mockImplementation(
           actual.readWindowedSandboxImage,
         );
         mockParseSandboxImageChunk.mockImplementation(actual.parseSandboxImageChunk);
       });
       afterEach(() => {
-        require('@librechat/api').readWindowedSandboxImage.mockImplementation(({ readChunk }) =>
+        require('@pico/api').readWindowedSandboxImage.mockImplementation(({ readChunk }) =>
           readChunk({ code: 'read-one-window' }),
         );
         mockParseSandboxImageChunk.mockImplementation((response) => response);
@@ -2414,8 +2414,8 @@ describe('Code Process', () => {
       }
 
       it('retrieves the complete 900-line text before the handler selects line 850', async () => {
-        const actual = jest.requireActual('@librechat/api');
-        const { readWindowedSandboxImage } = require('@librechat/api');
+        const actual = jest.requireActual('@pico/api');
+        const { readWindowedSandboxImage } = require('@pico/api');
         readWindowedSandboxImage.mockImplementationOnce(actual.readWindowedSandboxImage);
         mockParseSandboxImageChunk.mockImplementation(actual.parseSandboxImageChunk);
         mockAxios.mockImplementation(async ({ data }) => cappedExecResponse(data.code));
@@ -2448,7 +2448,7 @@ describe('Code Process', () => {
         expect(page.content).toContain('start_line 851');
       });
       it('still filters protected text beyond the stdout prefix before serving a clean range', async () => {
-        const actual = jest.requireActual('@librechat/api');
+        const actual = jest.requireActual('@pico/api');
         const content = fullText + '\nPROTECTED-TAIL';
         mockAxios.mockImplementation(async ({ data }) => cappedExecResponse(data.code, content));
         const handler = actual.createToolExecuteHandler({
@@ -2605,7 +2605,7 @@ describe('Code Process', () => {
       });
 
       it('rethrows axios transport errors after logging via logAxiosError', async () => {
-        const { logAxiosError } = require('@librechat/api');
+        const { logAxiosError } = require('@pico/api');
         const transportError = Object.assign(new Error('connect ECONNREFUSED'), {
           code: 'ECONNREFUSED',
         });
@@ -2628,7 +2628,7 @@ describe('Code Process', () => {
        * `logAxiosError` rendered the sandbox's own stderr as "An error occurred
        * while setting up the request", which reads as a transport fault. */
       it('logs an absent path at debug, not through the error-level axios logger', async () => {
-        const { logAxiosError } = require('@librechat/api');
+        const { logAxiosError } = require('@pico/api');
         mockAxios.mockResolvedValueOnce({
           data: { stdout: '', stderr: 'cat: /mnt/data/SKILL.md: No such file or directory\n' },
         });
@@ -2643,7 +2643,7 @@ describe('Code Process', () => {
       });
 
       it('still reports a non-missing sandbox read failure at error level', async () => {
-        const { logAxiosError } = require('@librechat/api');
+        const { logAxiosError } = require('@pico/api');
         mockAxios.mockResolvedValueOnce({
           data: { stdout: '', stderr: 'cat: /mnt/data/x.txt: Permission denied\n' },
         });
@@ -2968,7 +2968,7 @@ describe('Code Process', () => {
     it.each(['primer', 'callback'])(
       'recovers a %s upload through the other producer while provisioning an independent file',
       async (first) => {
-        const { createProvisionFilesCallback } = jest.requireActual('@librechat/api');
+        const { createProvisionFilesCallback } = jest.requireActual('@pico/api');
         const { getFileStorage } = require('~/server/services/Files/operations');
         const dbFile = claimedFile();
         const independent = {
@@ -3120,7 +3120,7 @@ describe('Code Process', () => {
         signal: controller.signal,
       });
 
-      const { withCodeApiUploadRecovery } = require('@librechat/api');
+      const { withCodeApiUploadRecovery } = require('@pico/api');
       expect(withCodeApiUploadRecovery).toHaveBeenCalledWith(
         expect.objectContaining({ signal: controller.signal }),
       );
@@ -4307,7 +4307,7 @@ describe('Code Process', () => {
       });
       expect(call.headers['X-CodeAPI-Expected-Profile']).toBe('stateful');
       expect(call.signal).toBe(controller.signal);
-      const { withCodeApiRateLimit } = require('@librechat/api');
+      const { withCodeApiRateLimit } = require('@pico/api');
       expect(withCodeApiRateLimit).toHaveBeenCalledWith(
         expect.objectContaining({ signal: controller.signal }),
       );
@@ -4345,7 +4345,7 @@ describe('Code Process', () => {
     });
 
     it('logs and rethrows a transport failure', async () => {
-      const { logAxiosError } = require('@librechat/api');
+      const { logAxiosError } = require('@pico/api');
       mockAxios.mockRejectedValue(new Error('codeapi unreachable'));
 
       await expect(readSandboxImage({ file_path: '/mnt/data/x.png' })).rejects.toThrow(

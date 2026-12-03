@@ -31,8 +31,8 @@
  * @module packages/api/src/agents/selection
  */
 
-import { logger } from '@librechat/data-schemas';
-import type { AgentToolOptions } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { AgentToolOptions } from 'pico-data-provider';
 
 /**
  * Reserved `tool_options` key holding a synthesized selection's default for

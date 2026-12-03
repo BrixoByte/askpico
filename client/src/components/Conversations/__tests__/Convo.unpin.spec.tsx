@@ -1,15 +1,15 @@
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import { PULL_REQUEST_BATCH_VERSION as mockBatchVersion } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { PULL_REQUEST_BATCH_VERSION as mockBatchVersion } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 
 type PinVariables = { conversationId: string; pinned: boolean };
 type PinOptions = { onSuccess?: () => void; onError?: () => void };
 
 const pinCalls: Array<{ variables: PinVariables; options?: PinOptions }> = [];
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useMediaQuery: () => false,
   useRemScale: () => 1,
   useToastContext: () => ({ showToast: jest.fn() }),

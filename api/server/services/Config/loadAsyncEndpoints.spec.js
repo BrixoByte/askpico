@@ -1,3 +1,5 @@
+const path = require('path');
+
 const mockAccess = jest.fn();
 const mockLoadServiceKey = jest.fn();
 const mockIsUserProvided = jest.fn((value) => value === 'user_provided');
@@ -21,17 +23,17 @@ function mockDependencies() {
     access: mockAccess,
   }));
 
-  mockOptionalModule('@librechat/api', () => ({
+  mockOptionalModule('@pico/api', () => ({
     isEnabled: (value) => value === true || value === 'true' || value === '1',
     isUserProvided: mockIsUserProvided,
     isServiceKeyAvailable: mockLoadServiceKey,
   }));
 
-  mockOptionalModule('@librechat/data-schemas', () => ({
+  mockOptionalModule('@pico/data-schemas', () => ({
     logger: mockLogger,
   }));
 
-  mockOptionalModule('librechat-data-provider', () => ({
+  mockOptionalModule('pico-data-provider', () => ({
     EModelEndpoint: {
       agents: 'agents',
       anthropic: 'anthropic',
@@ -89,7 +91,9 @@ describe('loadAsyncEndpoints', () => {
     const result = await loadAsyncEndpoints();
 
     expect(result).toEqual({ google: { userProvide: false } });
-    expect(mockLoadServiceKey).toHaveBeenCalledWith(expect.stringContaining('api/data/auth.json'));
+    expect(mockLoadServiceKey).toHaveBeenCalledWith(
+      expect.stringContaining(path.join('api', 'data', 'auth.json')),
+    );
   });
 
   it('loads an explicitly configured Google service key path without probing the default file', async () => {

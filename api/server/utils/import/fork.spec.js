@@ -1,4 +1,4 @@
-const { Constants, ForkOptions, RetentionMode } = require('librechat-data-provider');
+const { Constants, ForkOptions, RetentionMode } = require('pico-data-provider');
 
 const mockLogger = {
   debug: jest.fn(),
@@ -6,8 +6,8 @@ const mockLogger = {
   warn: jest.fn(),
   error: jest.fn(),
 };
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: mockLogger,
 }));
 
@@ -1129,7 +1129,7 @@ describe('forkSharedConversation', () => {
   });
 
   test('should resolve the app config under the requesting user tenant', async () => {
-    const { tenantStorage, getTenantId } = require('@librechat/data-schemas');
+    const { tenantStorage, getTenantId } = require('@pico/data-schemas');
     let tenantDuringConfigLoad;
     const loadAppConfig = jest.fn(async () => {
       tenantDuringConfigLoad = getTenantId();
@@ -1248,7 +1248,7 @@ describe('forkSharedConversation', () => {
   });
 
   test('should persist under the requesting user tenant, not the share tenant', async () => {
-    const { tenantStorage, getTenantId } = require('@librechat/data-schemas');
+    const { tenantStorage, getTenantId } = require('@pico/data-schemas');
     let tenantDuringSave;
     bulkSaveConvos.mockImplementation(async () => {
       tenantDuringSave = getTenantId();

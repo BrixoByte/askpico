@@ -1,12 +1,12 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import {
   getTagByKey,
   isAgentsEndpoint,
   isConfiguredSender,
   toMinimalFeedback,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AgentDisplay,
   TFeedback,
@@ -14,7 +14,7 @@ import type {
   TConversation,
   SearchResultData,
   TUpdateFeedbackRequest,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TMessageChatContext, TMessageProps } from '../../react/messages/types';
 import type { MessageCopy } from '../../react/messages/host';
 import type { TAskFunction } from '../../core';

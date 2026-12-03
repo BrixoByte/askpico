@@ -1,11 +1,11 @@
-import { logger } from '@librechat/data-schemas';
-import { SystemRoles } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { SystemRoles } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 import { requireAdmin } from './admin';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     warn: jest.fn(),
     debug: jest.fn(),

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComposerHostProvider } from '@librechat/chat/react';
+import { ComposerHostProvider } from '@pico/chat/react';
 import { appComposerHost } from '~/Providers/ComposerHostContext';
 
 /** Mounts the app's composer host the way `routes/Root.tsx` does, for specs that render the

@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
-import { CacheKeys } from 'librechat-data-provider';
-import { logger, buildAuthUserDocEvictionFenceKey } from '@librechat/data-schemas';
+import { CacheKeys } from 'pico-data-provider';
+import { logger, buildAuthUserDocEvictionFenceKey } from '@pico/data-schemas';
 import {
   AUTH_USER_DOC_CACHE_TTL_MS,
   buildAuthUserDocCacheKey,
@@ -16,8 +16,8 @@ import {
 } from './userDocCache';
 import { cacheConfig } from '~/cache/cacheConfig';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     warn: jest.fn(),
   },

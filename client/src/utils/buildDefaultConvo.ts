@@ -4,8 +4,8 @@ import {
   isAgentsEndpoint,
   isEphemeralAgentId,
   isAssistantsEndpoint,
-} from 'librechat-data-provider';
-import type { TConversation, TPreset, EndpointSchemaKey } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation, TPreset, EndpointSchemaKey } from 'pico-data-provider';
 import { clearModelForNonEphemeralAgent } from './endpoints';
 import { getLocalStorageItems } from './localStorage';
 

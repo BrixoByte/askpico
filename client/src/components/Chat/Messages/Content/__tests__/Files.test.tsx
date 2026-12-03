@@ -1,7 +1,7 @@
 /* eslint-disable i18next/no-literal-string */
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { setAppPartRenderers } from '../Parts/slots';
 import FilePreviewDialog from '../FilePreviewDialog';
 import Image from '../Image';

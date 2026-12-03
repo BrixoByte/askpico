@@ -3,7 +3,7 @@
  */
 import { useMemo, useState } from 'react';
 import { act, render } from '@testing-library/react';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { Dispatch, SetStateAction } from 'react';
 import type { ChatContract } from '../../../react/chat/contract';
 import { createMessagesHost } from '../../../__fixtures__/messagesHost';

@@ -1,4 +1,4 @@
-import { ScraperProviders } from 'librechat-data-provider';
+import { ScraperProviders } from 'pico-data-provider';
 import { resolveWebSearchSSRFAgents } from './agent';
 import { isAddressAllowed } from '../auth';
 

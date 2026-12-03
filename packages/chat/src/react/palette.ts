@@ -7,7 +7,7 @@ import type {
   RefObject,
   SetStateAction,
 } from 'react';
-import type { EndpointFileConfig, TConversation, TFile } from 'librechat-data-provider';
+import type { EndpointFileConfig, TConversation, TFile } from 'pico-data-provider';
 import type { ExtendedFile } from '../core/files';
 
 /** A section of the composer palette's catalog. */

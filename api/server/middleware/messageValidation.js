@@ -2,8 +2,8 @@ const {
   GenerationJobManager,
   createMessageRequestMiddleware,
   isPendingActionStale,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const { getConvoOwnership } = require('~/models');
 
 module.exports = createMessageRequestMiddleware({

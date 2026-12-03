@@ -4,16 +4,16 @@ import {
   THEME_DISABLED_ATTRIBUTE,
   THEME_FIELD_FOCUS_ATTRIBUTE,
   themeOwnedProperties,
-} from 'librechat-data-provider';
-import type { IThemeRGB, ResolvedThemeDefinition } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { IThemeRGB, ResolvedThemeDefinition } from 'pico-data-provider';
 
 export {
   describeResolvedTheme,
   themeOwnedProperties,
   THEME_DISABLED_ATTRIBUTE,
   THEME_FIELD_FOCUS_ATTRIBUTE,
-} from 'librechat-data-provider';
-export type { ResolvedThemeStyle } from 'librechat-data-provider';
+} from 'pico-data-provider';
+export type { ResolvedThemeStyle } from 'pico-data-provider';
 
 const rgbPattern = /^(\d{1,3})\s+(\d{1,3})\s+(\d{1,3})$/;
 

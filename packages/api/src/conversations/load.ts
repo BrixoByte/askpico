@@ -1,6 +1,6 @@
 import { validate as isUUID } from 'uuid';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { GenerationJobManagerClass } from '~/stream/GenerationJobManager';
 import type { SerializableJobData } from '~/stream/interfaces/IJobStore';

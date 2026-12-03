@@ -1,4 +1,4 @@
-import type { SubagentActivityItem } from 'librechat-data-provider';
+import type { SubagentActivityItem } from 'pico-data-provider';
 import type { SubagentTaskSnapshot } from '@librechat/agents';
 import type { ActivitySnapshot, ActivityTree } from './tree';
 import {

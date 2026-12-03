@@ -7,7 +7,7 @@ jest.mock('nanoid', () => ({
   nanoid: () => 'tool-call-id',
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     error: jest.fn(),
@@ -15,8 +15,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   checkAccess: jest.fn(async () => true),
   loadWebSearchAuth: jest.fn(),
 }));
@@ -54,7 +54,7 @@ jest.mock('~/app/clients/tools/util', () => ({
 }));
 
 const { callTool } = require('../tools');
-const { logger: mockLogger } = require('@librechat/data-schemas');
+const { logger: mockLogger } = require('@pico/data-schemas');
 
 const customPattern = {
   id: 'generated-content',

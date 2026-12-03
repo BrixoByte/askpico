@@ -1,5 +1,5 @@
-const { createLangfusePromptSyncRunner } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const { createLangfusePromptSyncRunner } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const { promptService } = require('~/server/services/Prompts');
 const { distributedLock } = require('~/cache');
 

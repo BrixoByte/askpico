@@ -1,7 +1,7 @@
 import React from 'react';
-import { Button, Spinner, TooltipAnchor } from '@librechat/client';
+import { Button, Spinner, TooltipAnchor } from '@pico/client';
 import { KeyRound, Pencil, PlugZap, RefreshCw, Unlink, X } from 'lucide-react';
-import type { MCPServerStatus } from 'librechat-data-provider';
+import type { MCPServerStatus } from 'pico-data-provider';
 import type { MCPConnectionView } from '~/hooks/MCP/connection';
 import { getMCPControlState } from '~/components/MCP/mcpServerUtils';
 import { cn, rowActionClasses, rowActionSlotClasses } from '~/utils';

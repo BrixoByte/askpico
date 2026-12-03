@@ -35,8 +35,8 @@ jest.mock('~/data-provider', () => ({
  * suite can inject matching vs stale IDs without standing up the chat host, SSE, message trees,
  * or full ChatRoute synchronization.
  */
-jest.mock('@librechat/chat/react', () => {
-  const actual = jest.requireActual('@librechat/chat/react');
+jest.mock('@pico/chat/react', () => {
+  const actual = jest.requireActual('@pico/chat/react');
   return {
     ...actual,
     ChatSessionProvider: ({
@@ -77,7 +77,7 @@ jest.mock('../Input/ChatForm', () => ({
   __esModule: true,
   default: (props: Record<string, unknown>) => {
     mockChatFormProps(props);
-    mockAskHostSaveDrafts(jest.requireActual('@librechat/chat/react').useAskAnswerHost());
+    mockAskHostSaveDrafts(jest.requireActual('@pico/chat/react').useAskAnswerHost());
     return <div />;
   },
 }));

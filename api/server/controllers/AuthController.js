@@ -1,5 +1,5 @@
 const cookies = require('cookie');
-const { logger, runAsSystem, tenantStorage } = require('@librechat/data-schemas');
+const { logger, runAsSystem, tenantStorage } = require('@pico/data-schemas');
 const {
   math,
   isEnabled,
@@ -22,7 +22,7 @@ const {
   clearSessionHintCookie,
   getOpenIDBearerAudiences,
   selectReusableOpenIDBearer,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   requestPasswordReset,
   clearOpenIDAuthTokens,

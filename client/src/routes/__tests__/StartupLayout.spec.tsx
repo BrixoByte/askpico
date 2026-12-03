@@ -2,7 +2,7 @@
 import React from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { clearTwoFactorSetupToken, persistTwoFactorSetupToken } from 'librechat-data-provider';
+import { clearTwoFactorSetupToken, persistTwoFactorSetupToken } from 'pico-data-provider';
 import StartupLayout from '~/routes/Layouts/Startup';
 import { SESSION_KEY } from '~/utils';
 

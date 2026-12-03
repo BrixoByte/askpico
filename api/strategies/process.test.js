@@ -1,4 +1,4 @@
-const { FileSources, ErrorTypes } = require('librechat-data-provider');
+const { FileSources, ErrorTypes } = require('pico-data-provider');
 const { handleExistingUser, createSocialUser } = require('./process');
 
 jest.mock('~/server/services/Files/strategies', () => ({
@@ -20,8 +20,8 @@ jest.mock('~/server/services/Config', () => ({
   getAppConfig: jest.fn().mockResolvedValue({}),
 }));
 
-jest.mock('@librechat/api', () => ({
-  provisionSocialUser: jest.requireActual('@librechat/api').provisionSocialUser,
+jest.mock('@pico/api', () => ({
+  provisionSocialUser: jest.requireActual('@pico/api').provisionSocialUser,
   getBalanceConfig: jest.fn(() => ({
     enabled: false,
   })),

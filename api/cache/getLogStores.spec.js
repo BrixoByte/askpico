@@ -1,11 +1,11 @@
-jest.mock('@librechat/api', () => {
-  const api = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const api = jest.requireActual('@pico/api');
   return { ...api, standardCache: jest.fn(api.standardCache) };
 });
 
-const { standardCache } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+const { standardCache } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const getLogStores = require('./getLogStores');
 const appConfigCacheArgs = standardCache.mock.calls.find(([key]) => key === CacheKeys.APP_CONFIG);
 

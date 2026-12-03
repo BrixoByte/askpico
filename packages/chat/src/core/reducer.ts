@@ -1,5 +1,5 @@
-import { Constants, StepTypes, StepEvents } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { Constants, StepTypes, StepEvents } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { StepEvent, StepEffect, StepContext, StreamState } from './stream/state';
 import {
   getEditPrefix,

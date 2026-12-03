@@ -3,7 +3,7 @@ import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import usePullRequestMenu from '../menu';
 
 const mockGet = jest.fn();
@@ -12,8 +12,8 @@ jest.mock('~/data-provider/Endpoints', () => ({
   useGetStartupConfig: () => ({ data: { pullRequestsEnabled: true } }),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

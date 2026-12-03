@@ -4,12 +4,12 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import type { MemoryArtifact } from 'librechat-data-provider';
+import type { MemoryArtifact } from 'pico-data-provider';
 import MemoryInfo from '../MemoryInfo';
 
 // Mock the localize hook
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, params?: Record<string, unknown>) => {
     const translations: Record<string, string> = {
       com_ui_memory_already_exceeded: `Memory storage already full - exceeded by ${params?.tokens || 0} tokens. Delete existing memories before adding new ones.`,

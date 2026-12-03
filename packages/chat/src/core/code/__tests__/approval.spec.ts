@@ -1,5 +1,5 @@
-import { Tools, EModelEndpoint } from 'librechat-data-provider';
-import type { Agent, TConfig, TConversation, CodeApprovalMode } from 'librechat-data-provider';
+import { Tools, EModelEndpoint } from 'pico-data-provider';
+import type { Agent, TConfig, TConversation, CodeApprovalMode } from 'pico-data-provider';
 import type { CodeApprovalModeInputs } from '../approval';
 import { resolveCodeApprovalModes, resolveSubmittedCodeApprovalMode } from '../approval';
 

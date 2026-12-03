@@ -13,14 +13,14 @@ COPY packages/data-schemas/package.json ./packages/data-schemas/package.json
 COPY packages/data-provider/package.json ./packages/data-provider/package.json
 COPY packages/channel-gateway/package.json ./packages/channel-gateway/package.json
 COPY vendor/code ./vendor/code
-RUN npm ci --ignore-scripts --no-audit --workspace @librechat/channel-gateway --workspace librechat-data-provider --include-workspace-root=false
+RUN npm ci --ignore-scripts --no-audit --workspace @pico/channel-gateway --workspace pico-data-provider --include-workspace-root=false
 
 COPY packages/data-provider ./packages/data-provider
 COPY packages/channel-gateway ./packages/channel-gateway
 COPY scripts/typecheck.mts ./scripts/typecheck.mts
-RUN npm run build --workspace librechat-data-provider \
-    && npm run typecheck --workspace @librechat/channel-gateway \
-    && npm run build --workspace @librechat/channel-gateway
+RUN npm run build --workspace pico-data-provider \
+    && npm run typecheck --workspace @pico/channel-gateway \
+    && npm run build --workspace @pico/channel-gateway
 
 FROM docker.io/library/node:24.22.3-alpine AS runtime
 

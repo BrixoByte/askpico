@@ -6,8 +6,8 @@ import {
   createChannelIdentityStorage,
   runAsSystem,
   tenantStorage,
-} from '@librechat/data-schemas';
-import type { ChannelExternalIdentity, ChannelIdentityResult } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ChannelExternalIdentity, ChannelIdentityResult } from 'pico-data-provider';
 import type { ChannelIdentityDependencies } from './identity';
 import { createChannelIdentityService } from './identity';
 

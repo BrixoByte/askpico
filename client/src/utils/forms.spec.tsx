@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Agent } from 'librechat-data-provider';
+import type { Agent } from 'pico-data-provider';
 import { getDefaultAgentFormValues, processAgentOption } from './forms';
 
 describe('getDefaultAgentFormValues', () => {

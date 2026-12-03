@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import { AuthKeys, EModelEndpoint } from 'librechat-data-provider';
+import { AuthKeys, EModelEndpoint } from 'pico-data-provider';
 import type { EndpointDbMethods, ServerRequest } from '~/types';
 
 const mockGetGoogleConfig = jest.fn(

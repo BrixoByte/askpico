@@ -1,5 +1,5 @@
 const express = require('express');
-const { createConversationMetadataHandlers } = require('@librechat/api');
+const { createConversationMetadataHandlers } = require('@pico/api');
 const { checkBan, requireTermsAcceptance } = require('~/server/middleware');
 const { getConversationMetadata, listConversationMetadata } = require('~/models');
 const { requireConversationReadAuth } = require('./middleware');

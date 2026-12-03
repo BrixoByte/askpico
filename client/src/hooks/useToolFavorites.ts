@@ -1,6 +1,6 @@
 import { useMemo, useCallback } from 'react';
-import { useToastContext } from '@librechat/client';
-import type { TToolFavorite, TToolFavoriteType } from 'librechat-data-provider';
+import { useToastContext } from '@pico/client';
+import type { TToolFavorite, TToolFavoriteType } from 'pico-data-provider';
 import {
   useGetToolFavoritesQuery,
   useAddToolFavoriteMutation,

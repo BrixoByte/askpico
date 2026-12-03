@@ -1,5 +1,5 @@
-import { channelConfigSchema } from 'librechat-data-provider';
-import type { ChannelRunStorage } from '@librechat/data-schemas';
+import { channelConfigSchema } from 'pico-data-provider';
+import type { ChannelRunStorage } from '@pico/data-schemas';
 import type { ChannelAuthority, ChannelAuthorityDependencies } from './authority';
 import type { ChannelResponseCredentialDependencies } from './credentials';
 import type { ChannelApplicationPolicy } from './applicationPolicy';

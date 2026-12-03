@@ -1,10 +1,10 @@
-import { apiBaseUrl, generationServer, removeNullishValues } from 'librechat-data-provider';
+import { apiBaseUrl, generationServer, removeNullishValues } from 'pico-data-provider';
 import type {
   TPayload,
   ChatEvent,
   ChatTransportRequest,
   ChatTransport as WireTransport,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChatStream,
   ChatTransport,

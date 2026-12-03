@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import type { TEndpointsConfig, Agent, TConversation } from 'librechat-data-provider';
+import type { TEndpointsConfig, Agent, TConversation } from 'pico-data-provider';
 import useTokenLimits from '../useTokenLimits';
 
 let mockAgent: Partial<Agent> | undefined;

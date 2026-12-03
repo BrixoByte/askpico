@@ -439,7 +439,7 @@ describe('useRum', () => {
     await waitFor(() => {
       expect(mockInit).toHaveBeenCalledWith({
         advancedNetworkCapture: false,
-        apiKey: 'librechat-rum-proxy',
+        apiKey: 'pico-rum-proxy',
         consoleCapture: false,
         disableReplay: true,
         maskAllInputs: true,

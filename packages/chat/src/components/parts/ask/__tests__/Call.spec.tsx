@@ -23,8 +23,8 @@ const translations: Record<string, string> = {
   com_ui_asking_n_questions: 'Asking {{0}} questions',
 };
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<string, string>) => {
     const template = translations[key] ?? key;
     return values == null

@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 const client = require('openid-client');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
 const {
   createOpenIDOboIdentityTuple,
   getSkewedTokenCacheTtlMs,
@@ -11,7 +11,7 @@ const {
   normalizeExpiresIn,
   serializeAuthIdentityTuple,
   DEFAULT_OAUTH_TOKEN_TTL_SECONDS,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getOpenIdConfig } = require('~/strategies/openidStrategy');
 const getLogStores = require('~/cache/getLogStores');
 
@@ -161,7 +161,7 @@ async function performOboExchange({ user, accessToken, scopes, config, tokensCac
  * @param {string} scopes - Scopes to request for the downstream service
  * @param {boolean} [fromCache=true] - When true, read from cache and join any
  *   in-flight exchange. When false, bypass both and force a fresh exchange.
- * @param {import('@librechat/api').AuthIdentityContext} [identityContext] - Real request identity
+ * @param {import('@pico/api').AuthIdentityContext} [identityContext] - Real request identity
  *   context used to scope OBO cache keys without exposing tenant/issuer placeholders.
  * @returns {Promise<Object>} Token response with access_token and expires_in
  */

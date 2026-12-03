@@ -1,4 +1,4 @@
-import { InfoHoverCard } from '@librechat/client';
+import { InfoHoverCard } from '@pico/client';
 import { Info, Hash, Link2, MessageSquare } from 'lucide-react';
 import { useLocalize } from '~/hooks';
 

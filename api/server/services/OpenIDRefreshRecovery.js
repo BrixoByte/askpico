@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const cookies = require('cookie');
-const api = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+const api = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const { deleteSession, findUser } = require('~/models');
 const { getOpenIdConfig, getOpenIdEmail } = require('~/strategies');
 const {

@@ -5,9 +5,9 @@ import {
   stripServerNamePrefix,
   splitMCPToolKey,
   buildServerNameAliases,
-} from 'librechat-data-provider';
-import type { TToolApprovalPolicy } from 'librechat-data-provider';
-import type { AgentToolOptions } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TToolApprovalPolicy } from 'pico-data-provider';
+import type { AgentToolOptions } from 'pico-data-provider';
 import type { PluginHookSource } from '~/agents/hooks/source';
 import type { MCPToolAlias } from '~/tools/classification';
 import type { SkillPrimeWithTools } from '~/agents/skills';

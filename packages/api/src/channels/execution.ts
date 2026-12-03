@@ -1,5 +1,5 @@
-import type { ChannelRunSnapshot } from 'librechat-data-provider';
-import type { ChannelRunRecord } from '@librechat/data-schemas';
+import type { ChannelRunSnapshot } from 'pico-data-provider';
+import type { ChannelRunRecord } from '@pico/data-schemas';
 import type { createChannelResponseProjection, createChannelResponseRetirement } from './responses';
 import { ChannelExecutionError } from './errors';
 

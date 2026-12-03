@@ -1,4 +1,4 @@
-const { createModelsService } = require('@librechat/api');
+const { createModelsService } = require('@pico/api');
 const {
   config,
   getAppConfig,

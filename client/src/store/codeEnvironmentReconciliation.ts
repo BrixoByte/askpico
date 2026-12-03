@@ -1,5 +1,5 @@
 import { atom } from 'jotai';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 
 export type CodeEnvironmentReconciliationRequest = {
   conversationId: string;

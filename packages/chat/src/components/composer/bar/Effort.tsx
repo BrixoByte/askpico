@@ -1,6 +1,6 @@
 import { memo, useRef, useMemo, useState, useEffect, useCallback } from 'react';
 import { CircleHelp } from 'lucide-react';
-import { Constants, reasoningOverrideSchema } from 'librechat-data-provider';
+import { Constants, reasoningOverrideSchema } from 'pico-data-provider';
 import {
   Button,
   HoverCard,
@@ -10,8 +10,8 @@ import {
   HoverCardPortal,
   useLocalize,
   cn,
-} from '@librechat/client';
-import type { SettingDefinition, TConversation, TReasoningOverride } from 'librechat-data-provider';
+} from '@pico/client';
+import type { SettingDefinition, TConversation, TReasoningOverride } from 'pico-data-provider';
 import type { CSSProperties, NamedExoticComponent } from 'react';
 import useReducedMotion from '../../../react/motion';
 

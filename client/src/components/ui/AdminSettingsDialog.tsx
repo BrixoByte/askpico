@@ -1,8 +1,8 @@
 import { useId, useRef, useEffect, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
 import { ChevronDown, ShieldEllipsis } from 'lucide-react';
+import { Permissions, SystemRoles } from 'pico-data-provider';
 import { useForm, useWatch, Controller } from 'react-hook-form';
-import { Permissions, SystemRoles } from 'librechat-data-provider';
 import {
   Alert,
   Input,
@@ -23,8 +23,8 @@ import {
   AlertDialogContent,
   OGDialogDescription,
   AlertDialogDescription,
-} from '@librechat/client';
-import type { PermissionTypes } from 'librechat-data-provider';
+} from '@pico/client';
+import type { PermissionTypes } from 'pico-data-provider';
 import type { Control } from 'react-hook-form';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import { useLocalize, useAuthContext, useRoleSelector } from '~/hooks';

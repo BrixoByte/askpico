@@ -1,9 +1,9 @@
-import { canonicalizeCodeWorkspaceSelections } from 'librechat-data-provider';
+import { canonicalizeCodeWorkspaceSelections } from 'pico-data-provider';
 import type {
   TConversation,
   CodeEnvironmentMode,
   CodeWorkspaceSelection,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 function sameSelections(
   left?: CodeWorkspaceSelection[],

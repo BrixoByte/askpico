@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { Tools, Constants } from 'librechat-data-provider';
+import { Tools, Constants } from 'pico-data-provider';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import type { ToolCallChrome } from '../../../react/host';
 import {
@@ -16,12 +16,12 @@ import { MessagePartsHostProvider } from '../../../react/host';
 import { ToolAuthWarningContext } from '../auth';
 import ToolCall from '../ToolCall';
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const { translate: localize } = jest.requireActual(
     '../../../__fixtures__/toolCallLocale',
   ) as typeof import('../../../__fixtures__/toolCallLocale');
   return {
-    ...jest.requireActual('@librechat/client'),
+    ...jest.requireActual('@pico/client'),
     useLocalize: () => localize,
   };
 });

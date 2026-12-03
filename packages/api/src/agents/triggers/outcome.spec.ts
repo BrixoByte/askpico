@@ -1,5 +1,5 @@
-import { StepTypes } from 'librechat-data-provider';
-import type { Agents } from 'librechat-data-provider';
+import { StepTypes } from 'pico-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { SerializableJobData } from '~/stream';
 import {
   createAgentEventTerminalHandler as createAgentEventTerminalHandlerImpl,

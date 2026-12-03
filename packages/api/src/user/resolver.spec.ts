@@ -1,5 +1,5 @@
-import { tenantStorage, runAsSystem } from '@librechat/data-schemas';
-import type { IMongoFile } from '@librechat/data-schemas';
+import { tenantStorage, runAsSystem } from '@pico/data-schemas';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ErasureResolverDeps } from './resolver';
 import { createErasureResolver } from './resolver';
 

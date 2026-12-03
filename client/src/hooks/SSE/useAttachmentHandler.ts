@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
-import { QueryKeys, Tools } from 'librechat-data-provider';
-import { useAttachmentHandler as useStreamAttachments } from '@librechat/chat/react';
-import type { TFile, TAttachment, MemoriesResponse } from 'librechat-data-provider';
-import type { AttachmentHandler } from '@librechat/chat/react';
+import { QueryKeys, Tools } from 'pico-data-provider';
+import { useAttachmentHandler as useStreamAttachments } from '@pico/chat/react';
+import type { TFile, TAttachment, MemoriesResponse } from 'pico-data-provider';
+import type { AttachmentHandler } from '@pico/chat/react';
 import type { QueryClient } from '@tanstack/react-query';
 import { invalidateRecentFiles } from '~/utils/files';
 import { handleMemoryArtifact } from '~/utils/memory';

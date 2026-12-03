@@ -1,4 +1,4 @@
-import { isMemoryAgentEnabled, isMemoryEnabled } from '@librechat/data-schemas';
+import { isMemoryAgentEnabled, isMemoryEnabled } from '@pico/data-schemas';
 import {
   Constants,
   Permissions,
@@ -13,7 +13,7 @@ import {
   isEphemeralAgentId,
   openapiToFunction,
   validateAndParseOpenAPISpec,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   Action,
@@ -24,9 +24,9 @@ import type {
   TCheckpointerConfig,
   MessageFilterPiiConfig,
   UserSubmittedMessageFieldPath,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ToolApprovalDecisionMap, AskUserQuestionResolution } from '@librechat/agents';
-import type { AppConfig, IUser } from '@librechat/data-schemas';
+import type { AppConfig, IUser } from '@pico/data-schemas';
 import type {
   AgentContentInput,
   MemoryContentInput,

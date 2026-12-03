@@ -1,4 +1,4 @@
-import type { IAgentEventActorContextMeta } from '@librechat/data-schemas';
+import type { IAgentEventActorContextMeta } from '@pico/data-schemas';
 import { createContextMetaPublisher, selectRunContextMetaToPublish } from './publication';
 
 const tier = (budgetTokens: number): IAgentEventActorContextMeta => ({

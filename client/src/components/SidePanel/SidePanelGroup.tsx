@@ -1,6 +1,6 @@
 import { useState, memo } from 'react';
 import { useDefaultLayout } from 'react-resizable-panels';
-import { ResizablePanel, ResizablePanelGroup } from '@librechat/client';
+import { ResizablePanel, ResizablePanelGroup } from '@pico/client';
 import { ARTIFACTS_SHEET_MAX_WIDTH } from '~/utils/breakpoints';
 import useScaledMaxWidth from '~/hooks/useScaledMaxWidth';
 import useDirection from '~/hooks/Nav/useDirection';

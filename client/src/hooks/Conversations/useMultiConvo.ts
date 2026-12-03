@@ -1,9 +1,7 @@
 import { useCallback } from 'react';
+import { isAssistantsEndpoint } from 'pico-data-provider';
 import { useSetRecoilState, useRecoilValue } from 'recoil';
-import { isAssistantsEndpoint } from 'librechat-data-provider';
-
-import type { TConversation } from 'librechat-data-provider';
-
+import type { TConversation } from 'pico-data-provider';
 import { useGetConversation } from '~/hooks';
 import { mainTextareaId } from '~/common';
 import store from '~/store';

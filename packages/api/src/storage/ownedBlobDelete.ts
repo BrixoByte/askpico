@@ -1,5 +1,5 @@
-import type { TFileConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { TFileConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 
 interface StoredBlobFile {
   filepath: string;

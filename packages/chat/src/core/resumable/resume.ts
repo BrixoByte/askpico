@@ -1,11 +1,11 @@
-import { Constants, ContentTypes, tMessageSchema } from 'librechat-data-provider';
+import { Constants, ContentTypes, tMessageSchema } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
   TSubmission,
   TConversation,
   EventSubmission,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { GenerationProtocolVersion } from '../protocol';
 import { preferDefinedString } from './messages';
 import { applyPendingAction } from '../pending';

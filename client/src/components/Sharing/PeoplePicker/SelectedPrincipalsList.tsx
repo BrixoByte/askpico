@@ -1,8 +1,8 @@
 import React from 'react';
-import { ResourceType } from 'librechat-data-provider';
+import { ResourceType } from 'pico-data-provider';
 import { Users, X, ExternalLink, Info } from 'lucide-react';
-import { Button, Checkbox, TooltipAnchor, useMediaQuery } from '@librechat/client';
-import type { TPrincipal, AccessRoleIds } from 'librechat-data-provider';
+import { Button, Checkbox, TooltipAnchor, useMediaQuery } from '@pico/client';
+import type { TPrincipal, AccessRoleIds } from 'pico-data-provider';
 import AccessRolesPicker from '~/components/Sharing/AccessRolesPicker';
 import PrincipalAvatar from '~/components/Sharing/PrincipalAvatar';
 import { RESOURCE_CONFIGS } from '~/utils/resources';

@@ -2,7 +2,7 @@ import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { UseMutationResult, QueryObserverResult } from '@tanstack/react-query';
-import type { Agent, AgentCreateParams } from 'librechat-data-provider';
+import type { Agent, AgentCreateParams } from 'pico-data-provider';
 import type { UseFormReturn } from 'react-hook-form';
 import type { AgentForm } from '~/common';
 import AgentSelect from '../AgentSelect';
@@ -21,7 +21,7 @@ jest.mock('~/hooks', () => ({
   useAgentDefaultPermissionLevel: () => 1,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   ControlCombobox: ({
     searchActions,
     items,

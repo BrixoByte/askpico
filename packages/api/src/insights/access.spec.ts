@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'librechat-data-provider';
+import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'pico-data-provider';
 import { createInsightsAgentAccessResolver, type InsightsAgentAccessDeps } from './access';
 
 const agentA = { _id: new Types.ObjectId(), id: 'agent-a', name: 'Zulu', tenantId: 'tenant-a' };

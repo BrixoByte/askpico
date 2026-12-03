@@ -1,5 +1,5 @@
-import { request } from 'librechat-data-provider';
-import { GENERATION_PROTOCOL_VERSION, generationProtocolHeaders } from '@librechat/chat';
+import { request } from 'pico-data-provider';
+import { GENERATION_PROTOCOL_VERSION, generationProtocolHeaders } from '@pico/chat';
 
 export {
   GENERATION_PROTOCOL_HEADER,
@@ -7,8 +7,8 @@ export {
   generationProtocolHeaders,
   getGenerationProtocolVersion,
   supportsGenerationProtocolV2,
-} from '@librechat/chat';
-export type { GenerationProtocolVersion } from '@librechat/chat';
+} from '@pico/chat';
+export type { GenerationProtocolVersion } from '@pico/chat';
 
 export const withGenerationProtocolQuery = (url: string): string =>
   `${url}${url.includes('?') ? '&' : '?'}generationProtocolVersion=${GENERATION_PROTOCOL_VERSION}`;

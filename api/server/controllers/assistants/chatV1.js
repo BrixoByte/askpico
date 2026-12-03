@@ -1,6 +1,6 @@
 const { v4 } = require('uuid');
 const { sleep } = require('@librechat/agents');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   sendEvent,
   countTokens,
@@ -21,7 +21,7 @@ const {
   joinChatProjectInstructions,
   applyForcedTemporaryRequest,
   getAssistantRun,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Time,
   Constants,
@@ -34,7 +34,7 @@ const {
   ImageVisionTool,
   checkOpenAIStorage,
   AssistantStreamEvents,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   initThread,
   recordUsage,
@@ -112,7 +112,7 @@ const chatV1 = async (req, res) => {
   let parentMessageId = _parentId;
   /** @type {TMessage[]} */
   let previousMessages = [];
-  /** @type {import('librechat-data-provider').TConversation | null} */
+  /** @type {import('pico-data-provider').TConversation | null} */
   let conversation = null;
   /** @type {string[]} */
   let file_ids = [];

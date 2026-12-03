@@ -13,8 +13,8 @@ const translations: Record<string, string> = {
   com_ui_tool_name_ask_user_question: 'Question',
 };
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<string, string>) =>
     key === 'com_ui_tool_preparing' ? `Preparing ${values?.[0]}` : (translations[key] ?? key),
 }));

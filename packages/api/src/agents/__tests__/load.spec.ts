@@ -1,15 +1,15 @@
 import mongoose from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { Constants, FileSources } from 'librechat-data-provider';
-import { agentSchema, createMethods } from '@librechat/data-schemas';
+import { Constants, FileSources } from 'pico-data-provider';
+import { agentSchema, createMethods } from '@pico/data-schemas';
 import type {
   Agent as LibreChatAgent,
   AgentModelParameters,
   TEphemeralAgent,
   TConversation,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { LoadAgentParams, LoadAgentDeps } from '../load';
 import { STANDARD_MCP_CAPABILITY_PROFILE } from '~/mcp/capabilities';
 import { loadAddedAgent } from '../added';

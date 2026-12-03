@@ -1,5 +1,5 @@
 import { errors } from 'undici';
-import { ErrorTypes, ViolationTypes } from 'librechat-data-provider';
+import { ErrorTypes, ViolationTypes } from 'pico-data-provider';
 import {
   getUpstreamModelErrorMetadata,
   getUserFacingGenerationError,

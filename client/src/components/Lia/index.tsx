@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { RefObject } from 'react';
 import { useGetStartupConfig } from '~/data-provider';
 import { lazyWithRecovery } from '~/lib/assets/lazy';

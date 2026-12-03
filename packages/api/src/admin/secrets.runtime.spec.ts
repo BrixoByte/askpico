@@ -2,22 +2,22 @@ import http from 'node:http';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { readFileSync } from 'node:fs';
+import { loadWebSearchConfig } from '@pico/data-schemas';
 import { mkdtemp, rm, writeFile } from 'node:fs/promises';
-import { loadWebSearchConfig } from '@librechat/data-schemas';
 import {
   PrincipalType,
   RerankerTypes,
   SearchProviders,
   ScraperProviders,
   mapModelToAzureConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AppConfig,
   TWebSearchKeys,
   ConfigOverrideLayer,
   AdminConfigArraySecretFieldRule,
-} from '@librechat/data-schemas';
-import type { TWebSearchConfigInput } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TWebSearchConfigInput } from 'pico-data-provider';
 import type { AddressInfo } from 'node:net';
 import {
   resolveConfigSecret,
@@ -33,9 +33,9 @@ import { getCustomEndpointConfig } from '~/app/config';
 import { loadWebSearchAuth } from '~/web';
 
 /** Encryption reads `CREDS_KEY` when data-schemas loads, before any spec code runs. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const REPO_ROOT = join(__dirname, '../../../..');

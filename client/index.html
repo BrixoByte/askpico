@@ -9,9 +9,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta
       name="description"
-      content="LibreChat - An open source chat application with support for multiple AI models"
+      content="Pico - An open source chat application with support for multiple AI models"
     />
-    <title>LibreChat</title>
+    <title>Pico</title>
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon-180x180.png" />
@@ -89,7 +89,7 @@
         /* `auto` is the stored choice to follow the browser, as `normalizeLocale` reads it. */
         lang = String((lang !== 'auto' && lang) || navigator.language || '').toLowerCase();
         /* The loading indicator's label reads it below, before i18n loads. */
-        window.__lcBootLang = lang.replace(/_/g, '-');
+        window.__picoBootLang = window.__lcBootLang = lang.replace(/_/g, '-');
         if (['ar', 'he', 'fa', 'ug'].indexOf(lang.split(/[-_]/)[0]) !== -1) {
           document.documentElement.dir = 'rtl';
         }
@@ -281,20 +281,32 @@
     </script>
     <script>
       (function () {
-        var KEY = 'lc-asset-recovery-at';
-        var RUM_QUEUE_KEY = 'lc-rum-queue';
+        var KEY = 'pico-asset-recovery-at';
+        var LEGACY_KEY = 'lc-asset-recovery-at';
+        var RUM_QUEUE_KEY = 'pico-rum-queue';
+        var LEGACY_RUM_QUEUE_KEY = 'lc-rum-queue';
         var MAX_RUM_QUEUE = 20;
-        window.__lcRumRecoveryGuardInstalled = true;
-        window.__lcRumQueue = Array.isArray(window.__lcRumQueue) ? window.__lcRumQueue : [];
+        window.__picoRumRecoveryGuardInstalled = window.__lcRumRecoveryGuardInstalled = true;
+        /* One queue under both names: a bundled asset of the other release still finds it. */
+        var existingQueue = Array.isArray(window.__lcRumQueue)
+          ? window.__lcRumQueue
+          : Array.isArray(window.__picoRumQueue)
+            ? window.__picoRumQueue
+            : [];
+        window.__lcRumQueue = window.__picoRumQueue = existingQueue;
         try {
-          var persistedQueue = JSON.parse(sessionStorage.getItem(RUM_QUEUE_KEY) || '[]');
+          var persistedQueue = JSON.parse(
+            sessionStorage.getItem(RUM_QUEUE_KEY) ||
+              sessionStorage.getItem(LEGACY_RUM_QUEUE_KEY) ||
+              '[]',
+          );
           if (Array.isArray(persistedQueue)) {
             window.__lcRumQueue = persistedQueue.concat(window.__lcRumQueue).slice(-MAX_RUM_QUEUE);
           }
         } catch (e) {
           /* Diagnostics should never affect application startup. */
         }
-        window.__lcRumPush = function (type, attributes) {
+        window.__picoRumPush = window.__lcRumPush = function (type, attributes) {
           try {
             var safeAttributes = {};
             Object.keys(attributes || {}).forEach(function (key) {
@@ -332,17 +344,23 @@
               attributes: safeAttributes,
             });
             sessionStorage.setItem(RUM_QUEUE_KEY, JSON.stringify(window.__lcRumQueue));
+            sessionStorage.setItem(LEGACY_RUM_QUEUE_KEY, JSON.stringify(window.__lcRumQueue));
           } catch (e) {
             /* Diagnostics should never affect application startup. */
           }
         };
         function shouldRecover() {
           try {
-            var last = Number(sessionStorage.getItem(KEY)) || 0;
+            var last = Math.max(
+              Number(sessionStorage.getItem(KEY)) || 0,
+              Number(sessionStorage.getItem(LEGACY_KEY)) || 0,
+            );
             if (Date.now() - last < 60000) {
               return false;
             }
-            sessionStorage.setItem(KEY, String(Date.now()));
+            var recoveryAt = String(Date.now());
+            sessionStorage.setItem(KEY, recoveryAt);
+            sessionStorage.setItem(LEGACY_KEY, recoveryAt);
             return true;
           } catch (e) {
             return false;
@@ -351,15 +369,18 @@
         /* Every caller in this page shares one recovery: once a reload is underway, later
          * chunk failures (Vite preload, unhandled rejection, error boundary) join it instead
          * of tripping the loop guard and painting the error page before the reload lands. */
-        window.__lcRecoverStaleAssets = function () {
-          if (window.__lcStaleAssetRecoveryPending === true) {
+        window.__picoRecoverStaleAssets = window.__lcRecoverStaleAssets = function () {
+          if (
+            window.__picoStaleAssetRecoveryPending === true ||
+            window.__lcStaleAssetRecoveryPending === true
+          ) {
             return true;
           }
           if (!shouldRecover()) {
             window.__lcRumPush('stale-asset-recovery-declined');
             return false;
           }
-          window.__lcStaleAssetRecoveryPending = true;
+          window.__picoStaleAssetRecoveryPending = window.__lcStaleAssetRecoveryPending = true;
           window.__lcRumPush('stale-asset-recovery-start');
           var reload = function () {
             window.__lcRumPush('stale-asset-recovery-reload');
@@ -388,12 +409,17 @@
         };
         if (navigator.serviceWorker) {
           navigator.serviceWorker.addEventListener('message', function (event) {
-            if (!event.data || event.data.type !== 'LC_SW_PING') {
+            if (
+              !event.data ||
+              (event.data.type !== 'PICO_SW_PING' && event.data.type !== 'LC_SW_PING')
+            ) {
               return;
             }
             var source = event.source || navigator.serviceWorker.controller;
             if (source) {
-              source.postMessage({ type: 'LC_SW_PONG' });
+              source.postMessage({
+                type: event.data.type === 'PICO_SW_PING' ? 'PICO_SW_PONG' : 'LC_SW_PONG',
+              });
             }
           });
         }

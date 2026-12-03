@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
-import { decryptV2, encryptV2, logger } from '@librechat/data-schemas';
+import { decryptV2, encryptV2, logger } from '@pico/data-schemas';
 import { createHash, createHmac, randomBytes, randomUUID } from 'node:crypto';
-import type { PullRequestProvider } from 'librechat-data-provider';
+import type { PullRequestProvider } from 'pico-data-provider';
 import type { PullRequestOAuthConfig } from './settings';
 import type { PullRequestFetch } from './shared';
 import { getOAuthCallbackUrl } from '~/oauth/url';

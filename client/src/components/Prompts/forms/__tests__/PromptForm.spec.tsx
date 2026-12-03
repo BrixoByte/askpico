@@ -1,8 +1,8 @@
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import { render, screen } from '@testing-library/react';
-import { PermissionBits, SystemRoles } from 'librechat-data-provider';
-import type { TPromptGroup, TResolvedPromptResponse } from 'librechat-data-provider';
+import { PermissionBits, SystemRoles } from 'pico-data-provider';
+import type { TPromptGroup, TResolvedPromptResponse } from 'pico-data-provider';
 import PromptForm from '../PromptForm';
 
 const mockGroup: TPromptGroup = {

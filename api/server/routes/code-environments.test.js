@@ -2,9 +2,16 @@ const express = require('express');
 const request = require('supertest');
 
 const middlewareCalls = [];
+let mockUserRole = 'ADMIN';
 const mockRequireJwtAuth = jest.fn((req, _res, next) => {
   middlewareCalls.push('jwt');
-  req.user = { id: '68b2f0c498f24c1e78fa0001', role: 'USER' };
+  req.user = { id: '68b2f0c498f24c1e78fa0001', role: mockUserRole };
+  next();
+});
+const mockRequireAdmin = jest.fn((req, res, next) => {
+  if (req.user?.role !== 'ADMIN') {
+    return res.status(403).json({ error_code: 'ADMIN_REQUIRED' });
+  }
   next();
 });
 const mockRequireCapability = jest.fn((capability) => (req, _res, next) => {
@@ -50,12 +57,12 @@ const mockModels = {
   replaceConvoCodeEnvironmentDecision: jest.fn(),
 };
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   SystemCapabilities: { MANAGE_CODE_ENVIRONMENTS: 'manage:code_environments' },
   createBrowserSetupBackend: jest.fn(() => ({})),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   GenerationJobManager: mockGenerationJobManager,
   createCodeSetupRouter: jest.fn((deps) => {
     mockSetupDeps = deps;
@@ -71,6 +78,7 @@ jest.mock('@librechat/api', () => ({
   codeEnvironmentPairingLimiter: mockCodeEnvironmentPairingLimiter,
   codeEnvironmentStatusIpLimiter: mockCodeEnvironmentStatusIpLimiter,
   codeEnvironmentStatusLimiter: mockCodeEnvironmentStatusLimiter,
+  requireAdmin: mockRequireAdmin,
 }));
 
 jest.mock('~/server/middleware/roles/capabilities', () => ({
@@ -100,7 +108,19 @@ function createApp() {
 describe('code environment routes', () => {
   beforeEach(() => {
     middlewareCalls.length = 0;
+    mockUserRole = 'ADMIN';
     jest.clearAllMocks();
+  });
+
+  it('rejects non-admin users before any environment handler runs', async () => {
+    mockUserRole = 'USER';
+
+    await request(createApp()).get('/api/code-environments').expect(403, {
+      error_code: 'ADMIN_REQUIRED',
+    });
+
+    expect(mockHandlers.list).not.toHaveBeenCalled();
+    expect(mockGetCodeEnvironmentRegistry).not.toHaveBeenCalled();
   });
 
   it('defers registry initialization until the route is requested', () => {

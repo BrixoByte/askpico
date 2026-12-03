@@ -1,5 +1,5 @@
 import { ChartNoAxesGantt } from 'lucide-react';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 /** Header control that opens the conversation trace over the chat. */

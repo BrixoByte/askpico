@@ -1,13 +1,8 @@
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createModels, createMethods } from '@librechat/data-schemas';
-import {
-  AccessRoleIds,
-  PrincipalType,
-  PrincipalModel,
-  ResourceType,
-} from 'librechat-data-provider';
-import type { IPromptGroupDocument } from '@librechat/data-schemas';
+import { createModels, createMethods } from '@pico/data-schemas';
+import { AccessRoleIds, PrincipalType, PrincipalModel, ResourceType } from 'pico-data-provider';
+import type { IPromptGroupDocument } from '@pico/data-schemas';
 import type { Model } from 'mongoose';
 import { checkPromptPermissionsMigration } from './migration';
 

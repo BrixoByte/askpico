@@ -10,8 +10,8 @@ import { createAgentTriggerEnvelope } from './envelope';
 import { AgentTriggerDispatchError } from './dispatch';
 import { AgentTriggerExecutionError } from './host';
 
-jest.mock('@librechat/data-schemas', () => {
-  const actual = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },

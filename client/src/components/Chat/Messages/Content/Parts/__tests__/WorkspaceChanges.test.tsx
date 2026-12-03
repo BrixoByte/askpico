@@ -1,7 +1,7 @@
 import React from 'react';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 import WorkspaceChanges, { partitionWorkspaceChanges } from '../WorkspaceChanges';
 
 const mockHandleDownload = jest.fn();
@@ -22,8 +22,8 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: () => ({ style: {}, ref: { current: null } }),
 }));
 

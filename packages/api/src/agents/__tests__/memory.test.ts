@@ -1,14 +1,14 @@
 import { Response } from 'express';
+import { Tools } from 'pico-data-provider';
+import { logger } from '@pico/data-schemas';
 import { Providers } from '@librechat/agents';
-import { Tools } from 'librechat-data-provider';
-import { logger } from '@librechat/data-schemas';
-import type { MemoryArtifact } from 'librechat-data-provider';
+import type { MemoryArtifact } from 'pico-data-provider';
 import { createMemoryTool, processMemory } from '../memory';
 import { countTokens } from '~/utils/tokenizer';
 
 // Mock the logger
 // `winston.format` must be a callable factory (real winston returns a Format
-// constructor) so that `@librechat/data-schemas` dist code can complete its
+// constructor) so that `@pico/data-schemas` dist code can complete its
 // module-load — see api/test/__mocks__/logger.js for the canonical shape.
 jest.mock('winston', () => ({
   createLogger: jest.fn(() => ({

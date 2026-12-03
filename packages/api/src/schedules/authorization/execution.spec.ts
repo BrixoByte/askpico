@@ -1,4 +1,4 @@
-import { SCHEDULE_APPROVAL_REASON } from 'librechat-data-provider';
+import { SCHEDULE_APPROVAL_REASON } from 'pico-data-provider';
 import { Constants, DEFAULT_HOOK_TIMEOUT_MS } from '@librechat/agents';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { HookCallback } from '@librechat/agents';

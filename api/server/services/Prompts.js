@@ -1,4 +1,4 @@
-const { createPromptService } = require('@librechat/api');
+const { createPromptService } = require('@pico/api');
 const { getAppConfig } = require('~/server/services/Config');
 const { grantPermission } = require('~/server/services/PermissionService');
 const db = require('~/models');

@@ -6,7 +6,7 @@ import {
   ContentTypes,
   FileSources,
   isConfiguredSender,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { FilterQuery, Model } from 'mongoose';
 import type { SchemaWithMeiliMethods } from '~/models/plugins/mongoMeili';
 import type * as t from '~/types';

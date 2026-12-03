@@ -1,5 +1,5 @@
-const { logger } = require('@librechat/data-schemas');
-const { isAssistantsEndpoint, ErrorTypes } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { isAssistantsEndpoint, ErrorTypes } = require('pico-data-provider');
 const {
   isEnabled,
   sendEvent,
@@ -10,7 +10,7 @@ const {
   sanitizeMessageForTransmit,
   buildAbortedResponseMetadata,
   announceReply,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { truncateText, smartTruncateText } = require('~/app/clients/prompts');
 const clearPendingReq = require('~/cache/clearPendingReq');
 const { sendError } = require('~/server/middleware/error');

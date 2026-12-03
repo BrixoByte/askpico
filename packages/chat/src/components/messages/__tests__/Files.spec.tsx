@@ -2,7 +2,7 @@
  * @jest-environment jsdom
  */
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { TFile, TMessage } from 'librechat-data-provider';
+import type { TFile, TMessage } from 'pico-data-provider';
 import type { MessagePartsImageProps, MessagePartsFilePreviewProps } from '../../../react/host';
 import { createMessagePartsHost } from '../../../__fixtures__/partsHost';
 import { MessagePartsHostProvider } from '../../../react/host';

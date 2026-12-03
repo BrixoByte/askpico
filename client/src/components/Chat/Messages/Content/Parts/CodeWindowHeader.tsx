@@ -1,7 +1,7 @@
 import { useRef, useState, useCallback, useEffect } from 'react';
 import copy from 'copy-to-clipboard';
-import { useToolContentPending } from '@librechat/chat/react';
-import { CopyButton, LangIcon } from '@librechat/chat/components';
+import { useToolContentPending } from '@pico/chat/react';
+import { CopyButton, LangIcon } from '@pico/chat/components';
 import { useLocalize } from '~/hooks';
 
 interface CodeWindowHeaderProps {

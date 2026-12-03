@@ -6,7 +6,7 @@ import { fromMarkdown } from 'mdast-util-from-markdown';
 import { directive } from 'micromark-extension-directive';
 import { decodeString } from 'micromark-util-decode-string';
 import { directiveFromMarkdown } from 'mdast-util-directive';
-import { Constants, ContentTypes } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
 
 const UI_RESOURCE_PATTERN = /\\ui\{[\w]+(?:,[\w]+)*\}/g;
 const CITATION_CLEANUP = /\\ue20[0-46]|[\ue200-\ue204\ue206]/g;

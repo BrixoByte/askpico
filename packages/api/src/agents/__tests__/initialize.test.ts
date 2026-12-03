@@ -35,7 +35,7 @@ jest.mock('@librechat/agents', () => ({
 
 import { Providers } from '@librechat/agents';
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createRepositoryInstructionLoader } from '../../code/instructions';
 import {
   Tools,
@@ -51,9 +51,9 @@ import {
   AgentCapabilities,
   configSchema,
   setFileConfigRegexCompiler,
-} from 'librechat-data-provider';
-import type { AppConfig, IMongoFile } from '@librechat/data-schemas';
-import type { Agent, TFile, FiltersConfig, AgentInstructionsPrompt } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { AppConfig, IMongoFile } from '@pico/data-schemas';
+import type { Agent, TFile, FiltersConfig, AgentInstructionsPrompt } from 'pico-data-provider';
 import type { ServerRequest, InitializeResultBase, EndpointTokenConfig } from '~/types';
 import type { ResolveLinkedInstructions } from '../instructions/linked';
 import type { InitializeAgentDbMethods } from '../initialize';
@@ -66,7 +66,7 @@ import { toCanonicalProjectResource } from '../../projects/resources';
 import { DEFAULT_MAX_CONTEXT_TOKENS } from '../initialize';
 import { discoverConnectedAgents, resolveSubagentGraphs } from '../discovery';
 
-// Mock logger — `format` must be a callable factory so @librechat/data-schemas
+// Mock logger — `format` must be a callable factory so @pico/data-schemas
 // dist module-load completes cleanly; see api/test/__mocks__/logger.js.
 jest.mock('winston', () => ({
   createLogger: jest.fn(() => ({

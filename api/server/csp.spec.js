@@ -60,7 +60,7 @@ jest.mock('~/config', () => ({
 }));
 
 jest.mock(
-  '@librechat/api/telemetry',
+  '@pico/api/telemetry',
   () => ({
     initializeTelemetry: jest.fn(() => ({
       enabled: false,

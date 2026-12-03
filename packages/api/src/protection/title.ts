@@ -1,4 +1,4 @@
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import { extractConversationTitleContent } from './adapters/submissions';
 import { inspectContent } from './runtime';
 

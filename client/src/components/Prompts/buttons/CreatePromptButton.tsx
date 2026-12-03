@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
-import { Button, TooltipAnchor, OGDialogTrigger } from '@librechat/client';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
+import { Button, TooltipAnchor, OGDialogTrigger } from '@pico/client';
 import CreatePromptDialog from '../dialogs/CreatePromptDialog';
 import { useHasAccess, useLocalize } from '~/hooks';
 

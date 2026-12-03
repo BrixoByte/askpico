@@ -5,8 +5,8 @@ import {
   CHANNEL_DELIVERY_TEXT_MAX_CHARS,
   CHANNEL_DELIVERY_PARTS_HARD_MAX,
   CHANNEL_DELIVERY_PRESENTATION_MAX_BYTES,
-} from 'librechat-data-provider';
-import type { ChannelArtifact, ChannelRunFence, ChannelRunView } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ChannelArtifact, ChannelRunFence, ChannelRunView } from 'pico-data-provider';
 import type { ChannelBundle, ResponseGrant } from './types';
 import { ServiceError, boundedBody } from './transport';
 import { ChannelClient } from './client';

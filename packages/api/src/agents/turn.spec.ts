@@ -1,4 +1,4 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { describeCreatedTurn } from './turn';
 
 describe('describeCreatedTurn', () => {

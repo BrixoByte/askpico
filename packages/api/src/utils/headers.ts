@@ -1,6 +1,6 @@
 import type { AnthropicClientOptions } from '@librechat/agents';
-import type { Agent } from 'librechat-data-provider';
-import type { IUser } from '@librechat/data-schemas';
+import type { Agent } from 'pico-data-provider';
+import type { IUser } from '@pico/data-schemas';
 import type { RequestBody, RunLLMConfig } from '~/types';
 import { resolveHeaders, processAgentPlaceholders } from './env';
 

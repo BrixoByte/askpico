@@ -37,8 +37,8 @@ jest.mock('~/data-provider', () => ({
   }),
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   DropdownPopup: ({ trigger }: { trigger: React.ReactNode }) => trigger,
   useToastContext: () => ({ showToast: jest.fn() }),
 }));

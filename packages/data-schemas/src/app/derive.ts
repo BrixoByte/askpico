@@ -4,14 +4,14 @@ import {
   BASE_ONLY_CONFIG_PATHS,
   normalizeEndpointName,
   materializeModelSpecEndpoints,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TEndpoint,
   TCustomConfig,
   TAgentsEndpoint,
   TVertexAISchema,
   TVertexAIConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AppConfig } from '~/types';
 import { readConfigEntryTombstone, getConfigTombstoneSegments } from './collections';
 import { azureAssistantsDefaults, assistantsConfigSetup } from './assistants';

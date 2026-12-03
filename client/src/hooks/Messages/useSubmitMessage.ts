@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
+import { replaceSpecialVars } from 'pico-data-provider';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { replaceSpecialVars } from 'librechat-data-provider';
-import type { TMessage, TReasoningOverride } from 'librechat-data-provider';
+import type { TMessage, TReasoningOverride } from 'pico-data-provider';
 import { useChatContext, useChatFormContext, useAddedChatContext } from '~/Providers';
 import { useGetLatestMessage } from '~/hooks/Messages/useLatestMessage';
 import { useAuthContext } from '~/hooks/AuthContext';

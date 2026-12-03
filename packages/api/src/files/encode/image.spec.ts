@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import { Readable } from 'node:stream';
-import { logger } from '@librechat/data-schemas';
-import { FileSources, VisionModes } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { FileSources, VisionModes } from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 import { AttachmentStorageError, encodeAndFormatImages } from './image';
 import * as memoryGuard from './memoryGuard';

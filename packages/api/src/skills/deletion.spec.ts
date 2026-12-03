@@ -2,7 +2,7 @@ import type {
   SkillDeletionFileRecord,
   SkillDeletionRecord,
   SkillUploadIntentRecord,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { SkillDeletionDeps } from './deletion';
 import { runSkillDeletion, SkillDeletionClaimLostError } from './deletion';
 

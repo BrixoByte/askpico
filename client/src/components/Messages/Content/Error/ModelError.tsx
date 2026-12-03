@@ -2,7 +2,7 @@ import {
   ErrorTypes,
   ViolationTypes,
   isCodeWorkspaceSelectionErrorReason,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ErrorRendererProps } from './parts';
 import {
   ErrorWithDetail,

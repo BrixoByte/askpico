@@ -8,11 +8,11 @@ const mockController = {
   requireMCPAppsEnabled: jest.fn(),
 };
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn() },
   getTenantId: jest.fn(),
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createAuthIdentityContext: jest.fn(),
   createMCPAppsController: jest.fn(() => mockController),
   prepareMCPAuthorizationMutation: jest.fn(),
@@ -43,13 +43,13 @@ jest.mock('~/server/services/MCPAuthorizationFenceRetry', () => ({
 }));
 
 const fs = require('fs');
-const { CacheKeys } = require('librechat-data-provider');
-const { getTenantId } = require('@librechat/data-schemas');
+const { CacheKeys } = require('pico-data-provider');
+const { getTenantId } = require('@pico/data-schemas');
 const {
   createAuthIdentityContext,
   createMCPAppsController,
   prepareMCPAuthorizationMutation,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getMCPManager, getFlowStateManager, getMCPServersRegistry } = require('~/config');
 const { getAppConfig, invalidateCachedTools } = require('~/server/services/Config');
 const { createOpenIDSessionTokenProvider } = require('~/server/services/OpenIDSessionRefresh');

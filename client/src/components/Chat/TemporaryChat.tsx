@@ -1,5 +1,5 @@
 import { HatGlasses } from 'lucide-react';
-import { Chip, TooltipAnchor } from '@librechat/client';
+import { Chip, TooltipAnchor } from '@pico/client';
 import { useShortcutAriaKey, useShortcutHint } from '~/hooks/useKeyboardShortcuts';
 import useTemporaryChat from '~/hooks/Conversations/useTemporaryChat';
 import { useLocalize } from '~/hooks';

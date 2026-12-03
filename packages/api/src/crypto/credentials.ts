@@ -1,5 +1,5 @@
-import { encryptV3, decryptV3, encrypt, decrypt } from '@librechat/data-schemas';
-import type { TCredentialsConfig } from 'librechat-data-provider';
+import { encryptV3, decryptV3, encrypt, decrypt } from '@pico/data-schemas';
+import type { TCredentialsConfig } from 'pico-data-provider';
 
 const V3_PREFIX = 'v3:';
 

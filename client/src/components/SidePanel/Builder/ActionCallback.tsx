@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { Input, Label } from '@pico/client';
 import { useFormContext } from 'react-hook-form';
-import { Input, Label } from '@librechat/client';
-import { AuthTypeEnum } from 'librechat-data-provider';
-import { CopyButton } from '@librechat/chat/components';
+import { AuthTypeEnum } from 'pico-data-provider';
+import { CopyButton } from '@pico/chat/components';
 import { useLocalize, useCopyToClipboard } from '~/hooks';
 
 export default function ActionCallback({ action_id }: { action_id?: string }) {

@@ -1,10 +1,10 @@
-import { logger, FAVORITE_ITEM_TYPES } from '@librechat/data-schemas';
+import { logger, FAVORITE_ITEM_TYPES } from '@pico/data-schemas';
 import type {
   FavoriteItemType,
   IToolFavoriteLean,
   AddToolFavoriteResult,
   RemoveToolFavoriteResult,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 
@@ -14,7 +14,7 @@ const MAX_ITEM_ID_LENGTH = 256;
 type FavoriteCapError = Error & { code?: string; limit?: number };
 
 export interface ToolFavoritesHandlersDeps {
-  /** Tool favorite CRUD — from `@librechat/data-schemas` `createMethods` output. */
+  /** Tool favorite CRUD — from `@pico/data-schemas` `createMethods` output. */
   getToolFavorites: (userId: string) => Promise<IToolFavoriteLean[]>;
   addToolFavorite: (params: {
     userId: string;

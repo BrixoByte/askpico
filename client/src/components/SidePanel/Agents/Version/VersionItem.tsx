@@ -8,7 +8,7 @@ import {
   OGDialogTrigger,
   OGDialogTemplate,
   TooltipAnchor,
-} from '@librechat/client';
+} from '@pico/client';
 import type { VersionRecord } from './types';
 import useDirection, { inlineSide } from '~/hooks/Nav/useDirection';
 import { useLocalize, useClockFormat } from '~/hooks';

@@ -1,10 +1,5 @@
-import { StepTypes, ContentTypes } from 'librechat-data-provider';
-import type {
-  Agents,
-  TMessage,
-  ContentMetadata,
-  SummaryContentPart,
-} from 'librechat-data-provider';
+import { StepTypes, ContentTypes } from 'pico-data-provider';
+import type { Agents, TMessage, ContentMetadata, SummaryContentPart } from 'pico-data-provider';
 import type { TextPhase } from './content';
 import {
   prepareReasoningPartForStep,

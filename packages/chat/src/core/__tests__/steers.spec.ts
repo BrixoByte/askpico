@@ -1,4 +1,4 @@
-import type { TMessage, TSubmission, TPendingSteer } from 'librechat-data-provider';
+import type { TMessage, TSubmission, TPendingSteer } from 'pico-data-provider';
 import type { FinalSteers } from '../resumable/steers';
 import {
   settleStoredSteers,

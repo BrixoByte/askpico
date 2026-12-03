@@ -1,6 +1,6 @@
-import { EModelEndpoint, ResourceType } from 'librechat-data-provider';
-import { createMethods, logger, runAsSystem } from '@librechat/data-schemas';
-import type { AppConfig, CodeEnvironmentDocument } from '@librechat/data-schemas';
+import { EModelEndpoint, ResourceType } from 'pico-data-provider';
+import { createMethods, logger, runAsSystem } from '@pico/data-schemas';
+import type { AppConfig, CodeEnvironmentDocument } from '@pico/data-schemas';
 import type { Types } from 'mongoose';
 import type { CodeBridgeFetch } from './bridge';
 import { readCodeBridgeSecret, revokeCodeBridgeWorker } from './bridge';

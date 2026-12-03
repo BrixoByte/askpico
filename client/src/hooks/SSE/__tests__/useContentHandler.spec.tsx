@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { EventSubmission, TMessage } from 'librechat-data-provider';
+import type { EventSubmission, TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import useContentHandler from '../useContentHandler';
 

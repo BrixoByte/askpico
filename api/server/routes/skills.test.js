@@ -4,8 +4,8 @@ const JSZip = require('jszip');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     mergeFileConfig: jest.fn((dynamic) => {
@@ -30,8 +30,8 @@ const {
   AccessRoleIds,
   PrincipalType,
   PermissionBits,
-} = require('librechat-data-provider');
-const { CONTENT_TRAVERSAL_MAX_DEPTH } = require('@librechat/api');
+} = require('pico-data-provider');
+const { CONTENT_TRAVERSAL_MAX_DEPTH } = require('@pico/api');
 
 let mockFileConfig;
 let mockFilters;
@@ -80,7 +80,7 @@ jest.mock('~/server/services/Skills/sync', () => ({
 
 jest.mock('~/models', () => {
   const mongoose = require('mongoose');
-  const { createMethods } = require('@librechat/data-schemas');
+  const { createMethods } = require('@pico/data-schemas');
   const methods = createMethods(mongoose, {
     removeAllPermissions: async ({ resourceType, resourceId }) => {
       const AclEntry = mongoose.models.AclEntry;
@@ -101,6 +101,7 @@ jest.mock('~/models', () => {
 jest.mock('~/server/middleware', () => ({
   requireJwtAuth: (req, res, next) => next(),
   canAccessSkillResource: jest.requireActual('~/server/middleware').canAccessSkillResource,
+  requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
 }));
 
 let app;
@@ -521,7 +522,7 @@ describe('Skill routes', () => {
           contentType: 'application/zip',
         });
 
-      const { mergeFileConfig } = require('librechat-data-provider');
+      const { mergeFileConfig } = require('pico-data-provider');
       expect(mergeFileConfig).toHaveBeenCalledWith(mockFileConfig);
       expect(res.status).toBe(400);
       expect(res.body.error).toMatch(/file too large/i);

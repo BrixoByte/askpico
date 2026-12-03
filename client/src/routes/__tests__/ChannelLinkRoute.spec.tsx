@@ -1,12 +1,12 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { ToastProvider } from '@librechat/client';
+import { ToastProvider } from '@pico/client';
 import userEvent from '@testing-library/user-event';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { request, channelConfigSchema, dataService } from 'librechat-data-provider';
-import type { ChannelLinkView } from 'librechat-data-provider';
+import { request, channelConfigSchema, dataService } from 'pico-data-provider';
+import type { ChannelLinkView } from 'pico-data-provider';
 import ChannelLinkRoute from '../ChannelLinkRoute';
 import { useAuthContext } from '~/hooks';
 import store from '~/store';
@@ -15,8 +15,8 @@ jest.mock('~/data-provider/Agents', () => ({
   useGetAgentByIdQuery: () => ({ data: { name: 'Forecast assistant' } }),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

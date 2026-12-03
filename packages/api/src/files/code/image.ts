@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 
 /**
  * Windowed base64 reader for images living in a code-execution sandbox.
@@ -96,11 +96,16 @@ export function getSandboxImageChunkBytes(baseUrl?: string): number {
 }
 
 function baselineChunkBytes(): number {
-  const override = Number(process.env.LIBRECHAT_CODE_IMAGE_CHUNK_BYTES);
+  const override = Number(
+    process.env.PICO_CODE_IMAGE_CHUNK_BYTES || process.env.LIBRECHAT_CODE_IMAGE_CHUNK_BYTES,
+  );
   if (Number.isFinite(override) && override > 0) {
     return Math.floor(override);
   }
-  const configured = Number(process.env.LIBRECHAT_CODE_SANDBOX_OUTPUT_MAX_SIZE);
+  const configured = Number(
+    process.env.PICO_CODE_SANDBOX_OUTPUT_MAX_SIZE ||
+      process.env.LIBRECHAT_CODE_SANDBOX_OUTPUT_MAX_SIZE,
+  );
   return chunkBytesForBudget(
     Number.isFinite(configured) && configured > 0
       ? Math.floor(configured)
@@ -157,7 +162,7 @@ export function narrowSandboxImageChunkBytes(
   }
   logger.warn(
     `[readSandboxImage] Sandbox stdout limit exceeded at ${failedChunkBytes} bytes; retrying with ${narrowed} for ${baseUrl}. ` +
-      "Set LIBRECHAT_CODE_SANDBOX_OUTPUT_MAX_SIZE to this runner's stdout cap to skip the discovery reads.",
+      "Set PICO_CODE_SANDBOX_OUTPUT_MAX_SIZE to this runner's stdout cap to skip the discovery reads.",
   );
   return narrowed;
 }

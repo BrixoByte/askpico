@@ -1,6 +1,6 @@
 import path from 'node:path';
-import { CODE_ENV_KINDS } from 'librechat-data-provider';
-import type { CodeEnvKind } from 'librechat-data-provider';
+import { CODE_ENV_KINDS } from 'pico-data-provider';
+import type { CodeEnvKind } from 'pico-data-provider';
 import type FormData from 'form-data';
 
 /**

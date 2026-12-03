@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { Permissions, SystemRoles, EModelEndpoint, PermissionTypes } from 'librechat-data-provider';
+import { Permissions, SystemRoles, EModelEndpoint, PermissionTypes } from 'pico-data-provider';
 import type { ErrorRendererProps } from './parts';
 import type { TranslationKeys } from '~/hooks';
 import { ErrorActions, ErrorBody, getProviderName, readString, useErrorEndpoint } from './parts';

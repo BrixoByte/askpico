@@ -1,4 +1,4 @@
-import type { TAttachment, TMessageContentParts } from 'librechat-data-provider';
+import type { TAttachment, TMessageContentParts } from 'pico-data-provider';
 import {
   assignNestedAttachments,
   selectUnclaimedAttachments,

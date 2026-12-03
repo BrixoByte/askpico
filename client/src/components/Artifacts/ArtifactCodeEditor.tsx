@@ -6,9 +6,9 @@ import {
   highContrastDarkTheme,
   highContrastLightTheme,
   useRemScale,
-} from '@librechat/client';
+} from '@pico/client';
 import type { Monaco } from '@monaco-editor/react';
-import type { IThemeRGB } from '@librechat/client';
+import type { IThemeRGB } from '@pico/client';
 import type { editor } from 'monaco-editor';
 import type { Artifact } from '~/common';
 import {

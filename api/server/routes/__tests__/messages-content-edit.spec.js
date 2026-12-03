@@ -1,12 +1,12 @@
 const express = require('express');
 const request = require('supertest');
-const { ContentTypes } = require('librechat-data-provider');
+const { ContentTypes } = require('pico-data-provider');
 
 jest.mock('@librechat/agents', () => ({
   sleep: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   prepareToolCallPreviews: jest.fn(() => (messages) => Promise.resolve(messages)),
   createToolCallPartHandler: jest.fn(() => (_req, res) => res.status(404).end()),
   createSubagentAttachmentCallsHandler: jest.fn(() => (_req, res) => res.status(404).end()),
@@ -35,8 +35,8 @@ jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));
 
 jest.mock('~/server/services/Endpoints/agents/subagentThreadStore', () => ({}));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -68,7 +68,7 @@ jest.mock('~/server/middleware', () => ({
 describe('PUT /:conversationId/:messageId content edit', () => {
   let app;
   const { getMessages, saveConvo, saveMessage, updateMessage } = require('~/models');
-  const { assertStoredMessageMutationAllowed } = require('@librechat/api');
+  const { assertStoredMessageMutationAllowed } = require('@pico/api');
 
   beforeAll(() => {
     const messagesRouter = require('../messages');
@@ -200,7 +200,7 @@ describe('PUT /:conversationId/:messageId content edit', () => {
    * so the stored count became NaN.
    */
   it('edits inside a structured text part instead of flattening it', async () => {
-    const { countTokens } = require('@librechat/api');
+    const { countTokens } = require('@pico/api');
     const annotations = [
       { type: 'file_citation', text: 'source', file_citation: { file_id: 'file-1' } },
     ];

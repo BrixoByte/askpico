@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { DEFAULT_COMPOSER_RECENT_FILES } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { DEFAULT_COMPOSER_RECENT_FILES } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import useRecentFiles from '../useRecentFiles';
 
 /**

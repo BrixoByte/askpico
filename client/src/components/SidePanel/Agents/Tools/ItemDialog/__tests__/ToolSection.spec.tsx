@@ -1,7 +1,7 @@
 import '@testing-library/jest-dom/extend-expect';
 import { useForm, FormProvider } from 'react-hook-form';
 import { render, screen } from '@testing-library/react';
-import type { TPlugin } from 'librechat-data-provider';
+import type { TPlugin } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { ToolItem } from '../../items/types';
 import type { AgentForm } from '~/common';
@@ -12,11 +12,11 @@ jest.mock('~/hooks', () => ({
   useGetAgentsConfig: () => ({ agentsConfig: undefined }),
   useAgentCapabilities: () => ({ backgroundToolsEnabled: true }),
 }));
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useUpdateUserPluginsMutation: () => ({ mutate: jest.fn(), isLoading: false }),
 }));
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 jest.mock('~/components/Plugins/Store/PluginAuthForm', () => ({

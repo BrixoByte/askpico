@@ -1,5 +1,5 @@
-import { FileContext } from 'librechat-data-provider';
-import type { CodeEnvRef } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
+import type { CodeEnvRef } from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 import { createFileProvisionRecovery } from '../operations';
 import { createCodeFileDeleter } from './delete';
@@ -92,7 +92,7 @@ it('does not confirm or invalidate an unmapped historical route', async () => {
 
 it('invalidates a confirmed code pointer even when a later vector deletion fails', async () => {
   const { createDeleteFileWithSecondaryStorage } = await import('../storage');
-  const { FileSources } = await import('librechat-data-provider');
+  const { FileSources } = await import('pico-data-provider');
   const { clearFileCodeEnvRefs, remove } = setup();
   const retained = {
     file_id: 'stored-file',

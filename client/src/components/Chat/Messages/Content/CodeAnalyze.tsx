@@ -1,6 +1,6 @@
 import { Terminal } from 'lucide-react';
-import { useToolExpansion, useProgress } from '@librechat/chat/react';
-import type { ToolCallPhase } from '@librechat/chat';
+import { useToolExpansion, useProgress } from '@pico/chat/react';
+import type { ToolCallPhase } from '@pico/chat';
 import ProgressText from './ProgressText';
 import MarkdownLite from './MarkdownLite';
 import { useLocalize } from '~/hooks';

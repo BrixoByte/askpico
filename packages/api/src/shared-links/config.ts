@@ -1,8 +1,8 @@
-import { deploymentThemeSchema } from 'librechat-data-provider';
-import { tenantStorage, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
-import type { TSharedLinkStartupConfig } from 'librechat-data-provider';
+import { deploymentThemeSchema } from 'pico-data-provider';
+import { tenantStorage, SYSTEM_TENANT_ID } from '@pico/data-schemas';
+import type { TSharedLinkStartupConfig } from 'pico-data-provider';
 import type { Request, Response, NextFunction } from 'express';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { GetAppConfigOptions } from '../app/service';
 import { withSafePolicyLinks } from '~/app/interface';
 import { isEnabled } from '~/utils';
@@ -88,7 +88,7 @@ export function buildSharedLinkStartupPayload(
   env: SharedLinkStartupEnv = process.env,
 ): TSharedLinkStartupConfig {
   const payload: TSharedLinkStartupConfig = {
-    appTitle: env.APP_TITLE || 'LibreChat',
+    appTitle: env.APP_TITLE || 'Pico',
   };
 
   if (typeof env.ANALYTICS_GTM_ID === 'string') {

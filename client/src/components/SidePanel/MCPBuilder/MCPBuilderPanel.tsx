@@ -2,8 +2,8 @@ import { useState, useRef, useMemo, useEffect, useId } from 'react';
 import { Plus } from 'lucide-react';
 import { useRecoilValue } from 'recoil';
 import { useLocation } from 'react-router-dom';
-import { SystemRoles, PermissionTypes, Permissions } from 'librechat-data-provider';
-import { Button, FilterInput, OGDialogTrigger, TooltipAnchor } from '@librechat/client';
+import { SystemRoles, PermissionTypes, Permissions } from 'pico-data-provider';
+import { Button, FilterInput, OGDialogTrigger, TooltipAnchor } from '@pico/client';
 import {
   useLocalize,
   useMCPServerManager,

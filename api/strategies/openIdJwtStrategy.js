@@ -1,7 +1,7 @@
 const cookies = require('cookie');
 const jwksRsa = require('jwks-rsa');
-const { logger, getTenantId, runAsSystem } = require('@librechat/data-schemas');
-const { CacheKeys, SystemRoles } = require('librechat-data-provider');
+const { logger, getTenantId, runAsSystem } = require('@pico/data-schemas');
+const { CacheKeys, SystemRoles } = require('pico-data-provider');
 const { Strategy: JwtStrategy, ExtractJwt } = require('passport-jwt');
 const {
   isEnabled,
@@ -23,7 +23,7 @@ const {
   isAccessTokenJwt,
   getOpenIDBearerAudiences,
   math,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { updateUser, findUser, isAgentTriggerPrincipalActive } = require('~/models');
 const getLogStores = require('~/cache/getLogStores');
 
@@ -151,7 +151,7 @@ const openIdJwtLogin = (openIdConfig) => {
       passReqToCallback: true,
     },
     /**
-     * @param {import('@librechat/api').ServerRequest} req
+     * @param {import('@pico/api').ServerRequest} req
      * @param {import('openid-client').IDToken} payload
      * @param {import('passport-jwt').VerifyCallback} done
      */

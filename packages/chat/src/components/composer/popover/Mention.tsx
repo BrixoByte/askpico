@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { useCombobox } from '@librechat/client';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { useCombobox } from '@pico/client';
+import { EModelEndpoint } from 'pico-data-provider';
 import type { KeyboardEvent, MutableRefObject } from 'react';
 import type { CommandOption, CommandDismissReason } from './Command';
 import { removeCharIfLast } from '../../../core/textarea';

@@ -3,7 +3,7 @@ import { useAtom, useSetAtom } from 'jotai';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRecoilValue, useRecoilCallback } from 'recoil';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { filesFamily, submissionByIndex } from '@librechat/chat/react';
+import { filesFamily, submissionByIndex } from '@pico/chat/react';
 import {
   Constants,
   QueryKeys,
@@ -18,7 +18,7 @@ import {
   isEphemeralAgentId,
   isAssistantsEndpoint,
   getDefaultParamsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TPreset,
   TSubmission,
@@ -27,7 +27,7 @@ import type {
   TEndpointsConfig,
   TAgentsMap,
   Agent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { NewConversationOptions } from './Chat/contract';
 import {
   getLocalStorageItems,

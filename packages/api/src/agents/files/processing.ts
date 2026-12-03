@@ -1,8 +1,8 @@
 import path from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { performance } from 'node:perf_hooks';
-import { hostFileEditLimitsSchema } from 'librechat-data-provider';
-import type { HostFileEditLimits } from 'librechat-data-provider';
+import { hostFileEditLimitsSchema } from 'pico-data-provider';
+import type { HostFileEditLimits } from 'pico-data-provider';
 import type { HostEditJob, HostEditReply } from './edit-worker';
 import type { HostEditResult } from './matching';
 import type { TextEdit } from '../edits';
@@ -203,7 +203,7 @@ export function applyHostTextEdits(
   signal?: AbortSignal,
 ): Promise<HostEditResult> {
   processor ??= createHostEditProcessor(
-    path.join(path.dirname(require.resolve('@librechat/api')), 'agents/files/edit-worker.cjs'),
+    path.join(path.dirname(require.resolve('@pico/api')), 'agents/files/edit-worker.cjs'),
   );
   return processor.apply(content, edits, configured, signal);
 }

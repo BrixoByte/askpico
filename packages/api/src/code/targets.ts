@@ -1,10 +1,10 @@
 import * as agentsSdk from '@librechat/agents';
-import { isCodeWorkspaceSelections, stripAgentIdSuffix } from 'librechat-data-provider';
+import { isCodeWorkspaceSelections, stripAgentIdSuffix } from 'pico-data-provider';
 import type {
   CodeWorkspaceSelection,
   StatefulCodeEnvironment,
   CodeWorkspaceSelectionErrorReason,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { SubagentExecutionContext } from '@librechat/agents';
 import type { CodeEnvironmentConfig, CodeExecutionContext } from '~/agents/execution';
 import type { CodeCapabilityConfigLoader } from './capabilities';

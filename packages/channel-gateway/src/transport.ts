@@ -1,4 +1,4 @@
-import { CHANNEL_RUN_MAX_JSON_BYTES } from 'librechat-data-provider';
+import { CHANNEL_RUN_MAX_JSON_BYTES } from 'pico-data-provider';
 
 export class ServiceError extends Error {
   constructor(

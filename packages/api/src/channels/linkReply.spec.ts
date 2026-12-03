@@ -1,5 +1,5 @@
-import { channelLinkMessage, isSlackReplyURL } from 'librechat-data-provider';
-import type { ChannelLinkView } from 'librechat-data-provider';
+import { channelLinkMessage, isSlackReplyURL } from 'pico-data-provider';
+import type { ChannelLinkView } from 'pico-data-provider';
 import { updateSlackLinkReply } from './linkReply';
 
 const view: ChannelLinkView = {

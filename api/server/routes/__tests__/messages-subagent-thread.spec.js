@@ -5,7 +5,7 @@ const mockIsSubagentThreadWriteBlocked = jest.fn();
 
 jest.mock('@librechat/agents', () => ({ sleep: jest.fn() }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   prepareToolCallPreviews: jest.fn(() => (messages) => Promise.resolve(messages)),
   createToolCallPartHandler: jest.fn(() => (_req, res) => res.status(404).end()),
   createSubagentAttachmentCallsHandler: jest.fn(() => (_req, res) => res.status(404).end()),
@@ -30,8 +30,8 @@ jest.mock('@librechat/api', () => ({
   requireFeedbackEnabled: (req, res, next) => next(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -40,8 +40,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
 jest.mock('~/models', () => ({

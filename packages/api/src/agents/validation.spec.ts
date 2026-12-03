@@ -7,8 +7,8 @@ import {
   MAX_GRAPH_SUBAGENT_MEMBERS,
   Providers,
   ViolationTypes,
-} from 'librechat-data-provider';
-import type { Agent, TModelsConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, TModelsConfig } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import {
   agentCreateSchema,

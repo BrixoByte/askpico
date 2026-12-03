@@ -8,7 +8,7 @@ import type {
   ToolCallPartParams,
   ToolCallPartResponse,
   SubagentTaskContentSnapshot,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { MouseEventHandler, ReactNode } from 'react';
 import type { SteerReceiptState } from '../../components/composer/steering/Receipt';
 import type { ToolContentQuery } from '../parts/disclosure';

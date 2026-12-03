@@ -12,7 +12,7 @@ export const ARTIFACTS_SHEET_MAX_WIDTH = 868;
 const BASE_FONT_SIZE = 16;
 
 /**
- * Deliberately not `getRemScale` from `@librechat/client`: this module is pulled in by
+ * Deliberately not `getRemScale` from `@pico/client`: this module is pulled in by
  * `~/store`, which nearly every suite loads, and many of them replace that package with
  * a partial mock. React consumers go through `useDrawerViewport`, which does use the
  * shared hook.

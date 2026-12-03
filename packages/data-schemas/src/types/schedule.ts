@@ -2,9 +2,9 @@ import type {
   ScheduleRunStatus,
   ScheduleDisabledReason,
   TScheduleCadence,
-} from 'librechat-data-provider';
-import type { ScheduledMCPEnrollment } from 'librechat-data-provider';
-import type { ScheduleMCPOutcome } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ScheduledMCPEnrollment } from 'pico-data-provider';
+import type { ScheduleMCPOutcome } from 'pico-data-provider';
 import type { Document, Types } from 'mongoose';
 
 export interface ISchedule {

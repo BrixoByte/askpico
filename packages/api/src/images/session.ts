@@ -1,5 +1,5 @@
-import { DEFAULT_REFRESH_TOKEN_EXPIRY, runAsSystem } from '@librechat/data-schemas';
-import type { ISession, DeleteSessionParams } from '@librechat/data-schemas';
+import { DEFAULT_REFRESH_TOKEN_EXPIRY, runAsSystem } from '@pico/data-schemas';
+import type { ISession, DeleteSessionParams } from '@pico/data-schemas';
 import { math } from '~/utils/math';
 
 export interface OpenIdSessionParams {

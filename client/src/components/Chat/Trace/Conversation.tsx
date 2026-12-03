@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { User, Sparkles, ScrollText } from 'lucide-react';
-import type { TTracePrompt, TTraceMessage, TTraceContent } from 'librechat-data-provider';
+import type { TTracePrompt, TTraceMessage, TTraceContent } from 'pico-data-provider';
 import type { RecordPresentation } from './present';
 import type { TranslationKeys } from '~/hooks';
 import StackedToolIcons from '~/components/Chat/Messages/Content/ToolOutput/StackedToolIcons';

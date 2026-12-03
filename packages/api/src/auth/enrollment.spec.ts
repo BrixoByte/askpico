@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { EnrollmentControllerDependencies } from './enrollment';
 import {

@@ -7,15 +7,15 @@ const mockIsTokenRetired = jest.fn(() => false);
 const mockClearCloudFrontCookies = jest.fn();
 
 jest.mock('jsonwebtoken', () => ({ verify: (...args) => mockVerify(...args) }));
-jest.mock('@librechat/api', () => ({
-  createOptionalShareFileAuth: jest.requireActual('@librechat/api').createOptionalShareFileAuth,
+jest.mock('@pico/api', () => ({
+  createOptionalShareFileAuth: jest.requireActual('@pico/api').createOptionalShareFileAuth,
   isEnabled: (v) => v === 'true' || v === true,
   clearCloudFrontCookies: (...args) => mockClearCloudFrontCookies(...args),
   isTwoFactorEnrollmentRequired: (...args) => mockIsTwoFactorEnrollmentRequired(...args),
   isTokenRetired: (...args) => mockIsTokenRetired(...args),
 }));
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { warn: jest.fn(), error: jest.fn() },
   runAsSystem: (...args) => mockRunAsSystem(...args),
 }));

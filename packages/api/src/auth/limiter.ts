@@ -1,7 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { createHash } from 'node:crypto';
 import { rateLimit } from 'express-rate-limit';
-import { ViolationTypes } from 'librechat-data-provider';
+import { ViolationTypes } from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
 import type { Store } from 'express-rate-limit';
 import type { TwoFactorTempRequest } from './tempuser';

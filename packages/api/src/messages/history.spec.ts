@@ -1,9 +1,9 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
 import type { BranchLinks, BranchLinksCarrier, HistoryFilter } from './history';
 import { orderConversationBranch, prepareRetainedAnswers } from '~/agents/hitl/answers';
 import { loadHistoryRows, walkBranch } from './history';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), debug: jest.fn(), error: jest.fn(), info: jest.fn() },
 }));
 

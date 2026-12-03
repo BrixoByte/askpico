@@ -1,9 +1,5 @@
-import {
-  FileContext,
-  getCodeEnvRefForProfile,
-  resolveSandboxFilename,
-} from 'librechat-data-provider';
-import type { CodeEnvReferenceSet } from 'librechat-data-provider';
+import { FileContext, getCodeEnvRefForProfile, resolveSandboxFilename } from 'pico-data-provider';
+import type { CodeEnvReferenceSet } from 'pico-data-provider';
 import {
   appendLeafSuffix,
   flattenArtifactPath,

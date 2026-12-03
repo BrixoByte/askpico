@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import VariableForm from '../VariableForm';
 
 const mockSubmitPrompt = jest.fn();

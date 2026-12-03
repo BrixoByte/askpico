@@ -1,18 +1,14 @@
 import { Types } from 'mongoose';
 import { EventEmitter } from 'events';
-import { MAX_AUDIT_EXPORT_ROWS, MAX_AUDIT_VERIFY_ROWS } from '@librechat/data-schemas';
-import type {
-  AdminAuditLogEntry,
-  AuditChainVerification,
-  AuditLogPage,
-} from '@librechat/data-schemas';
+import { MAX_AUDIT_EXPORT_ROWS, MAX_AUDIT_VERIFY_ROWS } from '@pico/data-schemas';
+import type { AdminAuditLogEntry, AuditChainVerification, AuditLogPage } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { AdminAuditLogDeps } from './auditLog';
 import type { ServerRequest } from '~/types/http';
 import { createAdminAuditLogHandlers } from './auditLog';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { error: jest.fn(), warn: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

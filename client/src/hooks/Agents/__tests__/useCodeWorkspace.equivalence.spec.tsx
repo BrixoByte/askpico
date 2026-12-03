@@ -1,6 +1,6 @@
+import { resolveCodeWorkspace } from '@pico/chat';
 import { renderHook } from '@testing-library/react';
-import { resolveCodeWorkspace } from '@librechat/chat';
-import { EModelEndpoint, Tools } from 'librechat-data-provider';
+import { EModelEndpoint, Tools } from 'pico-data-provider';
 import type {
   Agent,
   TConfig,
@@ -8,8 +8,8 @@ import type {
   TStartupConfig,
   CodeEnvironmentMode,
   CodeWorkspaceSelection,
-} from 'librechat-data-provider';
-import type { CodeEnvironmentStatusSnapshot, CodeWorkspaceInputs } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { CodeEnvironmentStatusSnapshot, CodeWorkspaceInputs } from '@pico/chat';
 import type { CodeEnvironmentReconciliation } from '~/store/codeEnvironmentReconciliation';
 import useCodeWorkspace from '../useCodeWorkspace';
 

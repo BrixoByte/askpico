@@ -3,7 +3,7 @@ const {
   GenerationJobManager,
   createScheduledPauseCheck,
   createScheduleMCPRuntimeHost,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getMCPServersRegistry } = require('~/config');
 const { getAppConfig } = require('~/server/services/Config/app');
 const { getModelsConfig } = require('~/server/controllers/ModelController');

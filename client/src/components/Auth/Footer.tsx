@@ -1,4 +1,4 @@
-import { TStartupConfig } from 'librechat-data-provider';
+import { TStartupConfig } from 'pico-data-provider';
 import { policyUrls } from '~/utils/policies';
 import { useLocalize } from '~/hooks';
 

@@ -19,15 +19,15 @@ const mockDb = {
   listDeletingAgentChannels: jest.fn(),
   deleteAgentChannel: jest.fn(),
 };
-jest.mock('@librechat/api', () => {
-  const actual = jest.requireActual('@librechat/api');
+jest.mock('@pico/api', () => {
+  const actual = jest.requireActual('@pico/api');
   return { ...actual, createChannelRunHandlers: jest.fn(actual.createChannelRunHandlers) };
 });
 jest.mock('~/models', () => mockDb);
 jest.mock('./Config', () => ({ getAppConfig: (...args) => mockConfig(...args) }));
 jest.mock('./PermissionService', () => ({ getEffectivePermissions: jest.fn() }));
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   createResponseStorage: () => ({}),
   createChannelRunStorage: () => ({}),
   createChannelIdentityStorage: () => ({}),
@@ -58,7 +58,7 @@ beforeEach(() => {
   handlers = require('./Channels');
   reached = jest.fn((req, res, channel) =>
     res.json({
-      tenantId: jest.requireActual('@librechat/data-schemas').getTenantId() || null,
+      tenantId: jest.requireActual('@pico/data-schemas').getTenantId() || null,
       channelId: channel.channelId,
     }),
   );
@@ -131,7 +131,7 @@ it('returns a safe unavailable result when effective owner configuration fails',
 });
 
 it('installs the channel owner-review URL with the owning review page', () => {
-  const { createChannelRunHandlers } = require('@librechat/api');
+  const { createChannelRunHandlers } = require('@pico/api');
   expect(createChannelRunHandlers).toHaveBeenCalledWith(
     expect.objectContaining({
       publicBaseUrl: process.env.DOMAIN_CLIENT,

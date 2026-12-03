@@ -24,18 +24,15 @@ process.env.TENANT_ISOLATION_STRICT = 'true';
 
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const {
-  createModels,
-  runAsSystem,
-  tenantStorage,
-  getTenantId,
-} = require('@librechat/data-schemas');
+const { createModels, runAsSystem, tenantStorage, getTenantId } = require('@pico/data-schemas');
 const indexSync = require('./indexSync');
 
 let mongo;
 
 beforeAll(async () => {
-  mongo = await MongoMemoryServer.create({ instance: { args: ['--nounixsocket'] } });
+  mongo = await MongoMemoryServer.create({
+    instance: { args: process.platform === 'win32' ? [] : ['--nounixsocket'] },
+  });
   await mongoose.connect(mongo.getUri());
   createModels(mongoose);
 });

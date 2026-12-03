@@ -8,7 +8,7 @@ import {
   sendMessage,
 } from '../helpers';
 
-/** Rows built from the message leaves `@librechat/chat` now serves: sibling navigation, the
+/** Rows built from the message leaves `@pico/chat` now serves: sibling navigation, the
  *  streaming elapsed reading, and the header label. */
 
 const uniqueLabel = (name: string) => `${name}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;

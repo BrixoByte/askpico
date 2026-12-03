@@ -1,6 +1,6 @@
 import React from 'react';
-import { FilterInput } from '@librechat/client';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { FilterInput } from '@pico/client';
+import { PermissionTypes, Permissions } from 'pico-data-provider';
 import { CreateSkillMenu } from '~/components/Skills/buttons';
 import { useHasAccess, useLocalize } from '~/hooks';
 import { PanelHeader } from '~/components/ui';

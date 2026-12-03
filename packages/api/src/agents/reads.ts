@@ -1,11 +1,6 @@
-import { logger, ResourceCapabilityMap } from '@librechat/data-schemas';
-import {
-  PermissionBits,
-  Permissions,
-  PermissionTypes,
-  ResourceType,
-} from 'librechat-data-provider';
-import type { IRole, IUser, SystemCapability } from '@librechat/data-schemas';
+import { logger, ResourceCapabilityMap } from '@pico/data-schemas';
+import { PermissionBits, Permissions, PermissionTypes, ResourceType } from 'pico-data-provider';
+import type { IRole, IUser, SystemCapability } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { Types } from 'mongoose';
 import type { AgentManagementProjectionSource } from './management';

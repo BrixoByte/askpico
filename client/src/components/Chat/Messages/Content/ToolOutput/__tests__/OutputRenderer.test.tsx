@@ -1,11 +1,11 @@
 import React from 'react';
 import copy from 'copy-to-clipboard';
-import { ToolContentPendingContext } from '@librechat/chat/react';
+import { ToolContentPendingContext } from '@pico/chat/react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import OutputRenderer, { isError } from '../OutputRenderer';
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   CopyButton: ({
     onClick,
     className,

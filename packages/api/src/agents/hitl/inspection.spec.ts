@@ -1,5 +1,5 @@
-import { Constants, MAX_SUBAGENT_GRAPH_NODES } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { Constants, MAX_SUBAGENT_GRAPH_NODES } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { getResumeAgentSnapshot, getResumeContentInspection } from './inspection';
 
 const strictExtractedTextConfig = {

@@ -1,4 +1,4 @@
-import type { PartMetadata } from 'librechat-data-provider';
+import type { PartMetadata } from 'pico-data-provider';
 
 /**
  * The settled state of one tool call, as every part of its card should read

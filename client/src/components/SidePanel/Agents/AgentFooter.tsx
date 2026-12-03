@@ -1,13 +1,13 @@
 import { Globe } from 'lucide-react';
 import { useWatch, useFormContext } from 'react-hook-form';
-import { Button, Spinner, TooltipAnchor } from '@librechat/client';
+import { Button, Spinner, TooltipAnchor } from '@pico/client';
 import {
   SystemRoles,
   Permissions,
   ResourceType,
   PermissionBits,
   PermissionTypes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AgentForm, AgentPanelProps } from '~/common';
 import { useLocalize, useAuthContext, useHasAccess, useResourcePermissions } from '~/hooks';
 import { GenericGrantAccessDialog } from '~/components/Sharing';

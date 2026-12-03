@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Button, OGDialog, OGDialogTemplate } from '@librechat/client';
+import { Button, OGDialog, OGDialogTemplate } from '@pico/client';
 import {
   AuthType,
   RerankerTypes,
   SearchProviders,
   ScraperProviders,
   SearchCategories,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseFormRegister, UseFormHandleSubmit, UseFormSetValue } from 'react-hook-form';
 import type { SearchApiKeyFormData } from '~/hooks/Plugins/useAuthSearchTool';
 import type { DropdownOption } from './InputSection';

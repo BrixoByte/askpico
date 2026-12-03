@@ -1,5 +1,5 @@
 import { memo, useId } from 'react';
-import { Label, Switch, TooltipAnchor } from '@librechat/client';
+import { Label, Switch, TooltipAnchor } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 interface SkillToggleProps {

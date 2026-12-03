@@ -3,10 +3,10 @@
  */
 import { useEffect } from 'react';
 import { Provider as JotaiProvider, createStore } from 'jotai';
+import { Constants, ContentTypes, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Constants, ContentTypes, QueryKeys } from 'librechat-data-provider';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
-import type { Agents, TMessage } from 'librechat-data-provider';
+import type { Agents, TMessage } from 'pico-data-provider';
 import type {
   PendingSteer,
   ChatSteerResult,
@@ -38,8 +38,8 @@ const steerMessage = jest.fn(
 );
 const showToast = jest.fn();
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

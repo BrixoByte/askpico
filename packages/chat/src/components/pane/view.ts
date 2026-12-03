@@ -1,4 +1,4 @@
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 
 /** What a chat pane's message column shows. */
 export type ChatPaneColumn = 'loading' | 'landing' | 'messages';

@@ -1,4 +1,4 @@
-import { cn, Button, useLocalize } from '@librechat/client';
+import { cn, Button, useLocalize } from '@pico/client';
 import type { ReactNode } from 'react';
 import type { FollowedChat } from '../../react/follow';
 import { useChatSurface } from '../../react/subagents/surface';

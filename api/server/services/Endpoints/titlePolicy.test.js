@@ -1,6 +1,6 @@
 const mockResolveTitlePolicy = jest.fn();
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   SAFE_CONVERSATION_TITLE: 'New Chat',
   resolveConversationTitle: (...args) => mockResolveTitlePolicy(...args),
 }));

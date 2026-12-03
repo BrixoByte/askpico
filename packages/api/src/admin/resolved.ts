@@ -1,11 +1,11 @@
-import { PrincipalType } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
 import {
   logger,
   SystemCapabilities,
   isBaseConfigPrincipal,
   sortByConfigPrecedence,
   BASE_CONFIG_PRINCIPAL_ID,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   ConfigRecord,
   ConfigSection,
@@ -15,8 +15,8 @@ import type {
   AdminConfigLayerIgnored,
   AdminResolvedConfigResponse,
   AdminEffectiveConfigResponse,
-} from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { ResolveConfigLayersOptions, ResolvedConfigLayers } from '~/app/service';
 import type { CapabilityUser } from '~/middleware/capabilities';

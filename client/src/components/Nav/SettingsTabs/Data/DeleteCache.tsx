@@ -8,7 +8,7 @@ import {
   Spinner,
   InfoHoverCard,
   useOnClickOutside,
-} from '@librechat/client';
+} from '@pico/client';
 import { clearTTSCache, hasLegacyTTSCache, hasCachedTTSAudio } from '~/utils';
 import { useLocalize } from '~/hooks';
 import { ESide } from '~/common';

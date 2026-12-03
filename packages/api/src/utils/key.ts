@@ -1,8 +1,8 @@
 import path from 'path';
 import axios from 'axios';
 import { stat } from 'fs/promises';
-import { logger } from '@librechat/data-schemas';
-import { ErrorTypes } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ErrorTypes } from 'pico-data-provider';
 import { SERVICE_REQUEST_TIMEOUT_MS } from './timeouts';
 import { readFileAsString } from './files';
 

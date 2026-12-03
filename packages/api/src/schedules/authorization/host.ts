@@ -4,9 +4,9 @@ import {
   PermissionTypes,
   DEFAULT_SCHEDULE_MCP_CONSENT_LIFETIME_HOURS,
   scheduleOfferRequestSchema,
-} from 'librechat-data-provider';
-import type { ScheduleMCPConsentStorage, AppConfig, IUser } from '@librechat/data-schemas';
-import type { ScheduledMCPIdentity, TCheckpointerConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ScheduleMCPConsentStorage, AppConfig, IUser } from '@pico/data-schemas';
+import type { ScheduledMCPIdentity, TCheckpointerConfig } from 'pico-data-provider';
 import type {
   ScheduleToolsResolver,
   ScheduleServersResolver,

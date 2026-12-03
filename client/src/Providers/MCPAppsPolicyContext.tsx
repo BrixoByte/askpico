@@ -9,7 +9,7 @@ import {
   resolveMCPAppCspLimits,
   type TMCPAppsPolicy,
   type TStartupConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** One store per host provider; never share capacity across conversations or signed-in users. */
 const activeAppViewsAtom = atom<ReadonlySet<string>>(new Set<string>());

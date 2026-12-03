@@ -1,8 +1,8 @@
 import { useState, useId, useRef, memo, useMemo, useCallback } from 'react';
 import { useAtomValue } from 'jotai';
 import * as Ariakit from '@ariakit/react';
-import { DropdownPopup, Spinner } from '@librechat/client';
-import { sideChatAvailableAtom } from '@librechat/chat/react';
+import { DropdownPopup, Spinner } from '@pico/client';
+import { sideChatAvailableAtom } from '@pico/chat/react';
 import { Ellipsis, Archive, ArchiveRestore, Mail, PanelRight, Pen, Pin, Trash } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import type { ConvoMenuHandlers, ConvoMenuLoading } from './Controller';

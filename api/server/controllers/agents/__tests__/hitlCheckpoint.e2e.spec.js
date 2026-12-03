@@ -20,13 +20,13 @@ const { Run, Providers, FakeChatModel } = require('@librechat/agents');
 
 const mockLogger = { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() };
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: mockLogger,
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   checkAndIncrementPendingRequest: jest.fn(async () => ({ allowed: true })),
   decrementPendingRequest: jest.fn(async () => {}),
 }));
@@ -59,7 +59,7 @@ const {
   resolveToolApprovalPolicy,
   LIBRECHAT_CHECKPOINT_NAMESPACE_KEY,
   __resetCheckpointerForTests,
-} = require('@librechat/api');
+} = require('@pico/api');
 const ResumeAgentController = require('~/server/controllers/agents/resume');
 
 const USER_ID = 'hitl-e2e-user';

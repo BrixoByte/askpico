@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from 'react';
-import { createCodeWorkerSetupCommand, isCodeWorkerShell } from 'librechat-data-provider';
+import { createCodeWorkerSetupCommand, isCodeWorkerShell } from 'pico-data-provider';
 import {
   Button,
   Chip,
@@ -11,12 +11,12 @@ import {
   OGDialogTrigger,
   Spinner,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   CodeEnvironmentPermissionDecision,
   TCodeEnvironmentSummary,
   CodeWorkerShell,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { CodeEnvironmentPairingResponse } from '~/data-provider/CodeEnvironments';
 import {
   useCodeEnvironmentsQuery,

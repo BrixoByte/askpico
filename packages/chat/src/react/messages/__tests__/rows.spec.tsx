@@ -4,7 +4,7 @@
 import React from 'react';
 import { Provider, createStore } from 'jotai';
 import { renderHook } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { resolveThreadRows } from '../../../core/thread';
 import useThreadRows from '../rows';
 

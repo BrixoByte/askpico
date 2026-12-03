@@ -1,4 +1,4 @@
-import type { MemoriesResponse, TUserMemory, MemoryArtifact } from 'librechat-data-provider';
+import type { MemoriesResponse, TUserMemory, MemoryArtifact } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 
 type HandleMemoryArtifactParams = {

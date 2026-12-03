@@ -3,20 +3,15 @@ import {
   PermissionTypes,
   PermissionBits,
   channelConfigSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   ChannelExternalIdentity,
   ChannelRunAdmission,
   ChannelRunPrincipal,
   ChannelConfig,
-} from 'librechat-data-provider';
-import type {
-  IUser,
-  IRole,
-  AgentChannelMethods,
-  ChannelIdentityStorage,
-} from '@librechat/data-schemas';
-import type { AgentChannelRecord } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IUser, IRole, AgentChannelMethods, ChannelIdentityStorage } from '@pico/data-schemas';
+import type { AgentChannelRecord } from '@pico/data-schemas';
 import type { ChannelIdentityDependencies } from './identity';
 import { isTwoFactorEnrollmentRequired } from '~/auth/twoFactor';
 import { createChannelIdentityService } from './identity';

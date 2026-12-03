@@ -10,7 +10,7 @@ const mockCompletionWakeupHandler = jest.fn().mockResolvedValue(undefined);
 const mockChildGenerations = { open: jest.fn() };
 const mockGenerationJobManager = { getJob: jest.fn(), abortJob: jest.fn() };
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   cacheConfig: { USE_REDIS: true, REDIS_KEY_PREFIX: 'test:' },
   ioredisClient: { duplicate: jest.fn() },
   registerShutdownTask: jest.fn(),
@@ -60,7 +60,7 @@ const {
   createIoRedisSubscriber,
   createChildGenerationHost,
   createSubagentThreadTaskStore,
-} = require('@librechat/api');
+} = require('@pico/api');
 const subagentThreadTaskStore = require('./subagentThreadStore');
 const { configureSubagentTaskRouting } = subagentThreadTaskStore;
 const taskStoreOptions = createSubagentThreadTaskStore.mock.calls[0][1];

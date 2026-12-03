@@ -3,8 +3,8 @@ const { createHash } = require('node:crypto');
 const createValidateImageRequest = require('~/server/middleware/validateImageRequest');
 
 // Mock only isEnabled, keep getBasePath real so it reads process.env.DOMAIN_CLIENT
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   isEnabled: jest.fn(),
 }));
 jest.mock('~/models', () => ({
@@ -20,7 +20,7 @@ jest.mock('~/server/services/Config', () => ({
   getAppConfig: jest.fn(),
 }));
 
-const { isEnabled } = require('@librechat/api');
+const { isEnabled } = require('@pico/api');
 const {
   findSession,
   getAgent,

@@ -1,7 +1,7 @@
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { createHash, generateKeyPairSync, randomBytes } from 'node:crypto';
-import { createMethods, createModels, createBrowserSetupStore } from '@librechat/data-schemas';
+import { createMethods, createModels, createBrowserSetupStore } from '@pico/data-schemas';
 import {
   browserSetupRequestHash,
   signBrowserEnrollmentRedemption,
@@ -9,12 +9,12 @@ import {
   isBrowserEnrollmentStatusRequest,
   isBrowserEnrollmentRedemption,
   verifyBrowserEnrollmentRedemption,
-} from '@librechat/code/browser-enrollment';
+} from '@pico/code/browser-enrollment';
 import type {
   BrowserEnrollmentApproval,
   BrowserEnrollmentRequest,
-} from '@librechat/code/browser-enrollment';
-import type { AppConfig, BrowserSetupSession } from '@librechat/data-schemas';
+} from '@pico/code/browser-enrollment';
+import type { AppConfig, BrowserSetupSession } from '@pico/data-schemas';
 import type { CodeBridgeFetch } from '../bridge';
 import { createCodeEnvironmentRegistry } from '../environments';
 import { createSetupService, SetupError } from './service';

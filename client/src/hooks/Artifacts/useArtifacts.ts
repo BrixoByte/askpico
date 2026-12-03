@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef } from 'react';
 import { useAtom, useSetAtom } from 'jotai';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { useRecoilCallback, useRecoilState, useRecoilValue, useResetRecoilState } from 'recoil';
 import {
   artifactsActiveTab,

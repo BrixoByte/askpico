@@ -3,7 +3,7 @@ import { useRecoilValue } from 'recoil';
 import * as Ariakit from '@ariakit/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useDefaultLayout } from 'react-resizable-panels';
-import { Constants, QueryKeys } from 'librechat-data-provider';
+import { Constants, QueryKeys } from 'pico-data-provider';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -26,8 +26,8 @@ import {
   ResizablePanelGroup,
   Spinner,
   TooltipAnchor,
-} from '@librechat/client';
-import type { ConversationListResponse } from 'librechat-data-provider';
+} from '@pico/client';
+import type { ConversationListResponse } from 'pico-data-provider';
 import {
   useConversationsInfiniteQuery,
   useGetStartupConfig,

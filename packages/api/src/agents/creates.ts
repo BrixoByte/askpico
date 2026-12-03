@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { Permissions, PermissionTypes } from 'librechat-data-provider';
-import type { IRole, IUser } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { Permissions, PermissionTypes } from 'pico-data-provider';
+import type { IRole, IUser } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { AgentManagementProjectionSource } from './management';
 import {

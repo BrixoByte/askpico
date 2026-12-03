@@ -3,14 +3,14 @@ import { RecoilRoot } from 'recoil';
 import userEvent from '@testing-library/user-event';
 import { render, screen, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { dataService, EModelEndpoint, QueryKeys } from 'librechat-data-provider';
-import type { TPreset, TModelsConfig } from 'librechat-data-provider';
+import { dataService, EModelEndpoint, QueryKeys } from 'pico-data-provider';
+import type { TPreset, TModelsConfig } from 'pico-data-provider';
 import { startupConfigKey } from '~/data-provider/Endpoints/queries';
 import EditPresetDialog from '../EditPresetDialog';
 import store from '~/store';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService } };
 });
 

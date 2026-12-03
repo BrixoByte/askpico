@@ -1,8 +1,8 @@
 import React, { useMemo, useEffect, useRef, useCallback } from 'react';
 import { useAtom } from 'jotai';
+import { MCPIcon } from '@pico/client';
 import { useSetRecoilState } from 'recoil';
-import { MCPIcon } from '@librechat/client';
-import { pendingManualSkillsByConvoId } from '@librechat/chat/react';
+import { pendingManualSkillsByConvoId } from '@pico/chat/react';
 import {
   Brain,
   Globe,
@@ -24,9 +24,9 @@ import {
   isEphemeralAgentId,
   defaultAgentCapabilities,
   resolveAgentSkillsScope,
-} from 'librechat-data-provider';
-import type { TSkillSummary, TToolFavoriteType } from 'librechat-data-provider';
-import type { PaletteEntryView } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { TSkillSummary, TToolFavoriteType } from 'pico-data-provider';
+import type { PaletteEntryView } from '@pico/chat/react';
 import {
   useHasAccess,
   useAuthContext,

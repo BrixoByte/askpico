@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const { createAgentKeyMCPConsentStorage } = require('@librechat/data-schemas');
-const { createAgentKeyMCPGrantHost } = require('@librechat/api');
+const { createAgentKeyMCPConsentStorage } = require('@pico/data-schemas');
+const { createAgentKeyMCPGrantHost } = require('@pico/api');
 const { getEffectivePermissions } = require('~/server/services/PermissionService');
 const { getModelsConfig } = require('~/server/controllers/ModelController');
 const { getAppConfig } = require('~/server/services/Config/app');

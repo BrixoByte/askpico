@@ -3,7 +3,7 @@ const mockCreateSchedulesService = jest.fn(() => ({
   recordScheduleOutcome: mockRecordScheduleOutcome,
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   createSchedulesService: (...args) => mockCreateSchedulesService(...args),
 }));
 jest.mock('~/server/services/Config/app', () => ({ getAppConfig: jest.fn() }));

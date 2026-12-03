@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const { logger, filterExistingSkillIds } = require('@librechat/data-schemas');
+const { logger, filterExistingSkillIds } = require('@pico/data-schemas');
 const {
   MAX_SKILL_STATES,
   toSkillStatesRecord,
@@ -7,8 +7,8 @@ const {
   pruneOrphanSkillStates,
   getDeploymentSkillIds,
   mergeDeploymentSkillIds,
-} = require('@librechat/api');
-const { ResourceType, PermissionBits } = require('librechat-data-provider');
+} = require('@pico/api');
+const { ResourceType, PermissionBits } = require('pico-data-provider');
 const { findAccessibleResources } = require('~/server/services/PermissionService');
 const { updateUser, getUserById } = require('~/models');
 

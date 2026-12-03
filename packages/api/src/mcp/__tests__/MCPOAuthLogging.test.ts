@@ -1,6 +1,6 @@
 import { Keyv } from 'keyv';
 import { inspect } from 'util';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import * as sdkAuth from '@modelcontextprotocol/sdk/client/auth.js';
 import type { OAuthTestServer } from './helpers/oauthTestServer';
 import type { MCPOAuthTokens } from '~/mcp/oauth/types';

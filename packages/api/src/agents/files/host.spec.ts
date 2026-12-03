@@ -5,10 +5,10 @@ import {
   FileContext,
   FileSources,
   configSchema,
-} from 'librechat-data-provider';
-import type { Agent, CodeEnvRef, TFile } from 'librechat-data-provider';
-import type { FileProvisionCommit } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { Agent, CodeEnvRef, TFile } from 'pico-data-provider';
 import type { SubagentExecutionContext } from '@librechat/agents';
+import type { FileProvisionCommit } from '@pico/data-schemas';
 import type { ProvisionCallbackDeps } from '~/files/provision/callback';
 import type { RunFileSessionDeps } from './session';
 import type { RunFileToolContext } from './host';
@@ -17,7 +17,7 @@ import { createRunFileHost, resolveRunFileCodeExecutionContext } from './host';
 import { createFileProvisionRecovery } from '../../files/operations';
 import * as sessionModule from './session';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), warn: jest.fn(), debug: jest.fn(), info: jest.fn() },
 }));
 

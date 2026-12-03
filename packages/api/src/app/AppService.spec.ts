@@ -7,12 +7,12 @@ import {
   defaultSocialLogins,
   validateAzureGroups,
   defaultAgentCapabilities,
-} from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
-import type { FunctionTool } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
+import type { FunctionTool } from '@pico/data-schemas';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     info: jest.fn(),
     warn: jest.fn(),
@@ -21,7 +21,7 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-import { AppService } from '@librechat/data-schemas';
+import { AppService } from '@pico/data-schemas';
 
 const azureGroups = [
   {

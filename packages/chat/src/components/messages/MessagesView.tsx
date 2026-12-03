@@ -1,8 +1,8 @@
 import { useState, useCallback, useEffect } from 'react';
-import { Constants } from 'librechat-data-provider';
-import { cn, useLocalize } from '@librechat/client';
+import { Constants } from 'pico-data-provider';
+import { cn, useLocalize } from '@pico/client';
 import type { RefObject, ReactNode, ReactElement } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { MessagesScrollButtonProps } from './ScrollButton';
 import type { MessagesThreadProps } from './thread/Thread';
 import {

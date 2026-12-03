@@ -1,4 +1,4 @@
-import { Constants, LocalStorageKeys, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
+import { Constants, LocalStorageKeys, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
 import { isPasteSubmitted } from './files';
 
 export type PendingTextAttachmentDraft = {
@@ -50,7 +50,7 @@ type StoredFilesDraft = {
 
 const newConversationDraftTokens = new Map<number, symbol>();
 const newConversationDraftRevisions = new Map<number, string>();
-const newConversationRevisionKey = (index: number): string => `librechat-new-composer:${index}`;
+const newConversationRevisionKey = (index: number): string => `pico-new-composer:${index}`;
 
 /** Reload preserves the revision; an explicit reset replaces it before any new work starts. */
 export const getNewConversationDraftRevision = (index = 0): string => {
@@ -327,7 +327,7 @@ const notifyOwnershipChange = (key: string): void => {
 export const subscribeDraftOwnership = (id: string, onChange: () => void): (() => void) => {
   const draftKey = `${LocalStorageKeys.FILES_DRAFT}${id}`;
   const relevant = (key: string): boolean =>
-    key === draftKey || key.startsWith(TAB_PRESENCE_KEY_PREFIX);
+    key === draftKey || TAB_PRESENCE_PREFIXES.some((prefix) => key.startsWith(prefix));
   const local = (keys: ReadonlySet<string>) => {
     for (const key of keys) {
       if (!relevant(key)) continue;
@@ -769,7 +769,7 @@ export const getFilesDraft = (id: string): FilesDraft => {
   }
 };
 
-const TAB_SESSION_STORAGE_KEY = 'librechat-tab-session';
+const TAB_SESSION_STORAGE_KEY = 'pico-tab-session';
 
 let documentTabId: string | null = null;
 
@@ -861,7 +861,11 @@ const RECENT_ATTACHMENT_WINDOW_MS = 600_000;
 /** One key per tab, never a shared map. Two tabs beating at the same time would otherwise read
  * the same registry and write back rival snapshots, and the loser of that race disappears until
  * its next beat, long enough for another tab to treat its live draft as abandoned. */
-const TAB_PRESENCE_KEY_PREFIX = 'librechat-live-tab:';
+const TAB_PRESENCE_KEY_PREFIX = 'pico-live-tab:';
+const LEGACY_TAB_PRESENCE_KEY_PREFIX = 'librechat-live-tab:';
+/** Presence is dual-written under both prefixes so a tab on an older build still
+ * counts this one live, and a mixed-version window does not fight over a draft. */
+const TAB_PRESENCE_PREFIXES = [TAB_PRESENCE_KEY_PREFIX, LEGACY_TAB_PRESENCE_KEY_PREFIX] as const;
 const TAB_HEARTBEAT_MS = 10_000;
 /** A hidden tab has its timers throttled to roughly one tick a minute, so the gap between two
  * heartbeats of a perfectly healthy background composer is far wider than the interval asks for.
@@ -908,7 +912,9 @@ const toRecent = (value: unknown): Record<string, number> | undefined => {
 
 const readTabPresence = (tabId: string): TabPresence | null => {
   try {
-    const raw = localStorage.getItem(`${TAB_PRESENCE_KEY_PREFIX}${tabId}`);
+    const raw =
+      localStorage.getItem(`${TAB_PRESENCE_KEY_PREFIX}${tabId}`) ??
+      localStorage.getItem(`${LEGACY_TAB_PRESENCE_KEY_PREFIX}${tabId}`);
     if (raw == null || raw === '') {
       return null;
     }
@@ -929,7 +935,9 @@ const readTabPresence = (tabId: string): TabPresence | null => {
 
 const writeTabPresence = (tabId: string, presence: TabPresence): void => {
   try {
-    localStorage.setItem(`${TAB_PRESENCE_KEY_PREFIX}${tabId}`, JSON.stringify(presence));
+    for (const prefix of TAB_PRESENCE_PREFIXES) {
+      localStorage.setItem(`${prefix}${tabId}`, JSON.stringify(presence));
+    }
   } catch {
     // A tab that cannot record a heartbeat reads as gone, which only ever releases its claims.
   }
@@ -941,23 +949,31 @@ const readLiveTabs = (): Map<string, TabPresence> => {
   const live = new Map<string, TabPresence>();
   try {
     const now = Date.now();
-    const expired: string[] = [];
+    const tabIds = new Set<string>();
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i);
-      if (key == null || !key.startsWith(TAB_PRESENCE_KEY_PREFIX)) {
+      if (key == null) {
         continue;
       }
-      const tabId = key.slice(TAB_PRESENCE_KEY_PREFIX.length);
+      for (const prefix of TAB_PRESENCE_PREFIXES) {
+        if (key.startsWith(prefix)) {
+          tabIds.add(key.slice(prefix.length));
+          break;
+        }
+      }
+    }
+    for (const tabId of tabIds) {
       const presence = readTabPresence(tabId);
       if (presence == null || !isPresenceLive(presence, now)) {
-        expired.push(key);
+        for (const prefix of TAB_PRESENCE_PREFIXES) {
+          localStorage.removeItem(`${prefix}${tabId}`);
+        }
+        if (tabId !== documentTabId) {
+          notifyOwnershipChange(`${TAB_PRESENCE_KEY_PREFIX}${tabId}`);
+        }
         continue;
       }
       live.set(tabId, presence);
-    }
-    for (const key of expired) {
-      localStorage.removeItem(key);
-      if (key !== `${TAB_PRESENCE_KEY_PREFIX}${documentTabId}`) notifyOwnershipChange(key);
     }
   } catch {
     // An unreadable store just means no other tab can be proven live.

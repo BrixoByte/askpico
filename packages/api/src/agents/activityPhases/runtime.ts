@@ -7,9 +7,9 @@ import {
   advanceOpaqueReasoning,
   trimTruncatedReasoning,
   OPAQUE_REASONING_START,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { EventHandler, HookCallback, HookInputByEvent } from '@librechat/agents';
-import type { OpaqueReasoningCursor } from 'librechat-data-provider';
+import type { OpaqueReasoningCursor } from 'pico-data-provider';
 import type { LooseContentPart } from '~/agents/activityLabels/wiring';
 import { stringifyActivityEvidence } from '~/agents/activityLabels/runtime';
 

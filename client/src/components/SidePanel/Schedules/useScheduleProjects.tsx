@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Folder } from 'lucide-react';
-import type { TChatProject } from 'librechat-data-provider';
+import type { TChatProject } from 'pico-data-provider';
 import type { OptionWithIcon } from '~/common';
 import { useProjectsInfiniteQuery } from '~/data-provider';
 

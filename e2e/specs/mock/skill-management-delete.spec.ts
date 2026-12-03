@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import mongoose from 'mongoose';
 import { expect, test } from '@playwright/test';
-import { createMethods, createModels, tenantStorage } from '@librechat/data-schemas';
+import { createMethods, createModels, tenantStorage } from '@pico/data-schemas';
 import {
   managementTenantId,
   managementUserId,

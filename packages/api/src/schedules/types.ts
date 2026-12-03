@@ -3,10 +3,10 @@ import type {
   ISchedule,
   AgentTriggerDeliveryStatus,
   AgentTriggerDeliveryFailure,
-} from '@librechat/data-schemas';
-import type { ScheduledMCPEnrollment } from 'librechat-data-provider';
-import type { ScheduledMCPIdentity } from 'librechat-data-provider';
-import type { ScheduleMCPOutcome } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ScheduledMCPEnrollment } from 'pico-data-provider';
+import type { ScheduledMCPIdentity } from 'pico-data-provider';
+import type { ScheduleMCPOutcome } from 'pico-data-provider';
 import type { Types } from 'mongoose';
 import type { AgentTriggerEnqueueOptions, AgentTriggerEnvelope } from '../agents/triggers';
 import type { SlotClaimResult } from './capacity';

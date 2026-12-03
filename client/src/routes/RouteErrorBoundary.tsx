@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import { useRouteError } from 'react-router-dom';
 import { onClientLogsStarted, reportBoundaryError } from '~/lib/rum/logs';
 import useStaleAssetRecovery from '~/lib/assets/useRecovery';

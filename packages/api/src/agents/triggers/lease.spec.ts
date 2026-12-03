@@ -1,4 +1,4 @@
-import type { ConversationMethods } from '@librechat/data-schemas';
+import type { ConversationMethods } from '@pico/data-schemas';
 import type { AbortResult } from '../../stream/interfaces/IJobStore';
 import { createEventChildGenerationLeaseAcquirer } from './lease';
 

@@ -1,4 +1,4 @@
-import type { TAttachment } from 'librechat-data-provider';
+import type { TAttachment } from 'pico-data-provider';
 
 /**
  * `type` of the synthetic attachment the server emits on a poll turn when a

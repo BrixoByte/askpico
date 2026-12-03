@@ -1,4 +1,4 @@
-import { ProviderId, resolveProviderId } from 'librechat-data-provider';
+import { ProviderId, resolveProviderId } from 'pico-data-provider';
 
 export const providerHosts: ReadonlyArray<readonly [string, ProviderId]> = [
   ['openrouter.ai', ProviderId.openrouter],

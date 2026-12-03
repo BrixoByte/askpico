@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { v4 } from 'uuid';
 import { useStore, useSetAtom } from 'jotai';
-import { StepEvents, createPayload, removeNullishValues } from 'librechat-data-provider';
+import { StepEvents, createPayload, removeNullishValues } from 'pico-data-provider';
 import type {
   Agents,
   TMessage,
@@ -12,7 +12,7 @@ import type {
   ChatErrorData,
   ChatFinalFrame,
   EventSubmission,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TResData, TFinalResData } from '../../core';
 import type { EventHandlers } from './events/handlers';
 import type { StreamChat } from './host';

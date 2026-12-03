@@ -1,12 +1,12 @@
 import { z } from 'zod';
 import { timingSafeEqual } from 'node:crypto';
-import { logger, hashToken, getRandomValues, isValidObjectIdString } from '@librechat/data-schemas';
-import type { EmailChangeErrorCode, TCustomConfig } from 'librechat-data-provider';
+import { logger, hashToken, getRandomValues, isValidObjectIdString } from '@pico/data-schemas';
+import type { EmailChangeErrorCode, TCustomConfig } from 'pico-data-provider';
 import { getSafeErrorMetadata } from '../utils/errors';
 import { isEmailDomainAllowed } from './domain';
 import { isEnabled } from '../utils/common';
 
-export type { EmailChangeErrorCode } from 'librechat-data-provider';
+export type { EmailChangeErrorCode } from 'pico-data-provider';
 
 export const EMAIL_CHANGE_TOKEN_TYPE = 'email_change';
 const PASSWORD_RESET_TOKEN_TYPE = 'password_reset';

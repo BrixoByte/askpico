@@ -1,4 +1,4 @@
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { MessagesViewProps } from '../messages/MessagesView';
 import { MessagesViewProvider } from '../../react/messages/view';

@@ -8,7 +8,7 @@ jest.mock('@librechat/agents', () => ({
   sleep: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   prepareToolCallPreviews: jest.fn(() => (messages) => Promise.resolve(messages)),
   createToolCallPartHandler: jest.fn(() => (_req, res) => res.status(404).end()),
   createSubagentAttachmentCallsHandler: jest.fn(() => (_req, res) => res.status(404).end()),
@@ -33,8 +33,8 @@ jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));
 
 jest.mock('~/server/services/Endpoints/agents/subagentThreadStore', () => ({}));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -43,8 +43,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
 jest.mock('~/models', () => ({
@@ -102,7 +102,7 @@ jest.mock('~/db/models', () => ({
 
 /* ─── Model-level tests: real MongoDB, proves cross-user deletion is prevented ─── */
 
-const { messageSchema } = require('@librechat/data-schemas');
+const { messageSchema } = require('@pico/data-schemas');
 
 describe('deleteMessages – model-level IDOR prevention', () => {
   let mongoServer;

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { ClusterOptions, RedisOptions, Cluster, Redis } from 'ioredis';
 import type { RedisClientType, RedisClusterType } from '@redis/client';
 import { startRedisHeartbeat } from './heartbeat';

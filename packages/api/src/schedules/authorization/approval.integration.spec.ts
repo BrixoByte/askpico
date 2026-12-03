@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { MemorySaver } from '@langchain/langgraph';
-import { SCHEDULE_APPROVAL_REASON } from 'librechat-data-provider';
+import { SCHEDULE_APPROVAL_REASON } from 'pico-data-provider';
 import { HumanMessage } from '@librechat/agents/langchain/messages';
 import { Run, Providers, HookRegistry, FakeChatModel } from '@librechat/agents';
-import type { TToolApprovalPolicy } from 'librechat-data-provider';
 import type { ToolApprovalDecisionMap } from '@librechat/agents';
+import type { TToolApprovalPolicy } from 'pico-data-provider';
 import type { ScheduleMCPExecution } from './execution';
 import { createAgentToolApprovalSession, bindRunToolApprovalSession } from '~/agents/hitl/modes';
 import { buildHITLRunWiring, buildToolApprovalExecutionConfig } from '~/agents/hitl/runtime';

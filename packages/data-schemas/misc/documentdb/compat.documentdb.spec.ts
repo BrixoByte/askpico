@@ -7,7 +7,7 @@ import {
   PrincipalType,
   PrincipalModel,
   PermissionTypes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ConnectOptions, Model } from 'mongoose';
 import type { IConversationTag } from '~/schema/conversationTag';
 import type * as t from '~/types';

@@ -1,9 +1,9 @@
 import { useRef, useState, useMemo, useCallback, useLayoutEffect } from 'react';
 import copy from 'copy-to-clipboard';
-import { Button } from '@librechat/client';
-import { useToolContentPending } from '@librechat/chat/react';
-import { PANE_COPY_REVEAL, CopyButton } from '@librechat/chat/components';
-import { isError, extractText, isStructuredText, hasRenderableOutput } from '@librechat/chat';
+import { Button } from '@pico/client';
+import { useToolContentPending } from '@pico/chat/react';
+import { PANE_COPY_REVEAL, CopyButton } from '@pico/chat/components';
+import { isError, extractText, isStructuredText, hasRenderableOutput } from '@pico/chat';
 import type { UIEvent } from 'react';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

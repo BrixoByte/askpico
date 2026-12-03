@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { MutableRefObject } from 'react';
 import type { DuringRunAction } from '../../core';
 import type { ComposerTake } from './composer';

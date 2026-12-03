@@ -1,5 +1,5 @@
-const { CacheKeys } = require('librechat-data-provider');
-const { MCPOAuthHandler, MCPTokenStorage, cleanupMCPServerOAuth } = require('@librechat/api');
+const { CacheKeys } = require('pico-data-provider');
+const { MCPOAuthHandler, MCPTokenStorage, cleanupMCPServerOAuth } = require('@pico/api');
 const { getFlowStateManager, getMCPServersRegistry } = require('~/config');
 const { getLogStores } = require('~/cache');
 const db = require('~/models');

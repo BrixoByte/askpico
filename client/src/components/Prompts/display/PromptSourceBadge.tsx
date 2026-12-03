@@ -1,6 +1,6 @@
 import { Cloud } from 'lucide-react';
-import { TooltipAnchor } from '@librechat/client';
-import type { TPromptGroupSource } from 'librechat-data-provider';
+import { TooltipAnchor } from '@pico/client';
+import type { TPromptGroupSource } from 'pico-data-provider';
 import { useLocalize } from '~/hooks';
 
 /** Pass `interactive={false}` when nested in another interactive element. */

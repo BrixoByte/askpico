@@ -4,7 +4,7 @@ import type {
   TPendingSteer,
   TPromotedSteer,
   ChatFinalFrame,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ResumableSteers, StreamStatusResponse } from './host';
 import type { GenerationProtocolVersion } from '../protocol';
 import type { StartGenerationError } from './start';

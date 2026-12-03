@@ -1,10 +1,10 @@
 import React, { createRef } from 'react';
 import { getDefaultStore } from 'jotai';
-import { ReasoningEffort } from 'librechat-data-provider';
-import { queuedMessagesByConvoId } from '@librechat/chat/react';
+import { ReasoningEffort } from 'pico-data-provider';
+import { queuedMessagesByConvoId } from '@pico/chat/react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { SettingDefinition, TConversation, TReasoningOverride } from 'librechat-data-provider';
-import type { QueuedMessage } from '@librechat/chat';
+import type { SettingDefinition, TConversation, TReasoningOverride } from 'pico-data-provider';
+import type { QueuedMessage } from '@pico/chat';
 import type * as ReasoningModule from '../../Reasoning';
 import { effortRank, leanFor } from '../Effort';
 import Thinking from '../Thinking';
@@ -40,8 +40,8 @@ jest.mock('../../Reasoning', () => ({
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useReducedMotion: () => true,
 }));
 

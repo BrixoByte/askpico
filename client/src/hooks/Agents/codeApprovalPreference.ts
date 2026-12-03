@@ -1,6 +1,6 @@
 import { useAtom } from 'jotai';
-import { CODE_APPROVAL_MODES, LocalStorageKeys } from 'librechat-data-provider';
-import type { CodeApprovalMode } from 'librechat-data-provider';
+import { CODE_APPROVAL_MODES, LocalStorageKeys } from 'pico-data-provider';
+import type { CodeApprovalMode } from 'pico-data-provider';
 import { createStorageAtom } from '~/store/jotai-utils';
 
 const preference = createStorageAtom<string | null>(LocalStorageKeys.LAST_CODE_APPROVAL_MODE, null);

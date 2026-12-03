@@ -7,8 +7,8 @@ import {
   isModifierKey,
   isValidBinding,
   normalizeKey,
-} from '@librechat/chat';
-import type { ShortcutBinding } from '@librechat/chat';
+} from '@pico/chat';
+import type { ShortcutBinding } from '@pico/chat';
 import type { RefObject } from 'react';
 import { isMac } from '~/hooks/useKeyboardShortcuts';
 import ShortcutKeyCombo from './ShortcutKeyCombo';

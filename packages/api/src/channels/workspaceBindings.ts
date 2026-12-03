@@ -1,13 +1,13 @@
 import { z } from 'zod';
 import { nanoid } from 'nanoid';
-import { tenantIdSchema } from 'librechat-data-provider';
-import { getTenantId, TransactionUnavailableError } from '@librechat/data-schemas';
+import { tenantIdSchema } from 'pico-data-provider';
+import { getTenantId, TransactionUnavailableError } from '@pico/data-schemas';
 import type {
   AgentChannelMethods,
   AgentChannelRecord,
   SlackWorkspaceStorage,
   SlackRouteStorage,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { Request, Response, RequestHandler } from 'express';
 import type { createSlackWorkspaceSettingsReader } from './workspaceRuntime';
 import type { SlackWorkspacePrincipal } from './workspaces';

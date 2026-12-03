@@ -1,5 +1,5 @@
 import pick from 'lodash/pick';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 
 export const isTemporaryConversation = (conversation?: Partial<TConversation> | null): boolean =>
   conversation?.isTemporary === true ||

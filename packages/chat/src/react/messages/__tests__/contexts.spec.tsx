@@ -2,9 +2,9 @@
  * @jest-environment jsdom
  */
 import { useContext } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { render, screen } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { ErrorSourceProvider, useErrorSource } from '../error';
 import { AuthorContext, useAuthorContext } from '../author';

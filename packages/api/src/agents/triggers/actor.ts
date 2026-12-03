@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   createEventActorExecutor,
   type EventActorEvent,
@@ -16,8 +16,8 @@ import type {
   IAgentEventActorState,
   IAgentEventActorSkillIdentity,
   IAgentEventActorSuspensionEvidence,
-} from '@librechat/data-schemas';
-import type { TCheckpointerConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCheckpointerConfig } from 'pico-data-provider';
 import type { AgentEventCheckpointMessageOverlay } from '../checkpointer';
 import type { AgentContextFingerprint } from '../compatibility';
 import type { AgentTriggerExpectedAction } from './envelope';

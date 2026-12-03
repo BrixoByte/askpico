@@ -3,7 +3,7 @@ import {
   DEFAULT_MAX_PROVIDER_ERROR_CHARS,
   parseLangChainErrorCode,
   stripLangChainTroubleshootingUrl,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { ScheduledMCPPolicyError } from '~/schedules/authorization/policy';
 import { MCPErrorCodes, isMCPInitializationError } from '~/mcp/errors';
 import { AGENT_TOOL_OPTIONS_LIMIT_EXCEEDED } from './options';

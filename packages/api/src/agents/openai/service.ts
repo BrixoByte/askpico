@@ -11,7 +11,7 @@ import { validateChatIncludes } from './results';
  *
  * Usage:
  * ```typescript
- * import { createAgentChatCompletion } from '@librechat/api';
+ * import { createAgentChatCompletion } from '@pico/api';
  *
  * // In your Express route handler:
  * app.post('/v1/chat/completions', async (req, res) => {
@@ -23,14 +23,14 @@ import { validateChatIncludes } from './results';
  * ```
  */
 import { nanoid } from 'nanoid';
-import { AgentCapabilities, EModelEndpoint } from 'librechat-data-provider';
+import { AgentCapabilities, EModelEndpoint } from 'pico-data-provider';
 import type {
   FiltersConfig,
   MessageFilterConfig,
   MessageFilterPiiConfig,
   StatefulCodeEnvironment,
   TAgentsEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Response as ServerResponse, Request } from 'express';
 import type {
   ChatCompletionResponse,
@@ -149,7 +149,7 @@ export interface ChatCompletionDependencies {
 }
 
 /**
- * Agent type from librechat-data-provider
+ * Agent type from pico-data-provider
  */
 interface Agent {
   id: string;

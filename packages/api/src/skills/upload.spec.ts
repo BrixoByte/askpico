@@ -1,5 +1,5 @@
 import { Types } from 'mongoose';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import type { Response } from 'express';
 import { createSkillUploadHandler } from './upload';
 

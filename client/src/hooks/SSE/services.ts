@@ -13,8 +13,8 @@ import type {
   ConversationCacheServices,
   FileServices,
   LegacyStreamServices,
-} from '@librechat/chat/react';
-import type { TStartupConfig } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TStartupConfig } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
 import {
   logger,

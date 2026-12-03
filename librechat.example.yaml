@@ -997,7 +997,7 @@ endpoints:
   #       enabled: true
   #       maxPerUser: 25
   #     # Route an agent to an operator-managed Code API or to a Code API whose
-  #     # `remote-bridge` backend leases work to an outbound @librechat/code worker.
+  #     # `remote-bridge` backend leases work to an outbound @pico/code worker.
   #     environments:
   #       - id: managed-default
   #         name: Managed Code API
@@ -1018,7 +1018,7 @@ endpoints:
   #         type: attached
   #         baseURL: https://code-bridge.example.com/v1
   #         # Lets authenticated users create principal-bound environments and
-  #         # receive a one-time code for an outbound @librechat/code worker.
+  #         # receive a one-time code for an outbound @pico/code worker.
   #         # The administrator secret stays in the named environment variable.
   #         owner: deployment
   #         # Optionally expose only these bounded preferences to environment owners.

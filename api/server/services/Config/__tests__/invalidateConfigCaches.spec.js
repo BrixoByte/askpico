@@ -13,7 +13,7 @@ jest.mock('~/server/services/start/tools', () => ({
 
 jest.mock('../loadCustomConfig', () => jest.fn().mockResolvedValue({}));
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   return {
     AppService: jest.fn(() => ({ availableTools: {} })),
     logger: { error: jest.fn() },
@@ -42,7 +42,7 @@ const mockCreateConfigCacheInvalidation = jest.fn(({ clears }) => ({
   },
   close: async () => undefined,
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   isEnabled: (value) => value === 'true',
   expandCustomEndpoint: jest.fn((endpoint) => endpoint),
   createAppConfigService: jest.fn(() => ({

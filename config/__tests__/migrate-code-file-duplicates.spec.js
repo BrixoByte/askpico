@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const { v4: uuidv4 } = require('uuid');
-const { FileContext } = require('librechat-data-provider');
-const { logger } = require('@librechat/data-schemas');
+const { FileContext } = require('pico-data-provider');
+const { logger } = require('@pico/data-schemas');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 
 // Mock the config/connect module to prevent connection attempts during tests

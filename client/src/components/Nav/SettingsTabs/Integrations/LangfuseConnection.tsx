@@ -11,11 +11,11 @@ import {
   Switch,
   ESide,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   TLangfuseConnectionStatus,
   TLangfuseConnectionTestErrorCode,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import {
   useGetStartupConfig,

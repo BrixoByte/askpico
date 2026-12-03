@@ -1,9 +1,9 @@
 import path from 'path';
 import crypto from 'node:crypto';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { mkdir, access, copyFile, rename, unlink, writeFile } from 'fs/promises';
-import type { TFileConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { TFileConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { stripCacheBust, toLocalUrlPath, fromLocalUrlPath } from './path';
 
 export interface LocalStoragePaths {

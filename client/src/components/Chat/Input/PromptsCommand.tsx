@@ -1,8 +1,8 @@
 import { useState, useEffect, useMemo, memo, useCallback } from 'react';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
+import { PromptsPopover } from '@pico/chat/components';
 import { useSetRecoilState, useRecoilValue } from 'recoil';
-import { PromptsPopover } from '@librechat/chat/components';
-import type { TPromptGroup } from 'librechat-data-provider';
+import type { TPromptGroup } from 'pico-data-provider';
 import type { PromptOption } from '~/common';
 import { detectVariables, isExternalPromptGroup, getPromptResolveErrorMessage } from '~/utils';
 import { activateCatalog, useLocalize, usePromptContentResolver } from '~/hooks';

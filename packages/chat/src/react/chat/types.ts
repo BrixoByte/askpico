@@ -1,4 +1,4 @@
-import type { UIMessage, UITextPart, UIMessageMetadata } from 'librechat-data-provider';
+import type { UIMessage, UITextPart, UIMessageMetadata } from 'pico-data-provider';
 import type { TAskProps, TOptions } from './contract';
 
 /** AI SDK `ChatStatus`. */

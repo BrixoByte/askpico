@@ -1,6 +1,6 @@
 import { useCallback, useContext } from 'react';
-import { resolveToolCallPhase } from '@librechat/chat';
-import { useFailedReveal, useExpandCollapse } from '@librechat/chat/components';
+import { resolveToolCallPhase } from '@pico/chat';
+import { useFailedReveal, useExpandCollapse } from '@pico/chat/components';
 import {
   GeneratedToolLabelContext,
   SoleToolContext,
@@ -9,9 +9,9 @@ import {
   useToolContentRequest,
   useRowHandoff,
   useProgress,
-} from '@librechat/chat/react';
-import type { PartMetadata } from 'librechat-data-provider';
-import type { ToolCallPhase } from '@librechat/chat';
+} from '@pico/chat/react';
+import type { PartMetadata } from 'pico-data-provider';
+import type { ToolCallPhase } from '@pico/chat';
 import { isError } from '~/components/Chat/Messages/Content/ToolOutput';
 
 interface ToolCallState {

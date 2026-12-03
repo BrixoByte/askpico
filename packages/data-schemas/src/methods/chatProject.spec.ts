@@ -4,7 +4,7 @@ import {
   FileContext,
   MAX_CHAT_PROJECT_FILES,
   MAX_CHAT_PROJECT_INSTRUCTIONS_LENGTH,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { IChatProject, IConversation, IMongoFile } from '~/types';
 import {
   createChatProjectMethods,

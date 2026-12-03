@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { TooltipAnchor } from '@librechat/client';
+import { TooltipAnchor } from '@pico/client';
 import type { ModelSelectorProps } from '~/common';
 import {
   renderModelSpecs,

@@ -1,5 +1,5 @@
-import { librechat } from 'librechat-data-provider';
-import type { DynamicSettingProps, ImageDetail } from 'librechat-data-provider';
+import { librechat } from 'pico-data-provider';
+import type { DynamicSettingProps, ImageDetail } from 'pico-data-provider';
 
 type LibreChatKeys = keyof typeof librechat;
 

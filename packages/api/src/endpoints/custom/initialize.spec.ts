@@ -1,4 +1,4 @@
-import { AuthType, ErrorTypes, EModelEndpoint } from 'librechat-data-provider';
+import { AuthType, ErrorTypes, EModelEndpoint } from 'pico-data-provider';
 import type { BaseInitializeParams } from '~/types';
 
 const mockValidateEndpointURL = jest.fn();

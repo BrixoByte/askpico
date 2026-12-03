@@ -1,5 +1,5 @@
 import React from 'react';
-import { RetryableError } from '@librechat/client';
+import { RetryableError } from '@pico/client';
 import { Hourglass, SearchX, ServerCrash, Timer, TriangleAlert, WifiOff } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useGetStartupConfig } from '~/data-provider';

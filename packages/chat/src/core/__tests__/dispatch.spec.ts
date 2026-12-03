@@ -1,10 +1,5 @@
-import { StepEvents, StepTypes, ContentTypes } from 'librechat-data-provider';
-import type {
-  ChatEvent,
-  TMessage,
-  TSubmission,
-  ChatTransportOptions,
-} from 'librechat-data-provider';
+import { StepEvents, StepTypes, ContentTypes } from 'pico-data-provider';
+import type { ChatEvent, TMessage, TSubmission, ChatTransportOptions } from 'pico-data-provider';
 import type { ResumableHost, StreamStatusResponse } from '../resumable';
 import { createHost, createScheduler } from '../__fixtures__/resumable';
 import { ResumableRun, attachResumableStream } from '../resumable';

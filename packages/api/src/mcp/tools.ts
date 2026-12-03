@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { ToolMessage } from '@librechat/agents/langchain/messages';
 import { DynamicStructuredTool } from '@librechat/agents/langchain/tools';
 import { patchConfig, pickRunnableConfigKeys } from '@langchain/core/runnables';
@@ -8,7 +8,7 @@ import {
   buildServerNameAliases,
   normalizeServerName,
   stripServerNamePrefixes,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { JsonSchemaType, SubagentExecutionContext } from '@librechat/agents';
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import type { LCAvailableTools, LCFunctionTool, ParsedServerConfig } from './types';

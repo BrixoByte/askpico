@@ -2,7 +2,7 @@ import React, { useContext } from 'react';
 import { RecoilRoot } from 'recoil';
 import { MemoryRouter } from 'react-router-dom';
 import { act, render, screen } from '@testing-library/react';
-import type { TSharedLinkStartupConfig } from 'librechat-data-provider';
+import type { TSharedLinkStartupConfig } from 'pico-data-provider';
 import { CodeHighlightThrottleContext } from '~/components/Chat/Messages/Content/Parts/useLazyHighlight';
 import ShareView from './ShareView';
 
@@ -33,8 +33,8 @@ jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useParams: () => ({ shareId: 'shared-link' }),
 }));
-jest.mock('librechat-data-provider/react-query', () => ({
-  ...jest.requireActual('librechat-data-provider/react-query'),
+jest.mock('pico-data-provider/react-query', () => ({
+  ...jest.requireActual('pico-data-provider/react-query'),
   useGetSharedMessages: () => ({
     data: {
       messages: [{ messageId: 'shared-message', parentMessageId: null, text: 'hello' }],
@@ -52,8 +52,8 @@ jest.mock('./MessagesView', () => ({
   __esModule: true,
   default: () => <MockCadence name="message-cadence" />,
 }));
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   SharedSubagentActivityDialog: () => <MockCadence name="subagent-cadence" />,
 }));
 jest.mock('./ShareArtifacts', () => ({

@@ -1,8 +1,8 @@
 import './helpers/setupCredsEnv';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { CacheKeys, PrincipalType } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { CacheKeys, PrincipalType } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { MCPOAuthFlowServer } from '~/mcp/oauth/target';
 import type { GetAppConfigOptions } from '~/app/service';
@@ -17,7 +17,7 @@ import type * as t from '~/mcp/types';
  * MCP server is contacted.
  */
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type Registry = import('~/mcp/registry/MCPServersRegistry').MCPServersRegistry;
 type AdminConfigHandlers = ReturnType<typeof import('~/admin/config').createAdminConfigHandlers>;
 
@@ -138,7 +138,7 @@ function memoryCache(namespace: string) {
 
 /** Spies are restored after every test (`restoreMocks`), so each test installs its own. */
 async function stubInspectionAndLogs(): Promise<void> {
-  const { logger } = await import('@librechat/data-schemas');
+  const { logger } = await import('@pico/data-schemas');
   for (const level of ['error', 'warn', 'info', 'debug'] as const) {
     jest.spyOn(logger, level).mockReturnValue(logger);
   }
@@ -155,7 +155,7 @@ beforeEach(stubInspectionAndLogs);
 
 beforeAll(async () => {
   await stubInspectionAndLogs();
-  const dataSchemas: DataSchemas = await import('@librechat/data-schemas');
+  const dataSchemas: DataSchemas = await import('@pico/data-schemas');
 
   mongoServer = await MongoMemoryServer.create();
   await mongoose.connect(mongoServer.getUri());

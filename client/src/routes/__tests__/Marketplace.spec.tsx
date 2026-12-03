@@ -2,15 +2,15 @@ import React from 'react';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import MarketplaceRoute from '../Marketplace';
 
 const mockClearAllConversations = jest.fn();
 const mockClearMessagesCache = jest.fn();
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   ChatProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 

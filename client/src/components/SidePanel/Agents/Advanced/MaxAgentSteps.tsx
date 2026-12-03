@@ -1,5 +1,5 @@
 import { useFormContext, Controller } from 'react-hook-form';
-import { Input, Label, HoverCard, HoverCardPortal, HoverCardContent } from '@librechat/client';
+import { Input, Label, HoverCard, HoverCardPortal, HoverCardContent } from '@pico/client';
 import type { AgentForm } from '~/common';
 import { useLocalize } from '~/hooks';
 import { InfoTrigger } from './ui';

@@ -1,5 +1,5 @@
 import { emptyCheckpoint, INTERRUPT } from '@langchain/langgraph-checkpoint';
-import type { CheckpointRepository } from '@librechat/data-schemas';
+import type { CheckpointRepository } from '@pico/data-schemas';
 import {
   LazyMongoSaver,
   LIBRECHAT_CHECKPOINT_NAMESPACE_KEY,

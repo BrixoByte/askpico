@@ -1,4 +1,4 @@
-const { generateCapabilityCheck, capabilityContextMiddleware } = require('@librechat/api');
+const { generateCapabilityCheck, capabilityContextMiddleware } = require('@pico/api');
 const {
   getUserPrincipals,
   hasAnyConfigReadAccess,

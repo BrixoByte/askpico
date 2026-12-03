@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { IUser } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';
 
@@ -17,7 +17,7 @@ const MAX_PINNED_ORDER_BYTES = 256 * 1024;
 const MAX_PINNED_ORDER_KEY_LENGTH = 560;
 
 export interface PinnedOrderHandlersDeps {
-  /** User read/write — from `@librechat/data-schemas` `createMethods` output. */
+  /** User read/write — from `@pico/data-schemas` `createMethods` output. */
   getUserById: (userId: string, fieldsToSelect?: string) => Promise<IUser | null>;
   updateUser: (userId: string, updateData: Partial<IUser>) => Promise<IUser | null>;
   invalidateCachedAuthUserDoc: (userId: string) => Promise<void>;

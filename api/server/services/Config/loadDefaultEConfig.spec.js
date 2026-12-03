@@ -11,7 +11,7 @@ function mockOptionalModule(moduleName, factory) {
 }
 
 function mockDependencies() {
-  mockOptionalModule('librechat-data-provider', () => ({
+  mockOptionalModule('pico-data-provider', () => ({
     EModelEndpoint: {
       agents: 'agents',
       anthropic: 'anthropic',

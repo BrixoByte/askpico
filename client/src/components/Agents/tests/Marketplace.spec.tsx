@@ -1,10 +1,10 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import '@testing-library/jest-dom';
-import { dataService, EModelEndpoint } from 'librechat-data-provider';
+import { dataService, EModelEndpoint } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import Marketplace from '../Marketplace';
 
 const mockCategories = [
@@ -62,8 +62,8 @@ jest.mock('~/data-provider', () => ({
   useGetAgentCategoriesQuery: jest.fn(() => ({ data: mockCategories, isLoading: false })),
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: { ...actual.dataService, getMarketplaceAgents: jest.fn() },

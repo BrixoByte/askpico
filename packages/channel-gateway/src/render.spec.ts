@@ -1,4 +1,4 @@
-import type { ChannelArtifact, ChannelRunView } from 'librechat-data-provider';
+import type { ChannelArtifact, ChannelRunView } from 'pico-data-provider';
 import {
   chunkText,
   safeMrkdwn,

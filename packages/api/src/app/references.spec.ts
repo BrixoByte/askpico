@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { normalizeEndpointReferences } from './references';
 
 const asConfig = (config: Record<string, unknown>): AppConfig => config as unknown as AppConfig;

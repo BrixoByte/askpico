@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useRecoilState } from 'recoil';
-import { useToastContext } from '@librechat/client';
-import { useGetCustomConfigSpeechQuery } from 'librechat-data-provider/react-query';
+import { useToastContext } from '@pico/client';
+import { useGetCustomConfigSpeechQuery } from 'pico-data-provider/react-query';
 import SpeechRecognitionImport, { useSpeechRecognition } from 'react-speech-recognition';
 import { useLocalize } from '~/hooks';
 import store from '~/store';

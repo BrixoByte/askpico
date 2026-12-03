@@ -7,8 +7,8 @@ import {
   HoverCard,
   SecretInput,
   HoverCardTrigger,
-} from '@librechat/client';
-import type { TPlugin, TPluginAuthConfig, TPluginAction } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TPlugin, TPluginAuthConfig, TPluginAction } from 'pico-data-provider';
 import type { RegisterOptions } from 'react-hook-form';
 import PluginTooltip from './PluginTooltip';
 import { useLocalize } from '~/hooks';

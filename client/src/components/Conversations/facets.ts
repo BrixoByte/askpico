@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { atom, useSetAtom } from 'jotai';
-import type { ConversationListParams, TEndpointsConfig } from 'librechat-data-provider';
+import type { ConversationListParams, TEndpointsConfig } from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 
 /** Coarse windows, matching the headings the list already groups chats under. */

@@ -1,10 +1,10 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import { createTxMethods, tokenValues, defaultRate } from '@librechat/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import { createTxMethods, tokenValues, defaultRate } from '@pico/data-schemas';
 import { maxTokensMap, getModelMaxTokens, matchModelName, findMatchingPattern } from './tokens';
 
 /**
  * Parity between the context-window map here and the pricing map in
- * `@librechat/data-schemas`. The two are maintained by hand and neither imports
+ * `@pico/data-schemas`. The two are maintained by hand and neither imports
  * the other, so a model added to one and forgotten in the other is silently
  * wrong at runtime: it either bills at `defaultRate` or has no window to prune
  * against. These tests fail on the half-added model rather than on the invoice.

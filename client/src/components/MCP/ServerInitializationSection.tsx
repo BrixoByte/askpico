@@ -1,6 +1,6 @@
 import React from 'react';
+import { Button, Spinner } from '@pico/client';
 import { RefreshCw, Trash2 } from 'lucide-react';
-import { Button, Spinner } from '@librechat/client';
 import { useLocalize, useMCPServerManager } from '~/hooks';
 import { useMCPRefresh } from '~/hooks/MCP/useMCPRefresh';
 import { getMCPControlState } from './mcpServerUtils';

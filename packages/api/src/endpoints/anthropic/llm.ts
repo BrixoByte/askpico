@@ -1,5 +1,5 @@
 import { Agent } from 'undici';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { AnthropicClientOptions } from '@librechat/agents';
 import {
   THINKING_BINDING_BETA,
@@ -15,7 +15,7 @@ import {
   removeNullishValues,
   ThinkingDisplay,
   AuthKeys,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { Dispatcher } from 'undici';
 import type {
   AnthropicLLMConfigResult,

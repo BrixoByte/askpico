@@ -1,6 +1,6 @@
 require('dotenv').config();
 const mongoose = require('mongoose');
-const { backfillSearchTokens } = require('@librechat/data-schemas');
+const { backfillSearchTokens } = require('@pico/data-schemas');
 const connect = require('./connect');
 
 /**

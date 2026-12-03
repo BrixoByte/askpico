@@ -1,5 +1,5 @@
 import { createContext, useMemo } from 'react';
-import type { ProjectListResponse } from 'librechat-data-provider';
+import type { ProjectListResponse } from 'pico-data-provider';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 

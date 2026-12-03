@@ -1,4 +1,4 @@
-import type { SteerHost } from '@librechat/chat/react';
+import type { SteerHost } from '@pico/chat/react';
 
 /** A steer host whose transport does nothing, for specs that mount the package list
  *  outside the app shell. */

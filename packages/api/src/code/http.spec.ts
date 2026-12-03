@@ -1,5 +1,5 @@
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type { CodeEnvironmentGenerationJob } from './http';
 import { CodeEnvironmentLimitError, CodeEnvironmentValidationError } from './environments';
 import { createCodeEnvironmentHttpHandlers } from './http';

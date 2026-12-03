@@ -5,7 +5,7 @@ import {
   PermissionBits,
   splitMCPToolKey,
   buildServerNameAliases,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ParsedServerConfig } from '~/mcp/types';
 import { isUserSourced } from '~/mcp/utils';
 

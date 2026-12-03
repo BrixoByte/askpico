@@ -1,6 +1,6 @@
 import express from 'express';
 import request from 'supertest';
-import type { ToolApprovalGrantStorage, Agent } from 'librechat-data-provider';
+import type { ToolApprovalGrantStorage, Agent } from 'pico-data-provider';
 import type { MCPServerTools } from '~/tools/definitions';
 import type { ParsedServerConfig } from '~/mcp/types';
 import { createResetToolApprovalController } from './controller';

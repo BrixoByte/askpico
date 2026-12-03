@@ -1,14 +1,14 @@
 import mongoose, { Types, Model } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createModels, createMethods, logger, RoleBits } from '@librechat/data-schemas';
+import { createModels, createMethods, logger, RoleBits } from '@pico/data-schemas';
 import {
   ResourceType,
   AccessRoleIds,
   PermissionBits,
   PrincipalModel,
   PrincipalType,
-} from 'librechat-data-provider';
-import type { IAclEntry } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { IAclEntry } from '@pico/data-schemas';
 import {
   AccessControlService,
   permissionErrorCode,
@@ -16,8 +16,8 @@ import {
 } from './accessControlService';
 
 // Mock the logger
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     error: jest.fn(),
     warn: jest.fn(),

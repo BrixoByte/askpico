@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { OGDialog, OGDialogContent, OGDialogHeader, OGDialogTitle } from '@librechat/client';
+import { OGDialog, OGDialogContent, OGDialogHeader, OGDialogTitle } from '@pico/client';
 import type { ReactNode } from 'react';
 import type * as t from '~/common';
 import { useConversationPullRequestQuery } from '~/data-provider';

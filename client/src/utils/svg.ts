@@ -1,9 +1,5 @@
 import DOMPurify from 'dompurify';
-import {
-  SVG_SANITIZE_CONFIG,
-  restrictSvgReferences,
-  finalizeSvgMarkup,
-} from 'librechat-data-provider';
+import { SVG_SANITIZE_CONFIG, restrictSvgReferences, finalizeSvgMarkup } from 'pico-data-provider';
 import type { DOMPurify as SvgPurifier } from 'dompurify';
 
 /** Largest canvas edge when sampling; keeps the pixel read to one 64 KiB buffer. */

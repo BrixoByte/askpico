@@ -1,5 +1,5 @@
 import { AutoSizer, List } from 'react-virtualized';
-import type { CommandListProps } from '@librechat/chat/react';
+import type { CommandListProps } from '@pico/chat/react';
 
 /** Windows a command popover's rows; the popover's listbox owns the semantics, so the list's
  *  own grid roles step aside. */

@@ -1,6 +1,6 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { formatAgentMessages } from '@librechat/agents';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { TPayload } from '@librechat/agents';
 import type { ModelBoundProviderMessage } from './modelBoundContent';
 import {

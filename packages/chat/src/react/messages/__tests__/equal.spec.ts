@@ -1,5 +1,5 @@
 /** @jest-environment jsdom */
-import type { TMessage, TConversation } from 'librechat-data-provider';
+import type { TMessage, TConversation } from 'pico-data-provider';
 import type { TMessageProps } from '../types';
 import { areMessageFieldsEqual, areMessageRowPropsEqual, isSameTailRelation } from '../equal';
 

@@ -17,8 +17,8 @@ jest.mock('~/server/middleware/roles/capabilities', () => ({
 }));
 
 const mockGetTenantId = jest.fn(() => undefined);
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   getTenantId: (...args) => mockGetTenantId(...args),
 }));
 
@@ -29,15 +29,15 @@ const mockResolveBuildInfo = jest.fn(() => ({
   branch: null,
   buildDate: null,
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   getCloudFrontConfig: (...args) => mockGetCloudFrontConfig(...args),
   resolveBuildInfo: (...args) => mockResolveBuildInfo(...args),
 }));
 
 const request = require('supertest');
 const express = require('express');
-const { SystemCapabilities, configCapability } = require('@librechat/data-schemas');
+const { SystemCapabilities, configCapability } = require('@pico/data-schemas');
 const configRoute = require('../config');
 
 function createApp(user) {
@@ -392,6 +392,15 @@ describe('GET /api/config', () => {
       expect(response.body.appTitle).toBe('Test App');
       expect(response.body).toHaveProperty('emailLoginEnabled');
       expect(response.body).toHaveProperty('serverDomain');
+    });
+
+    it('should default the app title to Pico', async () => {
+      mockGetAppConfig.mockResolvedValue(baseAppConfig);
+      const app = createApp(null);
+
+      const response = await request(app).get('/api/config');
+
+      expect(response.body.appTitle).toBe('Pico');
     });
 
     it('should expose the effective two-factor enforcement policy', async () => {
@@ -1439,7 +1448,7 @@ describe('GET /api/config', () => {
 
 describe('passkey enrollment cap', () => {
   it('publishes the cap normalized from YAML only after authentication', async () => {
-    const { AppService } = require('@librechat/data-schemas');
+    const { AppService } = require('@pico/data-schemas');
     const appConfig = await AppService({ config: { passkeys: { perUserMax: 2 } } });
     mockGetAppConfig.mockResolvedValue(appConfig);
 
@@ -1458,7 +1467,7 @@ describe('passkey enrollment cap', () => {
 
 describe('chat list endpoint filter limit', () => {
   it('publishes the base config limits only after authentication', async () => {
-    const { AppService } = require('@librechat/data-schemas');
+    const { AppService } = require('@pico/data-schemas');
     const baseConfig = await AppService({
       config: { conversationList: { maxEndpointFilters: 3, maxEndpointNameLength: 40 } },
     });
@@ -1478,7 +1487,7 @@ describe('chat list endpoint filter limit', () => {
   });
 
   it('publishes the limits the list route enforces, not a principal override', async () => {
-    const { AppService } = require('@librechat/data-schemas');
+    const { AppService } = require('@pico/data-schemas');
     const baseConfig = await AppService({
       config: { conversationList: { maxEndpointFilters: 2 } },
     });
@@ -1494,7 +1503,7 @@ describe('chat list endpoint filter limit', () => {
   });
 
   it('publishes the schema defaults for a deployment that sets none', async () => {
-    const { AppService } = require('@librechat/data-schemas');
+    const { AppService } = require('@pico/data-schemas');
     mockGetAppConfig.mockResolvedValue(await AppService({ config: {} }));
 
     const response = await request(createApp(mockUser)).get('/api/config');

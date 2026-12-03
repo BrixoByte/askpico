@@ -1,6 +1,6 @@
 import { useId, useRef, useState, useEffect, useCallback } from 'react';
+import { dataService, MutationKeys, QueryKeys } from 'pico-data-provider';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { dataService, MutationKeys, QueryKeys } from 'librechat-data-provider';
 import { X, Info, Plus, Power, User, Users, Pencil, Settings } from 'lucide-react';
 import {
   Alert,
@@ -14,8 +14,8 @@ import {
   OGDialogFooter,
   ChoiceCards,
   TooltipAnchor,
-} from '@librechat/client';
-import type { AgentChannel } from 'librechat-data-provider';
+} from '@pico/client';
+import type { AgentChannel } from 'pico-data-provider';
 import type { SetupStep } from './ChannelSetup';
 import type { TranslationKeys } from '~/hooks';
 import { useSlackWorkspaces } from '~/components/Channels/useSlackWorkspaces';

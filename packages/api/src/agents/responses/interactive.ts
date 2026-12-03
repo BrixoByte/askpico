@@ -1,4 +1,4 @@
-import { PermissionBits, hasPermissions } from 'librechat-data-provider';
+import { PermissionBits, hasPermissions } from 'pico-data-provider';
 import type {
   ResponseResumeAdmissionDependencies,
   ResponseResumeValidationDependencies,

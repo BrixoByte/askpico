@@ -1,12 +1,12 @@
-const { logger } = require('@librechat/data-schemas');
-const { errorsToString } = require('librechat-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { errorsToString } = require('pico-data-provider');
 const { Strategy: PassportLocalStrategy } = require('passport-local');
 const {
   isEnabled,
   comparePassword,
   grandfatherLegacyEmailVerification,
   compareSecret,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { findUser, updateUser } = require('~/models');
 const { loginSchema } = require('./validators');
 

@@ -4,7 +4,7 @@ import os from 'os';
 import { Keyv } from 'keyv';
 import KeyvRedis from '@keyv/redis';
 import { expect, test } from '@playwright/test';
-import { isAuthUserDocEvictionFenced } from '@librechat/data-schemas';
+import { isAuthUserDocEvictionFenced } from '@pico/data-schemas';
 import {
   CacheKeys,
   AUTH_USER_DOC_BY_ID_PREFIX,
@@ -12,7 +12,7 @@ import {
   AUTH_USER_DOC_MAX_AGE_MS,
   AUTH_USER_DOC_EVICTED_PREFIX,
   AUTH_USER_DOC_EVICTION_FENCE_TTL_MS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { spawn } from 'node:child_process';
 import { randomInt, randomUUID } from 'node:crypto';
 import { withMongo, seedPasskey, deleteUserByEmail } from '../db';

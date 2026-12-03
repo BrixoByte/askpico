@@ -5,7 +5,7 @@ const {
   createPendingBackgroundCompletions,
   createBackgroundToolResultHandler,
   claimBackgroundToolResult: claimResult,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   listPendingAgentBackgroundToolCompletions,
   getAgentBackgroundToolResultBatch,

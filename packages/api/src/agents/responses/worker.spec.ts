@@ -10,8 +10,8 @@ import {
   tenantStorage,
   runAsSystem,
   getTenantId,
-} from '@librechat/data-schemas';
-import type { ResponseStorage } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ResponseStorage } from '@pico/data-schemas';
 import type { RequestHandler } from 'express';
 import type { ServerRequest } from '~/types/http';
 import {

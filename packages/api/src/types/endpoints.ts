@@ -1,6 +1,6 @@
 import type { ClientOptions, OpenAIClientOptions } from '@librechat/agents';
-import type { AppConfig, IUser } from '@librechat/data-schemas';
-import type { TConfig } from 'librechat-data-provider';
+import type { AppConfig, IUser } from '@pico/data-schemas';
+import type { TConfig } from 'pico-data-provider';
 import type { ReasoningCapabilityDeps } from './reasoning';
 import type { RequestBody, ServerRequest } from './http';
 import type { EndpointTokenConfig } from './tokens';

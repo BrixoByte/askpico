@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import type { Request, RequestHandler, Response as HttpResponse } from 'express';
-import type { ResponseOwner } from '@librechat/data-schemas';
+import type { ResponseOwner } from '@pico/data-schemas';
 import type { createBackgroundResponseService, BackgroundResponseResult } from './background';
 import type { ServerRequest } from '~/types/http';
 import { validateResponseRequest, sendResponsesErrorResponse } from './service';

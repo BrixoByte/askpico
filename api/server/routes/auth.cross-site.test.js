@@ -1,6 +1,6 @@
 const express = require('express');
 const request = require('supertest');
-const { ErrorTypes } = require('librechat-data-provider');
+const { ErrorTypes } = require('pico-data-provider');
 
 const mockLoginLimiter = jest.fn((req, res, next) => next());
 const mockRequireLocalAuth = jest.fn((req, res, next) => next());
@@ -9,13 +9,13 @@ const mockLoginController = jest.fn((req, res) => res.status(204).end());
 const mockVerify2FAWithTempToken = jest.fn((req, res) => res.status(204).end());
 const mockCancel2FASetup = jest.fn((req, res) => res.status(204).end());
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: { debug: jest.fn(), info: jest.fn(), warn: jest.fn(), error: jest.fn() },
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   createSetBalanceConfig: jest.fn(() => (req, res, next) => next()),
 }));
 
@@ -194,7 +194,7 @@ describe('local login endpoints reject cross-site submissions', () => {
   });
 
   it('accepts a setup cancellation the app submits from its own origin', async () => {
-    const { generateTwoFactorSetupToken } = require('@librechat/api');
+    const { generateTwoFactorSetupToken } = require('@pico/api');
     process.env.ENFORCE_TWO_FACTOR_AUTHENTICATION = 'true';
     process.env.JWT_SECRET = 'cross-site-secret';
 

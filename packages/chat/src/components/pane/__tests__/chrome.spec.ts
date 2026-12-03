@@ -1,4 +1,4 @@
-import type { TChatProject, TConversation } from 'librechat-data-provider';
+import type { TChatProject, TConversation } from 'pico-data-provider';
 import type { ChatPaneChrome } from '../chrome';
 import type { ChatPaneView } from '../view';
 import { getChatPaneChrome } from '../chrome';

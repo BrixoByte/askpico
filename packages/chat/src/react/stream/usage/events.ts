@@ -1,10 +1,10 @@
-import { Constants } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
 import type {
   TMessage,
   TConversation,
   TTokenUsageEvent,
   TContextUsageEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export const FLUSH_INTERVAL_MS = 250;
 

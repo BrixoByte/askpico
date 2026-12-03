@@ -1,10 +1,11 @@
 const express = require('express');
+const { requireAdmin } = require('@pico/api');
 const { updateUserKey, deleteUserKey, getUserKeyExpiry } = require('~/models');
 const { configMiddleware, requireJwtAuth } = require('~/server/middleware');
 
 const router = express.Router();
 
-router.put('/', requireJwtAuth, configMiddleware, async (req, res) => {
+router.put('/', requireJwtAuth, requireAdmin, configMiddleware, async (req, res) => {
   if (req.body == null || typeof req.body !== 'object') {
     return res.status(400).send({ error: 'Invalid request body.' });
   }
@@ -19,13 +20,13 @@ router.put('/', requireJwtAuth, configMiddleware, async (req, res) => {
   res.status(201).send();
 });
 
-router.delete('/:name', requireJwtAuth, async (req, res) => {
+router.delete('/:name', requireJwtAuth, requireAdmin, async (req, res) => {
   const { name } = req.params;
   await deleteUserKey({ userId: req.user.id, name });
   res.status(204).send();
 });
 
-router.delete('/', requireJwtAuth, async (req, res) => {
+router.delete('/', requireJwtAuth, requireAdmin, async (req, res) => {
   const { all } = req.query;
 
   if (all !== 'true') {
@@ -37,7 +38,7 @@ router.delete('/', requireJwtAuth, async (req, res) => {
   res.status(204).send();
 });
 
-router.get('/', requireJwtAuth, async (req, res) => {
+router.get('/', requireJwtAuth, requireAdmin, async (req, res) => {
   const { name } = req.query;
   const response = await getUserKeyExpiry({ userId: req.user.id, name });
   res.status(200).send(response);

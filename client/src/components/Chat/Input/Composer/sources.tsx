@@ -1,10 +1,6 @@
 import { useCallback } from 'react';
-import type {
-  PaletteSources,
-  PaletteSourcesInput,
-  PaletteCatalogSection,
-} from '@librechat/chat/react';
-import type { TToolFavoriteType } from 'librechat-data-provider';
+import type { PaletteSources, PaletteSourcesInput, PaletteCatalogSection } from '@pico/chat/react';
+import type { TToolFavoriteType } from 'pico-data-provider';
 import type { PaletteEntry } from '~/hooks/Input/usePaletteEntries';
 import { SharePointPickerDialog } from '~/components/SharePoint';
 import useToolFavorites from '~/hooks/Input/useToolFavorites';

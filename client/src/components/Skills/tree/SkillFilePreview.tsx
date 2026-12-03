@@ -1,4 +1,4 @@
-import { Button, Spinner } from '@librechat/client';
+import { Button, Spinner } from '@pico/client';
 import { Download, FileImage, File } from 'lucide-react';
 import { useGetSkillNodeContentQuery } from '~/data-provider';
 import { useLocalize } from '~/hooks';

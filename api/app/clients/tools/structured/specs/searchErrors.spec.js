@@ -1,5 +1,5 @@
 const { fetch: undiciFetch } = require('undici');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const TavilySearchResults = require('../TavilySearchResults');
 const TraversaalSearch = require('../TraversaalSearch');
 const GoogleSearch = require('../GoogleSearch');

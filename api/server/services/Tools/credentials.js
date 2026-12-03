@@ -1,4 +1,4 @@
-const { AuthType } = require('librechat-data-provider');
+const { AuthType } = require('pico-data-provider');
 const { getUserPluginAuthValue } = require('~/server/services/PluginService');
 
 /**

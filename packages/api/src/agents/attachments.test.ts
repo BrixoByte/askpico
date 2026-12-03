@@ -1,9 +1,9 @@
-import { logger } from '@librechat/data-schemas';
-import { EModelEndpoint, FileContext, FileSources } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { EModelEndpoint, FileContext, FileSources } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { info: jest.fn() },
 }));
 

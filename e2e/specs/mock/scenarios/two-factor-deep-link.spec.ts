@@ -1,4 +1,4 @@
-import type { CodeSetupAttempt } from 'librechat-data-provider';
+import type { CodeSetupAttempt } from 'pico-data-provider';
 import type { Page, Route } from '@playwright/test';
 import { expect, test } from '../fixtures';
 

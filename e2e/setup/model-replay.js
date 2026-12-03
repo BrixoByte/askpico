@@ -649,7 +649,7 @@ function classifyBinding({ fixture, state, text, messages, conversationId }) {
     }
     return fixture.turns[0] === text ? 'claim' : 'refuse';
   }
-  /** Identity unavailable (an older `@librechat/api` does not supply it):
+  /** Identity unavailable (an older `@pico/api` does not supply it):
    *  fall back to the text and history rules this lane used before. */
   if (state.cursor !== 0 && isConversationStart(messages)) {
     return fixture.turns[0] === text ? 'claim' : 'refuse';

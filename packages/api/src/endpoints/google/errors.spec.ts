@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import { ErrorTypes } from 'librechat-data-provider';
+import { ErrorTypes } from 'pico-data-provider';
 import { isGoogleInvalidArgumentError, resolveGoogleVideoError } from './errors';
 
 /**

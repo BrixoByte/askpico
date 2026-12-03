@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LayoutGrid } from 'lucide-react';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import { useLocalize, useShowMarketplace } from '~/hooks';
 import { cn } from '~/utils';
 

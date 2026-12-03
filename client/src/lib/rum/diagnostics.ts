@@ -56,11 +56,14 @@ const URL_ATTRIBUTE_KEYS: Record<string, string> = {
   scriptUrl: 'scriptPath',
   toPath: 'toPath',
 };
-const EARLY_RUM_QUEUE_STORAGE_KEY = 'lc-rum-queue';
+const EARLY_RUM_QUEUE_STORAGE_KEY = 'pico-rum-queue';
+const LEGACY_EARLY_RUM_QUEUE_STORAGE_KEY = 'lc-rum-queue';
 
 declare global {
   interface Window {
+    __picoRumQueue?: RumQueuedEvent[];
     __lcRumQueue?: RumQueuedEvent[];
+    __picoRumPush?: (type: string, attributes?: Record<string, unknown>) => void;
     __lcRumPush?: (type: string, attributes?: Record<string, unknown>) => void;
   }
 }
@@ -193,14 +196,17 @@ export function flushEarlyRumQueue(HyperDX: HyperDXActionClient): void {
   installRumEmitter(HyperDX);
 }
 
-/** Persists what is still queued, or clears the stored copy once nothing is left. */
+/** Persists what is still queued under both names, or clears the stored copy once nothing is left. */
 function persistEarlyQueue(): void {
-  const queue = window.__lcRumQueue ?? [];
+  const queue = window.__lcRumQueue ?? window.__picoRumQueue ?? [];
   if (queue.length === 0) {
     sessionStorage.removeItem(EARLY_RUM_QUEUE_STORAGE_KEY);
+    sessionStorage.removeItem(LEGACY_EARLY_RUM_QUEUE_STORAGE_KEY);
     return;
   }
-  sessionStorage.setItem(EARLY_RUM_QUEUE_STORAGE_KEY, JSON.stringify(queue));
+  const serialized = JSON.stringify(queue);
+  sessionStorage.setItem(EARLY_RUM_QUEUE_STORAGE_KEY, serialized);
+  sessionStorage.setItem(LEGACY_EARLY_RUM_QUEUE_STORAGE_KEY, serialized);
 }
 
 export function restoreRumEmitter(HyperDX: HyperDXActionClient): void {
@@ -209,7 +215,7 @@ export function restoreRumEmitter(HyperDX: HyperDXActionClient): void {
 
 function installRumEmitter(HyperDX: HyperDXActionClient): void {
   const clientBuildId = getClientBuildId();
-  window.__lcRumPush = (type, attributes) => {
+  window.__picoRumPush = window.__lcRumPush = (type, attributes) => {
     const event: RumQueuedEvent = {
       type,
       at: performance.now(),
@@ -219,7 +225,7 @@ function installRumEmitter(HyperDX: HyperDXActionClient): void {
     emitEarlyRumEvent(HyperDX, event);
     if (shouldRetainEvent(event)) {
       event.actionSent = true;
-      const queue = (window.__lcRumQueue ??= []);
+      const queue = (window.__lcRumQueue ??= window.__picoRumQueue ??= []);
       queue.push(event);
       queue.splice(0, Math.max(0, queue.length - 20));
       try {
@@ -233,12 +239,14 @@ function installRumEmitter(HyperDX: HyperDXActionClient): void {
 
 export function discardEarlyRumQueue(): void {
   window.__lcRumQueue?.splice(0);
+  window.__picoRumQueue?.splice(0);
   try {
     sessionStorage.removeItem(EARLY_RUM_QUEUE_STORAGE_KEY);
+    sessionStorage.removeItem(LEGACY_EARLY_RUM_QUEUE_STORAGE_KEY);
   } catch {
     /* Diagnostics should never affect app behavior. */
   }
-  window.__lcRumPush = () => undefined;
+  window.__picoRumPush = window.__lcRumPush = () => undefined;
 }
 
 function emitEarlyRumEvent(HyperDX: HyperDXActionClient, event: RumQueuedEvent): void {

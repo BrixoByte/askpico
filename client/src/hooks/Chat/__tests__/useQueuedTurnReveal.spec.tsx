@@ -1,8 +1,8 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { QueryKeys } from 'librechat-data-provider';
-import { selectQueuedTurnReveal } from '@librechat/chat';
-import { isSubmittingFamily } from '@librechat/chat/react';
+import { QueryKeys } from 'pico-data-provider';
+import { selectQueuedTurnReveal } from '@pico/chat';
+import { isSubmittingFamily } from '@pico/chat/react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Provider as JotaiProvider, createStore, useSetAtom } from 'jotai';
@@ -13,10 +13,10 @@ import {
   buildRevealedMessage,
   revealedQueuedTurnFamily,
   activeGenerationCreatedAtByConvoId,
-} from '@librechat/chat/react';
-import type { TMessage, TAgentQueuedTurnReceipt } from 'librechat-data-provider';
-import type { RevealedQueuedTurn } from '@librechat/chat/react';
-import type { QueuedMessage, RunEnd } from '@librechat/chat';
+} from '@pico/chat/react';
+import type { TMessage, TAgentQueuedTurnReceipt } from 'pico-data-provider';
+import type { RevealedQueuedTurn } from '@pico/chat/react';
+import type { QueuedMessage, RunEnd } from '@pico/chat';
 import { agentQueuedTurnsQueryKey } from '~/data-provider/SSE/queuedTurns';
 import { streamStatusQueryKey } from '~/data-provider/SSE/queries';
 import { SteerHostTestProvider } from 'test/steerHost';

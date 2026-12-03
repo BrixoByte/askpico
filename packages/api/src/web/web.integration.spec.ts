@@ -1,28 +1,23 @@
 import http from 'node:http';
 import { createSearchTool } from '@librechat/agents';
-import {
-  AuthType,
-  RerankerTypes,
-  SearchProviders,
-  ScraperProviders,
-} from 'librechat-data-provider';
+import { AuthType, RerankerTypes, SearchProviders, ScraperProviders } from 'pico-data-provider';
 import {
   logger,
   loadWebSearchConfig,
   mergeConfigOverrides,
   BASE_CONFIG_PRINCIPAL_ID,
-} from '@librechat/data-schemas';
-import type { TCustomConfig, TWebSearchConfigInput } from 'librechat-data-provider';
-import type { AppConfig, IConfig } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { TCustomConfig, TWebSearchConfigInput } from 'pico-data-provider';
+import type { AppConfig, IConfig } from '@pico/data-schemas';
 import type { AddressInfo } from 'node:net';
 import { encryptConfigSecretFields } from '~/admin/secrets';
 import { resolveWebSearchSSRFAgents } from './agent';
 import { loadWebSearchAuth } from './web';
 
 /** Encryption reads `CREDS_KEY` when data-schemas loads, before any spec code runs. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const PLATFORM_KEY = 'platform-env-key-0001';

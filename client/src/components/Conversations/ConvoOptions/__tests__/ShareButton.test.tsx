@@ -23,8 +23,8 @@ const mockGetMessageById = jest.fn();
 let mockResolveTargetMessageId: (() => Promise<string>) | undefined;
 let mockLatestMessageId: string | null = 'message-1';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -35,7 +35,7 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('librechat-data-provider/react-query', () => ({
+jest.mock('pico-data-provider/react-query', () => ({
   useGetSharedLinkQuery: () => ({ data: mockShare, isLoading: false }),
 }));
 

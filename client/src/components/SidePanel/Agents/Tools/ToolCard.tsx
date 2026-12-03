@@ -1,5 +1,5 @@
 import { memo, useState } from 'react';
-import { TooltipAnchor, VerifiedIcon } from '@librechat/client';
+import { TooltipAnchor, VerifiedIcon } from '@pico/client';
 import { Check, Globe, Info, Settings, Star, User } from 'lucide-react';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { AgentItem, ItemStatus } from './items/types';

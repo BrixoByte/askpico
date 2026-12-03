@@ -1,6 +1,6 @@
 import { HumanMessage } from '@librechat/agents/langchain';
 import { Providers, initializeModel } from '@librechat/agents';
-import { EModelEndpoint, ReasoningEffort } from 'librechat-data-provider';
+import { EModelEndpoint, ReasoningEffort } from 'pico-data-provider';
 import type { OpenAIConfiguration } from '~/types';
 import { getOpenAIConfig } from './config';
 import { getOpenAILLMConfig } from './llm';

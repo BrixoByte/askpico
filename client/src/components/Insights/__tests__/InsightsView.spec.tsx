@@ -2,7 +2,7 @@ import React from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor } from '@testing-library/react';
-import type { TInsightsParams } from 'librechat-data-provider';
+import type { TInsightsParams } from 'pico-data-provider';
 import InsightsView from '../InsightsView';
 
 const insightsData = {

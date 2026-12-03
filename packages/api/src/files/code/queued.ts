@@ -1,9 +1,5 @@
-import {
-  FileContext,
-  getCodeEnvRefForProfile,
-  resolveSandboxFilename,
-} from 'librechat-data-provider';
-import type { TFile, TurnFileConsumers, AgentToolResources } from 'librechat-data-provider';
+import { FileContext, getCodeEnvRefForProfile, resolveSandboxFilename } from 'pico-data-provider';
+import type { TFile, TurnFileConsumers, AgentToolResources } from 'pico-data-provider';
 import type { CodeEnvFile } from '@librechat/agents';
 import type { CodeExecutionRoute } from '../provision/service';
 import type { CodeExecutionContext } from '~/agents/execution';

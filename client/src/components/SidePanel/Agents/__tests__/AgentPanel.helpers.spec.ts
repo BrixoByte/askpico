@@ -1,13 +1,13 @@
 /**
  * @jest-environment jsdom
  */
-import { Constants, EModelEndpoint, bedrockInputParser } from 'librechat-data-provider';
+import { Constants, EModelEndpoint, bedrockInputParser } from 'pico-data-provider';
 import type {
   AgentCreateParams,
   AgentUpdateParams,
   AgentModelParameters,
   Agent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { FieldNamesMarkedBoolean } from 'react-hook-form';
 import type { AgentForm } from '~/common';
 import {

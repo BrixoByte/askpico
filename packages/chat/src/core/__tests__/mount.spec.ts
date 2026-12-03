@@ -1,5 +1,5 @@
-import { Constants } from 'librechat-data-provider';
-import type { TMessage, TSubmission, TConversation } from 'librechat-data-provider';
+import { Constants } from 'pico-data-provider';
+import type { TMessage, TSubmission, TConversation } from 'pico-data-provider';
 import type { ResumableHost, StreamStatusResponse } from '../resumable';
 import { ResumableRun, mountSubmission, releaseSubmission } from '../resumable';
 import { createHost, createScheduler } from '../__fixtures__/resumable';

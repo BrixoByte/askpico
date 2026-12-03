@@ -8,8 +8,8 @@ import type { AskAnswerView, AskPopoverProps } from '../Popover';
 import { composerOverlayCountFamily } from '../../../../react/overlay';
 import AskPopover from '../Popover';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

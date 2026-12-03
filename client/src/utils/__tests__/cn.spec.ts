@@ -1,4 +1,4 @@
-import { buttonVariants } from '@librechat/client';
+import { buttonVariants } from '@pico/client';
 import cn from '../cn';
 
 /**

@@ -1,4 +1,4 @@
-import type { MCPOptions, TCustomConfig } from 'librechat-data-provider';
+import type { MCPOptions, TCustomConfig } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 
 export const MCP_AUTHORITY_PROOF_VERSION = 1 as const;

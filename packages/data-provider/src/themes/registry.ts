@@ -49,7 +49,7 @@ type SameKeys<A extends PropertyKey, B extends PropertyKey> = [A] extends [B]
     : false
   : false;
 
-/** The token lists live in `librechat-data-provider` so the server validates against the same
+/** The token lists live in `pico-data-provider` so the server validates against the same
  *  set; these fail the build when the client types drift from them. */
 export type SharedTokensMatchTypes = [
   Assert<SameKeys<ThemeColorToken, keyof IThemeRGB>>,
@@ -475,7 +475,7 @@ export const defaultBrands: IThemeBrands = Object.freeze({
 
 export const libreChatTheme: ThemeDefinition = Object.freeze({
   version: THEME_VERSION,
-  name: 'librechat',
+  name: 'pico',
   modes: {
     light: { colors: defaultTheme },
     dark: { colors: darkTheme },

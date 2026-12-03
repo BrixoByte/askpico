@@ -1,15 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { dataService, MutationKeys, QueryKeys } from 'pico-data-provider';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { dataService, MutationKeys, QueryKeys } from 'librechat-data-provider';
 import {
   isQueuedTurnSuccessorOwed,
   isDefiniteQueuedTurnRejection,
   isDefiniteQueuedTurnsUnsupported,
-} from '@librechat/chat';
-import type {
-  TAgentQueuedTurnReceipt,
-  TEnqueueAgentQueuedTurnRequest,
-} from 'librechat-data-provider';
+} from '@pico/chat';
+import type { TAgentQueuedTurnReceipt, TEnqueueAgentQueuedTurnRequest } from 'pico-data-provider';
 import { useChatTransport } from '~/Providers/ChatTransportContext';
 
 export {

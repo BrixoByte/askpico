@@ -2,7 +2,7 @@ import React from 'react';
 import '@testing-library/jest-dom';
 import userEvent from '@testing-library/user-event';
 import { render, screen, within } from '@testing-library/react';
-import type { TConversationPullRequest } from 'librechat-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import PullRequestCard from '../Card';
 
 jest.mock('~/hooks', () => ({

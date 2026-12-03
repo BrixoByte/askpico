@@ -1,6 +1,6 @@
-const { Constants } = require('librechat-data-provider');
-const { logger } = require('@librechat/data-schemas');
-const { STANDARD_MCP_CAPABILITY_PROFILE } = require('@librechat/api');
+const { Constants } = require('pico-data-provider');
+const { logger } = require('@pico/data-schemas');
+const { STANDARD_MCP_CAPABILITY_PROFILE } = require('@pico/api');
 
 const mockGetConnection = jest.fn();
 const mockDiscoverServerTools = jest.fn();
@@ -17,8 +17,8 @@ const mockGetServerToolFunctionsSnapshot = jest.fn();
 const mockClearCatalogRecoveryState = jest.fn();
 const mockInvalidateCachedTools = jest.fn();
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   loadMCPServerCatalogs: (...args) => mockLoadCatalogs(...args),
   getUserMCPAuthMap: (...args) => mockGetUserMCPAuthMap(...args),
   formatMCPServerTools: (...args) => mockFormatMCPServerTools(...args),
@@ -552,7 +552,7 @@ describe('scheduled MCP connection initialization', () => {
         attachScheduledMCPBearer,
         createMCPRequestContext,
         ScheduledMCPBearerError,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const identity = {
         scheduleId: 'scheduled',
         ownerId: 'owner',
@@ -599,9 +599,11 @@ describe('scheduled MCP connection initialization', () => {
         createOAuthMCPServer,
       } = require('../../../../packages/api/src/mcp/__tests__/helpers/oauthTestServer');
       const { MongoMemoryServer } = require('mongodb-memory-server');
-      const { createModels, createMethods } = require('@librechat/data-schemas');
+      const { createModels, createMethods } = require('@pico/data-schemas');
       const database = new (require('mongoose').Mongoose)();
-      const mongo = await MongoMemoryServer.create({ instance: { args: ['--nounixsocket'] } });
+      const mongo = await MongoMemoryServer.create({
+        instance: { args: process.platform === 'win32' ? [] : ['--nounixsocket'] },
+      });
       await database.connect(mongo.getUri(), { autoIndex: false });
       createModels(database);
       const methods = createMethods(database);
@@ -640,7 +642,7 @@ describe('scheduled MCP connection initialization', () => {
         InMemoryJobStore,
         InMemoryEventTransport,
         createSchedulesService,
-      } = require('@librechat/api');
+      } = require('@pico/api');
       const store = new InMemoryJobStore({ ttlAfterComplete: 0 });
       GenerationJobManager.configure({
         jobStore: store,
@@ -793,7 +795,7 @@ describe('scheduled MCP connection initialization', () => {
   );
 
   it('records a typed missing OBO provider before any tool instance exists', async () => {
-    const { OboTokenResolutionError } = require('@librechat/api');
+    const { OboTokenResolutionError } = require('@pico/api');
     const failure = new OboTokenResolutionError('missing_upstream_provider', 'Provider missing');
     const receipt = require('~/server/services/Schedules').recordMCPToolAuthFailure;
     mockGetConnection.mockRejectedValueOnce(failure);
@@ -824,7 +826,7 @@ describe('scheduled MCP connection initialization', () => {
   });
 
   it('preserves the connection error when the receipt store fails', async () => {
-    const { OboTokenResolutionError } = require('@librechat/api');
+    const { OboTokenResolutionError } = require('@pico/api');
     const failure = new OboTokenResolutionError('missing_upstream_provider', 'Provider missing');
     const receipt = require('~/server/services/Schedules').recordMCPToolAuthFailure;
     receipt.mockRejectedValueOnce(new Error('Mongo unavailable'));
@@ -842,7 +844,7 @@ describe('scheduled MCP connection initialization', () => {
   });
 
   it('does not construct the schedule facade for unrelated typed OBO failures', async () => {
-    const { OboTokenResolutionError } = require('@librechat/api');
+    const { OboTokenResolutionError } = require('@pico/api');
     const failure = new OboTokenResolutionError('session_refresh_failed', 'Retry later', true);
     const receipt = require('~/server/services/Schedules').recordMCPToolAuthFailure;
     mockGetConnection.mockRejectedValueOnce(failure);
@@ -861,7 +863,7 @@ describe('scheduled MCP connection initialization', () => {
 
 describe('reinitMCPServer — direct bearer authentication outcomes', () => {
   it('preserves a typed rejection instead of reducing it to a generic result', async () => {
-    const { MCPAuthenticationRejectedError } = require('@librechat/api');
+    const { MCPAuthenticationRejectedError } = require('@pico/api');
     const rejection = new MCPAuthenticationRejectedError('private-mcp', false);
     mockGetConnection.mockRejectedValue(rejection);
 
@@ -897,7 +899,7 @@ describe('reinitMCPServer — direct bearer authentication outcomes', () => {
   it.each([false, true])(
     'preserves a typed OBO resolution failure (retryable=%s)',
     async (retryable) => {
-      const { OboTokenResolutionError } = require('@librechat/api');
+      const { OboTokenResolutionError } = require('@pico/api');
       const rejection = new OboTokenResolutionError(
         'session_refresh_failed',
         'Sign-in expired.',

@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { EModelEndpoint, mergeFileConfig } from 'librechat-data-provider';
-import type { TConversation, TEndpointsConfig } from 'librechat-data-provider';
+import { EModelEndpoint, mergeFileConfig } from 'pico-data-provider';
+import type { TConversation, TEndpointsConfig } from 'pico-data-provider';
 import useAttachTarget from '../useAttachTarget';
 
 /**

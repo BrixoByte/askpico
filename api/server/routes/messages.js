@@ -1,12 +1,12 @@
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');
-const { logger, CLIENT_MESSAGE_SELECT, MEILI_SEARCH_LIMIT } = require('@librechat/data-schemas');
+const { logger, CLIENT_MESSAGE_SELECT, MEILI_SEARCH_LIMIT } = require('@pico/data-schemas');
 const {
   ContentTypes,
   feedbackSchema,
   isAssistantsEndpoint,
   stripReasoningLabelMetadata,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   unescapeLaTeX,
   countTokens,
@@ -37,7 +37,7 @@ const {
   resolveMessagesPageSize,
   awaitPageSize,
   withMessageToolCallPreviews,
-} = require('@librechat/api');
+} = require('@pico/api');
 const subagentThreadTaskStore = require('~/server/services/Endpoints/agents/subagentThreadStore');
 const { getAppConfig } = require('~/server/services/Config');
 const { findAllArtifacts, replaceArtifactContent } = require('~/server/services/Artifacts/update');
@@ -312,7 +312,7 @@ router.post('/branch', configMiddleware, async (req, res) => {
         .json({ error: 'Message does not have parallel content with attributions' });
     }
 
-    /** @type {Array<import('librechat-data-provider').TMessageContentParts>} */
+    /** @type {Array<import('pico-data-provider').TMessageContentParts>} */
     const filteredContent = [];
     const sourceUserSubmittedPaths = Array.isArray(sourceMessage.userSubmittedPaths)
       ? sourceMessage.userSubmittedPaths.filter((path) => typeof path === 'string')
@@ -357,7 +357,7 @@ router.post('/branch', configMiddleware, async (req, res) => {
     }
 
     const newMessageId = uuidv4();
-    /** @type {import('librechat-data-provider').TMessage} */
+    /** @type {import('pico-data-provider').TMessage} */
     const newMessage = {
       messageId: newMessageId,
       conversationId: sourceMessage.conversationId,

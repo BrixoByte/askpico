@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
-import { useLocalize } from '@librechat/client';
-import { Constants, actionDelimiter } from 'librechat-data-provider';
+import { useLocalize } from '@pico/client';
+import { Constants, actionDelimiter } from 'pico-data-provider';
 import type { ToolPreparationInput } from '../../core/parts/preparation';
 import { isToolCallPreparing } from '../../core/parts/preparation';
 import { getToolDisplayLabel } from '../../core/parts/toolLabels';

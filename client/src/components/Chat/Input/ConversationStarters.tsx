@@ -1,6 +1,6 @@
 import { useMemo, useCallback } from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import { ChatStarters } from '@librechat/chat/components';
+import { EModelEndpoint } from 'pico-data-provider';
+import { ChatStarters } from '@pico/chat/components';
 import {
   useGetAssistantDocsQuery,
   useGetEndpointsQuery,

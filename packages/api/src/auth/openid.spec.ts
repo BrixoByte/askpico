@@ -1,8 +1,8 @@
 import mongoose, { Types } from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { ErrorTypes, SystemRoles } from 'librechat-data-provider';
-import { logger, tenantStorage, createMethods, createModels } from '@librechat/data-schemas';
-import type { IUser, AppConfig, UserMethods } from '@librechat/data-schemas';
+import { ErrorTypes, SystemRoles } from 'pico-data-provider';
+import { logger, tenantStorage, createMethods, createModels } from '@pico/data-schemas';
+import type { IUser, AppConfig, UserMethods } from '@pico/data-schemas';
 import type { CommandStartedEvent } from 'mongodb';
 import type { FilterQuery } from 'mongoose';
 import {
@@ -18,8 +18,8 @@ function newId() {
   return new Types.ObjectId();
 }
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     warn: jest.fn(),
     info: jest.fn(),

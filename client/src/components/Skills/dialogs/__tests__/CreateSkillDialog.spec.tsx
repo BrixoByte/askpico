@@ -13,7 +13,7 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual<typeof import('react')>('react');
   const ReactDOM = jest.requireActual<typeof import('react-dom')>('react-dom');
   return {

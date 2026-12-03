@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { useLocalize, useToastContext } from '@librechat/client';
+import { useLocalize, useToastContext } from '@pico/client';
 import type { Dispatch, ReactNode, FC, SetStateAction } from 'react';
-import type { EToolResources } from 'librechat-data-provider';
+import type { EToolResources } from 'pico-data-provider';
 import type { ExtendedFile } from '../../../core/files';
 import { isInlineablePastedText } from '../../../core/files';
 import { useFilesHost } from '../../../react/files';

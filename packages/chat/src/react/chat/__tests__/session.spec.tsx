@@ -3,7 +3,7 @@
  */
 import { getDefaultStore } from 'jotai';
 import { render } from '@testing-library/react';
-import type { TConversation, TMessage, TSubmission } from 'librechat-data-provider';
+import type { TConversation, TMessage, TSubmission } from 'pico-data-provider';
 import type { ChatHost, ChatMessagesQuery } from '../host';
 import type { ChatContract } from '../contract';
 import { submissionByIndex, clearSubmissions, isSubmittingFamily } from '../../submission';

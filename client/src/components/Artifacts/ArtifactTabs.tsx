@@ -1,5 +1,5 @@
 import { Suspense, useRef } from 'react';
-import { Spinner } from '@librechat/client';
+import { Spinner } from '@pico/client';
 import * as Tabs from '@radix-ui/react-tabs';
 import type { SandpackPreviewRef } from '@codesandbox/sandpack-react/unstyled';
 import type { editor } from 'monaco-editor';

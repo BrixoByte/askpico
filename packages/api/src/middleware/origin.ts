@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { ErrorTypes } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ErrorTypes } from 'pico-data-provider';
 import type { Request, RequestHandler } from 'express';
 
 const SAME_ORIGIN_FETCH_SITES: ReadonlySet<string> = new Set(['same-origin', 'none']);

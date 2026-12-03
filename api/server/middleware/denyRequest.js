@@ -4,8 +4,8 @@ const {
   rejectUnprotectedDeniedMessage,
   stampPrivateTextMessage,
   savePrivateTextMessage,
-} = require('@librechat/api');
-const { getResponseSender, Constants } = require('librechat-data-provider');
+} = require('@pico/api');
+const { getResponseSender, Constants } = require('pico-data-provider');
 const { sendError } = require('~/server/middleware/error');
 const { saveMessage } = require('~/models');
 

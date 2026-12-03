@@ -5,14 +5,14 @@ const request = require('supertest');
 const JSZip = require('jszip');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { tenantStorage } = require('@librechat/data-schemas');
+const { tenantStorage } = require('@pico/data-schemas');
 const {
   SystemRoles,
   ResourceType,
   AccessRoleIds,
   PrincipalType,
   PermissionBits,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 const TEST_TENANT = 'tenant-skills-strict';
 
@@ -52,7 +52,7 @@ jest.mock('~/server/utils/getFileStrategy', () => ({
 
 jest.mock('~/models', () => {
   const mongoose = require('mongoose');
-  const { createMethods } = require('@librechat/data-schemas');
+  const { createMethods } = require('@pico/data-schemas');
   const methods = createMethods(mongoose, {
     removeAllPermissions: async ({ resourceType, resourceId }) => {
       const AclEntry = mongoose.models.AclEntry;
@@ -69,7 +69,7 @@ jest.mock('~/models', () => {
 
 jest.mock('~/server/middleware', () => {
   const actual = jest.requireActual('~/server/middleware');
-  const { tenantStorage } = require('@librechat/data-schemas');
+  const { tenantStorage } = require('@pico/data-schemas');
 
   return {
     requireJwtAuth: (req, _res, next) => {
@@ -81,6 +81,7 @@ jest.mock('~/server/middleware', () => {
       tenantStorage.run({ tenantId }, async () => next());
     },
     canAccessSkillResource: actual.canAccessSkillResource,
+    requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
   };
 });
 

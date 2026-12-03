@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { CacheKeys } from 'librechat-data-provider';
+import { CacheKeys } from 'pico-data-provider';
 import type { RedisTestClient } from '../../stream/__tests__/helpers/redis';
 import type { CatalogCache, CatalogStoreDeps } from './store';
 import { createRedisTestClient } from '../../stream/__tests__/helpers/redis';

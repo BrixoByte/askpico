@@ -10,9 +10,9 @@ import {
   StepEvents,
   StepTypes,
   request,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { RenderHookOptions, RenderHookResult } from '@testing-library/react';
-import type { TMessage, TSubmission } from 'librechat-data-provider';
+import type { TMessage, TSubmission } from 'pico-data-provider';
 import type { Query, QueryKey } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import {
@@ -160,14 +160,14 @@ jest.mock('jotai', () => {
   return {
     ...actual,
     useSetAtom: (atom: unknown) => {
-      const queue = jest.requireActual('@librechat/chat/react');
+      const queue = jest.requireActual('@pico/chat/react');
       if (atom === queue.runEndByIndex(0)) {
         return mockSetRunEnd;
       }
       if (atom === queue.drainAfterAbortByIndex(0)) {
         return mockSetDrainAfterAbort;
       }
-      const generation = jest.requireActual('@librechat/chat/react');
+      const generation = jest.requireActual('@pico/chat/react');
       if (atom === generation.submissionByIndex(0)) {
         return mockSetSubmission;
       }
@@ -225,8 +225,8 @@ jest.mock('~/data-provider', () => ({
   postGenerationRequest: (...args: unknown[]) => mockPostGenerationRequest(...args),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useSteerConvert: () => mockConvertSteersToQueued,
   useEventHandlers: jest.fn(() => ({
     errorHandler: mockErrorHandler,
@@ -277,8 +277,8 @@ const mockSyncHandler = jest.fn();
 const mockSetIsSubmitting = jest.fn();
 const mockClearStepMaps = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -306,7 +306,7 @@ jest.mock('librechat-data-provider', () => {
 
 import { selectLocalSteersForQueue, ABORT_SWEEP_STATUSES } from '~/hooks/SSE/resumable';
 import { appStreamHost } from '~/Providers/StreamHostContext';
-import type { PendingSteer } from '@librechat/chat';
+import type { PendingSteer } from '@pico/chat';
 import type { Transport } from '~/hooks/Chat/contract';
 import { ChatTransportContext, defaultChatTransport } from '~/Providers/ChatTransportContext';
 import {
@@ -318,7 +318,7 @@ import {
   detachedRunByConvoId,
   resetQueueFamilies,
   pendingApprovalActionFamily,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 
 /** Every hook here renders under the app's stream host, as `Root` mounts it. */
 function renderHook<Result, Props>(
@@ -1985,6 +1985,7 @@ describe('useResumableSSE', () => {
     expect(initialSSE.headers).toEqual({
       Authorization: 'Bearer test-token',
       'X-LibreChat-Generation-Protocol': '2',
+      'X-Pico-Generation-Protocol': '2',
     });
     expect(request.post).toHaveBeenCalledWith(
       '/api/agents/chat',
@@ -2047,6 +2048,7 @@ describe('useResumableSSE', () => {
     expect(sse.headers).toEqual({
       Authorization: 'Bearer refreshed-token',
       'X-LibreChat-Generation-Protocol': '2',
+      'X-Pico-Generation-Protocol': '2',
     });
     expect(request.dispatchTokenUpdatedEvent).toHaveBeenCalledWith('refreshed-token');
     expect(sse.stream).toHaveBeenCalledTimes(2);

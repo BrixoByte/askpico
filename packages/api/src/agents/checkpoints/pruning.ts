@@ -1,5 +1,5 @@
-import { createActorCheckpointPruning } from '@librechat/data-schemas';
-import type { ActorCheckpointPruning } from '@librechat/data-schemas';
+import { createActorCheckpointPruning } from '@pico/data-schemas';
+import type { ActorCheckpointPruning } from '@pico/data-schemas';
 import type { AgentEventCheckpointReference } from '../checkpointer';
 
 export async function acknowledgeActorPruning(

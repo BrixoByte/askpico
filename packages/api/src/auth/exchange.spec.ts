@@ -2,10 +2,10 @@ import crypto from 'crypto';
 import { Keyv } from 'keyv';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const KeyvRedis = require('@keyv/redis').default as typeof import('@keyv/redis').default;
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     logger: {
       info: jest.fn(),

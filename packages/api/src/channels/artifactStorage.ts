@@ -1,5 +1,5 @@
-import { FileSources } from 'librechat-data-provider';
-import type { AppConfig, ChannelRunRecord, ResponseArtifactFile } from '@librechat/data-schemas';
+import { FileSources } from 'pico-data-provider';
+import type { AppConfig, ChannelRunRecord, ResponseArtifactFile } from '@pico/data-schemas';
 import type { Readable } from 'node:stream';
 import { isChannelArtifactExpired } from './artifacts';
 import { resolveDownloadPath } from '~/storage/path';

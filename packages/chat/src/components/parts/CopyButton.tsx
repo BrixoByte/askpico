@@ -1,6 +1,6 @@
 import React from 'react';
 import { Copy } from 'lucide';
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 import ActionButton from './ActionButton';
 
 interface CopyButtonProps {

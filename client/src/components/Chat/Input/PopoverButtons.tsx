@@ -1,6 +1,6 @@
 import { useSetRecoilState } from 'recoil';
-import { Button, MessagesSquared } from '@librechat/client';
-import { EModelEndpoint, SettingsViews } from 'librechat-data-provider';
+import { Button, MessagesSquared } from '@pico/client';
+import { EModelEndpoint, SettingsViews } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useChatContext } from '~/Providers';
 import { useLocalize } from '~/hooks';

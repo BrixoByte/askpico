@@ -1,14 +1,14 @@
 import { createHash } from 'node:crypto';
 import jwt, { type JwtPayload } from 'jsonwebtoken';
-import { PermissionBits, PrincipalType, ResourceType } from 'librechat-data-provider';
+import { PermissionBits, PrincipalType, ResourceType } from 'pico-data-provider';
 import {
   ResourceCapabilityMap,
   SystemCapabilities,
   logger,
   runAsSystem,
   tenantStorage,
-} from '@librechat/data-schemas';
-import type { IAgent, IAssistant, AssistantQuery, SystemCapability } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { IAgent, IAssistant, AssistantQuery, SystemCapability } from '@pico/data-schemas';
 import type { Request, Response, NextFunction, RequestHandler } from 'express';
 import type { FilterQuery, ProjectionType, Types } from 'mongoose';
 import type { TokenIssuance, TwoFactorAccount, TwoFactorTokenCredential } from '~/auth/twoFactor';

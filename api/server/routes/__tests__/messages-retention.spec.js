@@ -1,12 +1,12 @@
 const express = require('express');
 const request = require('supertest');
-const { RetentionMode } = require('librechat-data-provider');
+const { RetentionMode } = require('pico-data-provider');
 
 jest.mock('@librechat/agents', () => ({
   sleep: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   prepareToolCallPreviews: jest.fn(() => (messages) => Promise.resolve(messages)),
   createToolCallPartHandler: jest.fn(() => (_req, res) => res.status(404).end()),
   createSubagentAttachmentCallsHandler: jest.fn(() => (_req, res) => res.status(404).end()),
@@ -34,8 +34,8 @@ jest.mock('@librechat/api', () => ({
   applyForcedRetention: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -84,7 +84,7 @@ describe('message writes that bypass conversation retention', () => {
   let app;
   const { configMiddleware } = require('~/server/middleware');
   const { getMessage, saveMessage, stampForcedRetention } = require('~/models');
-  const { applyForcedRetention } = require('@librechat/api');
+  const { applyForcedRetention } = require('@pico/api');
   const {
     findAllArtifacts,
     replaceArtifactContent,

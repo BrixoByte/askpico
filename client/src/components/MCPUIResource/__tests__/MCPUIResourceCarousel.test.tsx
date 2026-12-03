@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { render, screen } from '@testing-library/react';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import { useConversationUIResources } from '~/hooks/Messages/useConversationUIResources';
 import { MCPUIResourceCarousel } from '../MCPUIResourceCarousel';
 import { useOptionalMessagesConversation } from '~/Providers';

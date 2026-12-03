@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
-import { SESSION_HINT_COOKIE } from 'librechat-data-provider';
+import { SESSION_HINT_COOKIE } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import {
   shouldUseSecureCookie,
@@ -8,6 +8,7 @@ import {
   setOpenIDMarkerCookies,
   setSessionHintCookie,
   setLocalSessionCookies,
+  clearSessionHintCookie,
   REFRESH_TOKEN_COOKIE,
   TOKEN_PROVIDER_COOKIE,
   OPENID_USER_ID_COOKIE,
@@ -250,6 +251,44 @@ describe('setRefreshTokenCookie', () => {
       'rt-value',
       expect.objectContaining({ secure: false }),
     );
+  });
+});
+
+describe('COOKIE_DOMAIN', () => {
+  const originalEnv = process.env;
+
+  beforeEach(() => {
+    process.env = { ...originalEnv };
+    delete process.env.COOKIE_DOMAIN;
+  });
+
+  afterAll(() => {
+    process.env = originalEnv;
+  });
+
+  it('keeps the auth cookies host-only when unset', () => {
+    const res = { cookie: jest.fn() } as unknown as Response;
+    setLocalSessionCookies(res, { refreshToken: 'rt', expires: new Date(), userId: 'u1' });
+    for (const call of (res.cookie as jest.Mock).mock.calls) {
+      expect(call[2].domain).toBeUndefined();
+    }
+  });
+
+  it('sets the parent domain on the refresh, provider, and hint cookies when configured', () => {
+    process.env.COOKIE_DOMAIN = ' .askpico.app ';
+    const res = { cookie: jest.fn() } as unknown as Response;
+    setLocalSessionCookies(res, { refreshToken: 'rt', expires: new Date(), userId: 'u1' });
+    expect(res.cookie).toHaveBeenCalledTimes(3);
+    for (const call of (res.cookie as jest.Mock).mock.calls) {
+      expect(call[2]).toMatchObject({ domain: '.askpico.app' });
+    }
+  });
+
+  it('clears the session hint on the same parent domain it was written to', () => {
+    process.env.COOKIE_DOMAIN = '.askpico.app';
+    const res = { clearCookie: jest.fn() } as unknown as Response;
+    clearSessionHintCookie(res);
+    expect(res.clearCookie).toHaveBeenCalledWith(SESSION_HINT_COOKIE, { domain: '.askpico.app' });
   });
 });
 

@@ -1,9 +1,9 @@
 import { memo, useMemo, useState, useCallback, useRef, useId, useEffect } from 'react';
 import { Copy, Check } from 'lucide';
 import { ScrollText, ChevronDown, ChevronUp } from 'lucide-react';
-import { cn, Button, MorphIcon, useLocalize, TooltipAnchor } from '@librechat/client';
+import { cn, Button, MorphIcon, useLocalize, TooltipAnchor } from '@pico/client';
 import type { MouseEvent, FocusEvent, NamedExoticComponent } from 'react';
-import type { SummaryContentPart } from 'librechat-data-provider';
+import type { SummaryContentPart } from 'pico-data-provider';
 import { useMessagePartsHost } from '../react/host';
 
 type SummaryProps = Pick<

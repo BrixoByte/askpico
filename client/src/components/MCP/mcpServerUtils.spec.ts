@@ -1,4 +1,4 @@
-import type { MCPServerStatus } from 'librechat-data-provider';
+import type { MCPServerStatus } from 'pico-data-provider';
 import {
   getMCPControlState,
   getMCPServerAction,

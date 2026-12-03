@@ -1,5 +1,5 @@
 const rateLimit = require('express-rate-limit');
-const { limiterCache } = require('@librechat/api');
+const { limiterCache } = require('@pico/api');
 
 const { PASSKEY_STEPUP_WINDOW = 15, PASSKEY_STEPUP_MAX = 20 } = process.env;
 const windowMs = PASSKEY_STEPUP_WINDOW * 60 * 1000;

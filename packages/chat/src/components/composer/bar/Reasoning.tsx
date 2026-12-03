@@ -1,6 +1,6 @@
 import { useEffect, useId, useMemo, useState } from 'react';
 import { BrainCircuit, ChevronDown, X } from 'lucide-react';
-import { clampSettingRange, reasoningOverrideSchema } from 'librechat-data-provider';
+import { clampSettingRange, reasoningOverrideSchema } from 'pico-data-provider';
 import {
   Input,
   Button,
@@ -11,8 +11,8 @@ import {
   useLocalize,
   PopoverContent,
   PopoverTrigger,
-} from '@librechat/client';
-import type { SettingDefinition, TReasoningOverride } from 'librechat-data-provider';
+} from '@pico/client';
+import type { SettingDefinition, TReasoningOverride } from 'pico-data-provider';
 import { formatTokens } from '../../../core/usage';
 
 export type ReasoningControlProps = {

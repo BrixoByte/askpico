@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { PrincipalModel, PrincipalType } from 'librechat-data-provider';
-import type { Config } from '@librechat/data-schemas';
+import { PrincipalModel, PrincipalType } from 'pico-data-provider';
+import type { Config } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 
@@ -11,7 +11,7 @@ process.env.CREDS_IV = process.env.CREDS_IV ?? '0123456789abcdef0123456789abcdef
 /** An Azure group a write stores must resolve, its `${AZURE_API_KEY}` included. */
 process.env.AZURE_API_KEY = process.env.AZURE_API_KEY ?? 'test-azure-key';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 type ConfigMethods = ReturnType<DataSchemas['createMethods']>;
 type AdminConfigHandlers = ReturnType<typeof import('./config').createAdminConfigHandlers>;
 
@@ -265,7 +265,7 @@ const LIFECYCLE_TIMEOUT_MS = 180_000;
 
 beforeAll(async () => {
   const [dataSchemas, handlersModule, secretsModule, server] = await Promise.all([
-    import('@librechat/data-schemas'),
+    import('@pico/data-schemas'),
     import('./config'),
     import('./secrets'),
     MongoMemoryServer.create(),
@@ -1580,7 +1580,7 @@ describe('config secret registry — real handlers against a real Config collect
     it('redacts literal Azure group keys and the Vertex service key from what AppService builds', async () => {
       const AZURE_KEY = 'azure-literal-group-key-0123456789';
       const PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----vertex-test-key';
-      const { AppService } = await import('@librechat/data-schemas');
+      const { AppService } = await import('@pico/data-schemas');
       /** `azureConfigSetup` resolves each group's key reference at load, as a deployment would. */
       process.env.WEST_AZURE_API_KEY = 'west-env-value';
       const appConfig = await AppService({
@@ -1686,7 +1686,7 @@ describe('config secret registry — real handlers against a real Config collect
       process.env.OPENAI_API_KEY = DEPLOYMENT_KEY;
       process.env.GCP_PROJECT = 'yaml-gcp-project';
       try {
-        const { AppService } = await import('@librechat/data-schemas');
+        const { AppService } = await import('@pico/data-schemas');
         const { createAppConfigService } = await import('~/app/service');
         const { expandCustomEndpoint } = await import('~/app/params');
         const yaml = {

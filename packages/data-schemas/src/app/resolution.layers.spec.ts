@@ -1,5 +1,5 @@
-import { PrincipalType } from 'librechat-data-provider';
-import type { DeepPartial, TCustomConfig } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
+import type { DeepPartial, TCustomConfig } from 'pico-data-provider';
 import type { AppConfig, AdminConfigLayerIgnored } from '~/types';
 import type { ConfigOverrideLayer } from './resolution';
 import {

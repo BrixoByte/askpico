@@ -1,5 +1,5 @@
-import { Checkbox, Label } from '@librechat/client';
-import { Capabilities } from 'librechat-data-provider';
+import { Checkbox, Label } from '@pico/client';
+import { Capabilities } from 'pico-data-provider';
 import { useFormContext, Controller } from 'react-hook-form';
 import type { AssistantForm } from '~/common';
 import { useLocalize } from '~/hooks';

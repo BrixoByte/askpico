@@ -1,4 +1,4 @@
-const { toBalanceResponse } = require('@librechat/api');
+const { toBalanceResponse } = require('@pico/api');
 const { findBalanceByUser } = require('~/models');
 
 async function balanceController(req, res) {

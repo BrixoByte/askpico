@@ -1,6 +1,6 @@
 const uap = require('ua-parser-js');
-const { ViolationTypes } = require('librechat-data-provider');
-const { handleError } = require('@librechat/api');
+const { ViolationTypes } = require('pico-data-provider');
+const { handleError } = require('@pico/api');
 const { logViolation } = require('../../cache');
 
 /**

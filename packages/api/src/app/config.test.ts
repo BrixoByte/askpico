@@ -1,13 +1,13 @@
-import { logger, encryptV3 } from '@librechat/data-schemas';
-import { FileSources, EModelEndpoint } from 'librechat-data-provider';
+import { logger, encryptV3 } from '@pico/data-schemas';
+import { FileSources, EModelEndpoint } from 'pico-data-provider';
 import type {
   TCustomConfig,
   TEndpoint,
   TAzureConfig,
   TAzureGroupMap,
   TAzureModelGroupMap,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   getBalanceConfig,
   getCustomEndpointConfig,
@@ -68,10 +68,10 @@ const createAzureConfig = (
   modelGroupMap,
 });
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY =
     process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  const actual = jest.requireActual('@librechat/data-schemas');
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     encryptV3: actual.encryptV3,
     decryptV3: actual.decryptV3,

@@ -1,5 +1,5 @@
 import { Controller, useFormContext } from 'react-hook-form';
-import { AgentCapabilities, MAX_SUBAGENTS } from 'librechat-data-provider';
+import { AgentCapabilities, MAX_SUBAGENTS } from 'pico-data-provider';
 import type { AgentForm } from '~/common';
 import { useAgentPanelContext } from '~/Providers';
 import AgentSubagents from './AgentSubagents';

@@ -1,13 +1,6 @@
 import React, { useState } from 'react';
-import { useRevokeAllUserKeysMutation } from 'librechat-data-provider/react-query';
-import {
-  OGDialogTemplate,
-  Button,
-  Label,
-  OGDialog,
-  OGDialogTrigger,
-  Spinner,
-} from '@librechat/client';
+import { useRevokeAllUserKeysMutation } from 'pico-data-provider/react-query';
+import { OGDialogTemplate, Button, Label, OGDialog, OGDialogTrigger, Spinner } from '@pico/client';
 import { useLocalize } from '~/hooks';
 
 export const RevokeKeys = ({

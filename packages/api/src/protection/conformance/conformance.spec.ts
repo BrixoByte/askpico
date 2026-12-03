@@ -1,11 +1,11 @@
 import { z } from 'zod';
-import { logger } from '@librechat/data-schemas';
-import { filterPiiCustomPatternSchema, setPiiRegexProgramSizer } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { filterPiiCustomPatternSchema, setPiiRegexProgramSizer } from 'pico-data-provider';
 import type {
   OutputProtectionResult,
   OutputProtectionTarget,
   OutputTextProtectionPolicy,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TextContentFragment } from '../types';
 import { createPiiTextTransformer, PiiTransformationError } from '../transform';
 import { getPiiRegexProgramSize } from '../programSize';
@@ -15,7 +15,7 @@ import corpus from './cases.json';
 /** The corpus is parsed at module scope, so register the server's engine before it runs. */
 setPiiRegexProgramSizer(getPiiRegexProgramSize);
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 

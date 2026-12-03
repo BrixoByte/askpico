@@ -3,14 +3,14 @@ import {
   isEphemeralAgentId,
   resolveCodeEnvironmentSelection,
   resolveCodeWorkspaceInheritance,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   Agent,
   TAgentsMap,
   TPublicCodeEnvironment,
   CodeWorkspaceSelection,
   CodeWorkspaceRoutingAgent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** Agents reachable from the conversation's roots, and whether every linked agent was found. */
 export interface ReachableAgents {

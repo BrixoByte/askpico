@@ -1,8 +1,8 @@
 import {
   AGENT_TRIGGER_WORKER_CAPABILITY_RESPONSES_V1,
   AGENT_TRIGGER_WORKER_CAPABILITY_RESPONSES_RESUME_V1,
-} from '@librechat/data-schemas';
-import type { ResponseStorage, StoredResponseRecord } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { ResponseStorage, StoredResponseRecord } from '@pico/data-schemas';
 import type { AgentTriggerService, AgentTriggerSourceDispatcher } from '../triggers/service';
 import type { AgentTriggerExecutionHost } from '../triggers/host';
 import type { AgentTriggerEnvelope } from '../triggers/envelope';

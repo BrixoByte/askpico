@@ -1,8 +1,4 @@
-import {
-  THEME_VERSION,
-  themeRoleFingerprint,
-  themeAppearanceTokens,
-} from 'librechat-data-provider';
+import { THEME_VERSION, themeRoleFingerprint, themeAppearanceTokens } from 'pico-data-provider';
 import {
   themeBrandTokens,
   themeColorTokens,
@@ -10,8 +6,8 @@ import {
   libreChatTheme,
   clickHouseTheme,
   validateThemeDefinition,
-} from '@librechat/client';
-import type { ThemeDefinition, ResolvedThemeStyle } from '@librechat/client';
+} from '@pico/client';
+import type { ThemeDefinition, ResolvedThemeStyle } from '@pico/client';
 import type { ThemeCacheEntry } from '../themeCache';
 import {
   themeOwner,
@@ -224,7 +220,7 @@ describe('theme cache storage', () => {
  * - definitions with one or both mode blocks absent.
  * A new role, or a new fallback, joins by construction.
  */
-const PIN = { fingerprint: '1.6.yvfxk0', digest: 'ixoe22' };
+const PIN = { fingerprint: '1.7.yvfxk0', digest: '1c8or6y' };
 
 const digestOf = (text: string): string => {
   let hash = 5381;

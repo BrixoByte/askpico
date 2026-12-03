@@ -1,9 +1,9 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TFile, BatchFile } from 'librechat-data-provider';
+import type { TFile, BatchFile } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useUploadFileMutation, useDeleteFilesMutation } from '../mutations';
 import { useGetRecentFiles } from '../queries';
@@ -19,8 +19,8 @@ const mockGetFiles = jest.fn();
 const mockUploadFile = jest.fn();
 const mockDeleteFiles = jest.fn();
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -32,7 +32,7 @@ jest.mock('librechat-data-provider', () => {
   };
 });
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { AuthType, EToolResources } from 'librechat-data-provider';
-import type { TPlugin } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { AuthType, EToolResources } from 'pico-data-provider';
+import type { TPlugin } from 'pico-data-provider';
 import {
   ToolInputError,
   getToolkitKey,

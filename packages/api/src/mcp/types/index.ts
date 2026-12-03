@@ -7,7 +7,7 @@ import {
   StdioOptionsSchema,
   WebSocketOptionsSchema,
   StreamableHTTPOptionsSchema,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   EmbeddedResource,
   ResourceLink,
@@ -16,8 +16,8 @@ import type {
   TextContent,
   Tool,
 } from '@modelcontextprotocol/sdk/types.js';
-import type { SearchResultData, UIResource, TMCPAppOperationLimits } from 'librechat-data-provider';
-import type { TokenMethods, IUser } from '@librechat/data-schemas';
+import type { SearchResultData, UIResource, TMCPAppOperationLimits } from 'pico-data-provider';
+import type { TokenMethods, IUser } from '@pico/data-schemas';
 import type { LCTool } from '@librechat/agents';
 import type {
   OboTokenResolver,

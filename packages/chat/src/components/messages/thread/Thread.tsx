@@ -1,5 +1,5 @@
 import type { Dispatch, ReactElement, SetStateAction } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { useMessagesHost } from '../../../react/messages/host';
 import useThreadRows from '../../../react/messages/rows';
 import MultiMessage from './MultiMessage';

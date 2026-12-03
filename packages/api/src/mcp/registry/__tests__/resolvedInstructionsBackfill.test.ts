@@ -1,5 +1,5 @@
 import './helpers/setupCredsEnv';
-import { tenantStorage } from '@librechat/data-schemas';
+import { tenantStorage } from '@pico/data-schemas';
 import type { MCPConnection } from '~/mcp/connection';
 import type * as t from '~/mcp/types';
 import { MCPServersRegistry } from '~/mcp/registry/MCPServersRegistry';

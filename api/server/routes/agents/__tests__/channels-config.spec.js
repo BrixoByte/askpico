@@ -4,8 +4,8 @@ const mockReadConfig = jest.fn(async () => ({
   endpoints: { agents: { channels: { enabled: true } } },
 }));
 let mockPolicy;
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   generateCheckAccess: () => (_req, _res, next) => next(),
 }));
 jest.mock('~/models', () => ({ getRoleByName: jest.fn() }));
@@ -48,7 +48,7 @@ jest.mock(
 );
 
 it('resolves strict effective management configuration once through the actual v1 mount', async () => {
-  const { createChannelApplicationPolicy } = jest.requireActual('@librechat/api');
+  const { createChannelApplicationPolicy } = jest.requireActual('@pico/api');
   mockPolicy = createChannelApplicationPolicy({
     readAppConfig: mockReadConfig,
     findUser: jest.fn(),

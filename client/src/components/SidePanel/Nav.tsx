@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
-import { Spinner } from '@librechat/client';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { Spinner } from '@pico/client';
+import { EModelEndpoint } from 'pico-data-provider';
 import type { NavLink } from '~/common';
 import { useActivePanel, resolveActivePanel } from '~/Providers';
 import { useLocalize } from '~/hooks';

@@ -1,5 +1,5 @@
 import { GraphEvents } from '@librechat/agents';
-import { ContentTypes, StepTypes } from 'librechat-data-provider';
+import { ContentTypes, StepTypes } from 'pico-data-provider';
 import type { PostToolBatchHookInput } from '@librechat/agents';
 import type { ActivityPhaseSnapshot, GenerateActivityPhasePayload } from './runtime';
 import type { LooseContentPart } from '~/agents/activityLabels/wiring';

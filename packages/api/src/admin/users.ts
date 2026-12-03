@@ -1,15 +1,15 @@
 import { Types } from 'mongoose';
 import { randomUUID } from 'node:crypto';
-import { PrincipalType, SystemRoles } from 'librechat-data-provider';
-import { logger, isValidObjectIdString, buildUserSearchFilter } from '@librechat/data-schemas';
+import { PrincipalType, SystemRoles } from 'pico-data-provider';
+import { logger, isValidObjectIdString, buildUserSearchFilter } from '@pico/data-schemas';
 import type {
   IUser,
   ConfigRecord,
   AdminUserListItem,
   AdminUserSearchResult,
   AllMethods,
-} from '@librechat/data-schemas';
-import type { TCheckpointerConfig } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { TCheckpointerConfig } from 'pico-data-provider';
 import type { FilterQuery } from 'mongoose';
 import type { Response } from 'express';
 import type { UserGenerationControl } from '~/user/generations';

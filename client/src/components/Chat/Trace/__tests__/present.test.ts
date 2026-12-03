@@ -1,5 +1,5 @@
-import { ContentTypes } from 'librechat-data-provider';
-import type { Agent, TMessage, TTraceRecord } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
+import type { Agent, TMessage, TTraceRecord } from 'pico-data-provider';
 import type { PresentationSources } from '../present';
 import { buildPreviews, buildActivityIndex } from '../preview';
 import { presentRecord } from '../present';

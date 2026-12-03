@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createContentAggregator, GraphEvents } from '@librechat/agents';
 import {
   subagentActivityConfigSchema,
@@ -7,7 +7,7 @@ import {
   ContentTypes,
   getRunStepCloseMetadata,
   getRunStepDurationMs,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TSubagentActivityConfig,
   TSteerAppliedEvent,
@@ -18,14 +18,14 @@ import type {
   SubagentThreadStatus,
   TMessageContentParts,
   Agents,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   SubagentContentMethods,
   SubagentContentAppendResult,
   SubagentContentScope,
   ConversationMethods,
   MessageMethods,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { SubagentUpdateEvent } from '@librechat/agents';
 import type { Response } from 'express';
 import type { ServerRequest } from '~/types';

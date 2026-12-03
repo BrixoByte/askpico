@@ -1,4 +1,4 @@
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import type { ReactNode, ReactElement } from 'react';
 
 type TSubRowProps = {

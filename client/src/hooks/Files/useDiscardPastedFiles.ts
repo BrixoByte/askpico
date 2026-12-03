@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { FileSources, QueryKeys } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { FileSources, QueryKeys } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import {
   collectForeignAttachmentClaims,
   getComposerDraftId,

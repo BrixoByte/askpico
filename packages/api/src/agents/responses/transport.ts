@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { isIP } from 'node:net';
-import type { StoredResponseRecord, ResponseStorage } from '@librechat/data-schemas';
+import type { StoredResponseRecord, ResponseStorage } from '@pico/data-schemas';
 import type { GenerationJobManagerClass } from '~/stream/GenerationJobManager';
 import type { BackgroundResponseQueueDependencies } from './queue';
 import type { BoundAddress } from '~/app/origin';
@@ -127,6 +127,7 @@ function createResponseWorkerTransport(
           headers: {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'application/json',
+            'x-pico-response-worker': '1',
             'x-lc-response-worker': '1',
           },
           body: '{}',

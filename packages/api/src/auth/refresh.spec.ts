@@ -1,13 +1,13 @@
 import { Types } from 'mongoose';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 
-import type { IUser } from '@librechat/data-schemas';
+import type { IUser } from '@pico/data-schemas';
 import type { AdminRefreshDeps, RefreshTokenset } from './refresh';
 
 import { applyAdminRefresh, AdminRefreshError, buildOpenIDRefreshParams } from './refresh';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),

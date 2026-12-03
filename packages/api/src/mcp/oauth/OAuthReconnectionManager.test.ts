@@ -1,5 +1,5 @@
-import { logger, TokenMethods } from '@librechat/data-schemas';
-import type { IToken } from '@librechat/data-schemas';
+import { logger, TokenMethods } from '@pico/data-schemas';
+import type { IToken } from '@pico/data-schemas';
 import type { ParsedServerConfig } from '../..';
 import { OAuthReconnectionManager } from './OAuthReconnectionManager';
 import { OAuthReconnectionTracker } from './OAuthReconnectionTracker';
@@ -7,7 +7,7 @@ import { FlowStateManager, MCPConnection, MCPOptions } from '../..';
 import { STANDARD_MCP_CAPABILITY_PROFILE } from '../capabilities';
 import { MCPManager } from '../MCPManager';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     info: jest.fn(),
     warn: jest.fn(),

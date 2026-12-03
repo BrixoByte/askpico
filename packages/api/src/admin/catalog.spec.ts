@@ -1,21 +1,21 @@
 process.env.CREDS_KEY =
   process.env.CREDS_KEY ?? '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
 
-import { PrincipalType, EModelEndpoint } from 'librechat-data-provider';
+import { PrincipalType, EModelEndpoint } from 'pico-data-provider';
 import type {
   AppConfig,
   ConfigRecord,
   ConfigOverrideLayer,
   AdminConfigCatalogResponse,
   AdminConfigEnvStatusResponse,
-} from '@librechat/data-schemas';
-import type { DeepPartial, TCustomConfig, TPlugin } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { DeepPartial, TCustomConfig, TPlugin } from 'pico-data-provider';
 import type { Response } from 'express';
 import type { FetchModelsParams } from '~/endpoints/models';
 import type { AdminConfigCatalogDeps, CatalogScopeRequest } from './catalog';
 import type { ServerRequest } from '~/types/http';
 
-type DataSchemas = typeof import('@librechat/data-schemas');
+type DataSchemas = typeof import('@pico/data-schemas');
 
 interface MockRes {
   statusCode: number;
@@ -200,7 +200,7 @@ async function catalog(query: Record<string, string>, extra: Partial<AdminConfig
 }
 
 beforeAll(async () => {
-  dataSchemas = await import('@librechat/data-schemas');
+  dataSchemas = await import('@pico/data-schemas');
   jest.spyOn(dataSchemas.logger, 'warn').mockReturnValue(dataSchemas.logger);
   jest.spyOn(dataSchemas.logger, 'info').mockReturnValue(dataSchemas.logger);
   jest.spyOn(dataSchemas.logger, 'error').mockReturnValue(dataSchemas.logger);

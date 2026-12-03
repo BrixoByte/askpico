@@ -1,4 +1,4 @@
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { createContentAggregator, GraphNodeKeys } = require('@librechat/agents');
 const {
   resolveSender,
@@ -58,7 +58,7 @@ const {
   getMCPRequestContext,
   createSubagentCodeRouting,
   hasEntityEmbeddings,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   ResourceType,
   EModelEndpoint,
@@ -75,7 +75,7 @@ const {
   resolveSpecUserToggle,
   resolveSpecSkillsEnabled,
   resolveAllowedStatefulCodeEnvironments,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   createToolEndCallback,
   createAttachmentEmitter,
@@ -215,9 +215,9 @@ function createToolLoader(
  * @param {number} [params.jobCreatedAt]
  * @param {string} [params.checkpointNamespace] Immutable saver-level generation scope
  * @param {string} [params.foregroundRunId] Canonical response identity for foreground execution
- * @param {import('@librechat/api').MCPRuntimeRequestBody} [params.requestBody]
- * @param {import('@librechat/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
- * @param {import('@librechat/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
+ * @param {import('@pico/api').MCPRuntimeRequestBody} [params.requestBody]
+ * @param {import('@pico/api').UpstreamTokenProvider} [params.upstreamTokenProvider]
+ * @param {import('@pico/api').UpstreamTokenProviderResolver} [params.upstreamTokenProviderResolver]
  * @param {boolean} [params.isResume] Whether this initialization is replaying an
  *   already-in-flight turn (a resumed stream), rather than starting a new one.
  *   Resolution of every agent's `instructionsPrompt` link still runs, cache-first,
@@ -266,11 +266,11 @@ const initializeClientWithProvider = async ({
 
   /** @type {Array<UsageMetadata>} */
   const collectedUsage = [];
-  /** @type {import('@librechat/api').GoogleThoughtSignatures} */
+  /** @type {import('@pico/api').GoogleThoughtSignatures} */
   const collectedThoughtSignatures = {};
   /** @type {ArtifactPromises} */
   const artifactPromises = [];
-  /** @type {Map<string, import('@librechat/api').ToolInputValidationError>} */
+  /** @type {Map<string, import('@pico/api').ToolInputValidationError>} */
   const toolInputValidationErrors = new Map();
   const { contentParts, aggregateContent, stepMap } = createContentAggregator();
   const artifactToolEndCallback = createToolEndCallback({
@@ -398,7 +398,7 @@ const initializeClientWithProvider = async ({
    *   agent?: object,
    *   tool_resources?: object,
    *   toolRegistry?: import('@librechat/agents').LCToolRegistry,
-   *   requestScopedConnections?: import('@librechat/api').RequestScopedMCPConnectionStore,
+   *   requestScopedConnections?: import('@pico/api').RequestScopedMCPConnectionStore,
    *   openAIApiKey?: string
    * }>}
    */
@@ -465,7 +465,7 @@ const initializeClientWithProvider = async ({
     }
     return runFileBindings.deliverToolEnd(artifactToolEndCallback, data, callbackMetadata);
   };
-  /** @type {Map<string, import('@librechat/api').EndpointTokenConfig | undefined>} */
+  /** @type {Map<string, import('@pico/api').EndpointTokenConfig | undefined>} */
   const endpointTokenConfigByAgentId = new Map();
 
   const invokedSkillIdentities = new Map();
@@ -634,9 +634,9 @@ const initializeClientWithProvider = async ({
    *  response, captured by the handlers and persisted on the response message's
    *  metadata so the breakdown and branch/total cost survive a reload.
    *  `onSnapshot` is installed by the client to publish run state after each snapshot.
-   *  @type {{ latest: import('librechat-data-provider').TContextUsageEvent | null, count: number, onSnapshot?: () => void }} */
+   *  @type {{ latest: import('pico-data-provider').TContextUsageEvent | null, count: number, onSnapshot?: () => void }} */
   const contextUsageSink = { latest: null, count: 0 };
-  /** @type {Array<import('librechat-data-provider').TTokenUsageEvent>} */
+  /** @type {Array<import('pico-data-provider').TTokenUsageEvent>} */
   const usageEmitSink = [];
 
   const chatProjectContextPromise = resolveInitializationProjectContext(
@@ -953,8 +953,8 @@ const initializeClientWithProvider = async ({
       onAgentInitialized: (agentId, agent, config) => {
         agentToolContexts.set(agentId, buildAgentToolContext({ agent, config }));
       },
-      // Pass through the `@librechat/api` exports so that tests which
-      // `jest.mock('@librechat/api')` can override the initializer/validator.
+      // Pass through the `@pico/api` exports so that tests which
+      // `jest.mock('@pico/api')` can override the initializer/validator.
       initializeAgent,
       validateAgentModel,
     },
@@ -1976,7 +1976,7 @@ const initializeClientWithProvider = async ({
    *  recorded — even with an `undefined` config — so the resolver can tell a
    *  known non-custom agent (built-in pricing) from an untagged/unknown one
    *  (primary fallback).
-   *  @type {Map<string, import('@librechat/api').EndpointTokenConfig | undefined>} */
+   *  @type {Map<string, import('@pico/api').EndpointTokenConfig | undefined>} */
   for (const [agentId, ctx] of agentToolContexts) {
     endpointTokenConfigByAgentId.set(agentId, ctx?.endpointTokenConfig);
   }
@@ -2151,8 +2151,8 @@ const initializeClientWithProvider = async ({
  * token material so refresh remains owned by the host integration.
  *
  * @param {object} [dependencies]
- * @param {import('@librechat/api').HostUpstreamTokenProviderResolver} [dependencies.resolveUpstreamTokenProvider]
- * @param {import('@librechat/api').ScheduledMCPBearerHost} [dependencies.scheduledBearerHost]
+ * @param {import('@pico/api').HostUpstreamTokenProviderResolver} [dependencies.resolveUpstreamTokenProvider]
+ * @param {import('@pico/api').ScheduledMCPBearerHost} [dependencies.scheduledBearerHost]
  */
 function createInitializeClient(dependencies = {}) {
   return async (params) => {

@@ -2,11 +2,8 @@ import React from 'react';
 import { Provider, createStore } from 'jotai';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ContentTypes, dataService, StepEvents, StepTypes } from 'librechat-data-provider';
-import type {
-  SubagentTaskContentSnapshot,
-  SubagentTaskContentSuffix,
-} from 'librechat-data-provider';
+import { ContentTypes, dataService, StepEvents, StepTypes } from 'pico-data-provider';
+import type { SubagentTaskContentSnapshot, SubagentTaskContentSuffix } from 'pico-data-provider';
 import {
   isLegacyContentUnavailable,
   useSubagentTaskContentQuery,
@@ -15,8 +12,8 @@ import {
   subagentTaskContentKey,
 } from './content';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return { ...actual, dataService: { ...actual.dataService, getSubagentTaskContent: jest.fn() } };
 });
 

@@ -1,5 +1,5 @@
+import { Shimmer, useLocalize } from '@pico/client';
 import { MessageCircleQuestion } from 'lucide-react';
-import { Shimmer, useLocalize } from '@librechat/client';
 import type { ReactNode } from 'react';
 import { parseJsonField, parseJsonFieldOccurrences } from '../../../core/parts/parseJsonField';
 import { useLiveAskPauses } from '../../../react/parts/ask';

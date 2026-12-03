@@ -1,4 +1,4 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   createPostgresFavoriteBackend: jest.fn(),
   createMethods: jest.fn((_mongoose, deps) => ({ ...deps.toolFavorites })),
   createToolFavoriteMethods: jest.fn(() => ({
@@ -8,7 +8,7 @@ jest.mock('@librechat/data-schemas', () => ({
     deleteUserToolFavorites: jest.fn().mockResolvedValue(2),
   })),
 }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/api', () => ({
   ...jest.requireActual('../../packages/api/src/app/persistence'),
   createFavoriteRuntime: jest.fn(
     jest.requireActual('../../packages/api/src/app/persistence').createFavoriteRuntime,
@@ -28,12 +28,12 @@ const {
   createToolFavoriteMethods,
   createMethods,
   createPostgresFavoriteBackend,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const {
   createMessageBudgetReader,
   createFavoriteRuntime,
   createChannelStorageConfigReader,
-} = require('@librechat/api');
+} = require('@pico/api');
 const models = require('./index');
 const { initializeMessageBudget, initializeChannelStorageConfig } = models;
 const reader = createMessageBudgetReader.mock.results[0].value;

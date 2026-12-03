@@ -11,8 +11,8 @@ import {
   Providers,
   EModelEndpoint,
   CODE_ENVIRONMENT_DECISION_VERSION,
-} from 'librechat-data-provider';
-import type { Agent, TMessage, TSubmission, TConversation } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { Agent, TMessage, TSubmission, TConversation } from 'pico-data-provider';
 import type { ChatTurnsParams, TurnServices } from '../host';
 import type { ExtendedFile } from '../../../core';
 import {

@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { MCPIcon } from '@librechat/client';
-import { PermissionBits, hasPermissions } from 'librechat-data-provider';
+import { MCPIcon } from '@pico/client';
+import { PermissionBits, hasPermissions } from 'pico-data-provider';
 import type { MCPServerStatusIconProps } from '~/components/MCP/MCPServerStatusIcon';
 import type { MCPServerDefinition } from '~/hooks';
 import {

@@ -16,7 +16,7 @@ jest.mock(
 );
 
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     logger: { error: jest.fn() },
   }),

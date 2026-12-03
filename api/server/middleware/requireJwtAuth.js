@@ -1,6 +1,6 @@
 const cookies = require('cookie');
 const passport = require('passport');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   isEnabled,
   isTokenRetired,
@@ -17,7 +17,7 @@ const {
   createTermsRouteGate,
   createTermsAcceptanceGate,
   isTwoFactorEnrollmentRequired,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getAppConfig } = require('~/server/services/Config');
 const { getUserById } = require('~/models');
 

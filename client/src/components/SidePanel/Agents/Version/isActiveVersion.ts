@@ -3,7 +3,7 @@ import type {
   GraphEdge,
   AgentInstructionsPrompt,
   RestrictedAgentInstructionsPrompt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AgentState, VersionRecord } from './types';
 import { isRestrictedInstructionsPrompt } from '../instructionsPromptUtils';
 

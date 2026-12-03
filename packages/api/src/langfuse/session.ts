@@ -1,6 +1,6 @@
-import { SERVER_AUTHORED_MESSAGE_FILTER } from '@librechat/data-schemas';
-import type { MessageMethods } from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { SERVER_AUTHORED_MESSAGE_FILTER } from '@pico/data-schemas';
+import type { MessageMethods } from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
 import { resolveLangfuseTenantDestination } from './tenantDestinations';
 import { getLangfuseDestinationId } from './destinations';
 import { isLangfuseConnectionAvailable } from './policy';

@@ -1,4 +1,4 @@
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import { isSkillAuthoringToolCall } from '../steps/tools';
 
 describe.each(['create_file', 'edit_file'])('%s skill authoring detection', (name) => {

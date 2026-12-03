@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { configureServerTimeouts } from './server';
 
 describe('configureServerTimeouts', () => {

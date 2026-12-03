@@ -1,9 +1,9 @@
 import { Link } from 'lucide-react';
 import { useRecoilValue } from 'recoil';
-import { buttonVariants } from '@librechat/client';
-import { QueryKeys } from 'librechat-data-provider';
+import { buttonVariants } from '@pico/client';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
-import type { TMessage, TConversation } from 'librechat-data-provider';
+import type { TMessage, TConversation } from 'pico-data-provider';
 import type { InfiniteData } from '@tanstack/react-query';
 import type { ConversationCursorData } from '~/utils';
 import { cn, findConversationInInfinite, setDocumentTitle } from '~/utils';

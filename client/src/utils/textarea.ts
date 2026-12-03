@@ -1,4 +1,4 @@
-export { insertTextAtCursor, forceResize } from '@librechat/chat';
+export { insertTextAtCursor, forceResize } from '@pico/chat';
 
 /** Whether the textarea can scroll its content. */
 export const checkIfScrollable = (element: HTMLTextAreaElement | null): boolean => {

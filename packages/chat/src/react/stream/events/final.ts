@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
-import { QueryKeys, Constants, isAssistantsEndpoint } from 'librechat-data-provider';
-import type { TMessage, TConversation, EventSubmission } from 'librechat-data-provider';
+import { QueryKeys, Constants, isAssistantsEndpoint } from 'pico-data-provider';
+import type { TMessage, TConversation, EventSubmission } from 'pico-data-provider';
 import type { EventHandlerContext } from './context';
 import type { TFinalResData } from '../../../core';
 import {

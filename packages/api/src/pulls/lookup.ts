@@ -1,12 +1,12 @@
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   PULL_REQUEST_CHECKS,
   PULL_REQUEST_STATES,
   PULL_REQUEST_MERGEABLE,
   PULL_REQUEST_PROVIDERS,
-} from 'librechat-data-provider';
-import type { TConversationPullRequest } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversationPullRequest } from 'pico-data-provider';
 import type {
   PullRequestSource,
   PullRequestSharedValue,

@@ -19,7 +19,7 @@ import {
  */
 
 const BUTTON_OVERRIDE = [
-  "import { Button } from '@librechat/client';",
+  "import { Button } from '@pico/client';",
   '',
   'export default () => <Button className="bg-pink-500 p-1">Go</Button>;',
   '',

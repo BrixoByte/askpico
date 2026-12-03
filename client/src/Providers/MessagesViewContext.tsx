@@ -11,9 +11,9 @@ export {
   useIsMessagesViewReadOnly,
   useOptionalMessagesOperations,
   useOptionalMessagesConversation,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 export type {
   MessagesEditing,
   MessagesOperations,
   MessagesViewContextValue,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';

@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 import { atomFamily } from 'jotai/utils';
-import type { ExtendedFile } from '@librechat/chat';
+import type { ExtendedFile } from '@pico/chat';
 
 /**
  * Files staged for a conversation in a composer the reader is leaving, for the composer that

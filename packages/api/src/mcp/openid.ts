@@ -1,4 +1,4 @@
-import { extractEnvVariable } from 'librechat-data-provider';
+import { extractEnvVariable } from 'pico-data-provider';
 import type { UpstreamTokenProvider } from './oauth/obo';
 import type { MCPOptions } from './types';
 import { isRetryableOboExchangeError } from './oauth/obo';

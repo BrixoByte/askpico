@@ -3,7 +3,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ContentTypes, EModelEndpoint, QueryKeys } from 'librechat-data-provider';
+import { ContentTypes, EModelEndpoint, QueryKeys } from 'pico-data-provider';
 import { Provider as JotaiProvider, createStore, useAtomValue, useSetAtom } from 'jotai';
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import type {
@@ -13,7 +13,7 @@ import type {
   ToolCallPartResponse,
   SubagentThreadView,
   ParentSubagentSummary,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ChatSurface, SubagentPanelState } from '../../../react/subagents/surface';
 import type { ActiveSubagentPanel } from '../../../react/subagents/state';
 import type { SubagentsHost } from '../../../react/subagents/host';
@@ -427,8 +427,8 @@ const mockComposerVerdict = (
   return 'submit';
 };
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   Alert: ({ children, ...props }: React.ComponentProps<'div'>) => (
     <div role="alert" {...props}>
       {children}
@@ -581,7 +581,7 @@ jest.mock('@librechat/client', () => ({
   /** The real trap: its Escape listener is native and sits on the panel, so it
    *  runs before the panel's own React handler. Stubbing it made the panel's
    *  Escape assertions pass in both directions. */
-  useFocusTrap: jest.requireActual('@librechat/client').useFocusTrap,
+  useFocusTrap: jest.requireActual('@pico/client').useFocusTrap,
   useLocalize: () => (key: string, values?: { 0: string }) =>
     values == null ? key : `${key}: ${values[0]}`,
   useToastContext: () => ({ showToast: mockShowToast }),

@@ -1,4 +1,4 @@
-import type { TPreset, TPlugin } from 'librechat-data-provider';
+import type { TPreset, TPlugin } from 'pico-data-provider';
 
 export const getPresetTitle = (preset: TPreset, mention?: boolean) => {
   const { title: presetTitle, model, tools, promptPrefix, modelLabel } = preset;

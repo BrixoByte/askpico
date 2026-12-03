@@ -1,5 +1,5 @@
-import { cn, Spinner, FileIcon } from '@librechat/client';
-import type { TFile } from 'librechat-data-provider';
+import { cn, Spinner, FileIcon } from '@pico/client';
+import type { TFile } from 'pico-data-provider';
 import type { ExtendedFile } from '../../../core/files';
 import SourceIcon from './SourceIcon';
 

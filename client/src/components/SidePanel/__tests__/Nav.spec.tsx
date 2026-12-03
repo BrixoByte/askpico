@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { act, render, screen } from '@testing-library/react';
 import type { NavLink } from '~/common';
 import { useActivePanel } from '~/Providers';

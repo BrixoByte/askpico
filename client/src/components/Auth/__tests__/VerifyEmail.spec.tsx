@@ -1,11 +1,11 @@
 import { MemoryRouter } from 'react-router-dom';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { TConfirmEmailChange } from 'librechat-data-provider';
+import type { TConfirmEmailChange } from 'pico-data-provider';
 import VerifyEmail from '~/components/Auth/VerifyEmail';
 import * as dataProvider from '~/data-provider';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   Spinner: () => null,
   ThemeSelector: () => null,
 }));

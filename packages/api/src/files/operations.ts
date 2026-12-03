@@ -5,7 +5,7 @@ import type {
   FileStorageScope,
   FileStorageDeleteClaim,
   FileProvisionCommit,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 
 import { RagEmbeddingError } from './rag/errors';
 

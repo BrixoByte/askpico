@@ -1,5 +1,5 @@
 jest.mock(
-  'librechat-data-provider',
+  'pico-data-provider',
   () => ({
     actionDelimiter: '_action_',
     normalizeActionToolName: (toolName: string) => toolName,

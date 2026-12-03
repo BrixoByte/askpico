@@ -1,10 +1,10 @@
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   extractVariableName: jest.fn(),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     warn: jest.fn(),
@@ -13,8 +13,8 @@ jest.mock('@librechat/data-schemas', () => ({
 
 import { handleRateLimits } from './limits';
 import { checkWebSearchConfig } from './checks';
-import { logger } from '@librechat/data-schemas';
-import { extractVariableName as extract } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { extractVariableName as extract } from 'pico-data-provider';
 
 const extractVariableName = extract as jest.MockedFunction<typeof extract>;
 
@@ -98,7 +98,7 @@ describe('checkWebSearchConfig', () => {
 
   describe('when config values are literals instead of environment variable references', () => {
     const { extractVariableName: actualExtractVariableName } =
-      jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+      jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
 
     beforeEach(() => {
       extractVariableName.mockImplementation(actualExtractVariableName);

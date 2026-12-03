@@ -1,5 +1,5 @@
 const passport = require('passport');
-const { validateLdapCredentials } = require('@librechat/api');
+const { validateLdapCredentials } = require('@pico/api');
 
 const requireLdapAuth = (req, res, next) =>
   validateLdapCredentials(req, res, () => {

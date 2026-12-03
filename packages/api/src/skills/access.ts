@@ -1,4 +1,4 @@
-import { PermissionBits, ResourceType } from 'librechat-data-provider';
+import { PermissionBits, ResourceType } from 'pico-data-provider';
 
 export interface SkillAccessParams {
   /** Whether the skills capability is enabled for the agent endpoint. */

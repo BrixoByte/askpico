@@ -1,4 +1,4 @@
-import { HOST_FILE_EDIT_HARD_MAX_COUNT } from 'librechat-data-provider';
+import { HOST_FILE_EDIT_HARD_MAX_COUNT } from 'pico-data-provider';
 
 export type TextEdit = {
   old_text: string;

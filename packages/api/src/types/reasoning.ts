@@ -1,4 +1,4 @@
-import type { TReasoningCapabilityMap } from 'librechat-data-provider';
+import type { TReasoningCapabilityMap } from 'pico-data-provider';
 
 /** The slice of a keyed cache the reasoning capability lookup needs. */
 export interface ReasoningCapabilityCache {

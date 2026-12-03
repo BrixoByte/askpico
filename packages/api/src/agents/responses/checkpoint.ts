@@ -1,5 +1,5 @@
-import { checkpointerSchema } from 'librechat-data-provider';
-import type { StoredResponseRecord } from '@librechat/data-schemas';
+import { checkpointerSchema } from 'pico-data-provider';
+import type { StoredResponseRecord } from '@pico/data-schemas';
 import { checkpointOwnerNamespacePrefix } from '~/stream/checkpoints';
 import { deleteAgentCheckpoint } from '../checkpointer';
 

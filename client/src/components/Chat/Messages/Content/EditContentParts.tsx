@@ -1,13 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, Button, TextareaAutosize } from '@librechat/client';
-import { useUpdateMessageContentMutation } from 'librechat-data-provider/react-query';
-import { findRerunParent, getPartText, isEditablePart, withPartText } from '@librechat/chat';
-import {
-  ContentTypes,
-  findMessageById,
-  stripReasoningLabelMetadata,
-} from 'librechat-data-provider';
-import type { TMessageContentParts } from 'librechat-data-provider';
+import { Alert, Button, TextareaAutosize } from '@pico/client';
+import { useUpdateMessageContentMutation } from 'pico-data-provider/react-query';
+import { findRerunParent, getPartText, isEditablePart, withPartText } from '@pico/chat';
+import { ContentTypes, findMessageById, stripReasoningLabelMetadata } from 'pico-data-provider';
+import type { TMessageContentParts } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useMessagePartsHost } from '~/Providers/MessagePartsHostContext';
 import useGetAddedConvo from '~/hooks/Conversations/useGetAddedConvo';

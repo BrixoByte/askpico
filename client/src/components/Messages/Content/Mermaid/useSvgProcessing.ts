@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from 'react';
-import { useRemScale } from '@librechat/client';
+import { useRemScale } from '@pico/client';
 import { processMermaidSvg } from '~/utils/diagram/export';
 import { useDebouncedMermaid } from '~/hooks';
 

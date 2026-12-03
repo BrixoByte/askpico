@@ -3,7 +3,7 @@
  */
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { ChatContext } from '../../../react/chat/context';
 import ToolCallLimitNotice from '../ToolCallLimitNotice';
 
@@ -17,8 +17,8 @@ const TRANSLATIONS: Record<string, string> = {
   com_ui_tool_call_limit_dismiss: 'Dismiss',
 };
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => TRANSLATIONS[key] ?? key,
 }));
 

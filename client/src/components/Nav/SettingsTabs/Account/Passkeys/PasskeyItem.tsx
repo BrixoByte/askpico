@@ -16,8 +16,8 @@ import {
   SecretInput,
   Spinner,
   TooltipAnchor,
-} from '@librechat/client';
-import type { TPasskey } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TPasskey } from 'pico-data-provider';
 import { useLocalize } from '~/hooks';
 
 const MAX_NAME_LENGTH = 60;

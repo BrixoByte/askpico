@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { TAgentsEndpoint } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 import {
   resolveStreamLimits,
   resolveRecursionLimit,

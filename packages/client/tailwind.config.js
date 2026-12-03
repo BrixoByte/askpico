@@ -4,7 +4,7 @@ const compatibilityColors = require('./tailwind.compat.cjs');
 /**
  * The library's own Tailwind config, used when developing and testing the package in isolation.
  * Semantic colors are declared in `src/theme/tokens.css`, published as
- * `@librechat/client/theme.css`. Legacy compatibility colors apply only inside this repository.
+ * `@pico/client/theme.css`. Legacy compatibility colors apply only inside this repository.
  *
  * @type {import('tailwindcss').Config}
  */

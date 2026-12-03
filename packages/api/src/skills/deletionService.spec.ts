@@ -1,4 +1,4 @@
-import type { AppConfig, SkillUploadIntentRecord } from '@librechat/data-schemas';
+import type { AppConfig, SkillUploadIntentRecord } from '@pico/data-schemas';
 import { createSkillDeletionService } from './deletionService';
 
 it('records failed cleanup attempts before releasing the claim', async () => {

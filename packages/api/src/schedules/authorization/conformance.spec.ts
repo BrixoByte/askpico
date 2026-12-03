@@ -1,4 +1,4 @@
-import { scheduleMCPOutcomeSchema } from 'librechat-data-provider';
+import { scheduleMCPOutcomeSchema } from 'pico-data-provider';
 import type { ScheduledMCPAuthorizationResult } from './contract';
 import type { AuthorizationFixture } from './fixtures.helper';
 import { authorizationFixtures, failureFixtures } from './fixtures.helper';

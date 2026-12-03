@@ -53,7 +53,7 @@ tester.run('design/disabled-recipe', design.rules['disabled-recipe'], {
     "cn('disabled:opacity-100!')",
     "cva(disabledFillClasses, { variants: { disabled: { true: 'opacity-50', false: '' } } })",
     "cva('', { variants: { disabled: { true: '', false: 'opacity-50' } } })",
-    "import * as client from '@librechat/client'; cn('disabled:opacity-50', client.disabledFillClasses)",
+    "import * as client from '@pico/client'; cn('disabled:opacity-50', client.disabledFillClasses)",
     {
       code: "import { disabledInkClasses } from '../utils'; cn('disabled:opacity-50', disabledInkClasses)",
       filename: '/repo/packages/client/src/components/Menu.tsx',
@@ -71,19 +71,19 @@ tester.run('design/disabled-recipe', design.rules['disabled-recipe'], {
       options: [{ primitives: ['Button'] }],
     },
     {
-      code: 'import { Button as Action } from \'@librechat/client\'; <Action className="disabled:opacity-80" />',
+      code: 'import { Button as Action } from \'@pico/client\'; <Action className="disabled:opacity-80" />',
       options: [{ primitives: ['Button'] }],
     },
     {
       code: "import * as ui from '~/components/ui'; <ui.Checkbox className={cn('disabled:opacity-70', size)} />",
-      options: [{ primitives: ['Checkbox'], sources: ['@librechat/client', '~/components/ui'] }],
+      options: [{ primitives: ['Checkbox'], sources: ['@pico/client', '~/components/ui'] }],
     },
     {
       code: 'import { Button } from \'./Button\'; <Button className="disabled:opacity-80" />',
       filename: '/repo/packages/client/src/components/Dialog.tsx',
       options: [{ primitives: ['Button'] }],
     },
-    "import { disabledFillClasses as fill } from '@librechat/client'; cn('disabled:opacity-50', fill)",
+    "import { disabledFillClasses as fill } from '@pico/client'; cn('disabled:opacity-50', fill)",
     "cn('peer-disabled:opacity-70', peerDisabledInkClasses)",
     "cn('[&:has(:disabled)]:opacity-50', disabledWithinFillClasses)",
     "cn(disabled ? 'opacity-50' : '', disabledInkClasses)",

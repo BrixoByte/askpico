@@ -8,8 +8,8 @@
  * @see https://openresponses.org/specification
  */
 
-import type { StoredResponseRecord } from '@librechat/data-schemas';
-import type { ResponseAccounting } from 'librechat-data-provider';
+import type { StoredResponseRecord } from '@pico/data-schemas';
+import type { ResponseAccounting } from 'pico-data-provider';
 
 export type ResponseResumeAdmissionResult =
   | {
@@ -25,7 +25,7 @@ export type {
   AccountingModelSource,
   ResponseAccountingCall,
   ResponseAccounting,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /* =============================================================================
  * ENUMS
@@ -353,9 +353,9 @@ export type Metadata = Record<string, string>;
 /** Open Responses API Request */
 export interface ResponseRequest {
   /** Immutable attached-environment choice (LibreChat extension). */
-  code_environment_mode?: import('librechat-data-provider').CodeEnvironmentMode;
+  code_environment_mode?: import('pico-data-provider').CodeEnvironmentMode;
   /** Explicit registered workspaces for attached agents (LibreChat extension). */
-  code_workspaces?: import('librechat-data-provider').CodeWorkspaceSelection[];
+  code_workspaces?: import('pico-data-provider').CodeWorkspaceSelection[];
   /** Model/agent ID to use */
   model: string;
 

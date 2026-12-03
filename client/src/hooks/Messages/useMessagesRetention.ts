@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useMatch } from 'react-router-dom';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
 import type { QueryClient } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ActiveJobsResponse } from '~/data-provider';
 import { retainMessages } from '~/data-provider/Messages/retention';
 import { useGetStartupConfig } from '~/data-provider';

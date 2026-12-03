@@ -1,4 +1,4 @@
-import type { TCustomConfig } from 'librechat-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import { azureConfigSetup, narrowAzureServedModels, resolveAzureGroups } from './azure';
 
 const baseGroup = {

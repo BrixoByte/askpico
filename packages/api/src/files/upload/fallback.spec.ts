@@ -1,7 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import type { FiltersConfig } from 'librechat-data-provider';
+import type { FiltersConfig } from 'pico-data-provider';
 import type { UploadFallbackTextExtractors } from './fallback';
 import type { ServerRequest } from '~/types';
 import {

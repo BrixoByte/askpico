@@ -1,6 +1,6 @@
 const express = require('express');
-const { createAdminGroupsHandlers } = require('@librechat/api');
-const { SystemCapabilities } = require('@librechat/data-schemas');
+const { createAdminGroupsHandlers } = require('@pico/api');
+const { SystemCapabilities } = require('@pico/data-schemas');
 const { requireCapability } = require('~/server/middleware/roles/capabilities');
 const { invalidateConfigCaches } = require('~/server/services/Config');
 const { requireJwtAuth } = require('~/server/middleware');

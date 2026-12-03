@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
-import { isAgentsEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
-import type * as t from 'librechat-data-provider';
+import { isAgentsEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
+import type * as t from 'pico-data-provider';
 import type { SelectedValues } from '~/common';
 
 export default function useSelectorEffects({

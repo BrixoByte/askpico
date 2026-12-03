@@ -5,7 +5,7 @@ import supersub from 'remark-supersub';
 import ReactMarkdown from 'react-markdown';
 import { EditIcon, Check } from 'lucide-react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { TextareaAutosize, Button, TooltipAnchor } from '@librechat/client';
+import { TextareaAutosize, Button, TooltipAnchor } from '@pico/client';
 import type { PluggableList } from 'unified';
 import {
   DETECT_HIGHLIGHT,

@@ -1,4 +1,4 @@
-const { createTwoFactorLimiters, limiterCache, removePorts } = require('@librechat/api');
+const { createTwoFactorLimiters, limiterCache, removePorts } = require('@pico/api');
 const { logViolation } = require('~/cache');
 
 const { twoFactorTempLimiter, twoFactorSetupLimiter } = createTwoFactorLimiters({

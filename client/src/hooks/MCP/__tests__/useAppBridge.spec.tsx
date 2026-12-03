@@ -2,7 +2,7 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, renderHook, screen, act } from '@testing-library/react';
-import type { TStartupConfig, UIResource } from 'librechat-data-provider';
+import type { TStartupConfig, UIResource } from 'pico-data-provider';
 import {
   callMCPAppTool,
   fetchMCPResourceHtml,

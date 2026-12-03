@@ -1,7 +1,7 @@
 const jwt = require('jsonwebtoken');
 const express = require('express');
 const request = require('supertest');
-const { createTwoFactorLimiters, createTwoFactorTempUser } = jest.requireActual('@librechat/api');
+const { createTwoFactorLimiters, createTwoFactorTempUser } = jest.requireActual('@pico/api');
 
 const originalEnv = process.env;
 const jwtSecret = 'test-two-factor-secret';
@@ -22,7 +22,7 @@ const createApp = (max = '2', setupMax = '2') => {
     TWO_FACTOR_SETUP_WINDOW: '5',
   };
 
-  jest.doMock('@librechat/api', () => ({
+  jest.doMock('@pico/api', () => ({
     createTwoFactorLimiters,
     createTwoFactorTempUser,
     limiterCache: jest.fn(() => undefined),
@@ -73,7 +73,7 @@ const createApp = (max = '2', setupMax = '2') => {
 
 describe('twoFactorTempLimiter', () => {
   afterEach(() => {
-    jest.dontMock('@librechat/api');
+    jest.dontMock('@pico/api');
     jest.dontMock('~/cache');
     process.env = originalEnv;
   });

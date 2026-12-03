@@ -6,7 +6,7 @@ import { inOneProject, repoRoot, run } from './lint.helpers';
 import { NEW_CHAT_PATH } from '../helpers';
 
 /**
- * `@librechat/client/theme.css` names Inter, Roboto Mono and Inconsolata, and ships their faces:
+ * `@pico/client/theme.css` names Inter, Roboto Mono and Inconsolata, and ships their faces:
  * `fonts.css` declares them against the package's own files, which the host's bundler resolves
  * and emits. The consumer scenario builds the documented setup with Vite and
  * `@tailwindcss/postcss`, the combination where a relative `url()` in an imported stylesheet is
@@ -63,10 +63,10 @@ test.describe('the published font faces', () => {
     const blocks = (lang: string) =>
       [...readme.matchAll(new RegExp('```' + lang + '\\n([\\s\\S]*?)```', 'g'))].map((m) => m[1]);
     const stylesheet = blocks('css').find((css) =>
-      css.includes("@import '@librechat/client/style.css';"),
+      css.includes("@import '@pico/client/style.css';"),
     );
     const tailwindConfig = blocks('js').find((js) =>
-      js.includes("require('@librechat/client/tailwind-preset')"),
+      js.includes("require('@pico/client/tailwind-preset')"),
     );
     const postcssConfig = blocks('js').find((js) => js.includes("'@tailwindcss/postcss'"));
     expect(stylesheet, 'the complete consumer stylesheet is documented').toBeDefined();

@@ -3,12 +3,12 @@ const {
   createSlackWorkspaceBindingHandlers,
   createSlackWorkspaceSettingsReader,
   createSlackWorkspaceAdminGuard,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   createSlackWorkspaceStorage,
   createSlackRouteStorage,
   logger,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const { getAppConfig } = require('./Config');
 const db = require('~/models');

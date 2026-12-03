@@ -1,11 +1,11 @@
-import { logger } from '@librechat/data-schemas';
-import { Permissions, SystemRoles, PrincipalType, PermissionTypes } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Permissions, SystemRoles, PrincipalType, PermissionTypes } from 'pico-data-provider';
 import type {
   TUser,
   TPeoplePickerPermissions,
   TPrincipalSearchResponse,
   TPrincipalSearchResult,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { NextFunction, Request, Response } from 'express';
 
 export type SearchablePrincipalType = PrincipalType.USER | PrincipalType.GROUP | PrincipalType.ROLE;

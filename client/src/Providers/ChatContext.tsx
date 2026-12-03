@@ -1,1 +1,1 @@
-export { ChatContext, useChatContext } from '@librechat/chat/react';
+export { ChatContext, useChatContext } from '@pico/chat/react';

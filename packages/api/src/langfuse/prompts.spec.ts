@@ -29,7 +29,7 @@ function clearLangfuseEnv() {
 clearLangfuseEnv();
 
 jest.mock(
-  '@librechat/data-schemas',
+  '@pico/data-schemas',
   () => ({
     logger: { debug: jest.fn(), error: jest.fn(), warn: jest.fn(), info: jest.fn() },
   }),
@@ -42,7 +42,7 @@ jest.mock('~/admin/secrets', () => ({
   ),
 }));
 
-import type { AppConfig } from '@librechat/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   listLangfusePrompts,
   getLangfuseTextPrompt,

@@ -5,7 +5,7 @@ import type {
   TSteerAppliedEvent,
   TActivityLabelEvent,
   TReasoningLabelEvent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ResumableSubscription } from './subscription';
 import type { PlacementContext } from '../parts/place';
 import type { ResumableHost } from './host';

@@ -1,8 +1,8 @@
 import { useRecoilValue } from 'recoil';
 import { useQuery } from '@tanstack/react-query';
-import { Time, QueryKeys, dataService } from 'librechat-data-provider';
+import { Time, QueryKeys, dataService } from 'pico-data-provider';
 import type { QueryObserverResult, UseQueryOptions } from '@tanstack/react-query';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import { normalizeStartupConfigModelSpecs } from '~/utils';
 import store from '~/store';
 

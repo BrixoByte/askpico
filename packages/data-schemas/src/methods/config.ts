@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
-import { PrincipalType } from 'librechat-data-provider';
-import type { PrincipalModel, TCustomConfig } from 'librechat-data-provider';
+import { PrincipalType } from 'pico-data-provider';
+import type { PrincipalModel, TCustomConfig } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import type {
   ConfigDraft,

@@ -39,15 +39,16 @@ jest.mock('~/server/middleware', () => ({
   promptResolveLimiter: jest.fn((_req, _res, next) => next()),
   requireJwtAuth: jest.fn((_req, _res, next) => next()),
   configMiddleware: jest.fn((_req, _res, next) => next()),
+  requireCreatorOrAdmin: jest.fn(() => (_req, _res, next) => next()),
 }));
 
 describe('Prompts consumers', () => {
-  it('passes the one process promptService, by identity, into every @librechat/api composition factory', () => {
-    const api = jest.requireActual('@librechat/api');
+  it('passes the one process promptService, by identity, into every @pico/api composition factory', () => {
+    const api = jest.requireActual('@pico/api');
 
     // The CJS dist exports these factories as plain `exports.x = x` assignments
     // (verified via grep on packages/api/dist/index.cjs), so `jest.spyOn` can
-    // replace the property in place and every later `require('@librechat/api')`
+    // replace the property in place and every later `require('@pico/api')`
     // in this test run (same module-registry entry) observes the spy.
     const createPromptHandlersSpy = jest.spyOn(api, 'createPromptHandlers');
     const createLinkedInstructionsResolverSpy = jest.spyOn(api, 'createLinkedInstructionsResolver');

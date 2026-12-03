@@ -5,8 +5,8 @@ import {
   createModels,
   createSkillDeletionPersistenceAdapter,
   tenantStorage,
-} from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import { createSkillDeletionService } from './deletionService';
 
 describe('Skill cleanup across a worker restart', () => {

@@ -1,4 +1,4 @@
-import { readTwoFactorSetupToken } from 'librechat-data-provider';
+import { readTwoFactorSetupToken } from 'pico-data-provider';
 
 export const REDIRECT_PARAM = 'redirect_to';
 export const SESSION_KEY = 'post_login_redirect_to';

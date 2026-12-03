@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo } from 'react';
 import { atom, useAtom } from 'jotai';
-import type { ToolCallPartParams, ToolCallPartResponse } from 'librechat-data-provider';
+import type { ToolCallPartParams, ToolCallPartResponse } from 'pico-data-provider';
 import type { UseQueryOptions, QueryObserverResult } from '@tanstack/react-query';
 import type { PrimitiveAtom, SetStateAction } from 'jotai';
 import type { Context } from 'react';
@@ -36,7 +36,7 @@ export function useReasoningDisclosure(index: number): PrimitiveAtom<boolean | u
 }
 
 /** Panel spacing is genuine feature layout, so it stays here. The chevron
- *  appearance lives in `@librechat/client` as `disclosureChevronVariants`. */
+ *  appearance lives in `@pico/client` as `disclosureChevronVariants`. */
 export const toolPanelSpacingClassName = 'mb-2 mt-0';
 
 export type ToolDisclosures = Map<string, PrimitiveAtom<boolean | undefined>>;

@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Constants, MutationKeys, QueryKeys, dataService } from 'librechat-data-provider';
+import { Constants, MutationKeys, QueryKeys, dataService } from 'pico-data-provider';
 import type {
   BackgroundTaskCancelResponse,
   BackgroundTaskCancelRequest,
   BackgroundTaskIndex,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseQueryOptions } from '@tanstack/react-query';
 
 const RUNNING_REFRESH_MS = 2_000;

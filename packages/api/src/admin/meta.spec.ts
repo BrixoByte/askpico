@@ -17,7 +17,7 @@ import {
   ConfigRevisionConflictError,
   MAX_CONFIG_ENTRY_KEY_LENGTH,
   formatKeyedPath,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   Constants,
   PrincipalType,
@@ -38,7 +38,7 @@ import {
   mapModelToAzureConfig,
   BASE_PRINCIPAL_CONFIG_SECTIONS,
   RUNTIME_CONFIG_INTERFACE_FIELDS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   AdminConfigChangesResponse,
   AdminConfigFeatureFlag,
@@ -54,8 +54,8 @@ import type {
   ConfigDraft,
   AppConfig,
   IRole,
-} from '@librechat/data-schemas';
-import type { MCPOptions } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { MCPOptions } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { ServerRequest } from '~/types/http';
 import type { AdminConfigDeps } from './config';
@@ -85,9 +85,9 @@ import { ADMIN_CONFIG_FEATURES } from './meta';
 import { loadWebSearchAuth } from '~/web';
 
 /** Encryption reads `CREDS_KEY` when data-schemas loads, before any spec code runs. */
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY ??= '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 type Doc = Record<string, unknown>;

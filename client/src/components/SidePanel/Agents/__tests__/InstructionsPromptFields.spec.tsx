@@ -1,7 +1,7 @@
 import React from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import type { TPromptGroup, TPromptRevisionChoicesResponse } from 'librechat-data-provider';
+import type { TPromptGroup, TPromptRevisionChoicesResponse } from 'pico-data-provider';
 import type { UseFormReturn } from 'react-hook-form';
 import type { AgentForm } from '~/common';
 import InstructionsPromptFields from '../InstructionsPromptFields';
@@ -45,7 +45,7 @@ jest.mock('~/hooks', () => ({
     vars ? `${key}:${JSON.stringify(vars)}` : key,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({
     children,
     variant: _variant,

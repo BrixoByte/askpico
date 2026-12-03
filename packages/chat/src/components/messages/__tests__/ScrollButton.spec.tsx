@@ -6,8 +6,8 @@ import { act, render, screen } from '@testing-library/react';
 import { composerOverlayCountFamily } from '../../../react/overlay';
 import ScrollButton from '../ScrollButton';
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string) => key,
 }));
 

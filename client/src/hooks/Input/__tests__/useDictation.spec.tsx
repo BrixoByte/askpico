@@ -46,7 +46,7 @@ jest.mock('../useGetAudioSettings', () => ({
 
 const mockShowToast = jest.fn();
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

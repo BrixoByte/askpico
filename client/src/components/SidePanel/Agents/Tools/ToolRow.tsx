@@ -1,6 +1,6 @@
 import { memo, useState } from 'react';
 import { Info, Settings, X } from 'lucide-react';
-import { Button, TooltipAnchor } from '@librechat/client';
+import { Button, TooltipAnchor } from '@pico/client';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { AgentItem } from './items/types';
 import { hasConfigurableSettings } from './items/configurable';

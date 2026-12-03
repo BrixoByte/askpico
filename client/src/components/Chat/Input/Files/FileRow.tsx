@@ -1,1 +1,1 @@
-export { FileRow as default, FileRowWrapper } from '@librechat/chat/components';
+export { FileRow as default, FileRowWrapper } from '@pico/chat/components';

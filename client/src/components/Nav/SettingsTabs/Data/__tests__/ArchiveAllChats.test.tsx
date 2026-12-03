@@ -12,16 +12,16 @@ let mockPendingArchives = 0;
 let mockOnSuccess: (() => void) | undefined;
 let mockOnError: (() => void | Promise<void>) | undefined;
 
-jest.mock('@librechat/client', () => {
-  const actual = jest.requireActual('@librechat/client');
+jest.mock('@pico/client', () => {
+  const actual = jest.requireActual('@pico/client');
   return {
     ...actual,
     useToastContext: () => ({ showToast: mockShowToast }),
   };
 });
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

@@ -1,17 +1,12 @@
 import { Types } from 'mongoose';
-import {
-  PermissionBits,
-  Permissions,
-  PermissionTypes,
-  ResourceType,
-} from 'librechat-data-provider';
-import type { IRole, IUser } from '@librechat/data-schemas';
+import { PermissionBits, Permissions, PermissionTypes, ResourceType } from 'pico-data-provider';
+import type { IRole, IUser } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import type { AgentManagementUpdateDeps } from './updates';
 import { createAgentManagementUpdateHandler } from './updates';
 
-jest.mock('@librechat/data-schemas', () => {
-  const actual = jest.requireActual('@librechat/data-schemas');
+jest.mock('@pico/data-schemas', () => {
+  const actual = jest.requireActual('@pico/data-schemas');
   return {
     ...actual,
     logger: { warn: jest.fn(), error: jest.fn() },

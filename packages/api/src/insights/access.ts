@@ -1,6 +1,6 @@
-import { SystemCapabilities } from '@librechat/data-schemas';
-import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'librechat-data-provider';
-import type { TInsightsAgent } from 'librechat-data-provider';
+import { SystemCapabilities } from '@pico/data-schemas';
+import { PermissionBits, PrincipalType, ResourceType, SystemRoles } from 'pico-data-provider';
+import type { TInsightsAgent } from 'pico-data-provider';
 import type { Types } from 'mongoose';
 
 type Principal = { principalType: PrincipalType; principalId?: string | Types.ObjectId };

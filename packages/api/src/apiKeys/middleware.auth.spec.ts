@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
-import { logger } from '@librechat/data-schemas';
-import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { TWO_FACTOR_ENROLLMENT_REQUIRED_CODE } from 'pico-data-provider';
 import type { NextFunction, Response } from 'express';
 import type { ApiKeyAuthDependencies } from './middleware';
 import type { ApiKeyAuthRequest } from './middleware';

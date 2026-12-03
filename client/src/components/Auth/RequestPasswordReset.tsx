@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { loginPage } from 'pico-data-provider';
 import { useOutletContext } from 'react-router-dom';
-import { loginPage } from 'librechat-data-provider';
-import { Spinner, Button, Alert, Input } from '@librechat/client';
-import { useRequestPasswordResetMutation } from 'librechat-data-provider/react-query';
-import type { TRequestPasswordReset } from 'librechat-data-provider';
+import { Spinner, Button, Alert, Input } from '@pico/client';
+import { useRequestPasswordResetMutation } from 'pico-data-provider/react-query';
+import type { TRequestPasswordReset } from 'pico-data-provider';
 import type { FC, ReactNode } from 'react';
 import type { TLoginLayoutContext } from '~/common';
 import { useLocalize } from '~/hooks';

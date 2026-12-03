@@ -8,7 +8,7 @@ const mockCreateDetachedSubagentUsageRecorder = jest.fn(() => mockDetachedUsageR
 const mockGetAgentCheckpointer = jest.fn();
 const mockHasDurableAgentInterruptCheckpoint = jest.fn().mockResolvedValue(true);
 const mockBuildAgentScopedContext = jest.fn((...args) =>
-  jest.requireActual('@librechat/api').buildAgentScopedContext(...args),
+  jest.requireActual('@pico/api').buildAgentScopedContext(...args),
 );
 const mockFormatAgentMessages = jest.fn(() => ({
   messages: [],
@@ -17,11 +17,11 @@ const mockFormatAgentMessages = jest.fn(() => ({
   boundaryTokenAdjustment: undefined,
 }));
 const mockStripActivityLabelParts = jest.fn((payload) =>
-  jest.requireActual('@librechat/api').stripActivityLabelParts(payload),
+  jest.requireActual('@pico/api').stripActivityLabelParts(payload),
 );
 
 const { Providers } = require('@librechat/agents');
-const { Constants, ContentTypes, EModelEndpoint, ErrorTypes } = require('librechat-data-provider');
+const { Constants, ContentTypes, EModelEndpoint, ErrorTypes } = require('pico-data-provider');
 const {
   GenerationJobManager,
   createStreamServices,
@@ -30,7 +30,7 @@ const {
   clearToolApprovalHooks,
   getPluginHookSource,
   setPluginHookSource,
-} = require('@librechat/api');
+} = require('@pico/api');
 const BaseClient = require('~/app/clients/BaseClient');
 const AgentClient = require('./client');
 const { resolveConfigServers } = require('~/server/services/MCP');
@@ -274,8 +274,8 @@ jest.mock('@librechat/agents', () => ({
   formatAgentMessages: (...args) => mockFormatAgentMessages(...args),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   buildAgentScopedContext: (...args) => mockBuildAgentScopedContext(...args),
   checkAccess: jest.fn(),
   createRun: (...args) => mockCreateRun(...args),
@@ -3057,7 +3057,7 @@ describe('AgentClient - startup telemetry', () => {
 
   it('preserves provider messages while deriving the full semantic index', () => {
     const { formatAgentMessages } = jest.requireActual('@librechat/agents');
-    const { stripActivityLabelParts } = jest.requireActual('@librechat/api');
+    const { stripActivityLabelParts } = jest.requireActual('@pico/api');
     const payload = [
       {
         role: 'assistant',
@@ -3190,7 +3190,7 @@ describe('AgentClient - startup telemetry', () => {
     jest.clearAllMocks();
     let policyError;
     try {
-      require('@librechat/api').assertModelBoundContent({
+      require('@pico/api').assertModelBoundContent({
         filters: {
           messages: {
             pii: {
@@ -3432,8 +3432,8 @@ describe('AgentClient - startup telemetry', () => {
 
   it('classifies a terminal chat-model failure without logging provider content', async () => {
     jest.clearAllMocks();
-    const { logger } = require('@librechat/data-schemas');
-    const { traceIdForMessage } = require('@librechat/api');
+    const { logger } = require('@pico/data-schemas');
+    const { traceIdForMessage } = require('@pico/api');
     const privateValue = 'PRIVATE-UPSTREAM-PROVIDER-CONTENT';
     const providerError = Object.assign(new Error(), {
       code: 'InternalServerException',
@@ -3548,7 +3548,7 @@ describe('AgentClient - startup telemetry', () => {
     'keeps partial content and a safe %s model error in the agent turn',
     async (kind, causeName, type, errorType, prose) => {
       jest.clearAllMocks();
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const { errors: undiciErrors } = require('undici');
       const privateValue = 'PRIVATE-TRANSPORT-DIAGNOSTIC';
       const cause = new undiciErrors[causeName](privateValue);
@@ -3723,7 +3723,7 @@ describe('AgentClient - startup telemetry', () => {
 
   it('keeps a later non-provider run failure on the generic error path', async () => {
     jest.clearAllMocks();
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     const recoveredProviderError = new Error('recovered provider failure');
     const checkpointError = new Error('checkpoint failed');
     const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => logger);
@@ -3784,7 +3784,7 @@ describe('AgentClient - startup telemetry', () => {
     jest.clearAllMocks();
     let attachmentLimitError;
     try {
-      require('@librechat/api').assertAgentAttachmentLimits({
+      require('@pico/api').assertAgentAttachmentLimits({
         attachments: [{ file_id: 'too-large', bytes: 2_000_000 }],
         fileConfig: { fileContextSizeLimit: 1 },
       });
@@ -3794,7 +3794,7 @@ describe('AgentClient - startup telemetry', () => {
     expect(attachmentLimitError).toEqual(
       expect.objectContaining({ code: 'AGENT_ATTACHMENT_LIMIT_EXCEEDED' }),
     );
-    expect(require('@librechat/api').isAgentAttachmentLimitError(attachmentLimitError)).toBe(true);
+    expect(require('@pico/api').isAgentAttachmentLimitError(attachmentLimitError)).toBe(true);
     mockCreateRun.mockResolvedValue({
       Graph: null,
       processStream: jest.fn().mockRejectedValue(attachmentLimitError),
@@ -3853,7 +3853,7 @@ describe('AgentClient - startup telemetry', () => {
 
   it('cancels current attachment persistence when its storage object is unavailable', async () => {
     jest.clearAllMocks();
-    const attachmentError = new (require('@librechat/api').AttachmentObjectNotFoundError)(
+    const attachmentError = new (require('@pico/api').AttachmentObjectNotFoundError)(
       'missing-current',
     );
     mockCreateRun.mockResolvedValue({
@@ -4316,7 +4316,7 @@ describe('AgentClient - titleConvo', () => {
     it.each(['success', 'write-failure', 'policy-rejection', 'abort'])(
       'waits for protected persistence before an immediate title model call: %s',
       async (outcome) => {
-        const api = jest.requireActual('@librechat/api');
+        const api = jest.requireActual('@pico/api');
         const filters = {
           messages: {
             pii: {
@@ -4645,7 +4645,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('does not log provider error content when title generation fails', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const privateValue = 'PRIVATE-TITLE-PROMPT';
       const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => logger);
       mockRun.generateTitle.mockRejectedValue(
@@ -6079,7 +6079,7 @@ describe('AgentClient - titleConvo', () => {
     beforeEach(() => {
       jest.clearAllMocks();
       mockFormatInstructions.mockResolvedValue('');
-      require('@librechat/api').countFormattedMessageTokens.mockImplementation(() => 42);
+      require('@pico/api').countFormattedMessageTokens.mockImplementation(() => 42);
       require('~/models').getFiles.mockReset().mockResolvedValue([]);
       require('~/models').getUserMemories.mockReset().mockResolvedValue([]);
 
@@ -6113,7 +6113,7 @@ describe('AgentClient - titleConvo', () => {
       };
       mockRes = {};
       mockAgent.deliveryRouting = jest
-        .requireActual('@librechat/api')
+        .requireActual('@pico/api')
         .resolveTurnDeliveryRouting({ agent: mockAgent, config: mockReq.config });
 
       client = new AgentClient({
@@ -6679,7 +6679,7 @@ describe('AgentClient - titleConvo', () => {
       const result = await client.buildMessages([storedMessage], 'assistant-mixed', {}, {});
       expect(result.prompt).toEqual([expect.objectContaining({ messageId: 'assistant-mixed' })]);
       expect(
-        require('@librechat/api').countFormattedMessageTokens.mock.calls.some(
+        require('@pico/api').countFormattedMessageTokens.mock.calls.some(
           ([message]) => message?.messageId === 'assistant-mixed',
         ),
       ).toBe(true);
@@ -7039,9 +7039,7 @@ describe('AgentClient - titleConvo', () => {
 
     it('keeps a storage miss on a current attachment fatal', async () => {
       const current = makeUploadedFile('current-gone', 'current.pdf', 'application/pdf');
-      const missing = new (require('@librechat/api').AttachmentObjectNotFoundError)(
-        current.file_id,
-      );
+      const missing = new (require('@pico/api').AttachmentObjectNotFoundError)(current.file_id);
       client.addDocuments = jest.fn(async (_message, _attachments, onMissingFile) => {
         expect(onMissingFile).toBeUndefined();
         throw missing;
@@ -7720,7 +7718,7 @@ describe('AgentClient - titleConvo', () => {
             },
           },
         };
-        const { resolveTurnDeliveryRouting } = jest.requireActual('@librechat/api');
+        const { resolveTurnDeliveryRouting } = jest.requireActual('@pico/api');
         client.options.req.config.fileConfig = {
           endpoints: {
             default: {
@@ -7934,7 +7932,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('persists canonical token counts while counting request file context for the prompt', async () => {
-      const { countFormattedMessageTokens } = require('@librechat/api');
+      const { countFormattedMessageTokens } = require('@pico/api');
       const currentFile = makeTextFile('current-file', 'current.txt', 'Current turn file body');
 
       countFormattedMessageTokens.mockImplementation(({ content }) => {
@@ -7968,7 +7966,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('recounts a quote-bearing history row from quote-merged content and keeps the memory payload unbuilt without file context', async () => {
-      const { countFormattedMessageTokens } = require('@librechat/api');
+      const { countFormattedMessageTokens } = require('@pico/api');
       countFormattedMessageTokens.mockImplementation(({ content }) => {
         const text = Array.isArray(content)
           ? content.map((part) => part.text ?? part[ContentTypes.TEXT] ?? '').join('\n')
@@ -8204,7 +8202,7 @@ describe('AgentClient - titleConvo', () => {
     beforeEach(() => {
       jest.clearAllMocks();
       mockFormatInstructions.mockResolvedValue('');
-      require('@librechat/api').countFormattedMessageTokens.mockImplementation(() => 42);
+      require('@pico/api').countFormattedMessageTokens.mockImplementation(() => 42);
       require('~/models').getFiles.mockReset().mockResolvedValue([]);
       require('~/models').getUserMemories.mockReset().mockResolvedValue([]);
     });
@@ -8229,7 +8227,7 @@ describe('AgentClient - titleConvo', () => {
         const req = client.options.req;
         req.body.text = 'Email alice@example.com';
         req.body.clientRequestId = 'google-private-text';
-        require('@librechat/api').createPrivateTextIngress({
+        require('@pico/api').createPrivateTextIngress({
           getFilters: () => filters,
           getLegacyPii: () => undefined,
           getKey: () => 'ab'.repeat(32),
@@ -8387,7 +8385,7 @@ describe('AgentClient - titleConvo', () => {
       'gates automatic extraction on protected admission: %s',
       async (outcome) => {
         const { HumanMessage } = require('@librechat/agents/langchain/messages');
-        const api = require('@librechat/api');
+        const api = require('@pico/api');
         const filters = {
           messages: {
             pii: {
@@ -8532,7 +8530,7 @@ describe('AgentClient - titleConvo', () => {
 
     it('should handle mixed content types correctly', async () => {
       const { HumanMessage } = require('@librechat/agents/langchain/messages');
-      const { ContentTypes } = require('librechat-data-provider');
+      const { ContentTypes } = require('pico-data-provider');
 
       const messages = [
         new HumanMessage({
@@ -8651,7 +8649,7 @@ describe('AgentClient - titleConvo', () => {
 
     it('should contain automatic memory rejection and log only bounded metadata', async () => {
       const { HumanMessage } = require('@librechat/agents/langchain/messages');
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const sensitiveValue = 'PRIVATE-MEMORY-REJECTION-CONTENT';
       const contentFilterError = new Error(sensitiveValue);
       contentFilterError.code = 'content_filter_block';
@@ -9002,7 +9000,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('keeps empty-store memory guidance out of an agent that cannot use memory', async () => {
-      const { memoryInstructions } = require('@librechat/api');
+      const { memoryInstructions } = require('@pico/api');
       client.useMemory = jest.fn().mockResolvedValue({ withKeys: '', withoutKeys: '' });
       client.agentConfigs = new Map();
 
@@ -9024,7 +9022,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('tells a primary agent with memory tools about persistent memory when the store is empty', async () => {
-      const { memoryInstructions } = require('@librechat/api');
+      const { memoryInstructions } = require('@pico/api');
       client.useMemory = jest.fn().mockResolvedValue({ withKeys: '', withoutKeys: '' });
       client.options.agent.memoryToolsRegistered = true;
       client.agentConfigs = new Map();
@@ -9048,7 +9046,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('tells the primary read-only agent about persistent memory when the store is empty and automatic extraction is on', async () => {
-      const { memoryInstructions } = require('@librechat/api');
+      const { memoryInstructions } = require('@pico/api');
       client.useMemory = jest.fn().mockResolvedValue({ withKeys: '', withoutKeys: '' });
       mockReq.config.memory.agent = { enabled: true, id: 'memory-agent' };
       const parallelAgent = {
@@ -9078,7 +9076,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('keeps memory guidance out of agents when memory was unavailable', async () => {
-      const { memoryInstructions } = require('@librechat/api');
+      const { memoryInstructions } = require('@pico/api');
       client.useMemory = jest.fn().mockResolvedValue(undefined);
       client.agentConfigs = new Map();
 
@@ -9100,7 +9098,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('provides empty-state memory guidance to parallel agents when automatic extraction is on', async () => {
-      const { memoryInstructions } = require('@librechat/api');
+      const { memoryInstructions } = require('@pico/api');
       client.useMemory = jest.fn().mockResolvedValue({ withKeys: '', withoutKeys: '' });
       mockReq.config.memory.agent = { enabled: true, id: 'memory-agent' };
       const parallelAgent = {
@@ -9449,10 +9447,10 @@ describe('AgentClient - titleConvo', () => {
         agent: mockAgent,
       };
 
-      mockCheckAccess = require('@librechat/api').checkAccess;
-      mockLoadAgent = require('@librechat/api').loadAgent;
-      mockInitializeAgent = require('@librechat/api').initializeAgent;
-      mockCreateMemoryProcessor = require('@librechat/api').createMemoryProcessor;
+      mockCheckAccess = require('@pico/api').checkAccess;
+      mockLoadAgent = require('@pico/api').loadAgent;
+      mockInitializeAgent = require('@pico/api').initializeAgent;
+      mockCreateMemoryProcessor = require('@pico/api').createMemoryProcessor;
       mockGetFormattedMemories = require('~/models').getFormattedMemories;
       mockGetFormattedMemories.mockResolvedValue({
         withKeys: '',
@@ -9577,7 +9575,7 @@ describe('AgentClient - titleConvo', () => {
           mockCheckAccess.mockResolvedValue(true);
           mockInitializeAgent.mockResolvedValue({ ...mockAgent });
           mockCreateMemoryProcessor.mockImplementation(
-            jest.requireActual('@librechat/api').createMemoryProcessor,
+            jest.requireActual('@pico/api').createMemoryProcessor,
           );
           client = new AgentClient({ ...mockOptions, endpoint: EModelEndpoint.agents });
           client.conversationId = 'convo-123';
@@ -9788,7 +9786,7 @@ describe('AgentClient - titleConvo', () => {
       expect(result).toEqual({ withKeys: undefined, withoutKeys: undefined });
       expect(mockCreateMemoryProcessor).not.toHaveBeenCalled();
       expect(client.processMemory).toBeUndefined();
-      const { formatMemoryContext } = require('@librechat/api');
+      const { formatMemoryContext } = require('@pico/api');
       expect(formatMemoryContext(result.withoutKeys)).toBeUndefined();
     });
 
@@ -9817,7 +9815,7 @@ describe('AgentClient - titleConvo', () => {
     });
 
     it('should return undefined when loading memories fails without auto-processing', async () => {
-      const { logger } = require('@librechat/data-schemas');
+      const { logger } = require('@pico/data-schemas');
       const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => logger);
       mockReq.config.memory = {
         personalize: true,
@@ -11160,7 +11158,7 @@ describe('AgentClient - resumeCompletion content protection', () => {
     };
     const lateScopedContext = deferred();
     mockBuildAgentScopedContext.mockImplementationOnce((...args) =>
-      jest.requireActual('@librechat/api').buildAgentScopedContext(...args),
+      jest.requireActual('@pico/api').buildAgentScopedContext(...args),
     );
     mockBuildAgentScopedContext.mockImplementationOnce(() => lateScopedContext.promise);
     const context = makeContext(undefined);
@@ -11413,7 +11411,7 @@ describe('AgentClient - resumeCompletion content protection', () => {
   });
 
   it('does not log or persist provider error content while resuming', async () => {
-    const { logger } = require('@librechat/data-schemas');
+    const { logger } = require('@pico/data-schemas');
     const privateValue = 'PRIVATE-RESUME-PROVIDER-CONTENT';
     const errorSpy = jest.spyOn(logger, 'error').mockImplementation(() => logger);
     mockCreateRun.mockRejectedValue(
@@ -11447,8 +11445,8 @@ describe('AgentClient - resumeCompletion content protection', () => {
   });
 
   it('classifies a terminal resumed model failure and preserves redaction', async () => {
-    const { logger } = require('@librechat/data-schemas');
-    const { traceIdForMessage } = require('@librechat/api');
+    const { logger } = require('@pico/data-schemas');
+    const { traceIdForMessage } = require('@pico/api');
     const privateValue = 'PRIVATE-RESUMED-UPSTREAM-CONTENT';
     const providerError = Object.assign(new Error(), {
       code: 'PROVIDER_INTERNAL',

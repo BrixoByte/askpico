@@ -1,4 +1,4 @@
-import type { TModelSpec } from 'librechat-data-provider';
+import type { TModelSpec } from 'pico-data-provider';
 import { synthesizeToggleToolOptions } from './toggles';
 import { TOOL_SELECTION_WILDCARD } from './selection';
 

@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { Tokenizer as AiTokenizer } from 'ai-tokenizer';
 
 export type EncodingName = 'o200k_base' | 'claude';

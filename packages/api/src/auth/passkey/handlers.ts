@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { AuthenticationResponseJSON, RegistrationResponseJSON } from '@simplewebauthn/server';
-import type { PasskeyCreateData, PasskeyRecord, AppConfig } from '@librechat/data-schemas';
-import type { TPasskey } from 'librechat-data-provider';
+import type { PasskeyCreateData, PasskeyRecord, AppConfig } from '@pico/data-schemas';
+import type { TPasskey } from 'pico-data-provider';
 import type { Request, Response } from 'express';
 import type { AppConfigUserLike, GetAppConfigOptions } from '~/app/service';
 import type { PasskeyConfig, PasskeyChallengeStore } from '~/auth/passkey';

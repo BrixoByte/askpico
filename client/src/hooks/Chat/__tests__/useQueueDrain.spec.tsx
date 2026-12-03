@@ -1,17 +1,17 @@
 import React from 'react';
 import { RecoilRoot, type MutableSnapshot } from 'recoil';
+import { Constants, ReasoningEffort } from 'pico-data-provider';
 import { getDefaultStore, useAtomValue, useSetAtom } from 'jotai';
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { Constants, ReasoningEffort } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { revealedQueuedTurnFamily, resetSteerFamilies } from '@librechat/chat/react';
-import { useQueueDrain, isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
+import { revealedQueuedTurnFamily, resetSteerFamilies } from '@pico/chat/react';
+import { useQueueDrain, isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
 import {
   claimQueuedIntent,
   releaseQueuedIntent,
   acquireQueueSendLock,
   releaseQueueSendLock,
-} from '@librechat/chat';
+} from '@pico/chat';
 import {
   settledQueuedTurnReceiptsByConvoId,
   queuedMessagesByConvoId,
@@ -20,13 +20,8 @@ import {
   runEndByIndex,
   resetQueueFamilies,
   recoveryDispositionsFamily,
-} from '@librechat/chat/react';
-import type {
-  DrainAfterAbort,
-  RunEnd,
-  QueuedMessage,
-  SettledQueuedTurnReceipt,
-} from '@librechat/chat';
+} from '@pico/chat/react';
+import type { DrainAfterAbort, RunEnd, QueuedMessage, SettledQueuedTurnReceipt } from '@pico/chat';
 import { SteerHostTestProvider } from 'test/steerHost';
 
 const mockMarkFilesUsage = jest.fn();

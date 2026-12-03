@@ -2,9 +2,9 @@ const path = require('path');
 const sharp = require('sharp');
 const { v4 } = require('uuid');
 const { GoogleGenAI } = require('@google/genai');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const { tool } = require('@librechat/agents/langchain/tools');
-const { ContentTypes, EImageOutputType } = require('librechat-data-provider');
+const { ContentTypes, EImageOutputType } = require('pico-data-provider');
 const {
   geminiToolkit,
   loadServiceKey,
@@ -13,7 +13,7 @@ const {
   getBalanceConfig,
   getEnvProxyDispatcher,
   getTransactionsConfig,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { spendTokens, getFiles } = require('~/models');
 

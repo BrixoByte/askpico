@@ -20,8 +20,8 @@
  */
 const crypto = require('node:crypto');
 const mongoose = require('mongoose');
-const { createModels } = require('@librechat/data-schemas');
-const { Constants, ContentTypes, ErrorTypes, ViolationTypes } = require('librechat-data-provider');
+const { createModels } = require('@pico/data-schemas');
+const { Constants, ContentTypes, ErrorTypes, ViolationTypes } = require('pico-data-provider');
 const { askQuestion, silentExit } = require('./helpers');
 const connect = require('./connect');
 

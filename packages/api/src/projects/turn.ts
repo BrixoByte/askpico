@@ -1,5 +1,5 @@
-import type { TEndpointOption } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import type { TEndpointOption } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import type {
   AgentProjectContextRequest,
   ConversationSnapshot,

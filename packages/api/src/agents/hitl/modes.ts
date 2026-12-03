@@ -1,15 +1,15 @@
+import { isSensitiveEnvVar } from 'pico-data-provider';
 import { createToolPolicyHook } from '@librechat/agents';
-import { isSensitiveEnvVar } from 'librechat-data-provider';
-import { digestMCPAuthorityValue, logger } from '@librechat/data-schemas';
+import { digestMCPAuthorityValue, logger } from '@pico/data-schemas';
 import type {
   AgentToolOptions,
   ToolApprovalGrantStorage,
   ToolApprovalGrantScope,
   ToolApprovalGrantBinding,
   Agents,
-} from 'librechat-data-provider';
-import type { ToolApprovalAuthKind } from 'librechat-data-provider';
-import type { TToolApprovalPolicy } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { ToolApprovalAuthKind } from 'pico-data-provider';
+import type { TToolApprovalPolicy } from 'pico-data-provider';
 import type { HookCallback } from '@librechat/agents';
 import type { Run, IState } from '@librechat/agents';
 import type { ToolApprovalExecution } from '~/tools/approval';

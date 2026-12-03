@@ -1,9 +1,9 @@
 import React from 'react';
 import { Pin, PinOff } from 'lucide';
+import { MorphIcon } from '@pico/client';
 import { CheckCircle2 } from 'lucide-react';
-import { MorphIcon } from '@librechat/client';
 import { VisuallyHidden } from '@ariakit/react';
-import type { TModelSpec } from 'librechat-data-provider';
+import type { TModelSpec } from 'pico-data-provider';
 import { useFavorites, useLocalize, useIsActiveItem } from '~/hooks';
 import { useModelSelectorContext } from '../ModelSelectorContext';
 import { CustomMenuItem as MenuItem } from '../CustomMenu';

@@ -10,9 +10,9 @@ import {
   sideChatBesideAtom,
   sideChatRequestAtom,
   sideChatAvailableAtom,
-} from '@librechat/chat/react';
-import type { TConversation, TStartupConfig } from 'librechat-data-provider';
-import type { SideChat } from '@librechat/chat/react';
+} from '@pico/chat/react';
+import type { TConversation, TStartupConfig } from 'pico-data-provider';
+import type { SideChat } from '@pico/chat/react';
 import type { JotaiStore } from 'test/harness';
 import type { Artifact } from '~/common';
 import { prepareUndockedDocument } from '~/components/Artifacts/undockedWindow';
@@ -53,8 +53,8 @@ const mockStartAgentRunLabel = 'Start Agent Run';
  */
 const mockGetStartupConfig = jest.fn<Promise<Partial<TStartupConfig>>, []>();
 const unanswered = () => new Promise<Partial<TStartupConfig>>(() => undefined);
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -83,13 +83,11 @@ jest.mock('~/components/Artifacts/Artifacts', () => {
   };
 });
 
-jest.mock('@librechat/chat/components', () => {
+jest.mock('@pico/chat/components', () => {
   const { useParentSubagents } =
-    jest.requireActual<typeof import('@librechat/chat/react')>('@librechat/chat/react');
+    jest.requireActual<typeof import('@pico/chat/react')>('@pico/chat/react');
   return {
-    ...jest.requireActual<typeof import('@librechat/chat/components')>(
-      '@librechat/chat/components',
-    ),
+    ...jest.requireActual<typeof import('@pico/chat/components')>('@pico/chat/components'),
     loadSideChatPanel: () =>
       Promise.resolve({
         default: function MockSideChatPanel(props: typeof mockSideChatProps) {

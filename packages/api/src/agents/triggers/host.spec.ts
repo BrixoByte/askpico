@@ -1,5 +1,5 @@
-import { getRequestId, getTenantId, getUserId } from '@librechat/data-schemas';
-import { Constants, EModelEndpoint, ReasoningEffort } from 'librechat-data-provider';
+import { getRequestId, getTenantId, getUserId } from '@pico/data-schemas';
+import { Constants, EModelEndpoint, ReasoningEffort } from 'pico-data-provider';
 import type { AgentTriggerExecutionHostDeps, AgentTriggerFetch } from './host';
 import {
   AgentTriggerExecutionError,

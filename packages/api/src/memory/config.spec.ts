@@ -1,7 +1,7 @@
-import { logger } from '@librechat/data-schemas';
-import { DEFAULT_MEMORY_MAX_INPUT_TOKENS } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { DEFAULT_MEMORY_MAX_INPUT_TOKENS } from 'pico-data-provider';
 
-import type { TCustomConfig } from 'librechat-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 
 import { isMemoryAgentEnabled, isMemoryEnabled, loadMemoryConfig } from './config';
 

@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import * as Ariakit from '@ariakit/react';
+import { DropdownPopup } from '@pico/client';
 import { ArrowUpDown, Check } from 'lucide-react';
-import { DropdownPopup } from '@librechat/client';
 import type { MenuItemProps, RenderProp } from '~/common';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

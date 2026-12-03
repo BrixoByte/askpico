@@ -1,19 +1,19 @@
 import { useContext, useMemo } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Constants, MutationKeys, QueryKeys, dataService } from 'librechat-data-provider';
+import { Constants, MutationKeys, QueryKeys, dataService } from 'pico-data-provider';
 import {
   TaskContentScopeContext,
   ACTIVE_THREAD_REFRESH_MS,
   subagentThreadHasTaskEvidence,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import type {
   ParentSubagentIndex,
   ToolCallPartResponse,
   SubagentControlReceipt,
   SubagentControlResponse,
   SubagentThreadView,
-} from 'librechat-data-provider';
-import type { SubagentControlVariables, ToolContentQuery } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { SubagentControlVariables, ToolContentQuery } from '@pico/chat/react';
 import type { UseQueryOptions, QueryObserverResult } from '@tanstack/react-query';
 
 export { ACTIVE_THREAD_REFRESH_MS, subagentThreadHasTaskEvidence };

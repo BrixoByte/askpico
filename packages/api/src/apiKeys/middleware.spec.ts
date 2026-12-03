@@ -1,7 +1,7 @@
 import express from 'express';
 import request from 'supertest';
 import { Types } from 'mongoose';
-import { PermissionBits } from 'librechat-data-provider';
+import { PermissionBits } from 'pico-data-provider';
 import { createCheckAgentTriggerAccess, createCheckRemoteAgentAccess } from './middleware';
 
 describe('createCheckRemoteAgentAccess', () => {

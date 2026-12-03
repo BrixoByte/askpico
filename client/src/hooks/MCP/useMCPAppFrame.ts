@@ -1,5 +1,5 @@
 import { useRef, useMemo, useState, useEffect, useCallback } from 'react';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import type { AppToolResult } from '~/utils/mcpApps';
 import {
   getMCPSandboxUrl,

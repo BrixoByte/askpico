@@ -1,4 +1,4 @@
-import { isReservedTenantId, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { isReservedTenantId, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 
 /** Legacy persisted tenantless rows use missing, null or empty values. */
 export function responseTenantId(value: string | null | undefined): string | undefined {

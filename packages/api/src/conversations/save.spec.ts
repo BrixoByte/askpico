@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import { randomUUID } from 'crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels } from '@librechat/data-schemas';
-import type { ConversationMethods, MessageMethods } from '@librechat/data-schemas';
+import { createMethods, createModels } from '@pico/data-schemas';
+import type { ConversationMethods, MessageMethods } from '@pico/data-schemas';
 import type { AttachedCodeEnvironmentPolicySettings } from '~/agents/hitl/byom';
 import type { TurnConversationRequest } from './save';
 import {

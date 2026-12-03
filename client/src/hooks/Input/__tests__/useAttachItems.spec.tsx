@@ -8,8 +8,8 @@ import {
   PermissionTypes,
   EToolResources,
   EModelEndpoint,
-} from 'librechat-data-provider';
-import type { TConversation, EndpointFileConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { TConversation, EndpointFileConfig } from 'pico-data-provider';
 import type { TAuthContext } from '~/common';
 import { AuthContext } from '~/hooks/AuthContext';
 import { ephemeralAgentByConvoId } from '~/store';

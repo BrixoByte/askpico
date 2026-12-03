@@ -1,7 +1,7 @@
 import { Controller, useForm } from 'react-hook-form';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { GraphEdge } from 'librechat-data-provider';
 import type { UseFormReturn } from 'react-hook-form';
+import type { GraphEdge } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import type { AgentForm } from '~/common';
 import AgentHandoffs from '../AgentHandoffs';

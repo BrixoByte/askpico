@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
-import { FileContext } from 'librechat-data-provider';
-import type { TFile, TMessage } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
+import type { TFile, TMessage } from 'pico-data-provider';
 import type { Page } from '@playwright/test';
 import type { AgentDetail } from './agents.helpers';
 import { cleanupAgent, openAgentBuilder, uniqueAgentName } from './agents.helpers';

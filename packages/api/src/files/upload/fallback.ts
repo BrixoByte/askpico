@@ -1,10 +1,10 @@
-import { logger } from '@librechat/data-schemas';
-import { isNativelyReadableText, documentParserMimeTypes } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { isNativelyReadableText, documentParserMimeTypes } from 'pico-data-provider';
 import type {
   FiltersConfig,
   EndpointFileConfig,
   TDefaultLLMDeliveryPath,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ServerRequest } from '~/types';
 import {
   extractInspectableFileText,

@@ -1,6 +1,6 @@
 const express = require('express');
 const { nanoid } = require('nanoid');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   generateCheckAccess,
   getAgentActionWriteStatus,
@@ -11,7 +11,7 @@ const {
   ACTION_CREDENTIAL_REFRESH_MESSAGE,
   buildActionOAuthTokenDeleteQueries,
   blockFilteredActionProjection,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   Permissions,
   ResourceType,
@@ -21,7 +21,7 @@ const {
   removeNullishValues,
   validateActionDomain,
   validateAndParseOpenAPISpec,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   decryptMetadata,
   encryptMetadata,

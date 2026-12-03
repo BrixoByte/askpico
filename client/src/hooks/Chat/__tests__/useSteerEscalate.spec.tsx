@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
+import { useSteerEscalate } from '@pico/chat/react';
 import { getDefaultStore, useAtomValue } from 'jotai';
-import { useSteerEscalate } from '@librechat/chat/react';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import {
   escalatingSteerFamily,
@@ -9,8 +9,8 @@ import {
   activeGenerationProtocolVersionByConvoId,
   pendingSteersByConvoId,
   resetSteerFamilies,
-} from '@librechat/chat/react';
-import type { PendingSteer } from '@librechat/chat';
+} from '@pico/chat/react';
+import type { PendingSteer } from '@pico/chat';
 import { ChatSettingsContext, defaultChatSettings } from '~/Providers/ChatSettingsContext';
 import { SteerHostTestProvider } from 'test/steerHost';
 
@@ -18,7 +18,7 @@ const mockArmMutateAsync = jest.fn();
 const mockShowToast = jest.fn();
 let steerArmConfirmationTimeoutMs: number | undefined;
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

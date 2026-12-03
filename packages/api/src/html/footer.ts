@@ -1,4 +1,4 @@
-import { hasConfiguredFooter } from 'librechat-data-provider';
+import { hasConfiguredFooter } from 'pico-data-provider';
 import { injectBootstrapConfig } from './bootstrap';
 
 const CONFIGURED_FOOTER_SENTINEL = 'data-librechat-configured-footer="true"';

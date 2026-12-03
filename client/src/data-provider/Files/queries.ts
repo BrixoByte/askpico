@@ -1,8 +1,8 @@
 import { useRecoilValue } from 'recoil';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { FileSources, QueryKeys, DynamicQueryKeys, dataService } from 'librechat-data-provider';
+import { FileSources, QueryKeys, DynamicQueryKeys, dataService } from 'pico-data-provider';
 import type { QueryObserverResult, UseQueryOptions } from '@tanstack/react-query';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import {
   addFileToCache,
   getDownloadFilename,

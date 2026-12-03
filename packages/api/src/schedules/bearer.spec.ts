@@ -1,13 +1,13 @@
 import { Keyv } from 'keyv';
-import { AgentCapabilities, Permissions, PermissionTypes } from 'librechat-data-provider';
+import { AgentCapabilities, Permissions, PermissionTypes } from 'pico-data-provider';
 import type {
   ScheduleMCPConsentStorage,
   ScheduleConsentSnapshot,
   IUser,
   IRole,
   AppConfig,
-} from '@librechat/data-schemas';
-import type { ScheduledMCPIdentity, ScheduledMCPTarget } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ScheduledMCPIdentity, ScheduledMCPTarget } from 'pico-data-provider';
 import type {
   ScheduledMCPBearerResult,
   ScheduledMCPResourceBearerResolver,

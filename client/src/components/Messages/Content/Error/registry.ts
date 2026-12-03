@@ -1,4 +1,4 @@
-import { ErrorTypes, ViolationTypes } from 'librechat-data-provider';
+import { ErrorTypes, ViolationTypes } from 'pico-data-provider';
 import type { ComponentType } from 'react';
 import type { ErrorRendererProps } from './parts';
 import type { TranslationKeys } from '~/hooks';

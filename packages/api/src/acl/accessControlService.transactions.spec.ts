@@ -1,14 +1,14 @@
 import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
 import { MongoMemoryServer, MongoMemoryReplSet } from 'mongodb-memory-server';
-import { ResourceType, AccessRoleIds, PrincipalType } from 'librechat-data-provider';
+import { ResourceType, AccessRoleIds, PrincipalType } from 'pico-data-provider';
 import {
   createModels,
   createMethods,
   supportsTransactions,
   tenantStorage,
   RoleBits,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import { AccessControlService } from './accessControlService';
 
 const backends = ['standalone', 'replica', ...(process.env.FERRETDB_URI ? ['ferret'] : [])];

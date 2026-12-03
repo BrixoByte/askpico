@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { PullRequestProvider } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { PullRequestProvider } from 'pico-data-provider';
 import type { PullRequestErrorCode } from './types';
 
 /** Provider responses cannot prove whether a comparison failed due to access or missing commits. */

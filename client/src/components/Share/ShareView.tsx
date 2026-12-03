@@ -1,12 +1,12 @@
 import { memo, useState, useCallback, useContext } from 'react';
 import Cookies from 'js-cookie';
 import { useAtom, useStore } from 'jotai';
-import { buildTree } from 'librechat-data-provider';
+import { buildTree } from 'pico-data-provider';
+import { activeSubagentPanel } from '@pico/chat/react';
 import { useRecoilState, useRecoilValue } from 'recoil';
 import { useParams, useNavigate } from 'react-router-dom';
-import { activeSubagentPanel } from '@librechat/chat/react';
-import { SharedSubagentActivityDialog } from '@librechat/chat/components';
-import { useGetSharedMessages } from 'librechat-data-provider/react-query';
+import { SharedSubagentActivityDialog } from '@pico/chat/components';
+import { useGetSharedMessages } from 'pico-data-provider/react-query';
 import { CalendarDays, ExternalLink, RefreshCw, Settings, MessageSquarePlus } from 'lucide-react';
 import {
   Spinner,
@@ -21,7 +21,7 @@ import {
   OGDialogTrigger,
   TooltipAnchor,
   useToastContext,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   CodeHighlightThrottleContext,
   normalizeCodeHighlightThrottleMs,

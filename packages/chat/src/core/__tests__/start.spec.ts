@@ -1,4 +1,4 @@
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import {
   getReconnectDelay,
   waitForRetryDelay,

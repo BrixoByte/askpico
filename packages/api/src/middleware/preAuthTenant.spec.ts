@@ -1,9 +1,9 @@
-import { getTenantId, getUserId, getRequestId, logger } from '@librechat/data-schemas';
+import { getTenantId, getUserId, getRequestId, logger } from '@pico/data-schemas';
 import type { Request, Response, NextFunction } from 'express';
 import { preAuthTenantMiddleware } from './preAuthTenant';
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     warn: jest.fn(),
     error: jest.fn(),

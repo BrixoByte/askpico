@@ -4,7 +4,7 @@ import type {
   TTraceContent,
   TTraceToolCall,
   TTraceMessageRole,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 /** Shares of the content budget: the system message may not crowd out the turns the call answered. */
 const SYSTEM_SHARE = 0.25;

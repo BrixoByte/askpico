@@ -1,5 +1,5 @@
 const express = require('express');
-const { setOAuthSession, preAuthTenantMiddleware } = require('@librechat/api');
+const { setOAuthSession, preAuthTenantMiddleware } = require('@pico/api');
 const { requireJwtAuth, requireSameOrigin } = require('~/server/middleware');
 const { markOAuthNavigation } = require('~/server/middleware/oauthNavigation');
 const { loginLimiter } = require('~/server/middleware/limiters');

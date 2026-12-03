@@ -1,7 +1,7 @@
 import { createContext, useEffect, useMemo } from 'react';
-import { QueryKeys, dataService } from 'librechat-data-provider';
+import { QueryKeys, dataService } from 'pico-data-provider';
 import { QueryClient, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 
 export const OwnerQueryContext = createContext<QueryClient | undefined>(undefined);
 const clients = new WeakMap<QueryClient, QueryClient>();

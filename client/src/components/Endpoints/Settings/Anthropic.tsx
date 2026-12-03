@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
-import { presetSettings, getSettingsKeys, applyModelAwareDefaults } from 'librechat-data-provider';
-import type { SettingDefinition } from 'librechat-data-provider';
+import { presetSettings, getSettingsKeys, applyModelAwareDefaults } from 'pico-data-provider';
+import type { SettingDefinition } from 'pico-data-provider';
 import type { TModelSelectProps } from '~/common';
 import { componentMapping } from '~/components/SidePanel/Parameters/components';
 

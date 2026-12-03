@@ -1,6 +1,6 @@
 import React, { useMemo, useCallback } from 'react';
 import { Feather } from 'lucide-react';
-import { Sparkles, ProviderIcon } from '@librechat/client';
+import { Sparkles, ProviderIcon } from '@pico/client';
 import {
   Permissions,
   alternateName,
@@ -8,14 +8,14 @@ import {
   PermissionTypes,
   getEndpointField,
   getConfigDefaults,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TEndpointsConfig,
   TAssistantsMap,
   TStartupConfig,
   Assistant,
   Agent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AgentCatalogQueryResult } from '~/data-provider/Agents/queries';
 import type { ProviderIconResolution } from './useProviderIcon';
 import type { Endpoint } from '~/common';

@@ -1,5 +1,5 @@
-import { megabyte, fileConfig as defaultFileConfig } from 'librechat-data-provider';
-import type { EndpointFileConfig, FileConfig } from 'librechat-data-provider';
+import { megabyte, fileConfig as defaultFileConfig } from 'pico-data-provider';
+import type { EndpointFileConfig, FileConfig } from 'pico-data-provider';
 import type { ExtendedFile } from '~/common';
 import { validateFiles, validateFileSizes, partitionUploads } from '../files';
 

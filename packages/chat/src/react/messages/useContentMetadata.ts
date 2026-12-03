@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { TMessage } from 'librechat-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import { hasParallelLanes } from '../../core';
 
 export type ContentMetadataResult = {

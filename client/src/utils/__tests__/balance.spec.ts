@@ -1,4 +1,4 @@
-import type { TBalanceResponse } from 'librechat-data-provider';
+import type { TBalanceResponse } from 'pico-data-provider';
 import { summarizeBalance, formatBalanceAmount, formatTimeUntil } from '../balance';
 
 const refilling = (over: Partial<TBalanceResponse> = {}): TBalanceResponse => ({

@@ -1,8 +1,8 @@
 import { useRef, useEffect, useReducer } from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
 import type { Query, QueryClient, InfiniteData } from '@tanstack/react-query';
-import type { TConversation } from 'librechat-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import type { ConversationCursorData, PinnedConversationsData } from '~/utils/convos';
 import type { ConvoCandidate } from '~/utils';
 import {

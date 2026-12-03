@@ -126,7 +126,7 @@ jest.mock('../hooks', () => {
   };
 });
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual('react');
   const passthrough =
     (tag: string) =>

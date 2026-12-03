@@ -3,16 +3,16 @@ import { useAtomValue } from 'jotai';
 import { useRecoilValue } from 'recoil';
 import { useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
-import { Constants } from 'librechat-data-provider';
-import { ChatScreen, QueuedTurnPortalProvider } from '@librechat/chat/components';
+import { Constants } from 'pico-data-provider';
+import { ChatScreen, QueuedTurnPortalProvider } from '@pico/chat/components';
 import {
   submissionByIndex,
   ChatSessionProvider,
   useScrollbarGutterSeed,
   ComposerRestoreProvider,
   pendingApprovalActionFamily,
-} from '@librechat/chat/react';
-import type { TChatProject, TMessage } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TChatProject, TMessage } from 'pico-data-provider';
 import type { ChatFormValues } from '~/common';
 import { AddedChatContext, ChatFormProvider, useChatContext, useFileMapContext } from '~/Providers';
 import { AssistantsMapContext, useAssistantsMapContext } from '~/Providers/AssistantsMapContext';

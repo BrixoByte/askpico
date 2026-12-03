@@ -7,7 +7,7 @@ import {
   mergeFileConfig,
   EModelEndpoint,
   getEndpointFileConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ExtendedFile } from '~/common';
 import { setFileSearchChoice, clearFileSearchChoices } from '~/utils/choices';
 
@@ -104,7 +104,7 @@ jest.mock('~/Providers/ChatContext', () => ({
   })),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: jest.fn(() => ({
     showToast: mockShowToast,
   })),

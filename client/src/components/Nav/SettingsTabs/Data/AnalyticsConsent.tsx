@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { useAtom } from 'jotai';
-import { Switch } from '@librechat/client';
+import { Switch } from '@pico/client';
 import { analyticsConsentAtom } from '~/store/analytics';
 import { useLocalize } from '~/hooks';
 

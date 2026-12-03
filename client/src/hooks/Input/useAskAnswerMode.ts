@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useAtom } from 'jotai';
-import {
-  ASK_USER_DECLINED_ANSWER,
-  findLiveAskUserQuestion,
-  splitOtherOption,
-} from '@librechat/chat';
+import { ASK_USER_DECLINED_ANSWER, findLiveAskUserQuestion, splitOtherOption } from '@pico/chat';
 import {
   expandedAskActionsAtom,
   askAnswerSelectionAtom,
@@ -12,7 +8,7 @@ import {
   askAnswerTextAtom,
   releasedComposerTextAtom,
   useAskAnswerHost,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   useAskSubmitStatus,
   useResumeSubmit,

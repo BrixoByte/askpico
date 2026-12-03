@@ -205,7 +205,7 @@ export default [
     },
   },
   // @shadcn/lint: design-system enforcement for the two client surfaces. The linter treats
-  // `@librechat/client` — plus the app-local `~/components/ui` re-exports — as the design
+  // `@pico/client` — plus the app-local `~/components/ui` re-exports — as the design
   // system, reads each primitive's cva variants, and reports a className that overrides what
   // the primitive owns, naming the variants and sizes to use instead. The tree's existing
   // violations are recorded in eslint-suppressions.json, so these rules gate new and edited
@@ -222,7 +222,7 @@ export default [
     plugins: { shadcn, design },
     settings: {
       shadcn: {
-        ui: '@librechat/client',
+        ui: '@pico/client',
         componentImports: ['^~/components/ui(/|$)'],
         note: 'See CLAUDE.md, "Theming and styling".',
       },
@@ -299,7 +299,7 @@ export default [
         'error',
         {
           primitives: ['Button', 'IconButton', 'Input', 'Textarea', 'Checkbox', 'Switch'],
-          sources: ['@librechat/client'],
+          sources: ['@pico/client'],
         },
       ],
       // Now answerable: the rule asks the installed Tailwind whether a class generates CSS, and
@@ -359,7 +359,7 @@ export default [
             'hover-button-active',
             'open',
             'split-parent',
-            // Message-text markers the app's stylesheet paints; a @librechat/chat source cannot see
+            // Message-text markers the app's stylesheet paints; a @pico/chat source cannot see
             // that stylesheet, so its lint has no Tailwind entry that declares them.
             'markdown',
             'prose',
@@ -679,7 +679,7 @@ export default [
     rules: {
       'chat/boundary': [
         'error',
-        { sourceRoot: path.join(__dirname, 'packages/chat/src'), packageName: '@librechat/chat' },
+        { sourceRoot: path.join(__dirname, 'packages/chat/src'), packageName: '@pico/chat' },
       ],
       // The code moving in from `client/src` keeps the app's convention for intentionally unused names.
       '@typescript-eslint/no-unused-vars': [
@@ -717,7 +717,7 @@ export default [
         {
           selector: 'JSXElement, JSXFragment',
           message:
-            'The @librechat/chat core has no UI dependency; JSX compiles to react/jsx-runtime.',
+            'The @pico/chat core has no UI dependency; JSX compiles to react/jsx-runtime.',
         },
       ],
     },

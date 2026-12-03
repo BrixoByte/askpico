@@ -1,5 +1,5 @@
 import { randomUUID } from 'crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { GenerationJobManagerClass } from '~/stream';
 import { AgentExecutionAdmissionError, AgentExecutionEnrollment } from '~/agents/remote/lifecycle';
 import { GenerationAdmissionDeniedError, GenerationAdmissionUnavailableError } from '~/stream';

@@ -1,6 +1,6 @@
-import { CONVERSATION_TITLE_OWNERSHIP_VERSION } from 'librechat-data-provider';
-import type { AppConfig, ConversationMethods } from '@librechat/data-schemas';
-import type { TStartupConfig } from 'librechat-data-provider';
+import { CONVERSATION_TITLE_OWNERSHIP_VERSION } from 'pico-data-provider';
+import type { AppConfig, ConversationMethods } from '@pico/data-schemas';
+import type { TStartupConfig } from 'pico-data-provider';
 import type { Response } from 'express';
 import { extractConversationTitleContent } from '~/protection/adapters/submissions';
 import { contentFilterBlockResponse } from '~/middleware/contentFilter';

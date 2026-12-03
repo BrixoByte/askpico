@@ -1,4 +1,4 @@
-import { EModelEndpoint, parseEphemeralAgentId } from 'librechat-data-provider';
+import { EModelEndpoint, parseEphemeralAgentId } from 'pico-data-provider';
 import type { LoadAgentDeps } from './load';
 import { loadEphemeralAgent } from './load';
 import { resolveSender } from './sender';

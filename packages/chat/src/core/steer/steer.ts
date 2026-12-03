@@ -1,10 +1,10 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
 import type {
   TMessage,
   TPendingSteer,
   TSteerAppliedEvent,
   TMessageContentParts,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { PendingSteer, QueuedMessage, QueuedMessageOrigin } from './types';
 
 type SteerPart = Extract<TMessageContentParts, { type: ContentTypes.STEER }>;

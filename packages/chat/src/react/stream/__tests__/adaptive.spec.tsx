@@ -3,8 +3,8 @@
  */
 import React from 'react';
 import { renderHook } from '@testing-library/react';
-import { EModelEndpoint } from 'librechat-data-provider';
-import type { TSubmission } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { StreamHost } from '../host';
 import { createEventServices } from '../__fixtures__/events';
 import { StreamHostProvider } from '../host';

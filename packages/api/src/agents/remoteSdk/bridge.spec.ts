@@ -5,8 +5,8 @@ import WebSocket, { WebSocketServer } from 'ws';
 import { tool } from '@librechat/agents/langchain/tools';
 import { ChatGenerationChunk } from '@langchain/core/outputs';
 import { ensureHandler } from '@langchain/core/callbacks/manager';
+import { agentsEndpointSchema, FileSources } from 'pico-data-provider';
 import { FakeChatModel as TestModel } from '@langchain/core/utils/testing';
-import { agentsEndpointSchema, FileSources } from 'librechat-data-provider';
 import { HumanMessage, AIMessageChunk } from '@librechat/agents/langchain/messages';
 import {
   createHostProviderTextService,
@@ -20,8 +20,8 @@ import {
   MemorySaver,
   HookRegistry,
 } from '@librechat/agents';
-import type { IUser } from '@librechat/data-schemas';
 import type { RunConfig } from '@librechat/agents';
+import type { IUser } from '@pico/data-schemas';
 import type { AddressInfo } from 'node:net';
 import type { Request } from 'express';
 import type { InitialModelBoundAdmissionCallback } from '../../middleware/modelBoundContent';

@@ -1,5 +1,5 @@
 import { createStore } from 'jotai';
-import type { TTokenUsageEvent } from 'librechat-data-provider';
+import type { TTokenUsageEvent } from 'pico-data-provider';
 import type { UsageSubmissionLike } from '../events';
 import { pendingUsageFamily, liveTokensFamily, activeUsageResponseIdFamily } from '../../../usage';
 import { createUsageCounters, createUsageHandlers } from '../handlers';

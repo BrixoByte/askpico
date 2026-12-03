@@ -1,5 +1,5 @@
-const { FileSources } = require('librechat-data-provider');
-const { getBalanceConfig, provisionSocialUser } = require('@librechat/api');
+const { FileSources } = require('pico-data-provider');
+const { getBalanceConfig, provisionSocialUser } = require('@pico/api');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { resizeAvatar } = require('~/server/services/Files/images/avatar');
 const { getAppConfig } = require('~/server/services/Config');

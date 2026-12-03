@@ -1,7 +1,7 @@
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { TSkillSummary } from 'librechat-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 import SkillsDialog from '../SkillsDialog';
 
 const mockFetchNextPage = jest.fn();
@@ -85,7 +85,7 @@ jest.mock('../MarketplaceCatalog', () => ({
   ),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({ children, ...props }: React.ComponentProps<'button'>) => (
     <button type="button" {...props}>
       {children}

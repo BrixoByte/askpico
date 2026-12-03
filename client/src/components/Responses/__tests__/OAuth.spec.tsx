@@ -1,7 +1,7 @@
 import React from 'react';
-import { request } from 'librechat-data-provider';
+import { request } from 'pico-data-provider';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { ResponseReviewView } from 'librechat-data-provider';
+import type { ResponseReviewView } from 'pico-data-provider';
 import OAuth from '../OAuth';
 
 jest.mock('~/hooks', () => ({ useLocalize: () => (key: string) => key }));

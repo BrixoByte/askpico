@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { atomFamily } from 'jotai/utils';
 import { atom, useAtomValue, useStore } from 'jotai';
 import type { Atom, WritableAtom, createStore } from 'jotai';
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import type { SetStateAction } from 'react';
 
 /** Pane index a generation runs in: `0` for the main chat, `1` for the added one. */

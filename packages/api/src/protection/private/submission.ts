@@ -1,6 +1,6 @@
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { RequestHandler, Request, Response } from 'express';
-import type { MessageMethods } from '@librechat/data-schemas';
+import type { MessageMethods } from '@pico/data-schemas';
 import type { PrivateTextCipher } from './crypto';
 import { ContentFilterError, isContentFilterError } from '../../middleware/contentFilter';
 import { createPiiTextTransformer } from '../transform';

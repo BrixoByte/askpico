@@ -1,4 +1,4 @@
-import { useLocalize } from '@librechat/client';
+import { useLocalize } from '@pico/client';
 
 export default function RemoveFile({
   onRemove,

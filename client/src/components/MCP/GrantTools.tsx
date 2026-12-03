@@ -1,11 +1,11 @@
 import { useId, useState } from 'react';
-import { Label, Button, Checkbox } from '@librechat/client';
-import { Tools, Constants, AgentCapabilities, normalizeServerName } from 'librechat-data-provider';
+import { Label, Button, Checkbox } from '@pico/client';
+import { Tools, Constants, AgentCapabilities, normalizeServerName } from 'pico-data-provider';
 import type {
   ScheduledMCPTarget,
   ScheduleMCPConsentView,
   ConfirmScheduleMCPConsent,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 import { useLocalize } from '~/hooks';
 

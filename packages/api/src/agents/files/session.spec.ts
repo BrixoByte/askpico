@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
-import { FileContext, FileSources } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
 import type { SubagentExecutionContext } from '@librechat/agents';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { RunArtifactDescriptor } from '~/files/code/publication';
 import type { RunFileSessionDeps } from './session';
 import type { ServerRequest } from '~/types';

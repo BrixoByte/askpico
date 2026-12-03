@@ -5,7 +5,7 @@ import {
   CacheKeys,
   AUTH_USER_DOC_BY_ID_PREFIX,
   AUTH_USER_DOC_MAX_AGE_MS,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type * as t from '~/types';
 import { createToolApprovalGrantModel } from '~/models/toolApprovalGrant';
 import { createUserMethods, USER_DELETION_FENCE_STALE_MS } from './user';

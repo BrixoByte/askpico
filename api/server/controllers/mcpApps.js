@@ -1,12 +1,12 @@
 const fs = require('fs');
 const path = require('path');
-const { logger, getTenantId } = require('@librechat/data-schemas');
-const { CacheKeys, resolveMCPAppCspLimits } = require('librechat-data-provider');
+const { logger, getTenantId } = require('@pico/data-schemas');
+const { CacheKeys, resolveMCPAppCspLimits } = require('pico-data-provider');
 const {
   createAuthIdentityContext,
   createMCPAppsController,
   prepareMCPAuthorizationMutation,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getMCPManager, getFlowStateManager, getMCPServersRegistry } = require('~/config');
 const { getAppConfig, invalidateCachedTools } = require('~/server/services/Config');
 const { createOpenIDSessionTokenProvider } = require('~/server/services/OpenIDSessionRefresh');

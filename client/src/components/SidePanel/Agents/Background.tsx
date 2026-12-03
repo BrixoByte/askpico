@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { normalizeActionToolName } from 'librechat-data-provider';
+import { normalizeActionToolName } from 'pico-data-provider';
 import {
   Switch,
   HoverCard,
@@ -8,7 +8,7 @@ import {
   HoverCardContent,
   HoverCardTrigger,
   CircleHelpIcon,
-} from '@librechat/client';
+} from '@pico/client';
 import type { TranslationKeys } from '~/hooks/useLocalize';
 import type { AgentForm } from '~/common';
 import { useAgentCapabilities, useGetAgentsConfig, useLocalize } from '~/hooks';

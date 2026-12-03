@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import copy from 'copy-to-clipboard';
 import { Download } from 'lucide-react';
-import { CopyButton } from '@librechat/chat/components';
+import { CopyButton } from '@pico/chat/components';
 import {
   Button,
   Shimmer,
@@ -9,15 +9,15 @@ import {
   OGDialogContent,
   OGDialogTitle,
   OGDialogDescription,
-} from '@librechat/client';
+} from '@pico/client';
 import {
   getFileExtension,
   getPreviewKind,
   isExtractedTextPreviewLoading,
   shouldUseExtractedTextPreview,
   shouldUseSharedFileDownload,
-} from '@librechat/chat';
-import type { TFile } from 'librechat-data-provider';
+} from '@pico/chat';
+import type { TFile } from 'pico-data-provider';
 import {
   useFilePreview,
   useFilePreviewBlob,

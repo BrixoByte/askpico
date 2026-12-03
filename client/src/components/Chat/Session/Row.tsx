@@ -1,8 +1,8 @@
 import { memo, useId, useState } from 'react';
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import { ArrowUpRight, ChevronDown, Square } from 'lucide-react';
-import { Spinner, IconButton, TooltipAnchor } from '@librechat/client';
-import type { Agent, TMessage } from 'librechat-data-provider';
+import { Spinner, IconButton, TooltipAnchor } from '@pico/client';
+import type { Agent, TMessage } from 'pico-data-provider';
 import type { TaskRow } from '../BackgroundTasks/rows';
 import {
   STATUS_KEYS,

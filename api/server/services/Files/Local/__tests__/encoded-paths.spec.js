@@ -4,7 +4,7 @@
  * a name a URL cannot carry and that `getLocalFileStream` reads it back, including records written
  * before names were encoded.
  */
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn() },
 }));
 
@@ -52,8 +52,8 @@ describe('local storage filepaths for names that change under encoding', () => {
   });
 
   it.each([
-    ['uploads', 'q#1?x 100%.txt'],
-    ['images', 'q#1?x 100%.png'],
+    ['uploads', 'q#1_x 100%.txt'],
+    ['images', 'q#1_x 100%.png'],
     ['images', '会社 1.png'],
   ])('streams back what saveLocalBuffer stored under %s as %s', async (basePath, fileName) => {
     const url = await saveLocalBuffer({

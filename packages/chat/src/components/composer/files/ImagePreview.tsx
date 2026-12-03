@@ -1,8 +1,8 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Maximize2, X } from 'lucide-react';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
+import { cn, Button, useLocalize } from '@pico/client';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
-import { cn, Button, useLocalize } from '@librechat/client';
 import ProgressCircle from './ProgressCircle';
 import SourceIcon from './SourceIcon';
 

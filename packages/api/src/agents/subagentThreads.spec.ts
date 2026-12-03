@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { randomUUID } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { Constants, EModelEndpoint, ContentTypes } from 'librechat-data-provider';
+import { Constants, EModelEndpoint, ContentTypes } from 'pico-data-provider';
 import { InMemorySubagentTaskStore, SubagentResolutionError } from '@librechat/agents';
 import { AIMessage, HumanMessage, ToolMessage } from '@librechat/agents/langchain/messages';
 import {
@@ -11,7 +11,7 @@ import {
   getUserId,
   logger,
   tenantStorage,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type {
   SubagentTaskClaim,
   SubagentTaskControlCommand,
@@ -22,7 +22,7 @@ import type {
   SubagentTaskStartResult,
   SubagentUpdateEvent,
 } from '@librechat/agents';
-import type { AllMethods, IConversation, IMessage } from '@librechat/data-schemas';
+import type { AllMethods, IConversation, IMessage } from '@pico/data-schemas';
 import type { BaseMessage } from '@librechat/agents/langchain/messages';
 import type {
   SubagentTaskControlHandler,

@@ -1,4 +1,4 @@
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     warn: jest.fn(),
   },
@@ -6,8 +6,8 @@ jest.mock('@librechat/data-schemas', () => ({
   decryptV2: jest.fn(async (value) => value.replace(/^encrypted:/, '')),
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   createOpenIDRefreshIdentityTuple: ({ user, requestUser }) => {
     const subject = user?.openidId || user?.id || requestUser?.openidId || requestUser?.id;
     if (!subject) {
@@ -34,7 +34,7 @@ jest.mock('~/models', () => ({
   releaseOpenIDRefreshFlightDelivery: jest.fn(),
 }));
 
-const { encryptV2, decryptV2 } = require('@librechat/data-schemas');
+const { encryptV2, decryptV2 } = require('@pico/data-schemas');
 const db = require('~/models');
 const {
   acquireOpenIDRefreshFlight,

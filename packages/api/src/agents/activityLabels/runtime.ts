@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import { Constants } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Constants } from 'pico-data-provider';
 import { initializeModel } from '@librechat/agents';
 import type { ClientOptions, HookCallback, HookInputByEvent, Providers } from '@librechat/agents';
 

@@ -2,9 +2,9 @@ import {
   EModelEndpoint,
   mapModelToAzureConfig,
   responsesPreferredOpenAIModels,
-} from 'librechat-data-provider';
-import type { ResponsesApiRouting } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { ResponsesApiRouting } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { getOpenAIEndpointParameters } from '../openai/parameters';
 import { getBuiltInBaseURL } from '../openai/initialize';
 import { getAzureCredentials } from '~/utils/azure';

@@ -1,11 +1,11 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { Constants, ContentTypes, Tools } from 'librechat-data-provider';
+import { Constants, ContentTypes, Tools } from 'pico-data-provider';
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
-import { setDefaultMessagesHost, useStreamedAttachments } from '@librechat/chat/react';
-import { useAttachments, FOLD_GLYPH_CLASS, litFoldPath } from '@librechat/chat/components';
-import type { EventSubmission, TAttachment, TMessageContentParts } from 'librechat-data-provider';
-import type { MessagesHost } from '@librechat/chat/react';
+import { setDefaultMessagesHost, useStreamedAttachments } from '@pico/chat/react';
+import { useAttachments, FOLD_GLYPH_CLASS, litFoldPath } from '@pico/chat/components';
+import type { EventSubmission, TAttachment, TMessageContentParts } from 'pico-data-provider';
+import type { MessagesHost } from '@pico/chat/react';
 import type { MCPAppResourceOccurrence } from '~/utils/mcpApps';
 import useAttachmentHandler from '~/hooks/SSE/useAttachmentHandler';
 import { ParallelColumns } from '../ParallelContent';
@@ -36,16 +36,16 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: (isExpanded: boolean) => ({
     style: { display: 'grid', gridTemplateRows: isExpanded ? '1fr' : '0fr' },
     ref: { current: null },
   }),
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (initial: number) => (initial >= 1 ? 1 : initial),
   scheduleMessageContentLayoutReconcile: jest.fn(() => jest.fn()),
 }));
@@ -141,8 +141,8 @@ jest.mock('lucide-react', () => ({
   Users: () => <span>{'users'}</span>,
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useMediaQuery: () => false,
   useLocalize: () => (key: string) => key,
   Button: ({
@@ -160,11 +160,9 @@ jest.mock('../Parts', () => ({
     <div data-testid="streaming-thought-peek">{text}</div>
   ),
   AttachmentGroup: ({ attachments: source }: { attachments?: TAttachment[] }) => {
-    const { useVisibleAttachments } = jest.requireActual<
-      typeof import('@librechat/chat/components')
-    >('@librechat/chat/components');
-    const { Tools } =
-      jest.requireActual<typeof import('librechat-data-provider')>('librechat-data-provider');
+    const { useVisibleAttachments } =
+      jest.requireActual<typeof import('@pico/chat/components')>('@pico/chat/components');
+    const { Tools } = jest.requireActual<typeof import('pico-data-provider')>('pico-data-provider');
     const attachments = useVisibleAttachments(source)?.filter(
       (file) => file.type !== Tools.ui_resources,
     );
@@ -262,8 +260,8 @@ jest.mock('../Image', () => ({
   default: () => <div data-testid="image" />,
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   Container: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
 }));
 jest.mock('../SiblingHeader', () => ({

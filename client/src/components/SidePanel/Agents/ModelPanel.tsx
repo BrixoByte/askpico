@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { RotateCcw } from 'lucide-react';
-import { Alert, Button, ControlCombobox } from '@librechat/client';
+import { Alert, Button, ControlCombobox } from '@pico/client';
 import { useFormContext, useWatch, Controller } from 'react-hook-form';
 import {
   Permissions,
@@ -8,8 +8,8 @@ import {
   PermissionTypes,
   LocalStorageKeys,
   resolveModelCatalogKey,
-} from 'librechat-data-provider';
-import type * as t from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type * as t from 'pico-data-provider';
 import type { AgentForm, AgentModelPanelProps, StringOption } from '~/common';
 import { pruneAgentModelParameters, resolveAgentParameterSettings } from './parameters';
 import { groupParameters, hasControl } from '~/components/SidePanel/Parameters/groups';

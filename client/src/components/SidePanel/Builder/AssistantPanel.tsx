@@ -1,5 +1,5 @@
 import { useId, useState, useMemo, useEffect } from 'react';
-import { Spinner, Dropdown, useToastContext } from '@librechat/client';
+import { Spinner, Dropdown, useToastContext } from '@pico/client';
 import { useForm, FormProvider, Controller, useWatch } from 'react-hook-form';
 import {
   Tools,
@@ -8,8 +8,8 @@ import {
   ImageVisionTool,
   LocalStorageKeys,
   defaultAssistantFormValues,
-} from 'librechat-data-provider';
-import type { FunctionTool, TConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FunctionTool, TConfig } from 'pico-data-provider';
 import type { AssistantForm, AssistantPanelProps, LastSelectedModels } from '~/common';
 import {
   useCreateAssistantMutation,

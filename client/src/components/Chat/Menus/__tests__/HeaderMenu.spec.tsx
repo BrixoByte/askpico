@@ -76,7 +76,7 @@ jest.mock('@ariakit/react', () => ({
  * *instead of* an item, and `show: false` entries are dropped. A looser mock
  * hides the bug where a flag on an actionable item silently deletes it.
  */
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({ children, ...props }: React.ComponentProps<'button'>) => (
     <button {...props}>{children}</button>
   ),

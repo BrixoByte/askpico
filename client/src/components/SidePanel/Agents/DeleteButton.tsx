@@ -1,7 +1,7 @@
 import { memo } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { resolveStatefulCodeEnvironment } from 'librechat-data-provider';
+import { resolveStatefulCodeEnvironment } from 'pico-data-provider';
 import {
   Label,
   Button,
@@ -11,8 +11,8 @@ import {
   OGDialogTrigger,
   TooltipAnchor,
   OGDialogTemplate,
-} from '@librechat/client';
-import type { Agent, AgentCreateParams } from 'librechat-data-provider';
+} from '@pico/client';
+import type { Agent, AgentCreateParams } from 'pico-data-provider';
 import type { UseMutationResult } from '@tanstack/react-query';
 import { useAuthContext, useGetAgentsConfig, useLocalize } from '~/hooks';
 import { logger, getDefaultAgentFormValues } from '~/utils';

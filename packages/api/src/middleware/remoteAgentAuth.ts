@@ -1,8 +1,8 @@
-import { SystemRoles } from 'librechat-data-provider';
-import { getTenantId, logger, tenantStorage } from '@librechat/data-schemas';
-import type { AppConfig, IUser, RoleMethods, UserMethods } from '@librechat/data-schemas';
+import { SystemRoles } from 'pico-data-provider';
+import { getTenantId, logger, tenantStorage } from '@pico/data-schemas';
+import type { AppConfig, IUser, RoleMethods, UserMethods } from '@pico/data-schemas';
 import type { RequestHandler, Request, Response, NextFunction } from 'express';
-import type { TAgentsEndpoint } from 'librechat-data-provider';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 import type { JwtPayload } from 'jsonwebtoken';
 import type { GetAppConfigOptions } from '../app/service';
 import type { RecordAuditEntry } from '~/admin/audit';

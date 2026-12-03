@@ -1,7 +1,7 @@
 import axios from 'axios';
 import Anthropic from '@anthropic-ai/sdk';
-import { logger } from '@librechat/data-schemas';
-import { Time, EModelEndpoint, defaultModels, AuthType } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { Time, EModelEndpoint, defaultModels, AuthType } from 'pico-data-provider';
 import type { FetchModelsParams } from './models';
 import type { ServerRequest } from '~/types';
 import {
@@ -57,8 +57,8 @@ jest.mock('~/utils', () => {
   };
 });
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     error: jest.fn(),
     warn: jest.fn(),

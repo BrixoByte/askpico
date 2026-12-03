@@ -1,5 +1,5 @@
 import { useMemo, useCallback } from 'react';
-import type { TToolFavoriteType } from 'librechat-data-provider';
+import type { TToolFavoriteType } from 'pico-data-provider';
 import useMarketplaceFavorites from '~/hooks/useToolFavorites';
 
 export interface ToolFavorites {

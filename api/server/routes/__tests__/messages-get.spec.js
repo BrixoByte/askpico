@@ -1,4 +1,4 @@
-const { CLIENT_MESSAGE_SELECT, MEILI_SEARCH_LIMIT } = require('@librechat/data-schemas');
+const { CLIENT_MESSAGE_SELECT, MEILI_SEARCH_LIMIT } = require('@pico/data-schemas');
 const express = require('express');
 const request = require('supertest');
 
@@ -6,7 +6,7 @@ jest.mock('@librechat/agents', () => ({
   sleep: jest.fn(),
 }));
 
-jest.mock('@librechat/api', () => {
+jest.mock('@pico/api', () => {
   const inspectContent = jest.fn(() => null);
   const extractChatContent = jest.fn(() => []);
   const extractStoredMessageContent = jest.fn(() => []);
@@ -141,8 +141,8 @@ jest.mock('~/server/services/Config', () => ({ getAppConfig: jest.fn() }));
 
 jest.mock('~/server/services/Endpoints/agents/subagentThreadStore', () => ({}));
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -151,8 +151,8 @@ jest.mock('@librechat/data-schemas', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
 }));
 
 jest.mock('~/models', () => ({
@@ -251,7 +251,7 @@ describe('message route conversation ownership filters', () => {
     assertModelBoundContent,
     hasActiveFilePolicy,
     resolveCanonicalFileReferences,
-  } = require('@librechat/api');
+  } = require('@pico/api');
   const {
     findAllArtifacts,
     replaceArtifactContent,
@@ -370,7 +370,7 @@ describe('message route conversation ownership filters', () => {
     const expiredAt = new Date('2030-01-01T00:00:00.000Z');
     const db = require('~/models');
     db.getConvo.mockResolvedValue({ conversationId: 'convo-1', isTemporary: true, expiredAt });
-    require('@librechat/api').isSubagentThreadWriteBlocked.mockImplementationOnce(
+    require('@pico/api').isSubagentThreadWriteBlocked.mockImplementationOnce(
       async ({ getConvo }, { userId, conversationId }) => {
         await getConvo(userId, conversationId);
         return false;

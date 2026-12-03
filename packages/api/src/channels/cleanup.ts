@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { runAsSystem, tenantStorage } from '@librechat/data-schemas';
-import type { AgentChannelMethods, ChannelRunStorage } from '@librechat/data-schemas';
+import { runAsSystem, tenantStorage } from '@pico/data-schemas';
+import type { AgentChannelMethods, ChannelRunStorage } from '@pico/data-schemas';
 import type { ChannelWorkerSettings } from './settings';
 import type { ChannelRunDependencies } from './runs';
 import { createIdleRecoveryLoop } from '~/agents/recovery';

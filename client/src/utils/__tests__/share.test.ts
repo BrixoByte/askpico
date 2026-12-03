@@ -1,8 +1,8 @@
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   apiBaseUrl: jest.fn(),
 }));
 
-import { apiBaseUrl } from 'librechat-data-provider';
+import { apiBaseUrl } from 'pico-data-provider';
 import { buildShareLinkUrl } from '../share';
 
 describe('buildShareLinkUrl', () => {

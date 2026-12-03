@@ -1,7 +1,7 @@
 import FormData from 'form-data';
 import { createReadStream } from 'node:fs';
-import { logger } from '@librechat/data-schemas';
-import { FileSources } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { FileSources } from 'pico-data-provider';
 import type { AxiosInstance } from 'axios';
 import type { ReadStream } from 'node:fs';
 import type { FileStorageUploadObserver } from '../operations';

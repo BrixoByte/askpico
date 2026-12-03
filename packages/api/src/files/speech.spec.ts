@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { ContentTypes } from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { ContentTypes } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { SpeechMessageCache } from './speech';
 import { capSpeechInput, createSpeechChunkProcessor, DEFAULT_TTS_MAX_INPUT_CHARS } from './speech';
 

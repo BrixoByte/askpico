@@ -1,8 +1,8 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom/extend-expect';
-import { Tools } from 'librechat-data-provider';
-import type { TAttachment, MemoryArtifact } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
+import type { TAttachment, MemoryArtifact } from 'pico-data-provider';
 import MemoryArtifacts from '../MemoryArtifacts';
 
 // Mock the localize hook
@@ -16,8 +16,8 @@ jest.mock('~/hooks', () => ({
   },
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   useExpandCollapse: (isExpanded: boolean) => ({
     style: {
       display: 'grid',
@@ -29,8 +29,8 @@ jest.mock('@librechat/chat/components', () => ({
 }));
 
 // Mock the MemoryInfo component
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   MemoryInfo: ({ memoryArtifacts }: { memoryArtifacts: MemoryArtifact[] }) => (
     <div data-testid="memory-info">
       {memoryArtifacts.map((artifact, index) => (

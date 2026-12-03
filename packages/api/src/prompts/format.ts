@@ -1,4 +1,4 @@
-import { SystemCategories } from 'librechat-data-provider';
+import { SystemCategories } from 'pico-data-provider';
 import type { PromptGroupsListResponse } from '~/types';
 import type { StoredId } from './types';
 

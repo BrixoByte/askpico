@@ -1,4 +1,4 @@
-import type { SearchCategories } from 'librechat-data-provider';
+import type { SearchCategories } from 'pico-data-provider';
 
 export type TWebSearchKeys =
   | 'serperApiKey'

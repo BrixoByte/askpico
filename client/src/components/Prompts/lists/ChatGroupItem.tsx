@@ -1,5 +1,6 @@
 import { useState, memo, useRef, useCallback, useId, useMemo } from 'react';
 import * as Ariakit from '@ariakit/react';
+import { SystemRoles } from 'pico-data-provider';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Ellipsis, Eye, SquarePen, Trash, EarthIcon, User } from 'lucide-react';
 import {
@@ -11,8 +12,8 @@ import {
   DropdownPopup,
   OGDialogTemplate,
   useToastContext,
-} from '@librechat/client';
-import type { TPromptGroup } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TPromptGroup } from 'pico-data-provider';
 import {
   cn,
   detectVariables,
@@ -73,7 +74,12 @@ function ChatGroupItem({
   });
 
   const groupIsGlobal = group.isPublic === true;
-  const { isExternal, canEdit, canDelete } = getPromptGroupPermissions(group, permissionBits);
+  const {
+    isExternal,
+    canEdit,
+    canDelete: hasDeleteBit,
+  } = getPromptGroupPermissions(group, permissionBits);
+  const canDelete = hasDeleteBit && (user?.role === SystemRoles.ADMIN || group.author === user?.id);
 
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
 

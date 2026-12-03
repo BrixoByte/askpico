@@ -1,11 +1,7 @@
 import { useMemo } from 'react';
 import { FilePenLine, FilePlus2 } from 'lucide-react';
-import { parseJsonField, parseJsonFieldOccurrences } from '@librechat/chat';
-import {
-  toolPanelSpacingClassName,
-  useFollowScroll,
-  useToolCallIntent,
-} from '@librechat/chat/react';
+import { parseJsonField, parseJsonFieldOccurrences } from '@pico/chat';
+import { toolPanelSpacingClassName, useFollowScroll, useToolCallIntent } from '@pico/chat/react';
 import {
   DiffView,
   BareStatus,
@@ -13,9 +9,9 @@ import {
   TOOL_ROW_CLASSES,
   parseUnifiedDiff,
   buildEditPreviewDiff,
-} from '@librechat/chat/components';
-import type { TAttachment, PartMetadata } from 'librechat-data-provider';
-import type { TextEditPreview } from '@librechat/chat/components';
+} from '@pico/chat/components';
+import type { TAttachment, PartMetadata } from 'pico-data-provider';
+import type { TextEditPreview } from '@pico/chat/components';
 import ProgressText from '~/components/Chat/Messages/Content/ProgressText';
 import useToolCallState from './useToolCallState';
 import useLazyHighlight from './useLazyHighlight';

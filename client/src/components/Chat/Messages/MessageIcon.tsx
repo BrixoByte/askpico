@@ -1,6 +1,6 @@
 import { useMemo, memo } from 'react';
-import { getEndpointField } from 'librechat-data-provider';
-import type { MessageIconProps } from '@librechat/chat/react';
+import { getEndpointField } from 'pico-data-provider';
+import type { MessageIconProps } from '@pico/chat/react';
 import ConvoIconURL from '~/components/Endpoints/ConvoIconURL';
 import { useShareContext } from '~/Providers/ShareContext';
 import { useGetEndpointsQuery } from '~/data-provider';

@@ -1,4 +1,4 @@
-import { FileContext, FileSources } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
 import type {
   RunArtifactFile,
   RunArtifactClaim,
@@ -6,8 +6,8 @@ import type {
   RunArtifactContent,
   CodeFileCommitData,
   PublishRunArtifactInput,
-} from '@librechat/data-schemas';
-import type { RunFileProvenance, TFile } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { RunFileProvenance, TFile } from 'pico-data-provider';
 import type { CodeExecutionContext } from '~/agents/execution';
 
 export type CodeOutputStoredFile = CodeFileCommitData;

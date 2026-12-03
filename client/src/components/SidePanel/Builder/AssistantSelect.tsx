@@ -1,6 +1,6 @@
 import { useMemo, useCallback, useEffect, useRef } from 'react';
 import { Plus } from 'lucide-react';
-import { Dropdown } from '@librechat/client';
+import { Dropdown } from '@pico/client';
 import {
   Tools,
   FileSources,
@@ -8,14 +8,14 @@ import {
   EModelEndpoint,
   isImageVisionTool,
   defaultAssistantFormValues,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   TPlugin,
   Assistant,
   AssistantDocument,
   AssistantsEndpoint,
   AssistantCreateParams,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { UseMutationResult } from '@tanstack/react-query';
 import type { UseFormReset } from 'react-hook-form';
 import type { Actions, ExtendedFile, AssistantForm, TAssistantOption } from '~/common';

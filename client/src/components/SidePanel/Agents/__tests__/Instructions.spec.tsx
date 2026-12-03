@@ -1,4 +1,4 @@
-import { ToastProvider } from '@librechat/client';
+import { ToastProvider } from '@pico/client';
 import userEvent from '@testing-library/user-event';
 import { FormProvider, useForm } from 'react-hook-form';
 import { render, screen, fireEvent } from '@testing-library/react';

@@ -1,6 +1,6 @@
 import { Types } from 'mongoose';
-import { ResourceType, SystemRoles } from 'librechat-data-provider';
-import type { AllMethods } from '@librechat/data-schemas';
+import { ResourceType, SystemRoles } from 'pico-data-provider';
+import type { AllMethods } from '@pico/data-schemas';
 import type { Response } from 'express';
 import type { AgentPermissionsRequest } from './middleware';
 import { createAgentAdminPermissionAccess } from './middleware';

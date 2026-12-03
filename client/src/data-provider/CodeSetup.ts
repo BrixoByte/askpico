@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { DynamicQueryKeys, MutationKeys, QueryKeys, dataService } from 'librechat-data-provider';
-import type { CodeSetupApprovalRequest, CodeSetupAttempt } from 'librechat-data-provider';
+import { DynamicQueryKeys, MutationKeys, QueryKeys, dataService } from 'pico-data-provider';
+import type { CodeSetupApprovalRequest, CodeSetupAttempt } from 'pico-data-provider';
 import { reopenTermsOnRefusal } from '~/utils/terms';
 
 export function useCodeSetupAttemptQuery(attemptId: string, userId: string, enabled: boolean) {

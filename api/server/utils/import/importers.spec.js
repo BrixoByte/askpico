@@ -1,6 +1,6 @@
 const fs = require('fs');
 const { formatMessage } = require('@librechat/agents');
-const { dedupeDocumentNames, ContentTraversalLimitError } = require('@librechat/api');
+const { dedupeDocumentNames, ContentTraversalLimitError } = require('@pico/api');
 const path = require('path');
 const {
   EModelEndpoint,
@@ -10,7 +10,7 @@ const {
   RetentionMode,
   openAISettings,
   anthropicSettings,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { getImporter, processAssistantMessage } = require('./importers');
 const { ImportBatchBuilder } = require('./importBatchBuilder');
 const { bulkSaveMessages, bulkSaveConvos: _bulkSaveConvos } = require('~/models');

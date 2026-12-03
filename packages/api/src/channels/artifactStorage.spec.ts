@@ -2,9 +2,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Readable } from 'node:stream';
 import { createReadStream } from 'node:fs';
-import { FileSources } from 'librechat-data-provider';
+import { FileSources } from 'pico-data-provider';
 import { mkdtemp, writeFile, rm } from 'node:fs/promises';
-import type { AppConfig, ChannelRunRecord, RunArtifactFile } from '@librechat/data-schemas';
+import type { AppConfig, ChannelRunRecord, RunArtifactFile } from '@pico/data-schemas';
 import type { ChannelArtifactStorageRequest } from './artifactStorage';
 import { createChannelArtifactReader } from './artifactStorage';
 

@@ -1,11 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import {
-  ResourceType,
-  PrincipalType,
-  PrincipalModel,
-  PermissionBits,
-} from 'librechat-data-provider';
+import { ResourceType, PrincipalType, PrincipalModel, PermissionBits } from 'pico-data-provider';
 import type * as t from '~/types';
 import {
   OWNER_ACL_PERMISSION_BITS,

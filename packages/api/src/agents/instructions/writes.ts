@@ -1,9 +1,9 @@
-import { InstructionsPromptErrorCode } from 'librechat-data-provider';
+import { InstructionsPromptErrorCode } from 'pico-data-provider';
 import type {
   FiltersConfig,
   AgentInstructionsPrompt,
   RestrictedAgentInstructionsPrompt,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   InstructionsPromptAccess,
   InstructionsPromptAccessUser,

@@ -1,7 +1,8 @@
 import axios from 'axios';
 import yaml from 'js-yaml';
+import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import {
   configSchema,
   persistenceConfigSchema,
@@ -10,9 +11,9 @@ import {
   getMaxSubagents,
   setMaxSubagents,
   setPiiRegexProgramSizer,
-} from 'librechat-data-provider';
-import type { TCustomConfig, TEndpoint } from 'librechat-data-provider';
-import type { ConfigOverrideIssue } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TCustomConfig, TEndpoint } from 'pico-data-provider';
+import type { ConfigOverrideIssue } from '@pico/data-schemas';
 import type { ZodIssue } from 'zod';
 import { getPiiRegexProgramSize } from '~/protection/programSize';
 import { serviceRequestBudget } from '~/utils/timeouts';
@@ -36,6 +37,8 @@ export interface LoadedCustomConfig {
 
 export interface CustomConfigLoaderOptions {
   defaultConfigPath: string;
+  /** Fallback filename tried when {@link defaultConfigPath} is absent and `CONFIG_PATH` is unset. */
+  legacyConfigPath?: string;
   loadLocal: (configPath: string) => unknown;
   fetchRemote?: (configPath: string) => Promise<unknown>;
   /** @deprecated Configuration values are no longer logged. */
@@ -221,6 +224,7 @@ function isFetchTimeout(error: unknown): boolean {
 /** Creates one process-local custom-config reader. */
 export function createCustomConfigLoader({
   defaultConfigPath,
+  legacyConfigPath,
   loadLocal,
   onLoad,
   fetchRemote = async (configPath: string): Promise<unknown> =>
@@ -236,7 +240,11 @@ export function createCustomConfigLoader({
     options: CustomConfigLoadOptions = {},
   ): Promise<TCustomConfig | null> {
     const mode = options.mode ?? 'startup';
-    const configPath = process.env.CONFIG_PATH || defaultConfigPath;
+    const configPath =
+      process.env.CONFIG_PATH ||
+      (legacyConfigPath && !existsSync(defaultConfigPath) && existsSync(legacyConfigPath)
+        ? legacyConfigPath
+        : defaultConfigPath);
     const previousMaxSubagents = getMaxSubagents();
     let loadedSuccessfully = false;
 

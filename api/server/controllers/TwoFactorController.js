@@ -1,9 +1,9 @@
-const { encryptV3, logger } = require('@librechat/data-schemas');
+const { encryptV3, logger } = require('@pico/data-schemas');
 const {
   clearCloudFrontCookies,
   clearEnrollmentNonces,
   createOptInTwoFactorConfirmation,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   verifyOTPOrBackupCode,
   generateBackupCodes,

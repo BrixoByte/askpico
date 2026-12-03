@@ -1,11 +1,11 @@
-import { EModelEndpoint } from 'librechat-data-provider';
+import { EModelEndpoint } from 'pico-data-provider';
 import type {
   TEndpoint,
   TGoogleEndpoint,
   TCustomConfig,
   TAgentsEndpoint,
   TAnthropicEndpoint,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ConfigDerivation } from './derive';
 import type { AppConfig } from '~/types';
 import { azureAssistantsDefaults, assistantsConfigSetup } from './assistants';
@@ -27,18 +27,18 @@ export const loadEndpoints = (
 ): {
   allowedAddresses?: string[];
   catalogModelsTtlMs?: number;
-  openAI?: Partial<import('librechat-data-provider').TEndpoint>;
+  openAI?: Partial<import('pico-data-provider').TEndpoint>;
   google?: Partial<TGoogleEndpoint>;
-  bedrock?: Partial<import('librechat-data-provider').TEndpoint>;
+  bedrock?: Partial<import('pico-data-provider').TEndpoint>;
   anthropic?: Partial<TAnthropicEndpoint> & {
-    vertexConfig?: import('librechat-data-provider').TVertexAIConfig;
+    vertexConfig?: import('pico-data-provider').TVertexAIConfig;
   };
-  azureOpenAI?: import('librechat-data-provider').TAzureConfig;
-  assistants?: Partial<import('librechat-data-provider').TAssistantEndpoint>;
-  azureAssistants?: Partial<import('librechat-data-provider').TAssistantEndpoint>;
-  all?: Partial<import('librechat-data-provider').TEndpoint>;
+  azureOpenAI?: import('pico-data-provider').TAzureConfig;
+  assistants?: Partial<import('pico-data-provider').TAssistantEndpoint>;
+  azureAssistants?: Partial<import('pico-data-provider').TAssistantEndpoint>;
+  all?: Partial<import('pico-data-provider').TEndpoint>;
   agents?: Partial<TAgentsEndpoint>;
-  custom?: import('librechat-data-provider').TCustomEndpoints;
+  custom?: import('pico-data-provider').TCustomEndpoints;
 } => {
   const loadedEndpoints: AppConfig['endpoints'] = {};
   const endpoints = config?.endpoints;

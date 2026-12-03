@@ -1,7 +1,7 @@
 import Redis from 'ioredis';
 import { once } from 'node:events';
 import { spawn } from 'node:child_process';
-import { readScheduleMCPReceipts } from 'librechat-data-provider';
+import { readScheduleMCPReceipts } from 'pico-data-provider';
 import type { IJobStoreV2 } from '~/stream/interfaces/IJobStore';
 import { InMemoryJobStore } from '~/stream/implementations/InMemoryJobStore';
 import { RedisJobStore } from '~/stream/implementations/RedisJobStore';

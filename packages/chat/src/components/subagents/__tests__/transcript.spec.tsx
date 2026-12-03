@@ -2,11 +2,11 @@
  * @jest-environment jsdom
  */
 import React, { useState } from 'react';
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import { Provider as JotaiProvider, createStore } from 'jotai';
 import { QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
 import { act, fireEvent, render as rtlRender, screen, waitFor } from '@testing-library/react';
-import type { TMessageContentParts, Agents } from 'librechat-data-provider';
+import type { TMessageContentParts, Agents } from 'pico-data-provider';
 import type { ChildActivity } from '../../../react/subagents/adapters';
 import type { ChatSurface } from '../../../react/subagents/surface';
 import type { SubagentsHost } from '../../../react/subagents/host';
@@ -31,8 +31,8 @@ jest.mock('../../EmptyText', () => ({
   default: () => <div data-testid="thinking-cursor" />,
 }));
 
-jest.mock('@librechat/client', () => ({
-  cn: jest.requireActual('@librechat/client').cn,
+jest.mock('@pico/client', () => ({
+  cn: jest.requireActual('@pico/client').cn,
   useLanguage: () => 'en',
   useLocalize: () => (key: string) => key,
   Alert: ({ children }: { children: React.ReactNode }) => <div role="alert">{children}</div>,

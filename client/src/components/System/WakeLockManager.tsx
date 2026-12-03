@@ -1,6 +1,6 @@
 import { useAtomValue } from 'jotai';
 import { useRecoilValue } from 'recoil';
-import { anySubmittingAtom } from '@librechat/chat/react';
+import { anySubmittingAtom } from '@pico/chat/react';
 import useWakeLock from '~/hooks/useWakeLock';
 import store from '~/store';
 

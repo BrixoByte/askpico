@@ -9,14 +9,14 @@ const {
   createSkillStorageResolver,
   generateCheckAccess,
   restoreTenantContextFromReq,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const {
   PermissionBits,
   PermissionTypes,
   Permissions,
   mergeFileConfig,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   createSkill,
   getSkillById,
@@ -26,7 +26,11 @@ const {
   transitionSkillUploadIntent,
   getRoleByName,
 } = require('~/models');
-const { requireJwtAuth, canAccessSkillResource } = require('~/server/middleware');
+const {
+  requireJwtAuth,
+  canAccessSkillResource,
+  requireCreatorOrAdmin,
+} = require('~/server/middleware');
 const { grantPermission } = require('~/server/services/PermissionService');
 const { getStrategyFunctions } = require('~/server/services/Files/strategies');
 const { createFileLimiters } = require('~/server/middleware/limiters/uploadLimiters');
@@ -201,6 +205,7 @@ router.delete(
   '/:id',
   checkSkillCreate,
   canAccessSkillResource({ requiredPermission: PermissionBits.DELETE }),
+  requireCreatorOrAdmin({ getOwnerId: (info) => info?.author }),
   handlers.delete,
 );
 

@@ -22,7 +22,7 @@
 
 const express = require('express');
 const request = require('supertest');
-const { Tools, Constants, ResourceType, AgentCapabilities } = require('librechat-data-provider');
+const { Tools, Constants, ResourceType, AgentCapabilities } = require('pico-data-provider');
 
 const USER_ID = 'user-1';
 const TENANT_ID = 'tenant-1';
@@ -124,13 +124,13 @@ const mockReserveAgentEventActorDetachedAction = jest.fn();
 const mockMarkAgentEventActorDetachedActionRunning = jest.fn();
 const mockSettleAgentEventActorDetachedAction = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({
-  ...jest.requireActual('@librechat/data-schemas'),
+jest.mock('@pico/data-schemas', () => ({
+  ...jest.requireActual('@pico/data-schemas'),
   logger: mockLogger,
 }));
 
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   GenerationJobManager: mockGenerationJobManager,
   GENERATION_RECOVERY_FAILED_ERROR: 'generation_recovery_failed',
   captureAgentCheckpointGeneration: (...args) => mockCaptureAgentCheckpointGeneration(...args),
@@ -216,7 +216,7 @@ jest.mock('~/server/services/MCPRequestContext', () => ({
 
 // Import after mocks
 const ResumeAgentController = require('~/server/controllers/agents/resume');
-const { captureCodeExecutionApprovalBinding } = require('@librechat/api');
+const { captureCodeExecutionApprovalBinding } = require('@pico/api');
 
 /** Drain the microtask + immediate queues so the post-ACK continuation settles. */
 const flush = () => new Promise((resolve) => setImmediate(resolve));
@@ -2405,7 +2405,7 @@ describe('ResumeAgentController (POST /agents/chat/resume)', () => {
 
     const withProject = (contextRevision, pendingRevision) => {
       const { getChatProjectContextKey, toCanonicalProjectResource } =
-        jest.requireActual('@librechat/api');
+        jest.requireActual('@pico/api');
       const pendingKey =
         pendingRevision === undefined
           ? undefined
@@ -2827,7 +2827,7 @@ describe('ResumeAgentController (POST /agents/chat/resume)', () => {
     });
 
     it('proceeds when the resume request fingerprint matches the paused config', async () => {
-      const { computeAgentRequestFingerprint } = jest.requireActual('@librechat/api');
+      const { computeAgentRequestFingerprint } = jest.requireActual('@pico/api');
       const job = makeToolApprovalJob();
       job.metadata.pendingAction.requestFingerprint = computeAgentRequestFingerprint({
         endpoint: 'agents',
@@ -2852,7 +2852,7 @@ describe('ResumeAgentController (POST /agents/chat/resume)', () => {
 
     it('enforces the current fingerprint while retaining the rolling-deploy digest', async () => {
       const { computeAgentRequestFingerprint, computeLegacyAgentRequestFingerprint } =
-        jest.requireActual('@librechat/api');
+        jest.requireActual('@pico/api');
       const pausedBody = {
         endpoint: 'agents',
         agent_id: AGENT_ID,
@@ -2878,7 +2878,7 @@ describe('ResumeAgentController (POST /agents/chat/resume)', () => {
     });
 
     it('403 when the resume sends a different promptPrefix than the paused config', async () => {
-      const { computeAgentRequestFingerprint } = jest.requireActual('@librechat/api');
+      const { computeAgentRequestFingerprint } = jest.requireActual('@pico/api');
       const job = makeToolApprovalJob();
       // Ephemeral instructions come from promptPrefix, so it's part of the fingerprint.
       job.metadata.pendingAction.requestFingerprint = computeAgentRequestFingerprint({
@@ -3073,7 +3073,7 @@ describe('ResumeAgentController (POST /agents/chat/resume)', () => {
     });
 
     it('approves once without storing when a hook registered after the pause applies', async () => {
-      const { setPluginHookSource } = jest.requireActual('@librechat/api');
+      const { setPluginHookSource } = jest.requireActual('@pico/api');
       const hasToolApprovalHooks = jest.fn(() => true);
       setPluginHookSource({ hasHooks: () => true, hasToolApprovalHooks, register: () => 0 });
       try {

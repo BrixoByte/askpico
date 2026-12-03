@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import type { UIResource } from 'librechat-data-provider';
+import type { UIResource } from 'pico-data-provider';
 import { useMCPAppFrame, APP_REVEAL_TIMEOUT_MS } from '~/hooks/MCP/useMCPAppFrame';
 import { MAX_CAROUSEL_VIEW_HEIGHT, MIN_APP_VIEW_HEIGHT } from '~/utils/mcpApps';
 import { useMCPAppsPolicy } from '~/Providers/MCPAppsPolicyContext';

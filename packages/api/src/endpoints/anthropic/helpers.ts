@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { AnthropicClientOptions } from '@librechat/agents';
 import {
   ThinkingDisplay,
@@ -11,7 +11,7 @@ import {
   resolveThinkingDisplay,
   supportsAdaptiveThinking,
   resolveThinkingOffConfig,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 const FINE_GRAINED_TOOL_STREAMING_BETA = 'fine-grained-tool-streaming-2025-05-14';
 

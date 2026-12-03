@@ -3,7 +3,7 @@ import { RecoilRoot } from 'recoil';
 import * as Popover from '@radix-ui/react-popover';
 import userEvent from '@testing-library/user-event';
 import { render, screen, waitFor } from '@testing-library/react';
-import type { TPreset } from 'librechat-data-provider';
+import type { TPreset } from 'pico-data-provider';
 import PresetItems from '../PresetItems';
 
 jest.mock('~/hooks', () => ({

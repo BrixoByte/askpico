@@ -1,1 +1,1 @@
-module.exports = { getRumConfig: require('@librechat/api').getRumConfig };
+module.exports = { getRumConfig: require('@pico/api').getRumConfig };

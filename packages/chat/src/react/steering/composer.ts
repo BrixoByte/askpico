@@ -1,10 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useStore } from 'jotai';
-import {
-  DEFAULT_STEER_MAX_LENGTH,
-  MAX_AGENT_QUEUED_TURN_TEXT_LENGTH,
-} from 'librechat-data-provider';
-import type { TMessage } from 'librechat-data-provider';
+import { DEFAULT_STEER_MAX_LENGTH, MAX_AGENT_QUEUED_TURN_TEXT_LENGTH } from 'pico-data-provider';
+import type { TMessage } from 'pico-data-provider';
 import type { ComposerFile, ComposerFileSetter } from './types';
 import type { QueuedMessageContext } from '../../core';
 import {

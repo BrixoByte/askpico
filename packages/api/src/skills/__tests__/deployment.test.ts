@@ -2,8 +2,8 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { Types } from 'mongoose';
-import { logger } from '@librechat/data-schemas';
-import type { CodeEnvRef } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { CodeEnvRef } from 'pico-data-provider';
 import type { DeploymentSkillBaseMethods } from '../deployment';
 import {
   DEPLOYMENT_SKILLS_DIR_ENV,
@@ -684,11 +684,13 @@ describe('createDeploymentSkillMethods', () => {
 
   it('waits to return older deployment rows until the DB page boundary advances', async () => {
     const root = await makeTempRoot();
-    await writeDeploymentSkill(root, {
+    const skillDir = await writeDeploymentSkill(root, {
       skillsDir: 'config/skills',
       name: 'analysis-kit',
       alwaysApply: false,
     });
+    const deploymentMtime = new Date('2026-11-01T00:00:00.000Z');
+    await fs.promises.utimes(path.join(skillDir, 'SKILL.md'), deploymentMtime, deploymentMtime);
     await initializeDeploymentSkills({
       projectRoot: root,
       env: { [DEPLOYMENT_SKILLS_DIR_ENV]: 'config/skills' },

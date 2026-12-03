@@ -1,4 +1,4 @@
-import { Constants, actionDelimiter } from 'librechat-data-provider';
+import { Constants, actionDelimiter } from 'pico-data-provider';
 import { getToolIconType } from '../ToolOutput/ToolIcon';
 
 jest.mock('~/utils', () => ({

@@ -1,6 +1,6 @@
 import { useContext, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { ChevronDown, Globe, Info } from 'lucide-react';
 import {
   Button,
@@ -11,14 +11,14 @@ import {
   Shimmer,
   disclosureChevronVariants,
   useLocalize,
-} from '@librechat/client';
+} from '@pico/client';
 import type {
   AnswerBoxResult,
   PartMetadata,
   SearchResultData,
   TAttachment,
   ValidSource,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import {
   GeneratedToolLabelContext,

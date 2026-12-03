@@ -1,8 +1,8 @@
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
-import { SkillsScope } from 'librechat-data-provider';
+import { SkillsScope } from 'pico-data-provider';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { TSkillSummary } from 'librechat-data-provider';
+import type { TSkillSummary } from 'pico-data-provider';
 import type { AgentItem } from '../items/types';
 import SkillsSection from '../SkillsSection';
 

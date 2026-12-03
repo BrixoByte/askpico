@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ViolationTypes } from 'librechat-data-provider';
+import { ViolationTypes } from 'pico-data-provider';
 import type { ErrorRendererProps } from './parts';
 import {
   ErrorBody,

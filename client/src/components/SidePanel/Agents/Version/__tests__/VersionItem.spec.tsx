@@ -24,7 +24,7 @@ jest.mock('~/hooks', () => ({
     }),
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual('react');
   return {
     Label: ({ children, ...rest }: any) => React.createElement('label', rest, children),

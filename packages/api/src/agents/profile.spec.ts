@@ -10,9 +10,9 @@ import {
   ComponentTypes,
   EImageOutputType,
   FileSources,
-} from 'librechat-data-provider';
-import type { TEndpoint } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { loadCustomEndpointsConfig, usesOpenRouterCatalog } from '../endpoints/custom/config';
 import { getAgentInferencePolicy, parseAgentInferenceInput } from './input';
 import { initializeCustom } from '../endpoints/custom/initialize';

@@ -1,8 +1,8 @@
 import React from 'react';
+import { TooltipAnchor } from '@pico/client';
 import { formatDistanceToNow } from 'date-fns';
-import { TooltipAnchor } from '@librechat/client';
 import { Zap, Circle, CheckCircle2 } from 'lucide-react';
-import type { TPrompt, TPromptGroup } from 'librechat-data-provider';
+import type { TPrompt, TPromptGroup } from 'pico-data-provider';
 import { useLocalize, useClockFormat } from '~/hooks';
 import { cn } from '~/utils';
 

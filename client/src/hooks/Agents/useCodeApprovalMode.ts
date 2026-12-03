@@ -6,14 +6,14 @@ import {
   resolveCodeApprovalModeOptions,
   resolveCodeApprovalAvailability,
   resolveCodeApprovalEnvironments,
-} from '@librechat/chat';
+} from '@pico/chat';
 import type {
   TConfig,
   TConversation,
   CodeApprovalMode,
   CodeEnvironmentMode,
-} from 'librechat-data-provider';
-import type { CodeApprovalModeInputs } from '@librechat/chat';
+} from 'pico-data-provider';
+import type { CodeApprovalModeInputs } from '@pico/chat';
 import { useCodeApprovalModePreference } from './codeApprovalPreference';
 import useAgentToolPermissions from './useAgentToolPermissions';
 import useGetAgentsConfig from './useGetAgentsConfig';
@@ -25,7 +25,7 @@ export {
   getCodeEnvironmentChoiceIds,
   findCodeWorkspaceDiscoveryEnvironment,
   resolveReachableCodeWorkspaceInheritance,
-} from '@librechat/chat';
+} from '@pico/chat';
 
 /**
  * `codeEnvironmentMode` is the mode the composer resolved for the next turn (`useCodeWorkspace`'s

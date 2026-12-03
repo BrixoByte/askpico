@@ -8,7 +8,7 @@
  * whose own signatures could otherwise widen or narrow away from the contract, and the context
  * types consumers read.
  */
-import type { ChatHost, useChatHelpers } from '@librechat/chat/react';
+import type { ChatHost, useChatHelpers } from '@pico/chat/react';
 import type { ContextType } from 'react';
 import type { ChatContract, AddedChatContract, ChatSettings, Transport } from './contract';
 import type { ChatTransportContext } from '~/Providers/ChatTransportContext';

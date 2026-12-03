@@ -1,8 +1,8 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { ErrorTypes, SystemRoles } from 'librechat-data-provider';
-import { getTenantId, tenantStorage, createMethods, createModels } from '@librechat/data-schemas';
-import type { IUser, AppConfig, UserRecord } from '@librechat/data-schemas';
+import { ErrorTypes, SystemRoles } from 'pico-data-provider';
+import { getTenantId, tenantStorage, createMethods, createModels } from '@pico/data-schemas';
+import type { IUser, AppConfig, UserRecord } from '@pico/data-schemas';
 import type { LoginUserResolution } from './provision';
 import { provisionSocialUser } from './social';
 import { createUserOnce } from './provision';

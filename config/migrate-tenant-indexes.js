@@ -2,7 +2,7 @@ require('dotenv').config();
 process.env.MONGO_AUTO_INDEX = 'false';
 process.env.MONGO_AUTO_CREATE = 'false';
 const mongoose = require('mongoose');
-const { migrateTenantIndexes } = require('@librechat/data-schemas');
+const { migrateTenantIndexes } = require('@pico/data-schemas');
 const connect = require('./connect');
 
 (async () => {

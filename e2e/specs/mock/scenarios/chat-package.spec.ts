@@ -11,7 +11,7 @@ import {
 } from './lint.helpers';
 
 /**
- * `@librechat/chat` is the package the chat hooks and components move into. Its
+ * `@pico/chat` is the package the chat hooks and components move into. Its
  * boundaries are what make it reusable: the core runs without a UI framework, and
  * nothing in the package reaches back into the app. These scenarios ask the real
  * flat config and the real build whether that holds, before any code has moved in.
@@ -23,7 +23,7 @@ const UI_MODULES = [
   'jotai',
   'recoil',
   '@tanstack/react-query',
-  '@librechat/client',
+  '@pico/client',
 ];
 
 /** The forms a source can load a module in; the boundary judges each the same way. */
@@ -70,12 +70,12 @@ const CORE_TABLE: BoundaryRow[] = [
     'react-dom/client',
     'jotai/utils',
     '@tanstack/react-query',
-    '@librechat/client',
-    '@librechat/chat/react',
-    '@librechat/chat/components',
+    '@pico/client',
+    '@pico/chat/react',
+    '@pico/chat/components',
   ].map(row(CORE, true)),
   ...['react', './components/'].map(row('packages/chat/src/index.ts', true)),
-  ...['librechat-data-provider', '../types', '../types.js', './react-utils', '../reactive.js'].map(
+  ...['pico-data-provider', '../types', '../types.js', './react-utils', '../reactive.js'].map(
     row(CORE, false),
   ),
   ...['react', 'jotai', '../core', '../components'].map(row(BINDING, false)),
@@ -84,11 +84,11 @@ const CORE_TABLE: BoundaryRow[] = [
 const APP_TABLE: BoundaryRow[] = [BINDING, COMPONENT, CORE].flatMap((file) =>
   [
     '~/store',
-    '@librechat/frontend',
-    '@librechat/frontend/src/store/filesDialog',
+    '@pico/frontend',
+    '@pico/frontend/src/store/filesDialog',
     'recoil',
-    '@librechat/chat',
-    '@librechat/chat/components',
+    '@pico/chat',
+    '@pico/chat/components',
   ].map(row(file, true)),
 );
 
@@ -125,7 +125,7 @@ function boundaryMismatches(rows: BoundaryRow[]): string[] {
   );
 }
 
-test.describe('the @librechat/chat package boundary', () => {
+test.describe('the @pico/chat package boundary', () => {
   test.beforeEach(() => inOneProject());
 
   test('the chat core rejects a UI framework import @scenario:the-chat-core-rejects-a-ui-framework-import', () => {
@@ -191,7 +191,7 @@ test.describe('the @librechat/chat package boundary', () => {
   });
 });
 
-test.describe('the built @librechat/chat package', () => {
+test.describe('the built @pico/chat package', () => {
   test.beforeEach(() => inOneProject());
 
   test('the chat core loads without React, Jotai or Recoil @scenario:the-chat-core-loads-without-react-jotai-or-recoil', () => {
@@ -209,14 +209,14 @@ test.describe('the built @librechat/chat package', () => {
         if (blocked.has(request)) throw new Error('the core reached ' + request);
         return resolveFilename.call(this, request, ...rest);
       };
-      const core = require('@librechat/chat');
+      const core = require('@pico/chat');
       const answer = {
         contentTypesText: core.ContentTypes.TEXT,
         toUIMessage: typeof core.toUIMessage,
-        react: require.resolve('@librechat/chat/react'),
-        components: require.resolve('@librechat/chat/components'),
+        react: require.resolve('@pico/chat/react'),
+        components: require.resolve('@pico/chat/components'),
       };
-      import('@librechat/chat').then((esm) => {
+      import('@pico/chat').then((esm) => {
         answer.esmToUIMessage = typeof esm.toUIMessage;
         process.stdout.write(JSON.stringify(answer));
       });
@@ -246,11 +246,11 @@ test.describe('the built @librechat/chat package', () => {
         if (blocked.has(request)) throw new Error('the core reached ' + request);
         return resolveFilename.call(this, request, ...rest);
       };
-      const core = require('@librechat/chat');
+      const core = require('@pico/chat');
       const names = ['createSSETransport', 'normalizeFrame', 'applyMessageDelta', 'applyToolCallDelta', 'isAnsweredAskUserQuestionPart', 'reduceStep', 'createStreamState'];
-      const answer = { entry: require.resolve('@librechat/chat'), cjs: {}, esm: {} };
+      const answer = { entry: require.resolve('@pico/chat'), cjs: {}, esm: {} };
       for (const name of names) answer.cjs[name] = typeof core[name];
-      import('@librechat/chat').then((esm) => {
+      import('@pico/chat').then((esm) => {
         for (const name of names) answer.esm[name] = typeof esm[name];
         process.stdout.write(JSON.stringify(answer));
       });
@@ -283,7 +283,7 @@ test.describe('the built @librechat/chat package', () => {
         if (blocked.has(request)) throw new Error('the core reached ' + request);
         return resolveFilename.call(this, request, ...rest);
       };
-      const { Chat } = require('@librechat/chat');
+      const { Chat } = require('@pico/chat');
       const events = [
         { type: 'created', data: { created: true } },
         { type: 'final', data: { final: true, responseMessage: { messageId: 'r1', text: 'Hello' } } },
@@ -318,7 +318,7 @@ test.describe('the built @librechat/chat package', () => {
       chat.sendMessage({ parts: [{ type: 'text', text: 'Hi' }] }).then(() => {
         Module._resolveFilename = resolveFilename;
         const { QueryClient } = require('@tanstack/react-query');
-        const { ReactQueryChatState } = require('@librechat/chat/react');
+        const { ReactQueryChatState } = require('@pico/chat/react');
         const queryClient = new QueryClient();
         const cached = new ReactQueryChatState({ queryClient, key: 'convo-1' });
         cached.replaceMessages(messages);
@@ -346,7 +346,7 @@ test.describe('the built @librechat/chat package', () => {
     /** The start reaches the transport and never answers; the stop cannot name the generation,
      *  so the turn finishes as a disconnect and every later stop stays the host's to make. */
     const probe = `
-      const { Chat } = require('@librechat/chat');
+      const { Chat } = require('@pico/chat');
       let messages = [];
       const statuses = [];
       const finishes = [];
@@ -396,7 +396,7 @@ test.describe('the built @librechat/chat package', () => {
 
     /** A reload restores a pause that expires shortly; nothing else arrives before it does. */
     const probe = `
-      const { Chat } = require('@librechat/chat');
+      const { Chat } = require('@pico/chat');
       let messages = [];
       const sends = [];
       const chat = new Chat({
@@ -445,7 +445,7 @@ test.describe('the built @librechat/chat package', () => {
 
     /** An older server streams the pause without dating its generation; the action id fences the answer. */
     const probe = `
-      const { Chat } = require('@librechat/chat');
+      const { Chat } = require('@pico/chat');
       let messages = [];
       const events = [];
       let push;

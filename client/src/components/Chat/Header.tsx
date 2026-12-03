@@ -1,14 +1,14 @@
 import { memo, useMemo, useState, useEffect } from 'react';
 import { useRecoilValue } from 'recoil';
 import { useParams } from 'react-router-dom';
-import { useIsSubmitting } from '@librechat/chat/react';
+import { useIsSubmitting } from '@pico/chat/react';
 import {
   getConfigDefaults,
   Constants,
   PermissionTypes,
   Permissions,
   isForcedTemporaryRetention,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import { OpenSidebar, PresetsMenu, NewChat, HeaderMenu } from './Menus';
 import { TemporaryChat, TemporaryChatIndicator } from './TemporaryChat';
 import useDrawerViewport from '~/hooks/Nav/useDrawerViewport';

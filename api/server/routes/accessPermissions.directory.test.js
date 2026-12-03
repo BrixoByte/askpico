@@ -2,7 +2,7 @@ const express = require('express');
 const request = require('supertest');
 const mongoose = require('mongoose');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createModels, tenantStorage } = require('@librechat/data-schemas');
+const { createModels, tenantStorage } = require('@pico/data-schemas');
 const {
   SystemRoles,
   ResourceType,
@@ -10,7 +10,7 @@ const {
   PrincipalType,
   PermissionTypes,
   PermissionBits,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 
 let mockDirectoryConfig = {};
 
@@ -69,7 +69,9 @@ describe('Shared-link directory principal provisioning', () => {
   };
 
   beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create({ instance: { args: ['--nounixsocket'] } });
+    mongoServer = await MongoMemoryServer.create({
+      instance: { args: process.platform === 'win32' ? [] : ['--nounixsocket'] },
+    });
     await mongoose.connect(mongoServer.getUri());
     createModels(mongoose);
     ({ User, Group, AclEntry } = mongoose.models);

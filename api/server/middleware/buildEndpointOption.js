@@ -9,15 +9,15 @@ const {
   contentFilterBlockResponse,
   getReasoningCapabilities,
   applyRequestReasoningOverride,
-} = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
+} = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
 const {
   EndpointURLs,
   EModelEndpoint,
   isAgentsEndpoint,
   parseCompactConvo,
   getDefaultParamsEndpoint,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const azureAssistants = require('~/server/services/Endpoints/azureAssistants');
 const assistants = require('~/server/services/Endpoints/assistants');
 const { getEndpointsConfig } = require('~/server/services/Config');
@@ -42,7 +42,7 @@ const buildFunction = {
  *
  * @param {ServerRequest} req
  * @param {unknown} promptPrefixTemplate
- * @returns {import('@librechat/api').ProtectionFinding | null}
+ * @returns {import('@pico/api').ProtectionFinding | null}
  */
 function inspectResolvedCurrentUser(req, promptPrefixTemplate) {
   if (

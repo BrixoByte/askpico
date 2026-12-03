@@ -1,7 +1,7 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { renderHook, act } from '@testing-library/react';
-import { EToolResources, FileSources } from 'librechat-data-provider';
+import { EToolResources, FileSources } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import type { ExtendedFile } from '~/common';
@@ -10,8 +10,8 @@ import { appFilesHost } from '../FilesHostContext';
 const mockDeleteFiles = jest.fn();
 
 /** The HTTP boundary: the one service call the deletion mutation makes. */
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {
@@ -25,8 +25,8 @@ jest.mock('~/components/Endpoints', () => ({
   MinimalIcon: () => null,
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: jest.fn() }),
 }));
 

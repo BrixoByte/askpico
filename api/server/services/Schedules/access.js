@@ -1,11 +1,11 @@
-const { createResolveAgentFireAccess } = require('@librechat/api');
+const { createResolveAgentFireAccess } = require('@pico/api');
 const { checkPermission } = require('~/server/services/PermissionService');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const { getRoleByName, findAgentIdentity } = require('~/models');
 
 // Thin wiring over the TypeScript implementation in packages/api: inject the
 // api-layer lookups (agent id, role, capability, resource ACL); the authorization
-// logic itself lives in @librechat/api so it stays type-checked and in-boundary.
+// logic itself lives in @pico/api so it stays type-checked and in-boundary.
 const resolveAgentFireAccess = createResolveAgentFireAccess({
   findAgentObjectId: findAgentIdentity,
   getRoleByName,

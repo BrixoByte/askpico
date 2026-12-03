@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { cn } from '@librechat/client';
+import { cn } from '@pico/client';
 import type { ReactNode, NamedExoticComponent } from 'react';
 import { useMessagePartsHost } from '../react/host';
 import CollapsibleText from './CollapsibleText';

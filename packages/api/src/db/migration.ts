@@ -1,4 +1,4 @@
-import { tenantStorage, SYSTEM_TENANT_ID } from '@librechat/data-schemas';
+import { tenantStorage, SYSTEM_TENANT_ID } from '@pico/data-schemas';
 
 /** Deploy-wide migrations read as system but write in each resource's partition. */
 export function runResourceMigration<T>(

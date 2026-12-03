@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import { mbToBytes, isOpenAILikeProvider } from 'librechat-data-provider';
+import { mbToBytes, isOpenAILikeProvider } from 'pico-data-provider';
 
 export interface ValidationResult {
   isValid: boolean;
@@ -142,7 +142,7 @@ async function validateAnthropicPdf(
  * inference-profile IDs. Fable/Mythos are Claude 4+ generation and take the
  * same PDF exemption.
  *
- * Mirrors `BEDROCK_CLAUDE_4PLUS_THINKING` in `librechat-data-provider`, which
+ * Mirrors `BEDROCK_CLAUDE_4PLUS_THINKING` in `pico-data-provider`, which
  * matches on the family token for the same reason. Only reached for the Bedrock
  * provider, so the loose prefix cannot leak into other endpoints.
  */

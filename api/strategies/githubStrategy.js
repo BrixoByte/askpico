@@ -1,5 +1,5 @@
 const { Strategy: GitHubStrategy } = require('passport-github2');
-const { createOAuthStateStore } = require('@librechat/api');
+const { createOAuthStateStore } = require('@pico/api');
 const socialLogin = require('./socialLogin');
 
 const getProfileDetails = ({ profile }) => ({
@@ -31,7 +31,7 @@ const getGitHubConfig = (callbackURL) => ({
   }),
 });
 
-/** @param {Omit<import('@librechat/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
+/** @param {Omit<import('@pico/api').OAuthStateStoreOptions, 'provider'>} stateOptions */
 const githubStrategy = (stateOptions) =>
   new GitHubStrategy(
     {

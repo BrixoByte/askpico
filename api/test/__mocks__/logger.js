@@ -2,7 +2,7 @@ jest.mock('winston', () => {
   // Real `winston.format(fn)` returns a Format constructor whose instances
   // expose a `.transform(info, opts)` method that winston's pipeline calls.
   // The previous mock `(fn) => fn` collapsed this — `parsers.redactFormat()`
-  // (called at @librechat/data-schemas dist module-load) ended up invoking
+  // (called at @pico/data-schemas dist module-load) ended up invoking
   // the inner transform fn with no `info` argument, throwing on `info.level`.
   // Returning a thunk that yields `{ transform: fn }` matches real winston's
   // shape just enough that module-load completes cleanly; the inner fn is

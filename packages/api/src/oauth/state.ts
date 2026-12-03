@@ -1,6 +1,6 @@
 import crypto from 'crypto';
-import { logger } from '@librechat/data-schemas';
-import { DEFAULT_OAUTH_STATE_TTL_MS } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { DEFAULT_OAUTH_STATE_TTL_MS } from 'pico-data-provider';
 import type { CookieOptions, Request } from 'express';
 
 export const OAUTH_STATE_COOKIE_PREFIX = 'oauth_state_';

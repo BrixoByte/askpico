@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { getTenantId } from '@librechat/data-schemas';
-import type { ChannelExternalIdentity } from 'librechat-data-provider';
+import { getTenantId } from '@pico/data-schemas';
+import type { ChannelExternalIdentity } from 'pico-data-provider';
 import type { Request, Response, RequestHandler } from 'express';
 import type { createChannelIdentityService, ChannelLinkPrincipal } from './identity';
 import type { ChannelServiceGuard } from './types';

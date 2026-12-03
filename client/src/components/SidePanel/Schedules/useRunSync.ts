@@ -1,6 +1,6 @@
 import { useRef, useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import type { TSchedule } from 'librechat-data-provider';
+import type { TSchedule } from 'pico-data-provider';
 import { trackScheduledRun, releaseScheduledRun } from '~/data-provider/Schedules/admission';
 import { invalidateConversationLists } from '~/utils';
 

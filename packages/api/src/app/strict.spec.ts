@@ -1,5 +1,5 @@
-import { FileSources } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+import { FileSources } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { loadStrictAppConfig } from './strict';
 
 const base: AppConfig = { config: {}, fileStrategy: FileSources.local, imageOutputType: 'png' };

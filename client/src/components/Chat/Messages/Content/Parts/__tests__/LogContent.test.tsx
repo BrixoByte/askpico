@@ -2,8 +2,8 @@ import React from 'react';
 import { RecoilRoot } from 'recoil';
 import { getDefaultStore } from 'jotai';
 import { render, screen } from '@testing-library/react';
-import { isSubmittingFamily, resetSubmitting } from '@librechat/chat/react';
-import type { TAttachment } from 'librechat-data-provider';
+import { isSubmittingFamily, resetSubmitting } from '@pico/chat/react';
+import type { TAttachment } from 'pico-data-provider';
 import { MessageContext } from '~/Providers/MessageContext';
 import LogContent from '../LogContent';
 
@@ -32,8 +32,8 @@ jest.mock('../LogLink', () => ({
   useAttachmentLink: () => ({ handleDownload: jest.fn() }),
 }));
 
-jest.mock('@librechat/chat/components', () => ({
-  ...jest.requireActual('@librechat/chat/components'),
+jest.mock('@pico/chat/components', () => ({
+  ...jest.requireActual('@pico/chat/components'),
   FilePreview: () => <div data-testid="file-preview" />,
 }));
 

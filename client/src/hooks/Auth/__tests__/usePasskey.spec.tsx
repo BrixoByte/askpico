@@ -1,5 +1,5 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { clearTwoFactorSetupToken, readTwoFactorSetupToken } from 'librechat-data-provider';
+import { clearTwoFactorSetupToken, readTwoFactorSetupToken } from 'pico-data-provider';
 import { usePasskeySignIn } from '../usePasskey';
 
 type Deferred = {
@@ -35,8 +35,8 @@ jest.mock('@simplewebauthn/browser', () => {
   };
 });
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   dataService: {
     getPasskeyLoginOptions: (...args: unknown[]) => mockGetPasskeyLoginOptions(...args),
     verifyPasskeyLogin: (...args: unknown[]) => mockVerifyPasskeyLogin(...args),
@@ -48,7 +48,7 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate,
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   useToastContext: () => mockToastContext,
 }));
 

@@ -1,4 +1,4 @@
-import { TokenExchangeMethodEnum } from 'librechat-data-provider';
+import { TokenExchangeMethodEnum } from 'pico-data-provider';
 import { getOAuthConfig } from './oauth';
 
 describe('getOAuthConfig', () => {

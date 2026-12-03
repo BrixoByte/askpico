@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Label, Button } from '@librechat/client';
+import { Label, Button } from '@pico/client';
 import { MyFilesModal } from '~/components/Chat/Input/Files/MyFilesModal';
 import { useLocalize } from '~/hooks';
 

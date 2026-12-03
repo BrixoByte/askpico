@@ -4,7 +4,7 @@
 import React from 'react';
 import { getDefaultStore } from 'jotai';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import type { Agents } from 'librechat-data-provider';
+import type { Agents } from 'pico-data-provider';
 import type { AskAnswerStatus } from '../../../../react/parts/ask';
 import { ChatSurfaceProvider } from '../../../../react/subagents/provider';
 import { askSubmitStatusAtom } from '../../../../react/parts/ask';
@@ -13,8 +13,8 @@ import AskUserQuestions from '../Questions';
 
 const mockSubmitAskAnswer = jest.fn();
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useLocalize: () => (key: string, values?: Record<number, number>) => {
     const labels: Record<string, string> = {
       com_ui_question_number: `Question ${values?.[0] ?? ''}`,

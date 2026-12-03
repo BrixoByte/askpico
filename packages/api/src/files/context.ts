@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { FileSources, mergeFileConfig } from 'librechat-data-provider';
-import type { TFile } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { FileSources, mergeFileConfig } from 'pico-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { TokenCountFn } from '~/utils/text';
 import type { ServerRequest } from '~/types';
 import { processTextWithTokenLimit } from '~/utils/text';

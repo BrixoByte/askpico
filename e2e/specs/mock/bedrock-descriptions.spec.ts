@@ -5,7 +5,7 @@ import { ChatBedrockConverse } from '@langchain/aws';
 import { NodeHttpHandler } from '@smithy/node-http-handler';
 import { Providers, createSchemaOnlyTools } from '@librechat/agents';
 import { BedrockRuntimeClient } from '@aws-sdk/client-bedrock-runtime';
-import { createMCPStructuredTool, loadToolDefinitions } from '@librechat/api';
+import { createMCPStructuredTool, loadToolDefinitions } from '@pico/api';
 import type { StructuredToolInterface } from '@librechat/agents/langchain/tools';
 
 /** Capture the actual SDK HTTP body without credentials or a remote provider. */

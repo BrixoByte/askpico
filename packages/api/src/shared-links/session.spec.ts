@@ -1,4 +1,4 @@
-import { configCapability, SystemCapabilities, type MessageMethods } from '@librechat/data-schemas';
+import { configCapability, SystemCapabilities, type MessageMethods } from '@pico/data-schemas';
 import { createSharedLangfuseSessionResolver } from './session';
 
 const getHeldCapabilities = jest.fn();

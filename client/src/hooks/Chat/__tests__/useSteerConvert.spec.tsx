@@ -1,5 +1,5 @@
 import React from 'react';
-import { useSteerConvert } from '@librechat/chat/react';
+import { useSteerConvert } from '@pico/chat/react';
 import { act, renderHook } from '@testing-library/react';
 import { RecoilRoot, type MutableSnapshot } from 'recoil';
 import { getDefaultStore, useAtomValue, useSetAtom } from 'jotai';
@@ -7,13 +7,13 @@ import {
   recoveryDispositionsFamily,
   queuedMessagesByConvoId,
   resetQueueFamilies,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import {
   activeGenerationProtocolVersionByConvoId,
   appliedSteerIdsByConvoId,
   pendingSteersByConvoId,
   resetSteerFamilies,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';
 import { SteerHostTestProvider } from 'test/steerHost';
 
 const mockFetchStreamStatus = jest.fn();

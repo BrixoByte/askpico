@@ -1,14 +1,14 @@
 import path from 'path';
 import axios from 'axios';
 import { stat } from 'fs/promises';
-import { ErrorTypes } from 'librechat-data-provider';
+import { ErrorTypes } from 'pico-data-provider';
 import { checkUserKeyExpiry, isServiceKeyAvailable, loadServiceKey } from './key';
 import { readFileAsString } from './files';
 
 jest.mock('fs');
 jest.mock('fs/promises', () => ({ stat: jest.fn() }));
 jest.mock('axios');
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     error: jest.fn(),
   },

@@ -1,11 +1,11 @@
 import { createElement } from 'react';
+import { ToastProvider } from '@pico/client';
 import { MemoryRouter } from 'react-router-dom';
-import { ToastProvider } from '@librechat/client';
+import { dataService } from 'pico-data-provider';
 import userEvent from '@testing-library/user-event';
-import { dataService } from 'librechat-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render, screen, waitFor, within } from '@testing-library/react';
-import type { TSchedule, ScheduleMCPConsentView } from 'librechat-data-provider';
+import type { TSchedule, ScheduleMCPConsentView } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import ScheduleDialog from '../ScheduleDialog';
 
@@ -18,7 +18,7 @@ jest.mock('~/hooks', () => ({
   useWeekStart: () => mockUseWeekStart(),
 }));
 
-/** `@librechat/client` primitives localize through their own `useLocalize`, so the
+/** `@pico/client` primitives localize through their own `useLocalize`, so the
  *  shared `t` has to resolve too — not just the `i18n` this dialog reads for locale. */
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: 'en-US' } }),
@@ -82,8 +82,8 @@ jest.mock('~/data-provider', () => ({
   },
 }));
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

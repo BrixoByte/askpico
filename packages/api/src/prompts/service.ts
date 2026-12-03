@@ -1,10 +1,10 @@
-import { logger, BASE_CONFIG_PRINCIPAL_ID } from '@librechat/data-schemas';
-import { AccessRoleIds, PrincipalType, ResourceType } from 'librechat-data-provider';
+import { logger, BASE_CONFIG_PRINCIPAL_ID } from '@pico/data-schemas';
+import { AccessRoleIds, PrincipalType, ResourceType } from 'pico-data-provider';
 import type {
   FiltersConfig,
   TDeletePromptResponse,
   TPromptRevisionChoicesResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type {
   PromptRecord,
   PromptDatabase,

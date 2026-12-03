@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { createHash } from 'node:crypto';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { ReasoningEffort, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
+import { ReasoningEffort, MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
 import type { Model } from 'mongoose';
 import type {
   IAgentQueuedTurnDocument,

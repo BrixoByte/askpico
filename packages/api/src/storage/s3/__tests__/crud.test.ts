@@ -1,8 +1,8 @@
 import fs from 'fs';
 import { Readable } from 'stream';
 import { mockClient } from 'aws-sdk-client-mock';
+import { FileSources } from 'pico-data-provider';
 import { sdkStreamMixin } from '@smithy/util-stream';
-import { FileSources } from 'librechat-data-provider';
 import {
   S3Client,
   UploadPartCommand,
@@ -13,7 +13,7 @@ import {
   HeadObjectCommand,
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
-import type { TFile } from 'librechat-data-provider';
+import type { TFile } from 'pico-data-provider';
 import type { S3FileRef } from '~/storage/types';
 import type { ServerRequest } from '~/types';
 
@@ -36,7 +36,7 @@ jest.mock('~/files', () => ({
   deleteRagFile: jest.fn().mockResolvedValue(undefined),
 }));
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     info: jest.fn(),
@@ -47,7 +47,7 @@ jest.mock('@librechat/data-schemas', () => ({
 
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { deleteRagFile } from '~/files';
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import { createStoredUploadDelete } from '~/files/orphan';
 
 describe('S3 CRUD', () => {

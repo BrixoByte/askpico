@@ -2,7 +2,7 @@ import { useState, memo, useRef } from 'react';
 import { useSetAtom } from 'jotai';
 import { useSetRecoilState } from 'recoil';
 import * as Menu from '@ariakit/react/menu';
-import { GearIcon, Avatar } from '@librechat/client';
+import { GearIcon, Avatar } from '@pico/client';
 import {
   Archive,
   ChevronRight,

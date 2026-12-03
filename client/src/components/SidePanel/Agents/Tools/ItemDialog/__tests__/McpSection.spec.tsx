@@ -138,7 +138,7 @@ jest.mock('~/components/MCP/McpOAuthDialog', () => ({
     open ? <div data-testid="oauth-dialog">{oauthUrl}</div> : null,
 }));
 
-jest.mock('@librechat/client', () => {
+jest.mock('@pico/client', () => {
   const React = jest.requireActual('react');
   return {
     TooltipAnchor: ({ render }: { render: React.ReactElement }) => render,

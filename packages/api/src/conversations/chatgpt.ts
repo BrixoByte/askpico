@@ -1,5 +1,5 @@
-import { Constants, ContentTypes } from 'librechat-data-provider';
-import type { Agents } from 'librechat-data-provider';
+import { Constants, ContentTypes } from 'pico-data-provider';
+import type { Agents } from 'pico-data-provider';
 
 export interface ChatGptThought {
   content?: string | null;

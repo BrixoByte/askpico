@@ -1,4 +1,4 @@
-import { Skeleton } from '@librechat/client';
+import { Skeleton } from '@pico/client';
 
 /** Mirrors SkillListItem's compact single-line rows */
 export default function SkillListSkeleton({ count = 5 }: { count?: number }) {

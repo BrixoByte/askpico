@@ -1,5 +1,5 @@
-import { channelLinkMessage, isSlackReplyURL } from 'librechat-data-provider';
-import type { ChannelLinkView } from 'librechat-data-provider';
+import { channelLinkMessage, isSlackReplyURL } from 'pico-data-provider';
+import type { ChannelLinkView } from 'pico-data-provider';
 
 /** The response capability stays server-side; redirects must never forward it elsewhere. */
 export async function updateSlackLinkReply(

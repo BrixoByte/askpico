@@ -24,7 +24,7 @@ const {
   createAgentEventBindingHandlers,
   createAgentTriggerIngressHandlers,
   createMessageFilterPii,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   OpenAIChatCompletionController,
   ListModelsController,

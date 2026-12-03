@@ -2,7 +2,7 @@ import type {
   FiltersConfig,
   ModelParameterFilterField,
   PromptFilterField,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import {
   inspectPromptContent,
   projectStoredPrompts,

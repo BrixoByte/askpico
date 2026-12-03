@@ -1,8 +1,4 @@
-import type {
-  SlackWorkspace,
-  AgentChannel,
-  SlackWorkspaceRouteTarget,
-} from 'librechat-data-provider';
+import type { SlackWorkspace, AgentChannel, SlackWorkspaceRouteTarget } from 'pico-data-provider';
 import type { AgentDetail } from '../agents.helpers';
 import { openAgentBuilder, uniqueAgentName, cleanupAgent } from '../agents.helpers';
 import { MOCK_ENDPOINTS, getAccessToken, requestJson } from '../helpers';

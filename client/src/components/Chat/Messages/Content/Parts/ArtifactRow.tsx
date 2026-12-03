@@ -1,5 +1,5 @@
 import { forwardRef } from 'react';
-import { Button } from '@librechat/client';
+import { Button } from '@pico/client';
 import {
   AppWindow,
   Download,
@@ -15,7 +15,7 @@ import {
   TOOL_ROW_CLASSES,
   LangIcon,
   hasLangIcon,
-} from '@librechat/chat/components';
+} from '@pico/chat/components';
 import type { ArtifactGlyph, ArtifactRowKind } from '~/utils/artifacts';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';

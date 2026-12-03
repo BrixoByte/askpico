@@ -7,7 +7,7 @@ import {
   PrincipalType,
   ResourceType,
   Time,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { CacheStore } from '~/types';
 import { createMethods } from './index';
 

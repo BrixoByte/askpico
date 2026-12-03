@@ -1,8 +1,8 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { ChatSurfaceProvider } from '@librechat/chat/react';
+import { ChatSurfaceProvider } from '@pico/chat/react';
 import { fireEvent, render, screen, within } from '@testing-library/react';
-import type { ChatSurface } from '@librechat/chat/react';
+import type { ChatSurface } from '@pico/chat/react';
 import { MessageContext } from '~/Providers/MessageContext';
 import BackgroundTaskCall from '../BackgroundTaskCall';
 
@@ -10,8 +10,8 @@ jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/chat/react', () => ({
-  ...jest.requireActual('@librechat/chat/react'),
+jest.mock('@pico/chat/react', () => ({
+  ...jest.requireActual('@pico/chat/react'),
   useProgress: (progress: number) => progress,
 }));
 
@@ -20,8 +20,8 @@ jest.mock('~/hooks/MCP', () => ({
   useMCPServerNames: () => [],
 }));
 
-jest.mock('@librechat/chat', () => ({
-  ...jest.requireActual('@librechat/chat'),
+jest.mock('@pico/chat', () => ({
+  ...jest.requireActual('@pico/chat'),
   getToolDisplayLabel: (name: string) =>
     (({ bash_tool: 'Code', web_search: 'Web Search' }) as Record<string, string>)[name] ?? name,
 }));

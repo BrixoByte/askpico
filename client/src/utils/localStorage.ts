@@ -1,5 +1,5 @@
-import { LocalStorageKeys } from 'librechat-data-provider';
-import type { TConversation } from 'librechat-data-provider';
+import { LocalStorageKeys } from 'pico-data-provider';
+import type { TConversation } from 'pico-data-provider';
 import { FILE_SEARCH_CHOICE_PREFIX, clearFileSearchChoices } from './choices';
 
 export const FILE_SEARCH_UPLOAD_PREFIX = 'file-search-upload:';

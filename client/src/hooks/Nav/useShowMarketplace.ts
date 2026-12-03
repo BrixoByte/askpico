@@ -1,5 +1,5 @@
 import { useContext, useMemo } from 'react';
-import { PermissionTypes, Permissions } from 'librechat-data-provider';
+import { PermissionTypes, Permissions, SystemRoles } from 'pico-data-provider';
 import { useHasAccess, AuthContext } from '~/hooks';
 
 /**
@@ -32,6 +32,8 @@ export default function useShowMarketplace(): boolean {
     [authContext?.isAuthenticated, authContext?.user],
   );
 
+  const isAdmin = authContext?.user?.role === SystemRoles.ADMIN;
+
   // Show agent marketplace when marketplace permission is enabled, auth is ready, and user has access to agents
-  return authReady && hasAccessToAgents && hasAccessToMarketplace;
+  return authReady && isAdmin && hasAccessToAgents && hasAccessToMarketplace;
 }

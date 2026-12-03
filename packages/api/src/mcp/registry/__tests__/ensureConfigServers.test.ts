@@ -1,5 +1,5 @@
-import { PrincipalType } from 'librechat-data-provider';
-import type { AppConfig, ConfigOverrideLayer } from '@librechat/data-schemas';
+import { PrincipalType } from 'pico-data-provider';
+import type { AppConfig, ConfigOverrideLayer } from '@pico/data-schemas';
 import type * as t from '~/mcp/types';
 import { MCPServersRegistry } from '~/mcp/registry/MCPServersRegistry';
 import { MCPServerInspector } from '~/mcp/registry/MCPServerInspector';
@@ -721,11 +721,11 @@ describe('MCPServersRegistry — ensureConfigServers', () => {
 
     it('initializes the server with the decrypted key, never the ciphertext', async () => {
       /** Loaded under `CREDS_KEY`: the encryption key is read when data-schemas loads. */
-      let encryptV3!: typeof import('@librechat/data-schemas').encryptV3;
+      let encryptV3!: typeof import('@pico/data-schemas').encryptV3;
       let resolveConfigOverrides!: typeof import('~/app/overrides').resolveConfigOverrides;
       let createEnvReferencePolicy!: typeof import('~/app/allowlist').createEnvReferencePolicy;
       await jest.isolateModulesAsync(async () => {
-        ({ encryptV3 } = await import('@librechat/data-schemas'));
+        ({ encryptV3 } = await import('@pico/data-schemas'));
         ({ resolveConfigOverrides } = await import('~/app/overrides'));
         ({ createEnvReferencePolicy } = await import('~/app/allowlist'));
       });

@@ -1,7 +1,7 @@
 import os from 'node:os';
 import path from 'node:path';
 import { promises as fs } from 'node:fs';
-import { FileContext } from 'librechat-data-provider';
+import { FileContext } from 'pico-data-provider';
 import { createLocalFileDeleter } from '../storage/local';
 import { commitAssistantAvatar } from './avatar';
 

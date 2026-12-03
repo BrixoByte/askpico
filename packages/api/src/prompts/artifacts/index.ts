@@ -1,4 +1,4 @@
-import { EModelEndpoint, ArtifactModes, artifactUIComponents } from 'librechat-data-provider';
+import { EModelEndpoint, ArtifactModes, artifactUIComponents } from 'pico-data-provider';
 import { generateShadcnPrompt } from './generate';
 import { components } from './components';
 

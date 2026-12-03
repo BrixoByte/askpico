@@ -14,8 +14,8 @@ jest.mock('@tanstack/react-query', () => ({
   useQueryClient: () => mockQueryClient,
 }));
 
-jest.mock('librechat-data-provider', () => ({
-  ...jest.requireActual('librechat-data-provider'),
+jest.mock('pico-data-provider', () => ({
+  ...jest.requireActual('pico-data-provider'),
   QueryKeys: { agentQueuedTurns: 'agentQueuedTurns' },
   MutationKeys: {
     enqueueAgentQueuedTurn: 'enqueueAgentQueuedTurn',

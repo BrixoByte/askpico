@@ -2,9 +2,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useRecoilCallback, useRecoilValue } from 'recoil';
 import { useParams, useSearchParams } from 'react-router-dom';
-import { Button, Spinner, useToastContext } from '@librechat/client';
-import { Constants, isForcedTemporaryRetention } from 'librechat-data-provider';
-import type { TPreset, TAgentsMap } from 'librechat-data-provider';
+import { Button, Spinner, useToastContext } from '@pico/client';
+import { Constants, isForcedTemporaryRetention } from 'pico-data-provider';
+import type { TPreset, TAgentsMap } from 'pico-data-provider';
 import {
   defaultSpecAwaitsAgents,
   mergeQuerySettingsWithSpec,

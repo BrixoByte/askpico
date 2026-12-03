@@ -1,4 +1,4 @@
-import type { ChannelDeliveryOutcome, ChannelRunSnapshot } from 'librechat-data-provider';
+import type { ChannelDeliveryOutcome, ChannelRunSnapshot } from 'pico-data-provider';
 import type { ChannelRunRecord } from '~/models/channelRun';
 import { deliveryDisposition, snapshotPatch, stopScopeKey } from './channelProtocol';
 

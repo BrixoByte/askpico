@@ -1,5 +1,5 @@
-import { ContentTypes, stripReasoningLabelMetadata } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts, TReasoningLabelEvent } from 'librechat-data-provider';
+import { ContentTypes, stripReasoningLabelMetadata } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts, TReasoningLabelEvent } from 'pico-data-provider';
 
 /** Resolves the assistant response targeted by a reasoning-label update. */
 export function findReasoningLabelMessageIndex(

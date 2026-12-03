@@ -1,10 +1,5 @@
-const {
-  checkAccess,
-  handleSteerRequest,
-  handleSteerCancel,
-  handleSteerArm,
-} = require('@librechat/api');
-const { logger, ResourceCapabilityMap } = require('@librechat/data-schemas');
+const { checkAccess, handleSteerRequest, handleSteerCancel, handleSteerArm } = require('@pico/api');
+const { logger, ResourceCapabilityMap } = require('@pico/data-schemas');
 const {
   Permissions,
   ResourceType,
@@ -12,13 +7,13 @@ const {
   PermissionTypes,
   isAgentsEndpoint,
   isEphemeralAgentId,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const { checkPermission } = require('~/server/services/PermissionService');
 const { hasCapability } = require('~/server/middleware/roles/capabilities');
 const {
-  GENERATION_PROTOCOL_HEADER,
   getRequestedGenerationProtocol,
   getServerGenerationProtocol,
+  setGenerationProtocolHeader,
 } = require('~/server/controllers/agents/protocol');
 const db = require('~/models');
 
@@ -30,12 +25,12 @@ const getHostGenerationProtocol = (req) =>
  * header and JSON inseparable at this final serialization boundary. */
 const sendProtocolResult = (res, status, body) => {
   const generationProtocolVersion = body?.generationProtocolVersion === 2 ? 2 : 1;
-  res.set(GENERATION_PROTOCOL_HEADER, String(generationProtocolVersion));
+  setGenerationProtocolHeader(res, generationProtocolVersion);
   return res.status(status).json({ ...body, generationProtocolVersion });
 };
 
 const sendProtocolFailure = (res, status, code) => {
-  res.set(GENERATION_PROTOCOL_HEADER, '1');
+  setGenerationProtocolHeader(res, 1);
   return res.status(status).json({ code, generationProtocolVersion: 1 });
 };
 
@@ -49,7 +44,7 @@ const sendProtocolFailure = (res, status, code) => {
  *   VIEW on the resolved agent, skipped for ephemeral/no-agent runs.
  *
  * @param {import('express').Request} req
- * @returns {(run: import('@librechat/api').SteerRunContext) => Promise<boolean>}
+ * @returns {(run: import('@pico/api').SteerRunContext) => Promise<boolean>}
  */
 const createAgentAccessCheck =
   (req) =>
@@ -98,7 +93,7 @@ const createAgentAccessCheck =
  *
  * Thin wrapper: the full guard ladder (validation, file sanitization,
  * capability gate, ownership/tenant checks, agent access, owner-scoped file
- * resolve, status-guarded enqueue) lives in `@librechat/api`
+ * resolve, status-guarded enqueue) lives in `@pico/api`
  * (`handleSteerRequest`), which returns the HTTP status + JSON body to
  * serialize verbatim. DB access and permission services are injected here.
  */

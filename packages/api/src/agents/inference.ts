@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { tConversationSchema, THINKING_BLOCK_BINDING } from 'librechat-data-provider';
-import type { Agent, TEndpoint } from 'librechat-data-provider';
+import { tConversationSchema, THINKING_BLOCK_BINDING } from 'pico-data-provider';
+import type { Agent, TEndpoint } from 'pico-data-provider';
 import { sanitizeModelParameters } from './parameters';
 
 type InferenceIssue = {

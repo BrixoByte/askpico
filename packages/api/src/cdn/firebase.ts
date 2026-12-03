@@ -1,6 +1,6 @@
+import { logger } from '@pico/data-schemas';
 import { initializeApp } from 'firebase/app';
 import { getStorage } from 'firebase/storage';
-import { logger } from '@librechat/data-schemas';
 import type { FirebaseStorage } from 'firebase/storage';
 import type { FirebaseApp } from 'firebase/app';
 

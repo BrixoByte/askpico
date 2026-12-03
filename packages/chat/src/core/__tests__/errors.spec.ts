@@ -1,5 +1,5 @@
-import { Constants, EModelEndpoint } from 'librechat-data-provider';
-import type { TMessage, EventSubmission } from 'librechat-data-provider';
+import { Constants, EModelEndpoint } from 'pico-data-provider';
+import type { TMessage, EventSubmission } from 'pico-data-provider';
 import type { TResData } from '../turns/types';
 import { resolveErrorTurn } from '../turns/errors';
 

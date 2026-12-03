@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { InstructionsPromptErrorCode } from 'librechat-data-provider';
+import { InstructionsPromptErrorCode } from 'pico-data-provider';
 import type {
   PromptSelection,
   TPromptGroupSource,
@@ -7,7 +7,7 @@ import type {
   LangfusePromptSelection,
   RestrictedAgentInstructionsPrompt,
   TPromptRevisionChoicesResponse,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { TranslationKeys } from '~/hooks';
 
 /** Narrows a link field to the restricted stub the server returns when the editor

@@ -2,13 +2,13 @@ const {
   createRefreshTokenBridgeIdentity,
   createRefreshTokenBridgeService,
   math,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   logger,
   encryptV2,
   decryptV2,
   DEFAULT_REFRESH_TOKEN_EXPIRY,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const db = require('~/models');
 
 module.exports = createRefreshTokenBridgeService({

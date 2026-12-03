@@ -1,4 +1,4 @@
-import type { PullRequestProvider } from 'librechat-data-provider';
+import type { PullRequestProvider } from 'pico-data-provider';
 import type { PullRequestFetch } from './shared';
 import type { PullRequestSource } from './types';
 import { createBitbucketPullRequestSource } from './bitbucket';

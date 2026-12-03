@@ -1,4 +1,4 @@
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type { WorkspaceLaneGit } from './workspace';
 import { findPullRequestLink } from '~/pulls/links';
 import { getSafeErrorMetadata } from '~/utils';

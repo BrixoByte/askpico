@@ -51,7 +51,7 @@ describe('useUnseenBadge', () => {
   let icons: ReturnType<typeof mountIcons>;
 
   beforeEach(() => {
-    document.title = 'LibreChat';
+    document.title = 'Pico';
     icons = mountIcons();
   });
 
@@ -75,14 +75,14 @@ describe('useUnseenBadge', () => {
     const client = new QueryClient();
     const { rerender } = mount(3, true, client);
 
-    expect(document.title).toBe('LibreChat');
+    expect(document.title).toBe('Pico');
 
     act(() => {
       client.setQueryData(startupConfigKey(false), { interface: {} });
     });
     rerender(3);
 
-    expect(document.title).toBe('(3) LibreChat');
+    expect(document.title).toBe('(3) Pico');
   });
 
   it('keeps the count off when the deployment disables the tab badge', () => {
@@ -92,17 +92,17 @@ describe('useUnseenBadge', () => {
     });
     mount(3, true, client);
 
-    expect(document.title).toBe('LibreChat');
+    expect(document.title).toBe('Pico');
   });
 
   it('prefixes the title with the count and restores it at zero', () => {
     const { rerender } = mount(3);
 
-    expect(document.title).toBe('(3) LibreChat');
+    expect(document.title).toBe('(3) Pico');
 
     rerender(0);
 
-    expect(document.title).toBe('LibreChat');
+    expect(document.title).toBe('Pico');
   });
 
   it('leaves a conversation title that legitimately starts with a count alone', () => {
@@ -158,7 +158,7 @@ describe('useUnseenBadge', () => {
   it('leaves the title and icons alone while the setting is off', async () => {
     mount(3, false);
 
-    await waitFor(() => expect(document.title).toBe('LibreChat'));
+    await waitFor(() => expect(document.title).toBe('Pico'));
     expect(icons.icon32.href).toContain('assets/favicon-32x32.png');
   });
 });

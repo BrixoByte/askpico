@@ -1,9 +1,9 @@
 import { useCallback } from 'react';
 import { useRecoilValue } from 'recoil';
+import { dataService, QueryKeys, ResourceType } from 'pico-data-provider';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { dataService, QueryKeys, ResourceType } from 'librechat-data-provider';
 import type { QueryObserverResult, UseMutationResult } from '@tanstack/react-query';
-import type t from 'librechat-data-provider';
+import type t from 'pico-data-provider';
 import {
   /* Prompts */
   addGroupToAll,

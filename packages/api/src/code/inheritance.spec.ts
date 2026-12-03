@@ -1,9 +1,9 @@
 import mongoose from 'mongoose';
-import { Tools } from 'librechat-data-provider';
+import { Tools } from 'pico-data-provider';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { agentSchema, createMethods } from '@librechat/data-schemas';
-import type { CodeWorkspaceSelection } from 'librechat-data-provider';
-import type { IAgent } from '@librechat/data-schemas';
+import { agentSchema, createMethods } from '@pico/data-schemas';
+import type { CodeWorkspaceSelection } from 'pico-data-provider';
+import type { IAgent } from '@pico/data-schemas';
 import type { CodeWorkspaceInheritanceRoot, SubagentCodeRoutingAgent } from './inheritance';
 import type { CodeEnvironmentConfig } from '~/agents/execution';
 import { resolveSubagentCodeWorkspaceInheritance } from './inheritance';

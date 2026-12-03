@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { Agents, ChannelRunActor, ResponseReviewDecision } from 'librechat-data-provider';
+import type { Agents, ChannelRunActor, ResponseReviewDecision } from 'pico-data-provider';
 import type { PlainTextElement, ModalView, InputBlock, Button } from '@slack/types';
 import type { SlackClient, SlackBlocks } from './slack';
 import type { ChannelBundle, Review } from './types';

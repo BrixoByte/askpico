@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { MOCK_ENDPOINTS, NEW_CHAT_PATH, selectMockEndpoint, sendMessage } from '../helpers';
 import { probeStyle } from './style.helpers';
 
-/** The fork and feedback actions `@librechat/chat` now renders on a reply, with the fork request
+/** The fork and feedback actions `@pico/chat` now renders on a reply, with the fork request
  *  and the viewer's fork defaults supplied by the app's messages host. */
 
 const uniqueLabel = (name: string) => `${name}-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;

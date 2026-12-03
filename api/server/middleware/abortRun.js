@@ -1,6 +1,6 @@
-const { sendEvent, getTransactionsConfig } = require('@librechat/api');
-const { logger } = require('@librechat/data-schemas');
-const { CacheKeys, RunStatus, isUUID } = require('librechat-data-provider');
+const { sendEvent, getTransactionsConfig } = require('@pico/api');
+const { logger } = require('@pico/data-schemas');
+const { CacheKeys, RunStatus, isUUID } = require('pico-data-provider');
 const { initializeClient } = require('~/server/services/Endpoints/assistants');
 const { checkMessageGaps, recordUsage } = require('~/server/services/Threads');
 const { deleteMessages, getConvo } = require('~/models');

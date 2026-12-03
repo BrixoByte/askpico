@@ -1,12 +1,12 @@
 const { Router } = require('express');
-const { logger, getTenantId, tenantStorage } = require('@librechat/data-schemas');
+const { logger, getTenantId, tenantStorage } = require('@pico/data-schemas');
 const {
   CacheKeys,
   Constants,
   Permissions,
   PermissionBits,
   PermissionTypes,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   getBasePath,
   createMCPReinitializeHandler,
@@ -33,7 +33,7 @@ const {
   persistMCPAuthorizationTransaction,
   resolveMCPOAuthTarget,
   canAccessMCPOAuthFlow,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   createMCPServerController,
   updateMCPServerController,

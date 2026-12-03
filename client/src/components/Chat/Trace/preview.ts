@@ -1,11 +1,11 @@
-import { ContentTypes } from 'librechat-data-provider';
+import { ContentTypes } from 'pico-data-provider';
 import {
   hasParallelLanes,
   getActivityLabelPart,
   getActivityLabelText,
   isPhaseActivityLabel,
-} from '@librechat/chat';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+} from '@pico/chat';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { TraceModel } from './model';
 import { isModelCall, isToolWork } from './model';
 

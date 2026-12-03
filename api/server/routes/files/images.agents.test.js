@@ -1,15 +1,11 @@
+const path = require('path');
 const express = require('express');
 const request = require('supertest');
 const mongoose = require('mongoose');
 const { v4: uuidv4 } = require('uuid');
-const { createMethods, logger } = require('@librechat/data-schemas');
+const { createMethods, logger } = require('@pico/data-schemas');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const {
-  SystemRoles,
-  AccessRoleIds,
-  ResourceType,
-  PrincipalType,
-} = require('librechat-data-provider');
+const { SystemRoles, AccessRoleIds, ResourceType, PrincipalType } = require('pico-data-provider');
 const { createAgent } = require('~/models');
 
 jest.mock('~/server/services/Files/process', () => ({
@@ -49,7 +45,7 @@ const fs = require('fs');
 const { processAgentFileUpload, processImageFile } = require('~/server/services/Files/process');
 const { resolveEffectiveToolResource } = require('~/server/services/Files/routing');
 const { filterFile } = require('~/server/services/Files/process');
-const { UninspectableFileError } = require('@librechat/api');
+const { UninspectableFileError } = require('@pico/api');
 
 const router = require('~/server/routes/files/images');
 
@@ -69,7 +65,7 @@ describe('POST /images - Agent Upload Permission Check (Integration)', () => {
     const mongoUri = mongoServer.getUri();
     await mongoose.connect(mongoUri);
 
-    const { createModels } = require('@librechat/data-schemas');
+    const { createModels } = require('@pico/data-schemas');
     const models = createModels(mongoose);
     modelsToCleanup = Object.keys(models);
     Object.assign(mongoose.models, models);
@@ -446,7 +442,9 @@ describe('POST /images - Agent Upload Permission Check (Integration)', () => {
       source: 'file',
       field: 'extracted_text',
     });
-    expect(fs.promises.unlink).toHaveBeenCalledWith(`/tmp/images/${authorId.toString()}/test.png`);
+    expect(fs.promises.unlink).toHaveBeenCalledWith(
+      path.join('/tmp/images', authorId.toString(), 'test.png'),
+    );
     expect(fs.promises.unlink).toHaveBeenCalledWith('/tmp/t.png');
   });
 

@@ -2,9 +2,9 @@
  * @jest-environment jsdom
  */
 import React, { createRef } from 'react';
-import { ComponentTypes, ReasoningEffort } from 'librechat-data-provider';
+import { ComponentTypes, ReasoningEffort } from 'pico-data-provider';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { SettingDefinition, TConversation, TReasoningOverride } from 'librechat-data-provider';
+import type { SettingDefinition, TConversation, TReasoningOverride } from 'pico-data-provider';
 import { initEnglish } from '../../../../__fixtures__/i18n';
 import ThinkingControl from '../Thinking';
 

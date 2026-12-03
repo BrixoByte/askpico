@@ -1,6 +1,6 @@
 import mongoose, { Schema } from 'mongoose';
-import { FileContext, FileSources } from 'librechat-data-provider';
-import type { RunFileProvenance, CodeOutputProvenance } from 'librechat-data-provider';
+import { FileContext, FileSources } from 'pico-data-provider';
+import type { RunFileProvenance, CodeOutputProvenance } from 'pico-data-provider';
 import type { IMongoFile } from '~/types';
 import { codeEnvRefMapSchema, codeEnvRefSchema } from './codeEnvRef';
 

@@ -1,5 +1,5 @@
 import { renderHook } from '@testing-library/react';
-import type { TEndpointsConfig, TReasoningCapabilityMap } from 'librechat-data-provider';
+import type { TEndpointsConfig, TReasoningCapabilityMap } from 'pico-data-provider';
 import { useModelReasoning } from '../useModelReasoning';
 
 /** `undefined` is a query that is loading or failed: both leave the hook without data. */

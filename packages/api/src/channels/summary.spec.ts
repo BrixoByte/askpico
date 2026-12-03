@@ -1,13 +1,13 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { configCapability, SystemCapabilities } from '@librechat/data-schemas';
+import { configCapability, SystemCapabilities } from '@pico/data-schemas';
 import type {
   ChannelRunRecord,
   ChannelSummaryRow,
   IMessage,
   SystemCapability,
-} from '@librechat/data-schemas';
-import type { ChannelRunSnapshot, ResponseAccounting } from 'librechat-data-provider';
+} from '@pico/data-schemas';
+import type { ChannelRunSnapshot, ResponseAccounting } from 'pico-data-provider';
 import type { ChannelSummaryTraceDependencies } from './summary';
 import type { CapabilityUser } from '~/middleware/capabilities';
 import type { ChannelMessage } from './types';

@@ -41,7 +41,7 @@
  * description asks the model for that shape, and a batch that mixes one with a
  * server tool is answered with the same instruction rather than executed.
  */
-import { logger } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
 import type {
   LCTool,
   StandardGraph,

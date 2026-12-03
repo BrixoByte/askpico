@@ -1,4 +1,4 @@
-import type { ChannelExternalIdentity } from 'librechat-data-provider';
+import type { ChannelExternalIdentity } from 'pico-data-provider';
 import type { ClientSession } from 'mongoose';
 import type { ChannelIdentityRecord } from '~/models/channelIdentity';
 import {

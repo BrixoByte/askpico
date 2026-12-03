@@ -1,6 +1,6 @@
-import { logger } from '@librechat/data-schemas';
-import { AccessRoleIds, ResourceType, PrincipalType } from 'librechat-data-provider';
-import type { AccessRoleMethods, IPromptGroupDocument } from '@librechat/data-schemas';
+import { logger } from '@pico/data-schemas';
+import { AccessRoleIds, ResourceType, PrincipalType } from 'pico-data-provider';
+import type { AccessRoleMethods, IPromptGroupDocument } from '@pico/data-schemas';
 import type { Model, Mongoose } from 'mongoose';
 import { ensureRequiredCollectionsExist } from '../db/utils';
 

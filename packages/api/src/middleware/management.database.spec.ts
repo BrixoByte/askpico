@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { createMethods, createModels, getTenantId, tenantStorage } from '@librechat/data-schemas';
-import type { AllMethods, AppConfig, IUser } from '@librechat/data-schemas';
+import { createMethods, createModels, getTenantId, tenantStorage } from '@pico/data-schemas';
+import type { AllMethods, AppConfig, IUser } from '@pico/data-schemas';
 import type { Request, Response } from 'express';
 import { createAgentManagementAuth } from './management';
 

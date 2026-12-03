@@ -1,13 +1,13 @@
 import { useMemo, useCallback } from 'react';
 import { useStore, useSetAtom } from 'jotai';
-import { blockRecovery, canRestoreRecovery } from '@librechat/chat';
+import { blockRecovery, canRestoreRecovery } from '@pico/chat';
 import {
   liveAppliedSteerIdsAtom,
   recoveryDispositionsFamily,
   queuedMessagesByConvoId,
-} from '@librechat/chat/react';
-import type { ResumableSteers, QueuedMessageOrigin } from '@librechat/chat';
-import type { TSubmission } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { ResumableSteers, QueuedMessageOrigin } from '@pico/chat';
+import type { TSubmission } from 'pico-data-provider';
 import type { SteerState } from './steer';
 import { appendAppliedSteerIds, collectAppliedSteerIds, insertQueuedOrigin } from '~/utils';
 

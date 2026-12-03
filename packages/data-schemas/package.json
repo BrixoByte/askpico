@@ -1,5 +1,5 @@
 {
-  "name": "@librechat/data-schemas",
+  "name": "@pico/data-schemas",
   "version": "0.0.78",
   "description": "Mongoose schemas and models for LibreChat",
   "type": "module",
@@ -87,7 +87,7 @@
   "peerDependencies": {
     "jsonwebtoken": "^9.0.2",
     "klona": "^2.0.6",
-    "librechat-data-provider": "*",
+    "pico-data-provider": "*",
     "lodash": "^4.17.23",
     "meilisearch": "^0.38.0",
     "mongoose": "^8.24.9",

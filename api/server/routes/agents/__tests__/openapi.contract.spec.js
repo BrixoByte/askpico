@@ -10,14 +10,14 @@ const request = require('supertest');
 const Ajv2020 = require('ajv/dist/2020').default;
 const addFormats = require('ajv-formats');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createModels, tenantStorage } = require('@librechat/data-schemas');
+const { createModels, tenantStorage } = require('@pico/data-schemas');
 const {
   EModelEndpoint,
   EToolResources,
   PermissionTypes,
   Permissions,
   SystemRoles,
-} = require('librechat-data-provider');
+} = require('pico-data-provider');
 const {
   ErrorController,
   createAgentManagementAuth,
@@ -27,7 +27,7 @@ const {
   createSkillManagementHandlers,
   handleJsonParseError,
   restoreTenantContextFromReq,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { createMulterInstance } = require('~/server/routes/files/multer');
 
 jest.mock('~/server/services/Config', () => ({

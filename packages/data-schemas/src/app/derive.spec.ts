@@ -1,4 +1,4 @@
-import type { TEndpoint } from 'librechat-data-provider';
+import type { TEndpoint } from 'pico-data-provider';
 import {
   touchesConfig,
   withBaseOnlyValues,

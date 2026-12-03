@@ -6,10 +6,10 @@ const express = require('express');
 const mongoose = require('mongoose');
 const request = require('supertest');
 const { MongoMemoryServer } = require('mongodb-memory-server');
-const { createImageAuthorizationMiddleware } = require('@librechat/api');
-const { createModels, tenantStorage } = require('@librechat/data-schemas');
+const { createImageAuthorizationMiddleware } = require('@pico/api');
+const { createModels, tenantStorage } = require('@pico/data-schemas');
 
-jest.mock('~/models', () => require('@librechat/data-schemas').createMethods(require('mongoose')));
+jest.mock('~/models', () => require('@pico/data-schemas').createMethods(require('mongoose')));
 jest.mock('~/server/middleware/roles/capabilities', () => ({ hasCapability: jest.fn() }));
 jest.mock('~/server/services/Files/process', () => ({
   filterFile: jest.fn(),
@@ -60,7 +60,9 @@ describe('assistant avatar multipart authorization', () => {
   beforeAll(async () => {
     unlink = jest.spyOn(fs, 'unlink');
     directory = await fs.mkdtemp(`${os.tmpdir()}/assistant-avatar-`);
-    mongo = await MongoMemoryServer.create({ instance: { args: ['--nounixsocket'] } });
+    mongo = await MongoMemoryServer.create({
+      instance: { args: process.platform === 'win32' ? [] : ['--nounixsocket'] },
+    });
     await mongoose.connect(mongo.getUri());
     mongoose.set('strictQuery', true);
     ({ Assistant, User, File } = createModels(mongoose));

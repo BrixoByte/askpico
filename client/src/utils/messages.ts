@@ -1,9 +1,9 @@
-import { QueryKeys, Constants, ContentTypes } from 'librechat-data-provider';
+import { QueryKeys, Constants, ContentTypes } from 'pico-data-provider';
 import {
   selectActiveBranchTail,
   getBranchSiblingIndexesForTarget,
   getMessageBranchSiblingParentIds,
-} from '@librechat/chat';
+} from '@pico/chat';
 import {
   getPartKeyIndex,
   getAllContentText,
@@ -13,10 +13,10 @@ import {
   createDualMessageContent,
   preserveStreamedContentIdentity,
   STREAM_START_FAILED_METADATA_KEY,
-} from '@librechat/chat';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
-import type { BranchSiblingIndex } from '@librechat/chat';
+} from '@pico/chat';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { QueryClient } from '@tanstack/react-query';
+import type { BranchSiblingIndex } from '@pico/chat';
 
 export {
   getPartKeyIndex,
@@ -76,7 +76,7 @@ export const getLatestText = (message?: TMessage | null, includeIndex?: boolean)
   return '';
 };
 
-export { isSubmittableMessage } from '@librechat/chat';
+export { isSubmittableMessage } from '@pico/chat';
 
 export const markStreamStartFailedMetadata = (
   metadata?: TMessage['metadata'],
@@ -175,12 +175,12 @@ export {
   getMessageTimestamp,
   getMessageAriaLabel,
   getHeaderPrefixForScreenReader,
-} from '@librechat/chat/components';
-export type { MessageTimestamp } from '@librechat/chat/components';
+} from '@pico/chat/components';
+export type { MessageTimestamp } from '@pico/chat/components';
 
 export {
   areMessageFilesEqual,
   areMessageFieldsEqual,
   isSameTailRelation,
   areMessageRowPropsEqual,
-} from '@librechat/chat/react';
+} from '@pico/chat/react';

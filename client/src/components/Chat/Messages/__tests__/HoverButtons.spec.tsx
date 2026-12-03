@@ -1,8 +1,8 @@
 import React from 'react';
+import { ChatContext } from '@pico/chat/react';
 import { MemoryRouter } from 'react-router-dom';
-import { ChatContext } from '@librechat/chat/react';
+import { HoverButtons } from '@pico/chat/components';
 import { RecoilRoot, type MutableSnapshot } from 'recoil';
-import { HoverButtons } from '@librechat/chat/components';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
@@ -11,8 +11,8 @@ import {
   EModelEndpoint,
   type TConversation,
   type TMessage,
-} from 'librechat-data-provider';
-import type { ChatContract } from '@librechat/chat/react';
+} from 'pico-data-provider';
+import type { ChatContract } from '@pico/chat/react';
 import {
   MessagesOperationsContext,
   type MessagesOperations,

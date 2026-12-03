@@ -9,8 +9,8 @@ import {
   useState,
 } from 'react';
 import { CircleX } from 'lucide-react';
-import { Button, cn, useLocalize } from '@librechat/client';
-import type { TranslationKeys } from '@librechat/client';
+import { Button, cn, useLocalize } from '@pico/client';
+import type { TranslationKeys } from '@pico/client';
 import type { MemoExoticComponent } from 'react';
 
 /**

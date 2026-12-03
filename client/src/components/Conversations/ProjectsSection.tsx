@@ -3,7 +3,7 @@ import { useDrop } from 'react-dnd';
 import { useRecoilValue } from 'recoil';
 import * as Ariakit from '@ariakit/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { Constants, QueryKeys } from 'librechat-data-provider';
+import { Constants, QueryKeys } from 'pico-data-provider';
 import { useNavigate, useLocation, useSearchParams } from 'react-router-dom';
 import {
   ChevronDown,
@@ -23,8 +23,8 @@ import {
   DropdownPopup,
   NewChatIcon,
   buttonVariants,
-} from '@librechat/client';
-import type { TChatProject, TConversation } from 'librechat-data-provider';
+} from '@pico/client';
+import type { TChatProject, TConversation } from 'pico-data-provider';
 import type { MouseEvent } from 'react';
 import type { ConversationDragItem } from './dnd';
 import type { MenuItemProps } from '~/common';

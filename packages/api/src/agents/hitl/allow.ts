@@ -1,5 +1,5 @@
-import { logger } from '@librechat/data-schemas';
-import type { Agents, TToolApprovalPolicy } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import type { Agents, TToolApprovalPolicy } from 'pico-data-provider';
 import type { PluginHookSource } from '~/agents/hooks/source';
 import type { MCPToolAlias } from '~/tools/classification';
 import type { ToolApprovalHookContext } from './hooks';

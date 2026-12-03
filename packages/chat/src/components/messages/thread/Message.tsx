@@ -1,4 +1,4 @@
-import { isAssistantsEndpoint } from 'librechat-data-provider';
+import { isAssistantsEndpoint } from 'pico-data-provider';
 import type { ReactElement } from 'react';
 import type { ThreadMessageProps } from '../../../react/messages/types';
 import MessageContent from '../MessageContent';

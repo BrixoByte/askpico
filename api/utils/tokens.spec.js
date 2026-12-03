@@ -1,12 +1,12 @@
 /** Note: No hard-coded values should be used in this file. */
-const { EModelEndpoint } = require('librechat-data-provider');
+const { EModelEndpoint } = require('pico-data-provider');
 const {
   maxTokensMap,
   matchModelName,
   processModelData,
   getModelMaxTokens,
   findMatchingPattern,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 describe('getModelMaxTokens', () => {
   test('should return correct tokens for exact match', () => {

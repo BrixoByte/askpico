@@ -1,12 +1,12 @@
 const crypto = require('crypto');
 const express = require('express');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   reportLocatorTraversalFailure,
   createContentFilter,
   extractPresetContent,
   projectStoredPresets,
-} = require('@librechat/api');
+} = require('@pico/api');
 const { getPresets, savePreset, deletePresets } = require('~/models');
 const { requireJwtAuth, configMiddleware } = require('~/server/middleware');
 

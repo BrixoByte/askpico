@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { MessageMethods } from '@librechat/data-schemas';
+import type { MessageMethods } from '@pico/data-schemas';
 import type { RequestHandler, Request } from 'express';
 import { createPrivateTextCipher } from './crypto';
 import { privateTextBinding } from './submission';

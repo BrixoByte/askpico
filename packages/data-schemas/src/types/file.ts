@@ -6,7 +6,7 @@ import type {
   RunFileProvenance,
   TFile,
   TFileWorkspaceImports,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 
 export type FileStorageScope = {
   file_id: string;

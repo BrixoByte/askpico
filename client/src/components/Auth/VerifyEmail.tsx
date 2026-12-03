@@ -1,7 +1,7 @@
 import { useState, useMemo, useCallback } from 'react';
+import { Button, Spinner, ThemeSelector } from '@pico/client';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Button, Spinner, ThemeSelector } from '@librechat/client';
-import type { EmailChangeErrorCode } from 'librechat-data-provider';
+import type { EmailChangeErrorCode } from 'pico-data-provider';
 import {
   useVerifyEmailMutation,
   useResendVerificationEmail,

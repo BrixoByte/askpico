@@ -1,4 +1,4 @@
-import type { AgentTriggerDeliveryMethods, MessageMethods } from '@librechat/data-schemas';
+import type { AgentTriggerDeliveryMethods, MessageMethods } from '@pico/data-schemas';
 import { BACKGROUND_TOOL_COMPLETION_SOURCE } from './backgroundCompletionWakeup';
 
 /** Reconciles manual polling with the independent automatic-delivery receipt,

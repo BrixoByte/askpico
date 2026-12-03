@@ -1,12 +1,6 @@
 import { useId, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-  useLocalize,
-  cn,
-} from '@librechat/client';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger, useLocalize, cn } from '@pico/client';
 import type { BranchUsage, CurrencyConfig } from '../../../core/usage';
 import { formatTokens, formatCost, normalizeTokenCount } from '../../../core/usage';
 

@@ -1,7 +1,7 @@
 import React, { createRef } from 'react';
 import { createStore, Provider } from 'jotai';
 import { act, render, screen } from '@testing-library/react';
-import type { TSubmission } from 'librechat-data-provider';
+import type { TSubmission } from 'pico-data-provider';
 import Lia, { FAREWELL_MS } from '../index';
 import { showLiaAtom } from '../store';
 

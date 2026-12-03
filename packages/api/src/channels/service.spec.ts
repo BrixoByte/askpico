@@ -8,13 +8,13 @@ import {
   tenantStorage,
   runAsSystem,
   TransactionUnavailableError,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { ChannelDependencies } from './service';
 import { acceptsChannelServiceToken, createChannelHandlers, publicChannel } from './service';
 
-jest.mock('@librechat/data-schemas', () => {
+jest.mock('@pico/data-schemas', () => {
   process.env.CREDS_KEY = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
-  return jest.requireActual('@librechat/data-schemas');
+  return jest.requireActual('@pico/data-schemas');
 });
 
 const serviceToken = 'local-test-service-token-32-characters';

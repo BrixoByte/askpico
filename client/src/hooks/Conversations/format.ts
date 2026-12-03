@@ -1,6 +1,6 @@
-import { getActivityLabelPart, getActivityLabelText } from '@librechat/chat';
-import { ContentTypes, ToolCallTypes, stripOpaqueReasoning } from 'librechat-data-provider';
-import type { TMessage, TMessageContentParts } from 'librechat-data-provider';
+import { getActivityLabelPart, getActivityLabelText } from '@pico/chat';
+import { ContentTypes, ToolCallTypes, stripOpaqueReasoning } from 'pico-data-provider';
+import type { TMessage, TMessageContentParts } from 'pico-data-provider';
 import type { LocalizeFunction } from '~/common';
 
 export type ExportFormat = 'text' | 'md';

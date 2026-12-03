@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { useQueryClient } from '@tanstack/react-query';
-import { Button, Textarea, useToastContext } from '@librechat/client';
-import type { TSkillFileContentResponse } from 'librechat-data-provider';
+import { Button, Textarea, useToastContext } from '@pico/client';
+import type { TSkillFileContentResponse } from 'pico-data-provider';
 import { useUploadSkillFileMutation } from '~/data-provider';
 import { useLocalize } from '~/hooks';
 

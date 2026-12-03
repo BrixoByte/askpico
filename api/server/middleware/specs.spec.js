@@ -1,14 +1,14 @@
 const express = require('express');
 const request = require('supertest');
-const { processModelSpecs } = require('@librechat/data-schemas');
-const { EModelEndpoint, specsConfigSchema } = require('librechat-data-provider');
+const { processModelSpecs } = require('@pico/data-schemas');
+const { EModelEndpoint, specsConfigSchema } = require('pico-data-provider');
 const {
   createSubagentThreadTurnGuard,
   generateAgentTriggerToken,
   generateShortLivedToken,
   isAgentTriggerRequest,
   resolveModelSpecForEndpoint,
-} = require('@librechat/api');
+} = require('@pico/api');
 
 const mockGetAgent = jest.fn(async ({ id }) => ({
   id,

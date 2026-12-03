@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo } from 'react';
 import { useSetAtom } from 'jotai';
 import copy from 'copy-to-clipboard';
-import { useToastContext } from '@librechat/client';
+import { useToastContext } from '@pico/client';
 import { useMatch, useNavigate } from 'react-router-dom';
-import { reachRow, useIsSubmitting } from '@librechat/chat/react';
+import { reachRow, useIsSubmitting } from '@pico/chat/react';
 import { useRecoilState, useRecoilValue, useSetRecoilState } from 'recoil';
-import { PermissionTypes, Permissions, isForcedTemporaryRetention } from 'librechat-data-provider';
+import { PermissionTypes, Permissions, isForcedTemporaryRetention } from 'pico-data-provider';
 import {
   bindingDisplayString,
   bindingFromEvent,
@@ -14,8 +14,8 @@ import {
   isMacPlatform,
   parseBinding,
   getFocusedChatPane,
-} from '@librechat/chat';
-import type { ShortcutBinding } from '@librechat/chat';
+} from '@pico/chat';
+import type { ShortcutBinding } from '@pico/chat';
 import type { ShortcutOverride } from '~/store/misc';
 import { useArchiveConvoMutation, useGetStartupConfig } from '~/data-provider';
 import { mainTextareaId, NotificationSeverity } from '~/common';

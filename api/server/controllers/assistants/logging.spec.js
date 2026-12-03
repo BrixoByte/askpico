@@ -8,12 +8,12 @@ const mockCreate = jest.fn();
 const mockGetOpenAIClient = jest.fn();
 const mockUpdateAssistantDoc = jest.fn();
 
-jest.mock('@librechat/data-schemas', () => ({ logger: mockLogger }));
-jest.mock('@librechat/api', () => ({
+jest.mock('@pico/data-schemas', () => ({ logger: mockLogger }));
+jest.mock('@pico/api', () => ({
   createAssistantRetriever: jest.fn(() => jest.fn()),
   resolveAssistantToolPermissions: jest.fn(async () => () => true),
 }));
-jest.mock('librechat-data-provider', () => ({
+jest.mock('pico-data-provider', () => ({
   FileContext: { avatar: 'avatar' },
   ToolCallTypes: {},
 }));

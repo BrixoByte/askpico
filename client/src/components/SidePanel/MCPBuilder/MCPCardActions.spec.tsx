@@ -1,16 +1,16 @@
 import React from 'react';
 import '@testing-library/jest-dom/extend-expect';
 import { render, screen } from '@testing-library/react';
-import type { MCPServerStatus } from 'librechat-data-provider';
+import type { MCPServerStatus } from 'pico-data-provider';
 import MCPCardActions from './MCPCardActions';
 
 jest.mock('~/hooks', () => ({
   useLocalize: () => (key: string) => key,
 }));
 
-jest.mock('@librechat/client', () => ({
-  Button: jest.requireActual('@librechat/client').Button,
-  buttonVariants: jest.requireActual('@librechat/client').buttonVariants,
+jest.mock('@pico/client', () => ({
+  Button: jest.requireActual('@pico/client').Button,
+  buttonVariants: jest.requireActual('@pico/client').buttonVariants,
   Spinner: (props: React.ComponentProps<'span'>) => <span {...props} />,
   TooltipAnchor: ({
     children,

@@ -1,13 +1,13 @@
 import React from 'react';
 import { act, renderHook } from '@testing-library/react';
-import { dataService, QueryKeys } from 'librechat-data-provider';
+import { dataService, QueryKeys } from 'pico-data-provider';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { TConversation, TConversationTag } from 'librechat-data-provider';
+import type { TConversation, TConversationTag } from 'pico-data-provider';
 import type { ReactNode } from 'react';
 import { useDuplicateConversationMutation } from '../mutations';
 
-jest.mock('librechat-data-provider', () => {
-  const actual = jest.requireActual('librechat-data-provider');
+jest.mock('pico-data-provider', () => {
+  const actual = jest.requireActual('pico-data-provider');
   return {
     ...actual,
     dataService: {

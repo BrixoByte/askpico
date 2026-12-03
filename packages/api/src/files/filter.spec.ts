@@ -1,8 +1,8 @@
 import { Types } from 'mongoose';
 import { Providers } from '@librechat/agents';
-import { EModelEndpoint, FileSources } from 'librechat-data-provider';
-import type { IMongoFile } from '@librechat/data-schemas';
-import type { AppConfig } from '@librechat/data-schemas';
+import { EModelEndpoint, FileSources } from 'pico-data-provider';
+import type { IMongoFile } from '@pico/data-schemas';
+import type { AppConfig } from '@pico/data-schemas';
 import type { ServerRequest } from '~/types';
 import { filterFilesByEndpointRuntimeConfig } from './filter';
 

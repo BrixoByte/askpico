@@ -1,8 +1,8 @@
 import { Readable } from 'stream';
-import { logger } from '@librechat/data-schemas';
-import { FileSources } from 'librechat-data-provider';
+import { logger } from '@pico/data-schemas';
+import { FileSources } from 'pico-data-provider';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: {
     debug: jest.fn(),
     warn: jest.fn(),

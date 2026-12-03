@@ -192,7 +192,7 @@ html.high-contrast.dark :focus-visible {
  * an external consumer of `ThemeProvider` needs them too, and the published
  * stylesheet is built only from package-owned CSS. They now ship from
  * `packages/client/src/theme/highContrast.css`, which `main.jsx` pulls in with
- * `@librechat/client/style.css`. What stays below is genuinely SPA-only. */
+ * `@pico/client/style.css`. What stays below is genuinely SPA-only. */
 html[data-input-modality='keyboard'].high-contrast
   :where(
     input:not([type]),
@@ -1681,7 +1681,7 @@ html {
   transform-origin: 50% 50%;
 }
 
-/* `.message-content` is also published in @librechat/client (theme/parts.css) for other hosts.
+/* `.message-content` is also published in @pico/client (theme/parts.css) for other hosts.
  * That stylesheet loads before this one, so `.prose` and `.markdown` above would win; keeping the
  * rule here at its original place preserves the app's message line height and width. */
 .message-content,

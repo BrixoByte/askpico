@@ -17,7 +17,7 @@ const mockTenantStorageRun = jest.fn(async (context, fn) => {
     mockActiveTenantId = previousTenantId;
   }
 });
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { error: jest.fn(), debug: jest.fn(), warn: jest.fn(), info: jest.fn() },
   runAsSystem: (fn) => mockRunAsSystem(fn),
   tenantStorage: { run: (context, fn) => mockTenantStorageRun(context, fn) },
@@ -73,8 +73,8 @@ jest.mock('~/server/services/OpenIDRefreshFlight', () => ({
 jest.mock('~/server/services/OpenIDSessionRefresh', () => ({
   refreshOpenIDSession: jest.fn(),
 }));
-jest.mock('@librechat/api', () => ({
-  ...jest.requireActual('@librechat/api'),
+jest.mock('@pico/api', () => ({
+  ...jest.requireActual('@pico/api'),
   OPENID_EXPIRY_BUFFER_SECONDS: 30,
   math: jest.fn((value, fallback) => fallback),
   isEnabled: jest.fn(),
@@ -116,21 +116,21 @@ jest.mock('@librechat/api', () => ({
     return params;
   }),
   clearCloudFrontCookies: jest.fn(),
-  createLocalRefreshHandler: jest.requireActual('@librechat/api').createLocalRefreshHandler,
-  getValidOpenIDReuseCredential: jest.requireActual('@librechat/api').getValidOpenIDReuseCredential,
-  sanitizeUserForAuthResponse: jest.requireActual('@librechat/api').sanitizeUserForAuthResponse,
+  createLocalRefreshHandler: jest.requireActual('@pico/api').createLocalRefreshHandler,
+  getValidOpenIDReuseCredential: jest.requireActual('@pico/api').getValidOpenIDReuseCredential,
+  sanitizeUserForAuthResponse: jest.requireActual('@pico/api').sanitizeUserForAuthResponse,
   generateTwoFactorSetupToken: jest.fn(() => 'setup-token'),
   isTwoFactorEnrollmentRequired: jest.fn(() => false),
   /** The retirement cutoff is the assertion under test, so it runs for real rather than stubbed. */
-  isTokenRetired: jest.requireActual('@librechat/api').isTokenRetired,
-  TOKEN_RETIREMENT_FIELDS: jest.requireActual('@librechat/api').TOKEN_RETIREMENT_FIELDS,
+  isTokenRetired: jest.requireActual('@pico/api').isTokenRetired,
+  TOKEN_RETIREMENT_FIELDS: jest.requireActual('@pico/api').TOKEN_RETIREMENT_FIELDS,
 }));
 
 const http = require('node:http');
 const { createHash } = require('node:crypto');
 const openIdClient = require('openid-client');
 const jwt = require('jsonwebtoken');
-const { logger } = require('@librechat/data-schemas');
+const { logger } = require('@pico/data-schemas');
 const {
   isEnabled,
   clearCloudFrontCookies,
@@ -138,7 +138,7 @@ const {
   buildOpenIDRefreshParams,
   generateTwoFactorSetupToken,
   isTwoFactorEnrollmentRequired,
-} = require('@librechat/api');
+} = require('@pico/api');
 const {
   graphTokenController,
   refreshController,
@@ -197,7 +197,7 @@ const ORIGINAL_OPENID_REFRESH_AUDIENCE = process.env.OPENID_REFRESH_AUDIENCE;
 const ORIGINAL_JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
 const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
 
-const { createOpenIDRefreshOwnershipError } = jest.requireActual('@librechat/api');
+const { createOpenIDRefreshOwnershipError } = jest.requireActual('@pico/api');
 const ownershipLost = (message) => createOpenIDRefreshOwnershipError(message);
 
 describe('OpenID logout refresh chain', () => {

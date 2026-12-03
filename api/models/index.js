@@ -3,7 +3,7 @@ const {
   createMethods,
   createToolFavoriteMethods,
   createPostgresFavoriteBackend,
-} = require('@librechat/data-schemas');
+} = require('@pico/data-schemas');
 const {
   matchModelName,
   findMatchingPattern,
@@ -12,7 +12,7 @@ const {
   createFavoriteRuntime,
   getPersistenceConfig,
   createChannelStorageConfigReader,
-} = require('@librechat/api');
+} = require('@pico/api');
 const getLogStores = require('~/cache/getLogStores');
 
 const messageBudget = createMessageBudgetReader();

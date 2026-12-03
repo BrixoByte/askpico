@@ -17,7 +17,7 @@ function sources(dir: string): string[] {
 
 /** `TranslationKeys` is `string` in the component library, so this is the type check for the keys
  *  the package localizes through the app's shared i18next instance. */
-describe('@librechat/chat localization keys', () => {
+describe('@pico/chat localization keys', () => {
   it('names only keys the app defines in its English translations', () => {
     const translations: Record<string, string> = JSON.parse(fs.readFileSync(TRANSLATION, 'utf8'));
     const used = new Set(

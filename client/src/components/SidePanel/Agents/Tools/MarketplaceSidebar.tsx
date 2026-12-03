@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import * as Ariakit from '@ariakit/react/menu';
-import { Button, DropdownPopup } from '@librechat/client';
-import { Permissions, PermissionTypes, AgentCapabilities } from 'librechat-data-provider';
+import { Button, DropdownPopup } from '@pico/client';
+import { Permissions, PermissionTypes, AgentCapabilities } from 'pico-data-provider';
 import { LayoutGrid, ListFilter, Wrench, Server, Workflow, Star, User, Plus } from 'lucide-react';
 import type { ReactNode } from 'react';
 import type { AgentItemKind, ItemFilter } from './items/types';

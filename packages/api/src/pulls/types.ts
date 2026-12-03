@@ -1,4 +1,4 @@
-import type { PullRequestProvider, TConversationPullRequest } from 'librechat-data-provider';
+import type { PullRequestProvider, TConversationPullRequest } from 'pico-data-provider';
 
 /** Stable, user-safe reasons a lookup could not answer. None carries upstream text. */
 export const PULL_REQUEST_ERROR_CODES = [

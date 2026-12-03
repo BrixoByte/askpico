@@ -3,11 +3,11 @@ import {
   messageFilterPiiSchema,
   setPiiRegexProgramSizer,
   setMessageFilterRegexValidator,
-} from 'librechat-data-provider';
-import type { FiltersConfig, MessageFilterPiiConfig } from 'librechat-data-provider';
+} from 'pico-data-provider';
+import type { FiltersConfig, MessageFilterPiiConfig } from 'pico-data-provider';
 import type { Request, Response, NextFunction } from 'express';
 
-jest.mock('@librechat/data-schemas', () => ({
+jest.mock('@pico/data-schemas', () => ({
   logger: { warn: jest.fn(), error: jest.fn(), info: jest.fn(), debug: jest.fn() },
 }));
 import { createMessageFilterPii, configureMessageFilterRegexValidator } from './messageFilterPii';

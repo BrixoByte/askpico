@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
-import { SystemRoles, PrincipalModel, PrincipalType } from 'librechat-data-provider';
+import { SystemRoles, PrincipalModel, PrincipalType } from 'pico-data-provider';
 import {
   logger,
   AppService,
@@ -9,9 +9,9 @@ import {
   createMethods,
   tenantStorage,
   BASE_CONFIG_PRINCIPAL_ID,
-} from '@librechat/data-schemas';
-import type { TCustomConfig } from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from '@pico/data-schemas';
+import type { TCustomConfig } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import {
   resolveAppConfigForUser,
   resolvePreAuthAppConfig,

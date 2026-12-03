@@ -6,13 +6,9 @@ import {
   isSpeechProviderConfigured,
   resolveTurnLLMDeliveryPath,
   hasInferredLLMDeliveryPath,
-} from 'librechat-data-provider';
-import type {
-  TurnDeliveryRouting,
-  TurnDeliveryFile,
-  TurnFileConsumers,
-} from 'librechat-data-provider';
-import type { AppConfig } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { TurnDeliveryRouting, TurnDeliveryFile, TurnFileConsumers } from 'pico-data-provider';
+import type { AppConfig } from '@pico/data-schemas';
 import { collectModelBoundHistoricalFileIdState } from '~/middleware/modelBoundContent';
 import { registerRuntimeDeliveryRouting } from '~/protection/metadata';
 

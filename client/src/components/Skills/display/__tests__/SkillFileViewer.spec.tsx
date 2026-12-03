@@ -1,10 +1,10 @@
 import React from 'react';
 import axios from 'axios';
-import { QueryKeys } from 'librechat-data-provider';
+import { QueryKeys } from 'pico-data-provider';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import type { TSkill } from 'librechat-data-provider';
+import type { TSkill } from 'pico-data-provider';
 import type { AxiosResponse } from 'axios';
 import SkillFileViewer from '../SkillFileViewer';
 
@@ -24,7 +24,7 @@ jest.mock('~/hooks', () => ({
   useSkillPermissions: () => ({ isLoading: false, canEdit: mockCanEdit }),
 }));
 
-jest.mock('@librechat/client', () => ({
+jest.mock('@pico/client', () => ({
   Button: ({
     children,
     variant: _variant,

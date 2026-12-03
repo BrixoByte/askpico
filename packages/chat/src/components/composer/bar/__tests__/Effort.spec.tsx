@@ -2,9 +2,9 @@
  * @jest-environment jsdom
  */
 import React from 'react';
-import { ReasoningEffort } from 'librechat-data-provider';
+import { ReasoningEffort } from 'pico-data-provider';
 import { fireEvent, render, screen } from '@testing-library/react';
-import type { SettingDefinition, TConversation } from 'librechat-data-provider';
+import type { SettingDefinition, TConversation } from 'pico-data-provider';
 import Effort, { effortRank, leanFor, resolveEffortLabel } from '../Effort';
 import { initEnglish } from '../../../../__fixtures__/i18n';
 

@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event';
 import { RecoilRoot, useRecoilValue } from 'recoil';
 import { getDefaultStore, useAtomValue } from 'jotai';
 import { act, render, screen } from '@testing-library/react';
-import { Constants, ContentTypes, ForkOptions } from 'librechat-data-provider';
+import { Constants, ContentTypes, ForkOptions } from 'pico-data-provider';
 import {
   getReasoningStateKey,
   pendingQuotesByConvoId,
   pendingManualSkillsByConvoId,
   pendingReasoningOverrideFamily,
-} from '@librechat/chat/react';
-import type { TConversation, TMessage } from 'librechat-data-provider';
+} from '@pico/chat/react';
+import type { TConversation, TMessage } from 'pico-data-provider';
 import type { MessagesViewContextValue } from '~/Providers/MessagesViewContext';
 import type { ChatContract } from '~/hooks/Chat/contract';
 import {
@@ -51,8 +51,8 @@ jest.mock('~/data-provider', () => ({
   },
 }));
 
-jest.mock('@librechat/client', () => ({
-  ...jest.requireActual('@librechat/client'),
+jest.mock('@pico/client', () => ({
+  ...jest.requireActual('@pico/client'),
   useToastContext: () => ({ showToast: mockShowToast }),
 }));
 

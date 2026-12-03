@@ -29,8 +29,8 @@ const externals = (): string[] => {
 
 /**
  * This spec mocks workspace packages on purpose, an exception to the repository's real-logic
- * testing rule: its subject is the mock itself. App specs replace `@librechat/client` and
- * `librechat-data-provider` wholesale, and the failure it guards against (an entry that throws
+ * testing rule: its subject is the mock itself. App specs replace `@pico/client` and
+ * `pico-data-provider` wholesale, and the failure it guards against (an entry that throws
  * on import under those mocks) only exists under them. Every other spec here uses the real
  * packages.
  *
@@ -45,9 +45,7 @@ describe('loading the package while its dependencies are mocked', () => {
   const mocked = externals();
 
   it('finds the packages the sources load', () => {
-    expect(mocked).toEqual(
-      expect.arrayContaining(['@librechat/client', 'librechat-data-provider']),
-    );
+    expect(mocked).toEqual(expect.arrayContaining(['@pico/client', 'pico-data-provider']));
   });
 
   it.each(['index', 'react', 'components'])('loads the %s entry without touching them', (entry) => {

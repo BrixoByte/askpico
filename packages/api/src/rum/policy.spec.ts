@@ -1,4 +1,4 @@
-import { telemetrySchema } from 'librechat-data-provider';
+import { telemetrySchema } from 'pico-data-provider';
 import type { RumRequest } from './policy';
 import { resolveRumPolicy, loadRumConfig } from './policy';
 

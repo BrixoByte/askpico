@@ -1,5 +1,5 @@
-import { normalizeEndpointName } from 'librechat-data-provider';
-import type { TCustomConfig } from 'librechat-data-provider';
+import { normalizeEndpointName } from 'pico-data-provider';
+import type { TCustomConfig } from 'pico-data-provider';
 import type { ConfigEntryStep, ConfigLocation, ConfigPathSegments } from './paths';
 import type { AppConfig } from '~/types';
 import { parseFieldPath, isSegmentPrefix, parseConfigPath } from './paths';

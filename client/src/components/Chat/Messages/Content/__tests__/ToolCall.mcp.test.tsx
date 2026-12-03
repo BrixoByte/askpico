@@ -1,9 +1,9 @@
 import React from 'react';
 import { RecoilRoot } from 'recoil';
-import { Tools } from 'librechat-data-provider';
-import { ToolCall } from '@librechat/chat/components';
+import { Tools } from 'pico-data-provider';
+import { ToolCall } from '@pico/chat/components';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import type { TStartupConfig } from 'librechat-data-provider';
+import type { TStartupConfig } from 'pico-data-provider';
 import { MCPAppsPolicyProvider } from '~/Providers/MCPAppsPolicyContext';
 import '~/Providers/MessagePartsHostContext';
 import '../toolCallSlots';

@@ -8,7 +8,7 @@ import {
   createSlackWorkspaceStorage,
   tenantStorage,
   runAsSystem,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import {
   FileSources,
   Permissions,
@@ -16,8 +16,8 @@ import {
   PrincipalType,
   channelConfigSchema,
   SLACK_CHANNEL_BOT_SCOPES,
-} from 'librechat-data-provider';
-import type { AppConfig, SlackWorkspaceStorage } from '@librechat/data-schemas';
+} from 'pico-data-provider';
+import type { AppConfig, SlackWorkspaceStorage } from '@pico/data-schemas';
 import type { SlackWorkspaceApp, SlackWorkspaceService } from './workspaces';
 import type { ServerRequest } from '~/types/http';
 import { capabilityContextMiddleware, generateCapabilityCheck } from '~/middleware/capabilities';

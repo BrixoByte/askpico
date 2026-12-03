@@ -13,7 +13,7 @@ import {
   type TEndpointsConfig,
   type TReasoningOverride,
   type TReasoningCapabilityMap,
-} from 'librechat-data-provider';
+} from 'pico-data-provider';
 import type { AgentContinuationAdmissionSource } from '~/agents/triggers/host';
 import type { BranchLinkRow, BranchLinks } from '~/messages/history';
 import type { ReasoningCapabilityResult } from '~/types';

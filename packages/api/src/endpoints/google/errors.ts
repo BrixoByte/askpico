@@ -1,5 +1,5 @@
 import { Providers } from '@librechat/agents';
-import { ErrorTypes } from 'librechat-data-provider';
+import { ErrorTypes } from 'pico-data-provider';
 
 /**
  * Google's opaque rejection for content it will not accept. The Gemini API answers an over-length,

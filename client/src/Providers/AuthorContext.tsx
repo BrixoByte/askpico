@@ -1,2 +1,2 @@
-export { AuthorContext, useAuthorContext } from '@librechat/chat/react';
-export type { TMessageAuthor } from '@librechat/chat/react';
+export { AuthorContext, useAuthorContext } from '@pico/chat/react';
+export type { TMessageAuthor } from '@pico/chat/react';

@@ -1,4 +1,4 @@
-import type { TAgentsEndpoint } from 'librechat-data-provider';
+import type { TAgentsEndpoint } from 'pico-data-provider';
 
 type AgentEventRuntimeConfig = NonNullable<TAgentsEndpoint['eventDriven']>;
 

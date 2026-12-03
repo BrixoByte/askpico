@@ -1,5 +1,5 @@
-import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'librechat-data-provider';
-import type { FileSources, TFile, TMessage, TAttachment } from 'librechat-data-provider';
+import { MAX_FILE_TEXT_PREVIEW_LENGTH } from 'pico-data-provider';
+import type { FileSources, TFile, TMessage, TAttachment } from 'pico-data-provider';
 
 /** A file attached to a chat pane's composer, from local pick through upload. */
 export interface ExtendedFile {

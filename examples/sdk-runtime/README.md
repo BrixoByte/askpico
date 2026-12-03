@@ -126,7 +126,7 @@ account/conversation deletion does not yet purge worker journals; use the requir
 policy before rollout. Storage failure, overflow, lease loss, expired/missing replay state, and
 identity mismatches fail closed. They never trigger a fresh execution of a started session.
 
-Run `npm run test:cache-integration:sdk --workspace=@librechat/api` against local Redis for
+Run `npm run test:cache-integration:sdk --workspace=@pico/api` against local Redis for
 fault-injection tests, and the Redis Playwright lane's `remote-sdk-recovery.spec.ts` for a real
 LibreChat custom-graph approval, wire outage, reconnection and saved-history test. Set
 `SDK_RUNTIME_RECOVERY=true` for `benchmark.cjs` to include Redis journal overhead.
@@ -180,7 +180,7 @@ and [configuration](../../docs/sdk/agents.md#saved-agent-builder-models) before 
 
 ## File transport example
 
-After building `@librechat/api`, run `node examples/sdk-runtime/files.cjs`. It launches its own
+After building `@pico/api`, run `node examples/sdk-runtime/files.cjs`. It launches its own
 separate worker process and runs a custom graph that reads an authorized host file, streams an
 uppercase transform into private staging, publishes it, and produces a normal SDK chat reply.
 The script verifies the digest and single publication, reports elapsed loopback time and SDK

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { Feather } from 'lucide-react';
-import { Skeleton } from '@librechat/client';
-import type t from 'librechat-data-provider';
+import { Skeleton } from '@pico/client';
+import type t from 'pico-data-provider';
 
-export { resolveAgentTarget } from '@librechat/chat';
+export { resolveAgentTarget } from '@pico/chat';
 
 /**
  * Extracts the avatar URL from an agent's avatar property

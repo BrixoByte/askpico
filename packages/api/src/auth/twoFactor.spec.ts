@@ -4,7 +4,7 @@ import type {
   IUser,
   TwoFactorEnrollmentGuard,
   TwoFactorEnrollmentUpdate,
-} from '@librechat/data-schemas';
+} from '@pico/data-schemas';
 import type { NextFunction, Request, Response } from 'express';
 import type {
   TokenIssuance,
