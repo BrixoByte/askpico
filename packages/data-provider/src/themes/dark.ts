@@ -113,7 +113,7 @@ export const darkTheme: IThemeRGB = {
   'rgb-border-disabled': '57 57 57', // #393939 (gray-650)
 
   // Status colors
-  'rgb-status-success': '110 231 183', // #6ee7b7 (green-300)
+  'rgb-status-success': '52 211 153', // #34D399 (11A.4 dark green)
   'rgb-status-success-subtle': '2 44 34', // #022c22 (green-950)
   'rgb-status-success-border': '6 95 70', // #065f46 (green-800)
   /** Not `green-800` like its border twin: this fill also paints bare marks
@@ -126,11 +126,11 @@ export const darkTheme: IThemeRGB = {
   'rgb-status-info-subtle': '23 37 84', // #172554 (blue-950)
   'rgb-status-info-border': '30 64 175', // #1e40af (blue-800)
   'rgb-status-info-strong': '66 66 66', // #424242 (gray-600)
-  'rgb-status-warning': '252 211 77', // #fcd34d (amber-300)
+  'rgb-status-warning': '251 191 36', // #FBBF24 (11A.4 dark amber)
   'rgb-status-warning-subtle': '69 26 3', // #451a03 (amber-950)
   'rgb-status-warning-border': '146 64 14', // #92400e (amber-800)
   'rgb-status-warning-strong': '146 64 14', // #92400e (amber-800)
-  'rgb-status-error': '252 165 165', // #fca5a5 (red-300)
+  'rgb-status-error': '248 113 113', // #F87171 (11A.4 dark red)
   'rgb-status-error-subtle': '69 10 10', // #450a0a (red-950)
   'rgb-status-error-border': '153 27 27', // #991b1b (red-800)
   'rgb-status-error-strong': '153 27 27', // #991b1b (red-800)

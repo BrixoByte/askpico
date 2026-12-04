@@ -97,12 +97,12 @@ describe('composer hover surface', () => {
 });
 
 describe('dark destructive text', () => {
-  it('uses red-400 without changing the status error token', () => {
+  it('uses red-400 for both the destructive text and the dark status error', () => {
     const stockStyles = readFileSync(join(__dirname, 'defaults.css'), 'utf8');
 
     expect(stockStyles).toMatch(/--text-destructive:\s*var\(--red-400\);/);
     expect(darkTheme['rgb-text-destructive']).toBe('248 113 113');
-    expect(darkTheme['rgb-status-error']).toBe('252 165 165');
+    expect(darkTheme['rgb-status-error']).toBe('248 113 113');
   });
 });
 
