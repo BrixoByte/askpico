@@ -91,9 +91,14 @@ const syntaxTokens: Array<keyof IThemeRGB> = [
 
 /** Painted with `text-text-on-status`, the per-mode label colour. Every feature
  *  call site reads that token; none hard-codes `text-white` any more. */
-const solidFills: Array<keyof IThemeRGB> = [
+const accentFills: Array<keyof IThemeRGB> = [
   'rgb-surface-submit',
   'rgb-surface-submit-hover',
+  'rgb-button-primary',
+  'rgb-button-primary-hover',
+];
+
+const solidFills: Array<keyof IThemeRGB> = [
   'rgb-surface-destructive',
   'rgb-surface-destructive-hover',
   'rgb-status-success-strong',
@@ -281,7 +286,10 @@ describe.each([
    *  silhouette, because those two would then pull in opposite directions. */
   it('keeps solid fills at WCAG AAA against both their label and the page', () => {
     expect(below(theme, WCAG_AAA_NORMAL, ['rgb-text-on-status'], solidFills)).toEqual([]);
-    expect(below(theme, WCAG_AAA_NORMAL, solidFills, ['rgb-surface-primary'])).toEqual([]);
+    expect(below(theme, WCAG_AAA_NORMAL, ['rgb-text-on-accent'], accentFills)).toEqual([]);
+    expect(
+      below(theme, WCAG_AAA_NORMAL, solidFills.concat(accentFills), ['rgb-surface-primary']),
+    ).toEqual([]);
   });
 
   /** File-type tiles carry a glyph in `file-ink`; the legacy hues let the spreadsheet tile fall

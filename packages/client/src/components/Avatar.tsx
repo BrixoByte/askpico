@@ -55,7 +55,7 @@ const Avatar: React.FC<AvatarProps> = ({
           width: pxToRem(size),
           height: pxToRem(size),
         }}
-        className={`bg-avatar-fill text-avatar-text ring-avatar-edge/10 relative flex items-center justify-center rounded-full p-1 ring-1 ${className}`}
+        className={`bg-surface-tertiary text-text-primary ring-avatar-edge/10 relative flex items-center justify-center rounded-full p-1 ring-1 ${className}`}
         aria-hidden="true"
       >
         <UserIcon />

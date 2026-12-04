@@ -1,5 +1,5 @@
-import { ThemeSelector } from '@pico/client';
 import { TStartupConfig } from 'pico-data-provider';
+import { ThemeSelector, useTheme } from '@pico/client';
 import { ErrorMessage } from '~/components/Auth/ErrorMessage';
 import { hasPublishedPolicies } from '~/utils/policies';
 import { TranslationKeys, useLocalize } from '~/hooks';
@@ -28,6 +28,7 @@ function AuthLayout({
   error: TranslationKeys | null;
 }) {
   const localize = useLocalize();
+  const { resolvedMode } = useTheme();
 
   const hasStartupConfigError = startupConfigError !== null && startupConfigError !== undefined;
   const isRegister = pathname.includes('register');
@@ -93,7 +94,11 @@ function AuthLayout({
       <BlinkAnimation active={isFetching}>
         <div className="mt-6 h-10 w-full bg-cover">
           <img
-            src="assets/logo.svg"
+            src={
+              resolvedMode === 'dark'
+                ? 'assets/logo-sidebar-dark.png'
+                : 'assets/logo-sidebar-light.png'
+            }
             className="h-full w-full object-contain"
             alt={localize('com_ui_logo', { 0: startupConfig?.appTitle ?? 'Pico' })}
           />

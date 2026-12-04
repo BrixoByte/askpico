@@ -48,8 +48,8 @@ export const highContrastLightTheme: IThemeRGB = {
   'rgb-link-hover': '0 0 128', // #000080
   'rgb-link-visited': '107 0 179', // #6b00b3
   'rgb-link-prose': '0 0 204', // #0000cc, matching link
-  'rgb-accent-primary': '0 80 77', // #00504d
-  'rgb-accent-primary-hover': '0 51 48', // #003330
+  'rgb-accent-primary': '26 90 0', // #1A5A00 (high contrast lime)
+  'rgb-accent-primary-hover': '20 80 0', // #145000 (high contrast lime)
 
   // Ring colors
   'rgb-ring-primary': '0 0 0', // #000000
@@ -93,8 +93,8 @@ export const highContrastLightTheme: IThemeRGB = {
   'rgb-surface-media-overlay': '0 0 0', // #000000
   'rgb-text-on-media': '255 255 255', // #ffffff
   'rgb-surface-media-chip': '255 255 255', // #ffffff, carried at 0.75 alpha
-  'rgb-surface-submit': '0 92 46', // #005c2e
-  'rgb-surface-submit-hover': '0 61 30', // #003d1e
+  'rgb-surface-submit': '0 92 46', // #005C2E (light high contrast keeps a solid dark fill: lime fails 3:1 against white)
+  'rgb-surface-submit-hover': '0 61 30', // #003D1E (light high contrast keeps a solid dark fill: lime fails 3:1 against white)
   'rgb-surface-destructive': '161 0 0', // #a10000
   'rgb-surface-destructive-hover': '122 0 0', // #7a0000
   'rgb-surface-chat': '255 255 255', // #ffffff
@@ -107,10 +107,10 @@ export const highContrastLightTheme: IThemeRGB = {
   'rgb-surface-inverted': '0 0 0', // #000000
   'rgb-surface-inverted-hover': '51 51 51', // #333333
   'rgb-surface-inverted-pressed': '51 51 51', // #333333, the hover fill
-  'rgb-button-primary': '0 0 0', // #000000 (matching surface-inverted)
-  'rgb-button-primary-hover': '51 51 51', // #333333 (matching surface-inverted-hover)
+  'rgb-button-primary': '0 0 0', // #000000 (light high contrast keeps a solid dark fill: lime fails 3:1 against white)
+  'rgb-button-primary-hover': '51 51 51', // #333333 (light high contrast keeps a solid dark fill: lime fails 3:1 against white)
   'rgb-text-inverted': '255 255 255', // #ffffff
-  'rgb-text-on-accent': '255 255 255', // matches text-inverted: the high-contrast primary fill keeps its label
+  'rgb-text-on-accent': '255 255 255', // matches text-inverted: the light high-contrast fill is ink-dark, so it keeps a white label
   'rgb-surface-fixed': '255 255 255', // #ffffff
   'rgb-surface-fixed-hover': '212 212 212', // #d4d4d4
   'rgb-text-fixed': '0 0 0', // #000000
@@ -272,8 +272,8 @@ export const highContrastDarkTheme: IThemeRGB = {
   'rgb-link-hover': '194 224 255', // #c2e0ff
   'rgb-link-visited': '224 179 255', // #e0b3ff
   'rgb-link-prose': '140 200 255', // #8cc8ff, matching link
-  'rgb-accent-primary': '92 230 219', // #5ce6db
-  'rgb-accent-primary-hover': '163 242 236', // #a3f2ec
+  'rgb-accent-primary': '158 255 0', // #9EFF00 (high contrast lime)
+  'rgb-accent-primary-hover': '134 217 0', // #86D900 (high contrast lime)
 
   // Ring colors
   'rgb-ring-primary': '255 255 255', // #ffffff
@@ -313,8 +313,8 @@ export const highContrastDarkTheme: IThemeRGB = {
   'rgb-surface-media-overlay': '0 0 0', // #000000
   'rgb-text-on-media': '255 255 255', // #ffffff
   'rgb-surface-media-chip': '0 0 0', // #000000, carried at 0.65 alpha
-  'rgb-surface-submit': '127 240 179', // #7ff0b3
-  'rgb-surface-submit-hover': '163 245 204', // #a3f5cc
+  'rgb-surface-submit': '158 255 0', // #9EFF00 (high contrast lime)
+  'rgb-surface-submit-hover': '134 217 0', // #86D900 (high contrast lime)
   'rgb-surface-destructive': '255 143 143', // #ff8f8f
   'rgb-surface-destructive-hover': '255 179 179', // #ffb3b3
   'rgb-surface-chat': '0 0 0', // #000000
@@ -327,10 +327,10 @@ export const highContrastDarkTheme: IThemeRGB = {
   'rgb-surface-inverted': '255 255 255', // #ffffff
   'rgb-surface-inverted-hover': '212 212 212', // #d4d4d4
   'rgb-surface-inverted-pressed': '212 212 212', // #d4d4d4, the hover fill
-  'rgb-button-primary': '255 255 255', // #ffffff (matching surface-inverted)
-  'rgb-button-primary-hover': '212 212 212', // #d4d4d4 (matching surface-inverted-hover)
+  'rgb-button-primary': '158 255 0', // #9EFF00 (high contrast lime)
+  'rgb-button-primary-hover': '134 217 0', // #86D900 (high contrast lime)
   'rgb-text-inverted': '0 0 0', // #000000
-  'rgb-text-on-accent': '0 0 0', // matches text-inverted: the high-contrast primary fill keeps its label
+  'rgb-text-on-accent': '11 15 14', // #0B0F0E (high contrast lime)
   'rgb-surface-fixed': '255 255 255', // #ffffff
   'rgb-surface-fixed-hover': '212 212 212', // #d4d4d4
   'rgb-text-fixed': '0 0 0', // #000000

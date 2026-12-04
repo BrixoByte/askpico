@@ -158,7 +158,7 @@ describe('ChatForm enterToSend prop', () => {
 
     const hint = document.getElementById('composer-hint-0') as HTMLElement;
     expect(hint).toHaveTextContent('to send');
-    expect(hint).toHaveTextContent('for newline');
+    expect(hint).toHaveTextContent('for new line');
     expect(hint).not.toHaveTextContent('Enter to send');
   }, 20000);
 

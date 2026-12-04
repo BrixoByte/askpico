@@ -87,7 +87,7 @@ const UserAvatar = memo(
               width: pxToRem(20),
               height: pxToRem(20),
             }}
-            className="bg-avatar-fill text-avatar-text ring-avatar-edge/10 relative flex h-9 w-9 items-center justify-center rounded-sm p-1 ring-1"
+            className="bg-surface-tertiary text-text-primary ring-avatar-edge/10 relative flex h-9 w-9 items-center justify-center rounded-sm p-1 ring-1"
           >
             <UserIcon />
           </div>

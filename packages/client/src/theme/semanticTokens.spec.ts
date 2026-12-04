@@ -792,14 +792,6 @@ describe('state role defaults', () => {
   });
 
   it.each([
-    ['high contrast light', highContrastLightTheme],
-    ['high contrast dark', highContrastDarkTheme],
-  ])('fills %s primary buttons with the inverted surface', (_name, theme: IThemeRGB) => {
-    expect(theme['rgb-button-primary']).toBe(theme['rgb-surface-inverted']);
-    expect(theme['rgb-button-primary-hover']).toBe(theme['rgb-surface-inverted-hover']);
-  });
-
-  it.each([
     ['default light', defaultTheme],
     ['default dark', darkTheme],
     ['high contrast light', highContrastLightTheme],
