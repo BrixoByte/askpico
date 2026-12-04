@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { Feather } from 'lucide-react';
 import { Sparkles, AssistantIcon, ProviderIcon } from '@pico/client';
 import type * as t from 'pico-data-provider';
 import ConvoIconURL from '~/components/Endpoints/ConvoIconURL';
@@ -29,7 +28,16 @@ function AgentAvatar({
     );
   }
 
-  return <Feather className={cn(agentName === '' ? 'icon-2xl' : '', className)} size={size} />;
+  return (
+    <img
+      src="assets/pico-orb.png"
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      className={cn('rounded-full object-cover', agentName === '' ? 'icon-2xl' : '', className)}
+    />
+  );
 }
 
 function AssistantAvatar({

@@ -1,5 +1,4 @@
 import { memo } from 'react';
-import { Feather } from 'lucide-react';
 import { EModelEndpoint, isAssistantsEndpoint } from 'pico-data-provider';
 import { pxToRem, AssistantIcon, TooltipAnchor, ProviderAvatar } from '@pico/client';
 import type { IconProps } from '~/common';
@@ -70,7 +69,12 @@ const MessageEndpointIcon: React.FC<IconProps> = (props) => {
     ) : (
       <div className="h-6 w-6">
         <div className="avatar-stroke flex h-6 w-6 items-center justify-center overflow-hidden rounded-full">
-          <Feather className="text-text-tertiary h-2/3 w-2/3" aria-hidden="true" />
+          <img
+            src="assets/pico-orb.png"
+            alt=""
+            aria-hidden="true"
+            className="h-2/3 w-2/3 rounded-full object-cover"
+          />
         </div>
       </div>
     ),

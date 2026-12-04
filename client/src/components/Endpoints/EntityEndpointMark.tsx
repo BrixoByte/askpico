@@ -1,4 +1,3 @@
-import { Feather } from 'lucide-react';
 import { Sparkles } from '@pico/client';
 import { EModelEndpoint } from 'pico-data-provider';
 
@@ -18,7 +17,14 @@ export function EntityEndpointMark({
   className?: string;
 }) {
   if (endpoint === EModelEndpoint.agents) {
-    return <Feather className={className} aria-hidden="true" />;
+    return (
+      <img
+        src="assets/pico-orb.png"
+        alt=""
+        aria-hidden="true"
+        className={`${className} rounded-full object-cover`}
+      />
+    );
   }
 
   if (endpoint === EModelEndpoint.assistants || endpoint === EModelEndpoint.azureAssistants) {
