@@ -182,6 +182,7 @@ export interface IThemeRGB {
    */
   'rgb-status-verified'?: string;
   'rgb-text-on-status'?: string;
+  'rgb-text-on-accent'?: string;
 
   // Brand colors
   'rgb-brand-purple'?: string;
@@ -406,6 +407,7 @@ export interface IThemeVariables {
   '--status-neutral-border': string;
   '--status-verified': string;
   '--text-on-status': string;
+  '--text-on-accent': string;
   '--brand-purple': string;
   '--avatar-fill': string;
   '--avatar-text': string;
@@ -584,6 +586,7 @@ export interface IThemeColors {
   'status-neutral-border'?: string;
   'status-verified'?: string;
   'text-on-status'?: string;
+  'text-on-accent'?: string;
   'brand-purple'?: string;
   'avatar-fill'?: string;
   'avatar-text'?: string;

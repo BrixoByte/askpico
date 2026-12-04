@@ -3,7 +3,7 @@ import * as Ariakit from '@ariakit/react';
 import { PermissionTypes, Permissions } from 'pico-data-provider';
 import { DropdownPopup, TooltipAnchor, Button } from '@pico/client';
 import { BookmarkFilledIcon, BookmarkIcon } from '@radix-ui/react-icons';
-import { Ellipsis, PlusCircle, HatGlasses, Check, ChartNoAxesGantt } from 'lucide-react';
+import { Ellipsis, PlusCircle, Check, ChartNoAxesGantt } from 'lucide-react';
 import type { TStartupConfig } from 'pico-data-provider';
 import type { TraceControl } from '~/components/Chat/Trace';
 import type * as t from '~/common';
@@ -132,7 +132,7 @@ export default function HeaderMenu({
       icon: temporary.isTemporary ? (
         <Check className="text-text-primary size-4" />
       ) : (
-        <HatGlasses className="text-text-secondary size-4" />
+        <img src="assets/pico-orb.png" alt="" className="size-4 rounded-full object-cover" />
       ),
       onClick: temporary.toggle,
     });

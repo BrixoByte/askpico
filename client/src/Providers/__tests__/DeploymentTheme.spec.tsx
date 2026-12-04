@@ -136,6 +136,7 @@ describe('DeploymentTheme', () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem('theme', 'light');
+    localStorage.setItem('color-theme', 'light');
     localStorage.setItem('theme-definition', JSON.stringify(storedDefinition));
     localStorage.setItem('theme-name', 'stored');
     localStorage.setItem('theme-source', 'definition');

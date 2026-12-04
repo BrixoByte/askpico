@@ -253,7 +253,7 @@ const writeStorage = (key: string, value?: string): void => {
 
 const getInitialTheme = (): AppearanceMode => {
   const stored = readStorage(THEME_KEY);
-  return stored && isAppearanceMode(stored) ? stored : 'system';
+  return stored && isAppearanceMode(stored) ? stored : 'dark';
 };
 
 const getStoredThemeState = (): InitialThemeState => {
@@ -785,6 +785,16 @@ export function ThemeProvider({
   useBeforePaintEffect(() => {
     applyThemeMode(theme);
   }, [applyThemeMode, theme]);
+
+  useEffect(() => {
+    const meta = window.document.querySelector('meta[name="theme-color"]');
+    const surface = getComputedStyle(window.document.documentElement)
+      .getPropertyValue('--surface-primary')
+      .trim();
+    if (meta && surface) {
+      meta.setAttribute('content', `rgb(${surface.split(/\s+/).join(', ')})`);
+    }
+  }, [applyThemeMode, theme, resolvedMode, highContrast, themeDefinition, legacyThemeRGB]);
 
   useEffect(() => {
     if (theme !== 'system') {

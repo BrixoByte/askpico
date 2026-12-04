@@ -3841,7 +3841,7 @@ export const interfaceSchema = z
     fileSearch: true,
     fileCitations: true,
     buildInfo: true,
-    mascot: true,
+    mascot: false,
     landingHeading: 'entity',
     landingFooter: true,
     messageAuthor: 'always',

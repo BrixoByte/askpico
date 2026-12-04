@@ -469,7 +469,7 @@ describe('Button', () => {
     const spinner = document.querySelector('svg.spinner');
     expect(spinner).not.toBeNull();
     expect(spinner?.getAttribute('class')).not.toMatch(/\btext-/);
-    expect(spinner?.closest('button')).toHaveClass('text-text-inverted');
+    expect(spinner?.closest('button')).toHaveClass('text-text-on-accent');
     spinner
       ?.querySelectorAll('circle')
       .forEach((circle) => expect(circle).toHaveAttribute('stroke', 'currentColor'));

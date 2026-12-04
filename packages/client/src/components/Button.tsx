@@ -107,7 +107,7 @@ const buttonVariantRecipe = cva(
     variants: {
       variant: {
         default:
-          'bg-button-primary text-text-inverted hover:bg-button-primary-hover hover:active:bg-surface-inverted-pressed',
+          'bg-button-primary text-text-on-accent hover:bg-button-primary-hover hover:active:bg-surface-inverted-pressed',
         destructive:
           'bg-surface-destructive text-text-on-status hover:bg-surface-destructive-hover',
         /**
@@ -202,7 +202,7 @@ const buttonVariantRecipe = cva(
           'text-accent-primary underline-offset-4 hover:text-accent-primary-hover hover:underline',
         /** An action set inside a sentence in the hyperlink color, sized by its own text. */
         hyperlink: 'text-link underline-offset-4 hover:underline',
-        submit: 'bg-surface-submit text-text-on-status hover:bg-surface-submit-hover',
+        submit: 'bg-surface-submit text-text-on-accent hover:bg-surface-submit-hover',
         /**
          * The toggle that heads a collapsible sidebar section, such as Chats,
          * Projects and Pinned. It stays a quiet label rather than a control:

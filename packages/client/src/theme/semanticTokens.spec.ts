@@ -107,8 +107,8 @@ describe('dark destructive text', () => {
 });
 
 describe('light brand text', () => {
-  it('uses the contrasting purple foreground in the default theme', () => {
-    expect(defaultTheme['rgb-brand-purple']).toBe('126 34 206');
+  it('uses the lime brand accent in the default theme', () => {
+    expect(defaultTheme['rgb-brand-purple']).toBe('138 224 0');
   });
 });
 
@@ -764,16 +764,16 @@ describe.each([
 });
 
 describe('focus role defaults', () => {
-  /** The default theme's outline was literal black and white and its primitives
-   *  drew their ring in the primary ink; the roles reproduce both. */
-  it('reproduces the outline and ring the default theme drew before the roles', () => {
+  /** The focus outline follows the redesign: ink on light, lime on dark. The rings still
+   *  take the primary ink, so a focused control reads the same role in both modes. */
+  it('draws the outline in ink on light and in the lime accent on dark', () => {
     expect([defaultTheme['rgb-focus-outline'], darkTheme['rgb-focus-outline']]).toEqual([
-      '0 0 0',
-      '255 255 255',
+      '17 24 28',
+      '158 255 0',
     ]);
     expect([defaultTheme['rgb-focus-control'], darkTheme['rgb-focus-control']]).toEqual([
       defaultTheme['rgb-text-primary'],
-      darkTheme['rgb-text-primary'],
+      '158 255 0',
     ]);
   });
 });
@@ -792,13 +792,22 @@ describe('state role defaults', () => {
   });
 
   it.each([
-    ['default light', defaultTheme],
-    ['default dark', darkTheme],
     ['high contrast light', highContrastLightTheme],
     ['high contrast dark', highContrastDarkTheme],
   ])('fills %s primary buttons with the inverted surface', (_name, theme: IThemeRGB) => {
     expect(theme['rgb-button-primary']).toBe(theme['rgb-surface-inverted']);
     expect(theme['rgb-button-primary-hover']).toBe(theme['rgb-surface-inverted-hover']);
+  });
+
+  it.each([
+    ['default light', defaultTheme],
+    ['default dark', darkTheme],
+    ['high contrast light', highContrastLightTheme],
+    ['high contrast dark', highContrastDarkTheme],
+  ])('labels %s primary buttons in text-on-accent at AA', (_name, theme: IThemeRGB) => {
+    expect(
+      contrast(toRgb(theme, 'rgb-button-primary'), toRgb(theme, 'rgb-text-on-accent')),
+    ).toBeGreaterThanOrEqual(4.5);
   });
 
   it.each([

@@ -1,5 +1,4 @@
 import { useMemo, useCallback, useState, useEffect, useRef } from 'react';
-import { HatGlasses } from 'lucide-react';
 import { easings } from '@react-spring/web';
 import { EModelEndpoint } from 'pico-data-provider';
 import { BirthdayIcon, TooltipAnchor, SplitText, useRemScale } from '@pico/client';
@@ -176,7 +175,11 @@ export default function Landing({ centerFormOnLanding }: { centerFormOnLanding: 
               <div className="avatar-stroke size-full rounded-full dark:after:shadow-none">
                 {isTemporary ? (
                   <div className={containerClassName}>
-                    <HatGlasses className="text-text-primary h-2/3 w-2/3" aria-hidden="true" />
+                    <img
+                      src="assets/pico-orb.png"
+                      alt=""
+                      className="size-full rounded-full object-cover"
+                    />
                   </div>
                 ) : (
                   <ConvoIcon

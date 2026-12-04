@@ -131,6 +131,7 @@ export const themeColorTokens = Object.freeze([
   'rgb-status-neutral-border',
   'rgb-status-verified',
   'rgb-text-on-status',
+  'rgb-text-on-accent',
   'rgb-brand-purple',
   'rgb-avatar-fill',
   'rgb-avatar-text',

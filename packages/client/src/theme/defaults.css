@@ -76,7 +76,7 @@
 }
 
 html {
-  --brand-purple: 126 34 206;
+  --brand-purple: 138 224 0;
   --avatar-fill: 121 137 255;
   --avatar-text: var(--text-primary);
   --avatar-placeholder: var(--surface-secondary);
@@ -93,21 +93,21 @@ html {
   --file-generic: 0 0 255;
   --file-ink: 255 255 255;
   --presentation: var(--white);
-  --text-primary: var(--gray-800);
-  --text-secondary: var(--gray-600);
+  --text-primary: 17 24 28;
+  --text-secondary: 61 70 75;
   --text-secondary-alt: var(--gray-500);
-  --text-tertiary: var(--gray-500);
-  --text-muted: 105 110 121; /* Click UI global.color.text.muted #696e79 */
+  --text-tertiary: 96 104 110;
+  --text-muted: 104 112 118; /* Click UI global.color.text.muted #696e79 */
   --badge-label: var(--text-primary);
   --shimmer-dip: 129 130 134;
   --shimmer-dip-alpha: 0.18;
   --text-warning: var(--amber-700);
   --text-destructive: var(--red-600);
-  --link: var(--blue-600);
+  --link: 52 136 0;
   --link-hover: var(--blue-700);
   --scrollbar-thumb: var(--black);
   --scrollbar-thumb-alpha: 0.1;
-  --page-canvas: var(--surface-primary-alt);
+  --page-canvas: 246 248 247;
   --select-fill: var(--white);
   --select-edge: 142 142 160;
   --button-neutral-border: var(--black);
@@ -118,15 +118,15 @@ html {
   --stroke-ink: var(--black);
   --stroke-ink-alpha: 0.1;
   --link-visited: 147 51 234;
-  --link-prose: var(--link);
-  --accent-primary: 18 110 107;
-  --accent-primary-hover: 10 79 83;
-  --ring-primary: var(--gray-500);
-  --focus-outline: 0 0 0;
+  --link-prose: 52 136 0;
+  --accent-primary: 52 136 0;
+  --accent-primary-hover: 40 104 0;
+  --ring-primary: 17 24 28;
+  --focus-outline: 17 24 28;
   --header-primary: var(--white);
   --header-hover: var(--gray-50);
   --header-button-hover: var(--gray-50);
-  --surface-active: var(--gray-100);
+  --surface-active: 236 241 239;
   --surface-active-alt: var(--gray-200);
   --surface-hover: var(--gray-200);
   --surface-hover-alt: var(--gray-300);
@@ -136,21 +136,21 @@ html {
   /* Light widgets sit on the page surface and its light rule; dark mode lifts them (below). */
   --chart-widget-surface: var(--surface-primary);
   --chart-widget-stroke: var(--border-light);
-  --surface-primary-alt: var(--gray-50);
+  --surface-primary-alt: 246 248 247;
   --surface-primary-contrast: var(--gray-100);
-  --surface-secondary: var(--gray-50);
+  --surface-secondary: 246 248 247;
   --surface-secondary-alt: var(--gray-200);
-  --surface-tertiary: var(--gray-100);
+  --surface-tertiary: 236 241 239;
   --surface-tertiary-alt: var(--white);
   --surface-dialog: var(--white);
-  --dialog-title: var(--text-primary);
+  --dialog-title: 17 24 28;
   --surface-overlay: var(--gray-500);
   --surface-media-overlay: 0 0 0;
   --text-on-media: var(--white);
   --surface-media-chip: var(--white);
   --surface-media-chip-alpha: 0.75;
-  --surface-submit: var(--green-700);
-  --surface-submit-hover: var(--green-800);
+  --surface-submit: 138 224 0;
+  --surface-submit-hover: 118 196 0;
   --surface-destructive: var(--red-700);
   --surface-destructive-hover: var(--red-800);
   --surface-chat: var(--white);
@@ -160,10 +160,10 @@ html {
   --prose-bullet: var(--border-medium);
   --prose-quote-bar: var(--border-medium);
   --surface-qr: var(--white);
-  --border-light: var(--gray-200);
+  --border-light: 226 232 229;
   --border-light-alpha: 1;
   --border-medium-alt: var(--gray-300);
-  --border-medium: var(--gray-300);
+  --border-medium: 122 133 128;
   --border-medium-alpha: 1;
   --border-heavy: var(--gray-400);
   --border-heavy-alpha: 1;
@@ -172,7 +172,7 @@ html {
   /* The drawer's own fill: the scrim separates it in light. */
   --drawer-edge: var(--surface-sidebar);
   --border-destructive: var(--red-600);
-  --border-control: var(--gray-200);
+  --border-control: 122 133 128;
   --border-field-focus: var(--focus-control);
   --focus-subtle: var(--border-heavy);
   --field-fill: var(--surface-primary);
@@ -182,20 +182,20 @@ html {
   --text-tooltip: var(--text-primary);
   --alert-error-fill: var(--status-error-subtle);
   --alert-error-border: var(--status-error-border);
-  --surface-canvas: var(--surface-primary-alt);
-  --surface-user-message: var(--surface-tertiary);
-  --surface-card: var(--surface-secondary);
+  --surface-canvas: 246 248 247;
+  --surface-user-message: 236 241 239;
+  --surface-card: 246 248 247;
   --surface-card-hover: var(--surface-tertiary);
   --surface-nav-hover: var(--surface-active-alt);
   --surface-nav-selected: var(--surface-active-alt);
   --surface-tab-selected: var(--surface-tertiary);
   --surface-menu: var(--presentation);
   --surface-popover: var(--surface-primary);
-  --border-menu: var(--border-light);
+  --border-menu: 226 232 229;
   --surface-composer: var(--surface-chat);
   --surface-search: var(--surface-secondary);
-  --surface-sidebar: var(--surface-primary-alt);
-  --focus-control: var(--gray-800);
+  --surface-sidebar: 246 248 247;
+  --focus-control: 17 24 28;
   --border-disabled: var(--gray-200);
   --status-success: var(--green-700);
   --status-success-subtle: var(--green-50);
@@ -218,6 +218,7 @@ html {
   --status-neutral-border: var(--gray-300);
   --status-verified: 37 99 235;
   --text-on-status: var(--white);
+  --text-on-accent: 17 24 28;
   --text-disabled: var(--gray-400);
 
   /* Categorical series scale: slot order is the CVD-safety mechanism */
@@ -249,8 +250,8 @@ html {
   --surface-inverted: var(--gray-850);
   --surface-inverted-hover: var(--gray-700);
   --surface-inverted-pressed: var(--gray-700);
-  --button-primary: var(--surface-inverted);
-  --button-primary-hover: var(--surface-inverted-hover);
+  --button-primary: 138 224 0;
+  --button-primary-hover: 118 196 0;
   --surface-disabled: var(--gray-100);
   --text-inverted: var(--white);
   --surface-fixed: var(--white);
@@ -395,7 +396,7 @@ html {
   --provider-foreground: #ffffff;
 }
 .dark {
-  --brand-purple: 171 104 255;
+  --brand-purple: 158 255 0;
   --avatar-fill: 121 137 255;
   --avatar-text: 255 255 255;
   --avatar-placeholder: var(--surface-tertiary);
@@ -412,12 +413,12 @@ html {
   --file-generic: 0 0 255;
   --file-ink: 255 255 255;
   --presentation: var(--gray-800);
-  --text-primary: var(--gray-100);
-  --focus-outline: 255 255 255;
-  --text-secondary: var(--gray-300);
+  --text-primary: 255 255 255;
+  --focus-outline: 158 255 0;
+  --text-secondary: 184 194 190;
   --text-secondary-alt: var(--gray-400);
-  --text-tertiary: var(--gray-400);
-  --text-muted: 179 182 189; /* Click UI global.color.text.muted #b3b6bd */
+  --text-tertiary: 139 150 146;
+  --text-muted: 139 150 146; /* Click UI global.color.text.muted #b3b6bd */
   --badge-label: var(--text-primary);
   --shimmer-base: 255 255 255;
   --shimmer-base-alpha: 0.8;
@@ -425,9 +426,9 @@ html {
   --shimmer-dip-alpha: 0.25;
   --text-warning: var(--amber-500);
   --text-destructive: var(--red-400);
-  --link: var(--blue-400);
+  --link: 158 255 0;
   --scrollbar-thumb: var(--white);
-  --page-canvas: var(--gray-850);
+  --page-canvas: 18 24 22;
   --button-neutral-border: var(--gray-600);
   --button-neutral-text: 255 255 240;
   --button-neutral-hover: var(--gray-600);
@@ -436,39 +437,39 @@ html {
   --stroke-ink-alpha: 0.3;
   --link-hover: var(--blue-300);
   --link-visited: 192 132 252;
-  --link-prose: var(--text-primary);
-  --accent-primary: 65 167 157;
-  --accent-primary-hover: 109 200 185;
+  --link-prose: 255 255 255;
+  --accent-primary: 158 255 0;
+  --accent-primary-hover: 134 217 0;
   --header-primary: var(--gray-700);
   --header-hover: var(--gray-600);
   --header-button-hover: var(--gray-700);
-  --surface-active: var(--gray-500);
+  --surface-active: 26 34 31;
   --surface-active-alt: var(--gray-700);
   --surface-hover: var(--gray-650);
   --surface-hover-alt: var(--gray-600);
   --surface-pressed: var(--gray-650);
   --surface-composer-hover: var(--gray-600);
-  --surface-primary: var(--gray-900);
+  --surface-primary: 11 15 14;
   --chart-widget-surface: 40 40 40; /* Click UI dashboards.chartWidget.color.background.default #282828 */
   --chart-widget-stroke: 50 50 50; /* Click UI dashboards.chartWidget.color.stroke.default #323232 */
-  --surface-primary-alt: var(--gray-850);
+  --surface-primary-alt: 18 24 22;
   --surface-primary-contrast: var(--gray-850);
-  --surface-secondary: var(--gray-800);
+  --surface-secondary: 18 24 22;
   --surface-secondary-alt: var(--gray-800);
-  --surface-tertiary: var(--gray-700);
+  --surface-tertiary: 26 34 31;
   --surface-tertiary-alt: var(--gray-700);
   --surface-dialog: var(--gray-875);
-  --dialog-title: var(--text-primary);
+  --dialog-title: 255 255 255;
   --surface-overlay: 0 0 0;
   --surface-media-overlay: 0 0 0;
   --text-on-media: var(--white);
   --surface-media-chip: 0 0 0;
   --surface-media-chip-alpha: 0.65;
-  --surface-submit: var(--green-700);
-  --surface-submit-hover: var(--green-800);
+  --surface-submit: 158 255 0;
+  --surface-submit-hover: 134 217 0;
   --surface-destructive: var(--red-800);
   --surface-destructive-hover: var(--red-900);
-  --surface-chat: var(--gray-700);
+  --surface-chat: 11 15 14;
   --surface-code: var(--presentation);
   --surface-code-body: var(--surface-primary-alt);
   --surface-code-inline: var(--surface-hover-alt);
@@ -477,15 +478,15 @@ html {
   --surface-qr: var(--white);
   /* One step off the page instead of two: in dark the edge only has to separate
      a surface from the one behind it, and a brighter line reads as a seam. */
-  --border-light: var(--gray-800);
+  --border-light: 36 46 42;
   --border-medium-alt: var(--gray-650);
-  --border-medium: var(--gray-650);
+  --border-medium: 86 99 93;
   --border-heavy: var(--gray-500);
   --border-xheavy: var(--gray-400);
   /* Dark draws a visible edge: the scrim and the drawer are both near-black. */
   --drawer-edge: var(--border-xheavy);
   --border-destructive: var(--red-500);
-  --border-control: var(--gray-800);
+  --border-control: 86 99 93;
   --border-field-focus: var(--focus-control);
   --field-fill: var(--surface-primary);
   --field-text: var(--text-primary);
@@ -494,20 +495,21 @@ html {
   --text-tooltip: var(--text-primary);
   --alert-error-fill: var(--status-error-subtle);
   --alert-error-border: var(--status-error-border);
-  --surface-canvas: var(--surface-primary-alt);
-  --surface-user-message: var(--surface-tertiary);
-  --surface-card: var(--surface-secondary);
+  --surface-canvas: 18 24 22;
+  --surface-user-message: 26 34 31;
+  --surface-card: 18 24 22;
   --surface-card-hover: var(--surface-tertiary);
   --surface-nav-hover: var(--surface-active-alt);
   --surface-nav-selected: var(--surface-active-alt);
   --surface-tab-selected: var(--surface-tertiary);
   --surface-menu: var(--presentation);
   --surface-popover: var(--surface-secondary);
-  --border-menu: var(--border-light);
+  --border-menu: 36 46 42;
   --surface-composer: var(--surface-chat);
   --surface-search: var(--surface-secondary);
-  --surface-sidebar: var(--surface-primary-alt);
-  --focus-control: var(--gray-100);
+  --surface-sidebar: 18 24 22;
+  --focus-control: 158 255 0;
+  --ring-primary: 158 255 0;
   --border-disabled: var(--gray-650);
   --status-success: var(--green-300);
   --status-success-subtle: var(--green-950);
@@ -530,6 +532,7 @@ html {
   --status-neutral-border: var(--gray-700);
   --status-verified: 26 127 216;
   --text-on-status: var(--white);
+  --text-on-accent: 11 15 14;
 
   /* Categorical series scale: same hues, stepped for the dark surface */
   --series-1: 9 140 238;
@@ -561,8 +564,8 @@ html {
   --surface-inverted: var(--white);
   --surface-inverted-hover: var(--gray-100);
   --surface-inverted-pressed: var(--gray-100);
-  --button-primary: var(--surface-inverted);
-  --button-primary-hover: var(--surface-inverted-hover);
+  --button-primary: 158 255 0;
+  --button-primary-hover: 134 217 0;
   --surface-disabled: var(--gray-700);
   --text-inverted: var(--gray-850);
   --surface-fixed: var(--white);

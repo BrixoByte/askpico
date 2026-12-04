@@ -104,7 +104,7 @@ const OGDialogTemplate: ForwardRefExoticComponent<
   const { selectHandler, selectClasses, selectText, isLoading } = legacySelection ?? {};
 
   const defaultSelect =
-    'bg-button-primary text-text-inverted transition-colors hover:bg-button-primary-hover disabled:cursor-not-allowed disabled:opacity-50';
+    'bg-button-primary text-text-on-accent transition-colors hover:bg-button-primary-hover disabled:cursor-not-allowed disabled:opacity-50';
 
   let selectionContent = null;
   if (isLegacySelection) {

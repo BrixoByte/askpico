@@ -1,4 +1,3 @@
-import { HatGlasses } from 'lucide-react';
 import { Chip, TooltipAnchor } from '@pico/client';
 import { useShortcutAriaKey, useShortcutHint } from '~/hooks/useKeyboardShortcuts';
 import useTemporaryChat from '~/hooks/Conversations/useTemporaryChat';
@@ -36,7 +35,7 @@ export function TemporaryChat() {
               isEnforced && 'cursor-not-allowed',
             )}
           >
-            <HatGlasses className="icon-md" aria-hidden="true" />
+            <img src="assets/pico-orb.png" alt="" className="icon-md rounded-full object-cover" />
           </button>
         }
       />
@@ -63,7 +62,13 @@ export function TemporaryChatIndicator() {
       size="theme"
       shape="theme"
       className="shrink-0"
-      leading={<HatGlasses className="size-4 shrink-0" aria-hidden="true" />}
+      leading={
+        <img
+          src="assets/pico-orb.png"
+          alt=""
+          className="size-4 shrink-0 rounded-full object-cover"
+        />
+      }
     >
       <span className="max-md:sr-only">{localize('com_ui_temporary')}</span>
     </Chip>

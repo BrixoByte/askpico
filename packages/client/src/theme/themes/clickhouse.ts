@@ -161,6 +161,7 @@ export const clickHouseLightTheme: IThemeRGB = {
   'rgb-status-neutral-border': '230 231 233', // #e6e7e9 (feedback.neutral.stroke)
   'rgb-status-verified': '16 78 198', // #104ec6 (palette.info.600, matching status-info)
   'rgb-text-on-status': '255 255 255', // #ffffff (palette.neutral.0)
+  'rgb-text-on-accent': '255 255 255', // #ffffff (light button label)
 
   // Brand colors
   'rgb-brand-purple': '136 0 204', // #8800cc (palette.violet.600)
@@ -360,6 +361,7 @@ export const clickHouseDarkTheme: IThemeRGB = {
   'rgb-status-neutral-border': '50 50 50', // #323232 (feedback.neutral.stroke)
   'rgb-status-verified': '109 155 243', // #6d9bf3 (palette.info.300, matching status-info-strong)
   'rgb-text-on-status': '21 21 21', // #151515 (palette.neutral.900, a step darker than Click UI's badge label so every solid fill clears 7:1)
+  'rgb-text-on-accent': '31 31 28', // #1f1f1c (dark button label)
 
   // Brand colors
   'rgb-brand-purple': '204 102 255', // #cc66ff (palette.violet.300)

@@ -110,6 +110,7 @@ export const highContrastLightTheme: IThemeRGB = {
   'rgb-button-primary': '0 0 0', // #000000 (matching surface-inverted)
   'rgb-button-primary-hover': '51 51 51', // #333333 (matching surface-inverted-hover)
   'rgb-text-inverted': '255 255 255', // #ffffff
+  'rgb-text-on-accent': '255 255 255', // matches text-inverted: the high-contrast primary fill keeps its label
   'rgb-surface-fixed': '255 255 255', // #ffffff
   'rgb-surface-fixed-hover': '212 212 212', // #d4d4d4
   'rgb-text-fixed': '0 0 0', // #000000
@@ -329,6 +330,7 @@ export const highContrastDarkTheme: IThemeRGB = {
   'rgb-button-primary': '255 255 255', // #ffffff (matching surface-inverted)
   'rgb-button-primary-hover': '212 212 212', // #d4d4d4 (matching surface-inverted-hover)
   'rgb-text-inverted': '0 0 0', // #000000
+  'rgb-text-on-accent': '0 0 0', // matches text-inverted: the high-contrast primary fill keeps its label
   'rgb-surface-fixed': '255 255 255', // #ffffff
   'rgb-surface-fixed-hover': '212 212 212', // #d4d4d4
   'rgb-text-fixed': '0 0 0', // #000000

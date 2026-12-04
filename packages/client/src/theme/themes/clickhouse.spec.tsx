@@ -585,7 +585,7 @@ describe('clickhouse theme definition', () => {
   it.each(modes)('repaints the %s canvas, text, border and accent roles', (mode) => {
     const clickHouse = resolveTheme(clickHouseTheme, mode);
     const libreChat = resolveTheme(libreChatTheme, mode);
-    const expectedShared = mode === 'light' ? ['rgb-surface-primary'] : [];
+    const expectedShared = mode === 'light' ? ['rgb-surface-primary'] : ['rgb-text-primary'];
 
     expect(
       divergentTokens.filter((token) => clickHouse.colors[token] === libreChat.colors[token]),

@@ -131,7 +131,7 @@ describe('theme registry', () => {
     expect(resolveTheme(libreChatTheme, 'light').colors['rgb-surface-code-body']).toBe(
       '255 255 255',
     );
-    expect(resolveTheme(libreChatTheme, 'dark').colors['rgb-surface-code-body']).toBe('23 23 23');
+    expect(resolveTheme(libreChatTheme, 'dark').colors['rgb-surface-code-body']).toBe('18 24 22');
   });
 
   it('keeps the bundled code surfaces unchanged for the default appearances', () => {
@@ -1790,7 +1790,7 @@ describe('theme registry', () => {
       'light',
     );
 
-    expect(light.colors['rgb-focus-outline']).toBe('0 0 0');
+    expect(light.colors['rgb-focus-outline']).toBe('17 24 28');
     expect(light.colors['rgb-focus-control']).toBe(defaultTheme['rgb-text-primary']);
   });
 

@@ -68,7 +68,7 @@ describe.each([
   const tokens = Object.keys(theme) as Array<keyof IThemeRGB>;
 
   it('covers every registry color', () => {
-    expect(tokens).toHaveLength(170);
+    expect(tokens).toHaveLength(171);
   });
 
   it('resolves every registry color to the runtime theme value', () => {
@@ -106,9 +106,6 @@ const stockAliases: Partial<
 /** Color roles split out of a broader one read it in the stylesheet, in both modes, so a
  *  stylesheet that overrides only the broader role still reaches what the split role paints. */
 const colorAliases: Array<[string, string]> = [
-  ['--button-primary', '--surface-inverted'],
-  ['--button-primary-hover', '--surface-inverted-hover'],
-  ['--dialog-title', '--text-primary'],
   ['--badge-label', '--text-primary'],
   ['--border-field-focus', '--focus-control'],
   ['--focus-subtle', '--border-heavy'],

@@ -118,6 +118,7 @@
   --color-text-inverted: rgb(var(--text-inverted));
   --color-text-fixed: rgb(var(--text-fixed));
   --color-text-on-status: rgb(var(--text-on-status));
+  --color-text-on-accent: rgb(var(--text-on-accent));
   --color-text-disabled: rgb(var(--text-disabled));
 
   /* links */

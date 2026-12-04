@@ -216,7 +216,7 @@ projects:
 
 # Custom interface configuration
 interface:
-  customWelcome: 'Welcome to LibreChat! Enjoy your experience.'
+  customWelcome: 'Welcome to Pico. Enjoy your experience.'
   # What heads the welcome screen when an agent, assistant or model spec is selected (default: entity).
   # 'entity' shows its name and icon; 'greeting' shows the time-of-day greeting (or customWelcome) with
   # the user's name and no icon, for deployments where the header selector already shows the agent.
@@ -346,7 +346,7 @@ interface:
     share: false
     public: false
   # Allow Lia, the welcome screen mascot. Users still opt in from Settings (default: true).
-  mascot: true
+  mascot: false
   # Scheduled chats are experimental and disabled unless explicitly enabled.
   # A deployment with Redis-backed resumable streams can run this on every replica.
   # A single-process deployment without Redis must also set
