@@ -137,7 +137,10 @@ class SpeechPipeline(
         }
         val pcm = if (ok && file.exists()) AudioFx.readWav(file.readBytes()) else null
         file.delete()
-        if (pcm == null) return null
+        if (pcm == null) {
+            android.util.Log.w("PicoVoice", "render failed ok=$ok chars=${chunk.text.length}")
+            return null
+        }
         val speech = AudioFx.shapeSpeech(AudioFx.resample(pcm, OUT_RATE), preset.volume)
         val pause = AudioFx.silence(OUT_RATE, SpeechStyle.jitterPause(chunk.pauseAfterMs, random))
         return Clip(OUT_RATE, AudioFx.concat(speech, pause))
