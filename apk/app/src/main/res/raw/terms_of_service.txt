@@ -1,0 +1,29 @@
+# Acceptance
+By using Pico, you agree to these terms. If you do not agree, do not use the app.
+
+# Using Pico
+Pico is an AI voice and chat assistant for personal productivity and information. You must use it in compliance with applicable laws.
+
+# Accounts
+You are responsible for your account credentials and activity under your account. Some features may require signing in.
+
+# Acceptable use
+Do not use Pico for unlawful, harmful, abusive, deceptive, privacy-invading, or rights-infringing activity, and do not attempt to disrupt or reverse engineer the service.
+
+# AI answers may be inaccurate
+AI responses can be wrong, incomplete, or unsuitable for your situation. Do not rely on Pico for medical, legal, financial, emergency, or other professional advice.
+
+# Intellectual property
+Pico, its design, branding, and software are protected by intellectual-property laws. You retain rights in content you submit, subject to the permissions needed to operate the service.
+
+# Termination
+We may suspend or end access if these terms are violated or if required for security, legal, or operational reasons. You may stop using Pico at any time.
+
+# Limitation of liability
+To the extent permitted by law, Pico is provided as-is and we are not liable for indirect, incidental, special, or consequential damages arising from its use.
+
+# Changes
+We may update these terms as the service evolves. Continued use after an update means you accept the revised terms.
+
+# Contact
+Questions about these terms can be sent through the support option in the app.

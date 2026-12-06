@@ -1,0 +1,175 @@
+package com.askpico.pico.voice
+
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.speech.RecognitionListener
+import android.speech.RecognizerIntent
+import android.speech.SpeechRecognizer
+import android.util.Log
+
+/**
+ * SpeechRecognizer wrapper (spec 5.3):
+ * - on-device first on Android 12+ (createOnDeviceSpeechRecognizer), default recognizer as fallback,
+ * - EXTRA_LANGUAGE from the speak language (en-US or ur-PK),
+ * - partial results forwarded for the small text under the mascot,
+ * - mic amplitude forwarded for the listening glow ring.
+ */
+class SttEngine(
+    private val context: Context,
+    private val listener: Listener,
+) {
+    interface Listener {
+        fun onReady()
+        fun onPartial(text: String)
+        fun onFinal(text: String)
+        fun onAmplitude(rms: Float)
+        fun onError(code: Int)
+        fun onEndOfSpeech()
+    }
+
+    private val handler = Handler(Looper.getMainLooper())
+    private var recognizer: SpeechRecognizer? = null
+    private var usingOnDevice = false
+    private var generation = 0
+    private var pendingStart: Runnable? = null
+    private var endOfSpeech = false
+
+    val available: Boolean
+        get() = SpeechRecognizer.isRecognitionAvailable(context)
+
+    /** True when on-device recognition exists (Android 12+); false means network is required. */
+    val onDeviceAvailable: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
+
+    fun start(languageTag: String, preferOffline: Boolean = true) {
+        val replacingSession = recognizer != null || pendingStart != null
+        destroy()
+        val session = ++generation
+        if (replacingSession) {
+            // The Google recognizer closes its remote mic session asynchronously. A short gap avoids
+            // ERROR_RECOGNIZER_BUSY when the user retries quickly or the state machine restarts once.
+            val task = Runnable {
+                if (session == generation) startNow(languageTag, session, preferOffline)
+            }
+            pendingStart = task
+            handler.postDelayed(task, 300L)
+        } else {
+            startNow(languageTag, session, preferOffline)
+        }
+    }
+
+    private fun startNow(languageTag: String, session: Int, preferOffline: Boolean) {
+        pendingStart = null
+        // Use the system recognizer. Explicit createOnDeviceSpeechRecognizer is unreliable on
+        // some OEM builds (TECNO/Android 16 test device returned no results); the system/Google
+        // recognizer can still use its downloaded offline pack, and EXTRA_PREFER_OFFLINE asks for it.
+        val rec = SpeechRecognizer.createSpeechRecognizer(context)
+        usingOnDevice = false
+        recognizer = rec
+        endOfSpeech = false
+        Log.i(TAG, "start language=$languageTag preferOffline=$preferOffline onDeviceAvailable=$onDeviceAvailable session=$session")
+        rec.setRecognitionListener(object : RecognitionListener {
+            private fun active() = session == generation
+
+            override fun onReadyForSpeech(params: Bundle?) {
+                if (!active()) return
+                Log.i(TAG, "ready session=$session")
+                listener.onReady()
+            }
+            override fun onBeginningOfSpeech() = Unit
+            override fun onRmsChanged(rmsdB: Float) {
+                if (active()) listener.onAmplitude(rmsdB)
+            }
+            override fun onBufferReceived(buffer: ByteArray?) = Unit
+            override fun onEndOfSpeech() {
+                if (!active()) return
+                endOfSpeech = true
+                Log.i(TAG, "endOfSpeech session=$session")
+                listener.onEndOfSpeech()
+            }
+            override fun onError(error: Int) {
+                if (!active()) {
+                    Log.w(TAG, "stale recognizer error=$error session=$session ignored")
+                    return
+                }
+                val missingLanguage = error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ||
+                    error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
+                if (preferOffline && missingLanguage) {
+                    Log.w(TAG, "offline language unavailable error=$error session=$session; retrying network")
+                    start(languageTag, preferOffline = false)
+                    return
+                }
+                Log.w(TAG, "recognizer error=$error session=$session")
+                listener.onError(error)
+            }
+            override fun onResults(results: Bundle?) {
+                if (!active()) return
+                val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                if (!text.isNullOrBlank()) {
+                    Log.i(TAG, "result session=$session length=${text.length}")
+                    listener.onFinal(text)
+                } else {
+                    listener.onError(SpeechRecognizer.ERROR_NO_MATCH)
+                }
+            }
+            override fun onPartialResults(partialResults: Bundle?) {
+                if (!active()) return
+                partialResults?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()?.let {
+                    if (it.isNotBlank()) listener.onPartial(it)
+                }
+            }
+            override fun onEvent(eventType: Int, params: Bundle?) = Unit
+        })
+        val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            if (preferOffline) {
+                putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+            }
+            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
+        }
+        runCatching { rec.startListening(intent) }
+            .onFailure {
+                Log.w(TAG, "startListening failed")
+                listener.onError(SpeechRecognizer.ERROR_CLIENT)
+            }
+    }
+
+    fun stop() {
+        pendingStart?.let {
+            handler.removeCallbacks(it)
+            pendingStart = null
+            generation++
+        }
+        if (!endOfSpeech) {
+            runCatching { recognizer?.stopListening() }
+        }
+    }
+
+    fun cancel() {
+        generation++
+        pendingStart?.let { handler.removeCallbacks(it) }
+        pendingStart = null
+        runCatching { recognizer?.cancel() }
+    }
+
+    fun destroy() {
+        generation++
+        pendingStart?.let { handler.removeCallbacks(it) }
+        pendingStart = null
+        runCatching { recognizer?.cancel() }
+        runCatching { recognizer?.destroy() }
+        recognizer = null
+    }
+
+    private companion object {
+        const val TAG = "PicoStt"
+    }
+}

@@ -1,0 +1,26 @@
+# Information we collect
+Pico collects the account details you provide, such as your name and email address, plus basic app usage and device information needed to keep the service secure and working.
+
+# Voice and microphone data
+When you choose to speak to Pico, your microphone audio is processed to transcribe your request and generate a response. Voice features are only active after you grant microphone permission.
+
+# How we use information
+We use information to operate chats, remember preferences you ask Pico to keep, improve accuracy and safety, troubleshoot problems, and provide support.
+
+# Data storage and retention
+Chats, settings, and memories may be stored on your device and, when the backend is enabled, on secure servers. We keep information only as long as needed for the service or as required by law.
+
+# Sharing
+We do not sell your personal information. Limited information may be shared with trusted service providers only when needed to operate Pico, and subject to appropriate safeguards.
+
+# Your choices and deleting data
+You can clear chat history, delete saved memories, change permissions, or request account deletion from the app. Some diagnostic or legal records may be retained where necessary.
+
+# Children
+Pico is not intended for children under the age required by applicable law, and we do not knowingly collect their personal information.
+
+# Contact
+If you have privacy questions or requests, contact us through the support option in the app.
+
+# Changes to this policy
+We may update this policy as Pico changes. Material updates will be shown in the app or otherwise communicated before they take effect.
