@@ -1,11 +1,14 @@
 package com.askpico.pico.voice
 
 import android.content.Context
+import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import java.io.File
 import java.util.Locale
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * System TextToSpeech wrapper (spec 5.4):
@@ -36,6 +39,7 @@ class TtsEngine(
     private var ready = false
     private var englishVoice: Voice? = null
     private var urduVoice: Voice? = null
+    private val pendingFiles = ConcurrentHashMap<String, (Boolean) -> Unit>()
 
     init {
         tts = TextToSpeech(context.applicationContext) { status ->
@@ -45,11 +49,13 @@ class TtsEngine(
                 tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                     override fun onStart(utteranceId: String?) = Unit
                     override fun onDone(utteranceId: String?) {
-                        if (utteranceId != null) listener.onSentenceDone(utteranceId)
+                        if (utteranceId == null) return
+                        pendingFiles.remove(utteranceId)?.invoke(true) ?: listener.onSentenceDone(utteranceId)
                     }
                     @Deprecated("deprecated")
                     override fun onError(utteranceId: String?) {
-                        if (utteranceId != null) listener.onSentenceDone(utteranceId)
+                        if (utteranceId == null) return
+                        pendingFiles.remove(utteranceId)?.invoke(false) ?: listener.onSentenceDone(utteranceId)
                     }
                 })
                 listener.onReady()
@@ -87,20 +93,40 @@ class TtsEngine(
     fun speak(sentence: String, languageTag: String): String? {
         val engine = tts ?: return null
         if (!ready) return null
-        val voice = if (languageTag.startsWith("ur")) urduVoice else englishVoice
-        if (voice == null) {
-            // Urdu missing -> caller shows the setup card; English missing -> nothing speakable.
-            return null
-        }
+        val voice = voiceFor(languageTag) ?: return null
         engine.voice = voice
         val id = UUID.randomUUID().toString()
         engine.speak(sentence, TextToSpeech.QUEUE_ADD, null, id)
         return id
     }
 
+    fun hasVoice(languageTag: String): Boolean = ready && voiceFor(languageTag) != null
+
+    private fun voiceFor(languageTag: String): Voice? = if (languageTag.startsWith("ur")) urduVoice else englishVoice
+
+    /**
+     * Synthesizes one sentence to a wav file with the given rate and pitch (Layer 7 pipeline).
+     * [onDone] runs once with the outcome. Calls are not safe to overlap: the caller serializes them.
+     */
+    fun renderToFile(text: String, languageTag: String, rate: Float, pitch: Float, file: File, onDone: (Boolean) -> Unit): Boolean {
+        val engine = tts ?: return false
+        val voice = voiceFor(languageTag)?.takeIf { ready } ?: return false
+        engine.voice = voice
+        engine.setSpeechRate(rate)
+        engine.setPitch(pitch)
+        val id = UUID.randomUUID().toString()
+        pendingFiles[id] = onDone
+        if (engine.synthesizeToFile(text, Bundle(), file, id) != TextToSpeech.SUCCESS) {
+            pendingFiles.remove(id)
+            return false
+        }
+        return true
+    }
+
     /** Hard stop: QUEUE_FLUSH semantics, used only for interrupt/leave (spec 5.4). */
     fun stop() {
         runCatching { tts?.stop() }
+        pendingFiles.clear()
     }
 
     fun shutdown() {

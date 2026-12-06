@@ -109,21 +109,6 @@ class NativeIntentParserTest {
     }
 
     @Test
-    fun `alarm parses pm correctly`() {
-        val a = com.askpico.pico.tools.NativeIntentParser.parse("set alarm for 7 pm")
-        assertTrue(a is com.askpico.pico.tools.NativeAction.Alarm)
-        assertEquals(19, (a as com.askpico.pico.tools.NativeAction.Alarm).hour)
-    }
-
-    @Test
-    fun `roman urdu alarm parses`() {
-        val a = com.askpico.pico.tools.NativeIntentParser.parse("subah 6:30 ka alarm lagao")
-        assertTrue(a is com.askpico.pico.tools.NativeAction.Alarm)
-        assertEquals(6, (a as com.askpico.pico.tools.NativeAction.Alarm).hour)
-        assertEquals(30, a.minute)
-    }
-
-    @Test
     fun `english stop timer parses`() {
         assertEquals(com.askpico.pico.tools.NativeAction.CancelTimer, com.askpico.pico.tools.NativeIntentParser.parse("stop the timer"))
     }

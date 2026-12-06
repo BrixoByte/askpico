@@ -470,7 +470,7 @@ private fun RenameSheet(value: String, onValueChange: (String) -> Unit, onConfir
 private fun TranscriptMessage(message: Message, direction: ChatDirection, displayTag: String = "en") {
     // Visual-only translation (spec 3.9): source text shows immediately, the translation
     // swaps in when ready; failure or a missing model keeps the source text. Never empty.
-    val displayText = rememberTranslatedText(message.text, displayTag)
+    val displayText = rememberTranslatedText(com.askpico.pico.voice.speech.VoiceMarkup.strip(message.text), displayTag)
     if (message.fromUser) {
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
             Surface(shape = AppShapes.ChatBubble, color = PicoColors.current.SurfaceHigh) {

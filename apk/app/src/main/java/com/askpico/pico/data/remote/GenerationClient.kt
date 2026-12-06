@@ -495,7 +495,13 @@ class GenerationClient(
             "answer with just the result in words. When a calculation is part of a bigger question, " +
             "answer the whole question properly and include the result. " +
             "Always reply in $replyLanguage only, even when the user speaks or writes another language. " +
-            "Never switch languages."
+            "Never switch languages. " +
+            "Keep the whole answer within 60 to 80 words, one idea per sentence. " +
+            "Natural connectors: " + (if (replyLanguage == "Urdu") "achha, dekhiye, is ka matlab, simple words mein." else "okay, you see, that means, in simple words.") + " " +
+            "Optional voice style tags, used sparingly and never in lists: [whisper]...[/whisper] for a private aside, " +
+            "[excited]...[/excited] for good news, [sad]...[/sad] for sympathy, [soft]...[/soft] for gentle reassurance, " +
+            "[serious]...[/serious] for a warning, [breath] before a longer answer, [pause:600] for a beat. " +
+            "Use a tag only when the feeling is clear. Never write any other bracketed text."
     }
 
     private companion object {

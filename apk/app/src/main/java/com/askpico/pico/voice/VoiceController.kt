@@ -62,6 +62,7 @@ class VoiceController(
 
     private var stt: SttEngine? = null
     private var tts: TtsEngine? = null
+    private var speech: com.askpico.pico.voice.speech.SpeechPipeline? = null
     private val handler = Handler(Looper.getMainLooper())
     private var silenceWatch: Runnable? = null
     private var thinkingWatch: Runnable? = null
@@ -133,6 +134,9 @@ class VoiceController(
                 }
             })
         }
+        if (speech == null) {
+            speech = com.askpico.pico.voice.speech.SpeechPipeline({ tts }, context.cacheDir, { onSentenceDone() })
+        }
     }
 
     fun voiceStatus(): TtsEngine.VoiceStatus = tts?.status() ?: TtsEngine.VoiceStatus()
@@ -203,6 +207,7 @@ class VoiceController(
         stt?.destroy()
         stt = null
         restoreVolume()
+        speech?.shutdown()
         tts?.shutdown()
         tts = null
     }
@@ -501,14 +506,14 @@ class VoiceController(
                                     // mangled the Urdu it was fed.
                                     val lang = speakLanguage
                                     if (!firstSpoken) android.util.Log.i("PicoLatency", "first reply speech after ms=" + (System.currentTimeMillis() - turnStartMs))
-                                    val id = tts?.speak(clean, lang)
-                                    if (id == null && lang.startsWith("ur") && !urduVoiceMissingShown) {
+                                    val spoken = speech?.say(clean, lang) == true
+                                    if (!spoken && lang.startsWith("ur") && !urduVoiceMissingShown) {
                                         // Urdu voice missing: text reply only + setup card (spec 5.4).
                                         urduVoiceMissingShown = true
                                         machine.onError(VoiceStateMachine.ErrorReason.UNKNOWN)
                                         _ui.value = _ui.value.copy(state = VoiceStateMachine.State.NEEDS_SETUP)
                                     }
-                                    if (!firstSpoken && id != null) {
+                                    if (!firstSpoken && spoken) {
                                         firstSpoken = true
                                         cancelThinkingWatch()
                                         apply(machine.onSpeechStart())
@@ -522,8 +527,8 @@ class VoiceController(
                             sentencer.flush()?.let { rest ->
                                 val clean = SpeakableText.clean(rest)
                                 if (clean.isNotEmpty()) {
-                                    val id = tts?.speak(clean, SpeakableText.languageFor(clean))
-                                    if (!firstSpoken && id != null) {
+                                    val spoken = speech?.say(clean, speakLanguage) == true
+                                    if (!firstSpoken && spoken) {
                                         firstSpoken = true
                                         cancelThinkingWatch()
                                         apply(machine.onSpeechStart())
@@ -706,8 +711,8 @@ class VoiceController(
 
     /** Speaks a locally computed tool result and ends the turn without the backend. */
     private suspend fun speakLocalResult(text: String) {
-        val id = tts?.speak(text, SpeakableText.languageFor(text))
-        if (id != null) {
+        val spoken = speech?.say(text, SpeakableText.languageFor(text)) == true
+        if (spoken) {
             cancelThinkingWatch()
             apply(machine.onSpeechStart())
         } else {
@@ -800,6 +805,7 @@ class VoiceController(
                     streamJob?.cancel()
                 }
                 VoiceStateMachine.Effect.StopSpeaking -> {
+                    speech?.cancel()
                     tts?.stop()
                     streamJob?.cancel()
                 }

@@ -10,7 +10,7 @@ object SpeakableText {
     private val inlineCodeRegex = Regex("`[^`]*`")
     private val markdownRegex = Regex("""[*_#>~]|^\s*[-+]\s""", RegexOption.MULTILINE)
     private val emojiRegex = Regex(
-        "[\\uD83C-\\uDBFF\\uDC00-\\uDFFF]+|[\\u2600-\\u27BF]|[\\uFE0F]|[\\u2B50]|[\\u203C\\u2049]",
+        "[\\x{1F000}-\\x{10FFFF}]+|[\\x{2600}-\\x{27BF}\\x{FE0F}\\x{2B50}\\x{203C}\\x{2049}]",
     )
     private val multiSpace = Regex("[ \\t]{2,}")
 
