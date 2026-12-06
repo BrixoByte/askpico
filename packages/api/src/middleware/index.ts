@@ -11,6 +11,7 @@ export * from './sanitize';
 export * from './capabilities';
 export * from './auth';
 export * from './ldap';
+export * from './nativeClient';
 export {
   TENANT_CONTEXT_REQUIRED,
   createPreAuthTenantGuard,
