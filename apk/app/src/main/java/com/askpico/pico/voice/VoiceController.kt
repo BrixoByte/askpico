@@ -495,7 +495,11 @@ class VoiceController(
                             sentences.forEach { sentence ->
                                 val clean = SpeakableText.clean(sentence)
                                 if (clean.isNotEmpty()) {
-                                    val lang = SpeakableText.languageFor(clean)
+                                    // Lock the voice to the selected speak language: per-sentence script
+                                    // detection used to flip to the English voice mid-reply whenever a
+                                    // sentence had digits or Latin words, and the English voice then
+                                    // mangled the Urdu it was fed.
+                                    val lang = speakLanguage
                                     if (!firstSpoken) android.util.Log.i("PicoLatency", "first reply speech after ms=" + (System.currentTimeMillis() - turnStartMs))
                                     val id = tts?.speak(clean, lang)
                                     if (id == null && lang.startsWith("ur") && !urduVoiceMissingShown) {

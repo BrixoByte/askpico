@@ -74,8 +74,11 @@ class AlarmRingActivity : ComponentActivity() {
                 // Snooze is a one-shot entry; the daily alarm itself re-arms below.
                 PicoAlarms.schedule(this, at.get(java.util.Calendar.HOUR_OF_DAY), at.get(java.util.Calendar.MINUTE), "Snooze")
             }
-            // Daily repeat: the fired one-shot schedule is replaced by tomorrow's occurrence.
-            PicoAlarms.rearmAll(this)
+            // Fired alarms are one-shot: disable instead of re-arming. Voice users expect
+            // "7 baje ka alarm" once, not a silent daily recurrence they never asked for;
+            // re-enabling is one tap in Settings > Alarms. Snooze entries likewise die here,
+            // which stops the alarm list filling with zombie snoozes.
+            PicoAlarms.setEnabled(this, entry.id, false)
         }
         finish()
     }
