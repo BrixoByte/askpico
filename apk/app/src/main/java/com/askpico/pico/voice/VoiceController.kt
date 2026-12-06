@@ -159,7 +159,10 @@ class VoiceController(
         // so silencing afterwards is already too late.
         if (effects.contains(VoiceStateMachine.Effect.StartRecognition)) muteRecognitionBeeps()
         apply(effects)
-        if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) scheduleSilenceWatch()
+        if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) {
+            if (injectionSupported()) stt?.beginInjectionCapture()
+            scheduleSilenceWatch()
+        }
     }
 
     fun onRelease() {
@@ -183,6 +186,7 @@ class VoiceController(
         silenceWatch?.let { handler.removeCallbacks(it) }
         streamJob?.cancel()
         stt?.cancel()
+        stt?.endInjectionCapture()
         restoreVolume()
         apply(machine.onAppBackground())
     }
@@ -195,6 +199,7 @@ class VoiceController(
         cancelBackoffRestart()
         silenceWatch?.let { handler.removeCallbacks(it) }
         streamJob?.cancel()
+        stt?.endInjectionCapture()
         stt?.destroy()
         stt = null
         restoreVolume()
@@ -204,8 +209,13 @@ class VoiceController(
 
     // --- Recognition ---
 
+    /** True only after the device probe proved the recognizer honors EXTRA_AUDIO_SOURCE. */
+    private fun injectionSupported(): Boolean =
+        InjectionSelfTest(context).cachedResult() == InjectionSelfTest.Result.WORKS
+
     private fun startRecognition() {
         val engine = stt ?: SttEngine(context, recognitionListener).also { stt = it }
+        engine.injectionEnabled = injectionSupported()
         if (!engine.available) {
             apply(machine.onError(VoiceStateMachine.ErrorReason.RECOGNIZER_FAILED))
             return
@@ -738,6 +748,7 @@ class VoiceController(
                     onRelease()
                 } else {
                     stt?.cancel()
+        stt?.endInjectionCapture()
                     apply(machine.onSilenceTimeout())
                 }
             } else if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) {
@@ -774,6 +785,7 @@ class VoiceController(
                 }
                 VoiceStateMachine.Effect.CancelQuietly -> {
                     stt?.cancel()
+        stt?.endInjectionCapture()
                     streamJob?.cancel()
                 }
                 VoiceStateMachine.Effect.StopSpeaking -> {

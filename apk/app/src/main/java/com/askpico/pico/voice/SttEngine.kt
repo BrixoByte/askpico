@@ -38,6 +38,26 @@ class SttEngine(
     private var pendingStart: Runnable? = null
     private var endOfSpeech = false
 
+    /**
+     * Injection mode: instead of the recognizer owning the mic, we capture it ourselves
+     * (VOICE_COMMUNICATION, with the device's call-grade noise suppression) and stream the
+     * PCM through a pipe. Audio capture outlives individual recognizer sessions, so mid-hold
+     * restarts stop losing what the user said in the restart gap. Enabled only after the
+     * self-test proves this device's recognizer honors EXTRA_AUDIO_SOURCE.
+     */
+    var injectionEnabled = false
+    val pipeline = InjectionPipeline()
+
+    /** Starts mic capture for one hold. Safe to call repeatedly. */
+    fun beginInjectionCapture() {
+        if (injectionEnabled) pipeline.begin()
+    }
+
+    /** Stops capture when the turn is fully done (not merely at release — sessions may finalize after). */
+    fun endInjectionCapture() {
+        pipeline.end()
+    }
+
     /** True while a session can still deliver a terminal result or error. */
     private var sessionOpen = false
 
@@ -130,6 +150,7 @@ class SttEngine(
             }
             override fun onEvent(eventType: Int, params: Bundle?) = Unit
         })
+        var pipeRead: android.os.ParcelFileDescriptor? = null
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
@@ -142,12 +163,30 @@ class SttEngine(
             if (preferOffline) {
                 putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             }
+            if (injectionEnabled && android.os.Build.VERSION.SDK_INT >= 33) {
+                val pipe = pipeline.openPipe()
+                if (pipe != null) {
+                    pipeRead = pipe
+                    putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, pipe)
+                    putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+                    putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, android.media.AudioFormat.ENCODING_PCM_16BIT)
+                    putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, MicCapture.SAMPLE_RATE)
+                    Log.i(TAG, "injection pipe attached session=$session")
+                } else {
+                    Log.w(TAG, "injection pipe unavailable session=$session, recognizer falls back to mic")
+                }
+            }
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
         }
         runCatching { rec.startListening(intent) }
-            .onSuccess { sessionOpen = true }
+            .onSuccess {
+                sessionOpen = true
+                // The service holds its own duplicated fd through the binder; our copy can close.
+                runCatching { pipeRead?.close() }
+            }
             .onFailure {
                 Log.w(TAG, "startListening failed")
+                runCatching { pipeRead?.close() }
                 listener.onError(SpeechRecognizer.ERROR_CLIENT)
             }
     }
@@ -166,6 +205,11 @@ class SttEngine(
             return false
         }
         if (!sessionOpen) return false
+        if (injectionEnabled) {
+            // Ending the audio stream is what finalizes an injection session — but only after
+            // the already-captured tail has been written, or the last syllables clip.
+            pipeline.finishCapture()
+        }
         if (!endOfSpeech) {
             runCatching { recognizer?.stopListening() }
         }
@@ -185,6 +229,7 @@ class SttEngine(
         pendingStart?.let { handler.removeCallbacks(it) }
         pendingStart = null
         sessionOpen = false
+        if (injectionEnabled) pipeline.closePipe()
         runCatching { recognizer?.cancel() }
         runCatching { recognizer?.destroy() }
         recognizer = null
