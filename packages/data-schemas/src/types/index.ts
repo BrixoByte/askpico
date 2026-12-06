@@ -15,6 +15,7 @@ export * from './session';
 export * from './passkey';
 export * from './balance';
 export * from './banner';
+export * from './bugReport';
 export * from './transaction';
 export * from './message';
 export * from './agent';

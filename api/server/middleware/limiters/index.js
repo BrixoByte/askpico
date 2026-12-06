@@ -2,6 +2,8 @@ const createTTSLimiters = require('./ttsLimiters');
 const createSTTLimiters = require('./sttLimiters');
 
 const loginLimiter = require('./loginLimiter');
+const bugReportLimiter = require('./bugReportLimiter');
+const passwordChangeLimiter = require('./passwordChangeLimiter');
 const passkeyLimiter = require('./passkeyLimiter');
 const importLimiters = require('./importLimiters');
 const uploadLimiters = require('./uploadLimiters');
@@ -33,6 +35,8 @@ module.exports = {
   ...promptUsageLimiter,
   ...promptResolveLimiter,
   loginLimiter,
+  bugReportLimiter,
+  passwordChangeLimiter,
   passkeyLimiter,
   passkeyStepUpLimiter,
   registerLimiter,

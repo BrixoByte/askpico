@@ -25,6 +25,7 @@ const balance = require('./balance');
 const actions = require('./actions');
 const apiKeys = require('./apiKeys');
 const banner = require('./banner');
+const feedback = require('./feedback');
 const openapi = require('./openapi');
 const search = require('./search');
 const models = require('./models');
@@ -72,6 +73,7 @@ module.exports = {
   files,
   share,
   banner,
+  feedback,
   openapi,
   agents,
   channels,
