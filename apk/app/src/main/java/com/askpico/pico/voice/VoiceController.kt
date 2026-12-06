@@ -590,10 +590,8 @@ class VoiceController(
 
     private fun confirmQuestion(action: NativeAction): String = when (action) {
         is NativeAction.Call -> context.getString(com.askpico.pico.R.string.native_confirm_call, action.number)
-        is NativeAction.Alarm -> context.getString(com.askpico.pico.R.string.native_confirm_alarm, "%d:%02d".format(action.hour, action.minute))
         is NativeAction.Timer -> context.getString(com.askpico.pico.R.string.native_confirm_timer, durationLabel(action.seconds))
         NativeAction.CancelTimer -> context.getString(com.askpico.pico.R.string.timer_stop_action)
-        is NativeAction.CancelAlarm -> "turn off the alarm"
         is NativeAction.Share -> context.getString(com.askpico.pico.R.string.native_confirm_share)
     }
 
@@ -601,8 +599,6 @@ class VoiceController(
         when (action) {
             is NativeAction.Timer -> startClockTimer(action, originalText)
             NativeAction.CancelTimer -> cancelClockTimer(originalText)
-            is NativeAction.Alarm -> launchNativeAction(action, originalText, confirmQuestion(action))
-            is NativeAction.CancelAlarm -> launchNativeAction(action, originalText, "")
             else -> {
                 val question = confirmQuestion(action)
                 pendingNative.value = PendingNativeAction(action, question, originalText)
@@ -656,39 +652,11 @@ class VoiceController(
     private fun launchNativeAction(action: NativeAction, originalText: String, question: String) {
         streamJob?.cancel()
         streamJob = scope.launch {
-            // Alarms are Pico-owned (see PicoAlarms): no clock app, no UI flash, exact cancel.
-            val urduNow = speakLanguage.startsWith("ur")
-            if (action is NativeAction.Alarm) {
-                com.askpico.pico.tools.PicoAlarms.ensureChannel(context)
-                com.askpico.pico.tools.PicoAlarms.schedule(context, action.hour, action.minute, "Pico")
-                val cal = java.util.Calendar.getInstance().apply {
-                    set(java.util.Calendar.HOUR_OF_DAY, action.hour)
-                    set(java.util.Calendar.MINUTE, action.minute)
-                }
-                val label = java.text.SimpleDateFormat("h:mm a", java.util.Locale.US).format(cal.time)
-                val text = if (urduNow) "Alarm $label par lag gaya." else "Alarm set for $label."
-                recordNativeTurn(originalText, text)
-                speakLocalResult(text)
-                return@launch
-            }
-            if (action is NativeAction.CancelAlarm) {
-                val n = com.askpico.pico.tools.PicoAlarms.cancel(context, action.hour, action.minute)
-                val text = when {
-                    n > 0 -> if (urduNow) "Alarm band kar diya." else "Alarm turned off."
-                    com.askpico.pico.tools.PicoAlarms.list(context).isEmpty() ->
-                        if (urduNow) "Koi Pico alarm set nahi hai." else "There is no Pico alarm set."
-                    else -> if (urduNow) "Is time ka koi alarm nahi mila." else "No alarm matches that time."
-                }
-                recordNativeTurn(originalText, text)
-                speakLocalResult(text)
-                return@launch
-            }
             val intent = when (action) {
                 is NativeAction.Call -> NativeIntents.dial(action.number)
                 is NativeAction.Timer,
                 NativeAction.CancelTimer -> throw IllegalStateException("Clock timers are handled without confirmation")
                 is NativeAction.Share -> NativeIntents.shareText(context, action.text)
-                else -> throw IllegalStateException("Alarms are Pico-owned")
             }
             intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             val launched = runCatching { context.startActivity(intent) }.isSuccess
@@ -696,17 +664,6 @@ class VoiceController(
             // never a midway "opening now", and never English inside an Urdu session.
             val urdu = speakLanguage.startsWith("ur")
             val resultText = when {
-                action is NativeAction.Alarm && launched -> {
-                    val ampm = java.util.Calendar.getInstance().apply {
-                        set(java.util.Calendar.HOUR_OF_DAY, action.hour)
-                        set(java.util.Calendar.MINUTE, action.minute)
-                    }
-                    val label = java.text.SimpleDateFormat("h:mm a", java.util.Locale.US).format(ampm.time)
-                    if (urdu) "Alarm $label par lag gaya." else "Alarm set for $label."
-                }
-                action is NativeAction.Alarm -> if (urdu) "Alarm nahi lagaya ja saka." else "I could not set the alarm."
-                action is NativeAction.CancelAlarm && launched -> if (urdu) "Alarm band kar diya." else "Alarm turned off."
-                action is NativeAction.CancelAlarm -> if (urdu) "Alarm band nahi ho saka — clock app se band karein." else "I could not turn it off — please use the clock app."
                 launched -> context.getString(com.askpico.pico.R.string.native_confirmed)
                 else -> context.getString(com.askpico.pico.R.string.native_unavailable)
             }

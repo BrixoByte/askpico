@@ -71,16 +71,6 @@ object NativeIntents {
     /** ACTION_DIAL pre-filled — the user still presses call themselves. */
     fun dial(number: String): Intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))
 
-    fun alarm(hour: Int, minute: Int, label: String): Intent =
-        Intent(android.provider.AlarmClock.ACTION_SET_ALARM).apply {
-            putExtra(android.provider.AlarmClock.EXTRA_HOUR, hour)
-            putExtra(android.provider.AlarmClock.EXTRA_MINUTES, minute)
-            putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, label)
-            // SET_ALARM is a normal (install-time) permission already in the manifest, so the
-            // alarm is created directly instead of opening the clock app for a manual save —
-            // the user asked Pico to set it, not to be taught how.
-            putExtra(android.provider.AlarmClock.EXTRA_SKIP_UI, true)
-        }
 
     fun timer(context: Context, seconds: Int, label: String): Intent {
         val intent = Intent(android.provider.AlarmClock.ACTION_SET_TIMER).apply {
@@ -98,25 +88,6 @@ object NativeIntents {
         return intent
     }
 
-    /**
-     * Dismisses the next upcoming alarm carrying Pico's label. Android exposes no delete API
-     * for alarms — this dismiss intent is the only sanctioned path, it only reaches alarms
-     * the user asked Pico to create (label-matched), and support depends on the clock app.
-     */
-    fun dismissAlarm(label: String, hour: Int?, minute: Int?): Intent =
-        Intent(android.provider.AlarmClock.ACTION_DISMISS_ALARM).apply {
-            if (hour != null) {
-                // Exact-match dismissal: "9 baje wala alarm band karo" names the time, and
-                // TIME mode is the only search that can honor it precisely.
-                putExtra(android.provider.AlarmClock.EXTRA_ALARM_SEARCH_MODE, android.provider.AlarmClock.ALARM_SEARCH_MODE_TIME)
-                putExtra(android.provider.AlarmClock.EXTRA_HOUR, hour)
-                putExtra(android.provider.AlarmClock.EXTRA_MINUTES, minute ?: 0)
-            } else {
-                putExtra(android.provider.AlarmClock.EXTRA_ALARM_SEARCH_MODE, android.provider.AlarmClock.ALARM_SEARCH_MODE_LABEL)
-                putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, label)
-            }
-            putExtra(android.provider.AlarmClock.EXTRA_SKIP_UI, true)
-        }
 
     /** WhatsApp share when installed, generic sheet otherwise. */
     fun shareText(context: Context, text: String): Intent {

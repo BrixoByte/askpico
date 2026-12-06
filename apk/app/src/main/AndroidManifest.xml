@@ -52,10 +52,5 @@
                 android:resource="@xml/file_paths" />
         </provider>
             <receiver android:name="com.askpico.pico.tools.PicoAlarmReceiver" android:exported="false" />
-        <receiver android:name="com.askpico.pico.tools.PicoBootReceiver" android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>
