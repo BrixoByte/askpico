@@ -148,6 +148,20 @@ class SttEngine(
                     if (it.isNotBlank()) listener.onPartial(it)
                 }
             }
+            override fun onSegmentResults(segmentResults: Bundle) {
+                if (!active()) return
+                val text = segmentResults.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                if (!text.isNullOrBlank()) {
+                    Log.i(TAG, "segment session=$session length=${text.length}")
+                    listener.onFinal(text)
+                }
+            }
+            override fun onEndOfSegmentedSession() {
+                if (!active()) return
+                sessionOpen = false
+                Log.i(TAG, "endOfSegmentedSession session=$session")
+                listener.onEndOfSpeech()
+            }
             override fun onEvent(eventType: Int, params: Bundle?) = Unit
         })
         var pipeRead: android.os.ParcelFileDescriptor? = null
@@ -158,8 +172,16 @@ class SttEngine(
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
             // Push-to-talk: the turn ends on thumb release, not on a short pause. Stretch the
             // silence windows so natural mid-sentence pauses don't finalize the segment early.
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3500L)
-            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3500L)
+            // Word-loss fix: with a short silence timeout every pause ends the session, and
+            // everything said during the restart gap is lost forever. Stretch the timeouts far
+            // beyond the 60-second max hold so one session lives for the entire hold — no
+            // restarts, no gaps, no dropped words. Turn-taking is owned by the app's own
+            // 10-second silence logic; release/stopListening finalizes the session normally.
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3_600_000L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3_600_000L)
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS)
+            }
             if (preferOffline) {
                 putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             }
