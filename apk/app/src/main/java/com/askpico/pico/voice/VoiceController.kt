@@ -592,11 +592,67 @@ class VoiceController(
         is NativeAction.Call -> context.getString(com.askpico.pico.R.string.native_confirm_call, action.number)
         is NativeAction.Timer -> context.getString(com.askpico.pico.R.string.native_confirm_timer, durationLabel(action.seconds))
         NativeAction.CancelTimer -> context.getString(com.askpico.pico.R.string.timer_stop_action)
+        is NativeAction.Alarm,
+        is NativeAction.CancelAlarm,
+        NativeAction.ListAlarms -> ""
         is NativeAction.Share -> context.getString(com.askpico.pico.R.string.native_confirm_share)
+    }
+
+    private suspend fun streamJob2launchAlarm(action: NativeAction.Alarm, originalText: String) {
+        com.askpico.pico.alarm.PicoAlarms.ensureChannel(context)
+        com.askpico.pico.alarm.PicoAlarms.schedule(context, action.hour, action.minute, "Pico")
+        val cal = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, action.hour)
+            set(java.util.Calendar.MINUTE, action.minute)
+        }
+        val label = java.text.SimpleDateFormat("h:mm a", java.util.Locale.US).format(cal.time)
+        val urdu = speakLanguage.startsWith("ur")
+        val text = if (urdu) "Alarm $label par lag gaya." else "Alarm set for $label."
+        recordNativeTurn(originalText, text)
+        speakLocalResult(text)
+    }
+
+    private suspend fun streamJob2cancelAlarm(action: NativeAction.CancelAlarm, originalText: String) {
+        val urdu = speakLanguage.startsWith("ur")
+        val n = com.askpico.pico.alarm.PicoAlarms.cancel(context, action.hour, action.minute)
+        val text = when {
+            n > 0 -> if (urdu) "Alarm band kar diya." else "Alarm turned off."
+            com.askpico.pico.alarm.PicoAlarms.list(context).isEmpty() ->
+                if (urdu) "Koi alarm set nahi hai." else "There are no alarms set."
+            else -> if (urdu) "Is time ka koi alarm nahi mila." else "No alarm matches that time."
+        }
+        recordNativeTurn(originalText, text)
+        speakLocalResult(text)
+    }
+
+    private suspend fun streamJob2listAlarms(originalText: String) {
+        val urdu = speakLanguage.startsWith("ur")
+        val alarms = com.askpico.pico.alarm.PicoAlarms.list(context)
+        val text = if (alarms.isEmpty()) {
+            if (urdu) "Koi alarm set nahi hai." else "There are no alarms set."
+        } else {
+            val fmt = java.text.SimpleDateFormat("h:mm a", java.util.Locale.US)
+            val items = alarms.joinToString(if (urdu) ", " else ", ") { e ->
+                val cal = java.util.Calendar.getInstance().apply {
+                    set(java.util.Calendar.HOUR_OF_DAY, e.hour)
+                    set(java.util.Calendar.MINUTE, e.minute)
+                }
+                fmt.format(cal.time)
+            }
+            if (urdu) "Aapke alarms: $items" else "Your alarms: $items"
+        }
+        recordNativeTurn(originalText, text)
+        speakLocalResult(text)
     }
 
     private suspend fun proposeNativeAction(action: NativeAction, originalText: String) {
         when (action) {
+            is NativeAction.Alarm -> streamJob2launchAlarm(action, originalText)
+            is NativeAction.CancelAlarm -> streamJob2cancelAlarm(action, originalText)
+            is NativeAction.ListAlarms -> streamJob2listAlarms(originalText)
+            is NativeAction.Alarm,
+            is NativeAction.CancelAlarm,
+            NativeAction.ListAlarms -> Unit // handled before the confirm dispatch
             is NativeAction.Timer -> startClockTimer(action, originalText)
             NativeAction.CancelTimer -> cancelClockTimer(originalText)
             else -> {
@@ -657,6 +713,9 @@ class VoiceController(
                 is NativeAction.Timer,
                 NativeAction.CancelTimer -> throw IllegalStateException("Clock timers are handled without confirmation")
                 is NativeAction.Share -> NativeIntents.shareText(context, action.text)
+                is NativeAction.Alarm,
+                is NativeAction.CancelAlarm,
+                NativeAction.ListAlarms -> throw IllegalStateException("Alarms are handled before launch")
             }
             intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
             val launched = runCatching { context.startActivity(intent) }.isSuccess

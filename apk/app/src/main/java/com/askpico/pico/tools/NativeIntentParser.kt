@@ -8,6 +8,9 @@ sealed interface NativeAction {
     data class Call(val number: String) : NativeAction
     data class Timer(val seconds: Int) : NativeAction
     object CancelTimer : NativeAction
+    data class Alarm(val hour: Int, val minute: Int) : NativeAction
+    data class CancelAlarm(val hour: Int?, val minute: Int?) : NativeAction
+    object ListAlarms : NativeAction
     data class Share(val text: String) : NativeAction
 }
 
@@ -28,6 +31,12 @@ object NativeIntentParser {
         val lower = normalized.lowercase()
         return when {
             isTimerCancel(lower) -> NativeAction.CancelTimer
+            isAlarmList(lower) -> NativeAction.ListAlarms
+            isAlarmCancel(lower) -> {
+                val timed = parseAlarmTime(lower)
+                if (timed != null) NativeAction.CancelAlarm(timed.first, timed.second) else NativeAction.CancelAlarm(null, null)
+            }
+            alarmWords.any { lower.contains(it) } -> parseAlarmTime(lower)?.let { NativeAction.Alarm(it.first, it.second) }
             timerWords.any { lower.contains(it) } -> parseTimer(lower)
             callWords.any { lower.contains(it) } -> parseCall(normalized)
             shareWords.any { lower.contains(it) } -> parseShare(normalized, lower)
@@ -51,6 +60,83 @@ object NativeIntentParser {
         val match = phoneRegex.find(text) ?: return null
         val digits = match.value.filter { it.isDigit() || it == '+' }
         return if (digits.count { it.isDigit() } >= 7) NativeAction.Call(digits) else null
+    }
+
+    private val alarmWords = listOf("alarm lagao", "alarm set", "set alarm", "alarm", "uthana", "jagao", "uthao", "الارم", "جگا", "اٹھا")
+
+    private val wordNumbers = mapOf(
+        "one" to 1, "two" to 2, "three" to 3, "four" to 4, "five" to 5, "six" to 6,
+        "seven" to 7, "eight" to 8, "nine" to 9, "ten" to 10, "eleven" to 11, "twelve" to 12,
+        "ek" to 1, "do" to 2, "teen" to 3, "char" to 4, "chaar" to 4, "paanch" to 5, "panch" to 5,
+        "cheh" to 6, "chhay" to 6, "saat" to 7, "sat" to 7, "aath" to 8, "nau" to 9,
+        "das" to 10, "gyara" to 11, "gyarah" to 11, "bara" to 12, "barah" to 12,
+    )
+
+    private fun meridiemHint(lower: String): String? = when {
+        listOf("subah", "subh", "sehar", "fajr", "morning").any { lower.contains(it) } -> "am"
+        listOf("shaam", "sham", "raat", "rat", "dopahar", "evening", "night", "afternoon").any { lower.contains(it) } -> "pm"
+        else -> null
+    }
+
+    /** Returns (hour24, minute) for digit and word-number clock times, or null. */
+    private fun parseAlarmTime(lower: String): Pair<Int, Int>? {
+        val matches = timeRegex.findAll(lower).filter { it.value.isNotBlank() && !durationRegex.containsMatchIn(it.value) }.toList()
+        for (match in matches) {
+            val hourRaw = match.groupValues[1].toIntOrNull() ?: continue
+            if (hourRaw == 0 || hourRaw > 24) continue
+            val minute = match.groupValues[2].toIntOrNull() ?: 0
+            if (minute > 59) continue
+            val meridiem = match.groupValues[3]
+            val hint = if (meridiem == "am" || meridiem == "pm") meridiem else meridiemHint(lower)
+            val hour = when {
+                hint == "pm" && hourRaw < 12 -> hourRaw + 12
+                hint == "am" && hourRaw == 12 -> 0
+                else -> hourRaw % 24
+            }
+            return hour to minute
+        }
+        val tokens = lower.split(Regex("\\s+"))
+        var hourRaw: Int? = null
+        for (token in tokens) {
+            val cleaned = token.filter { it.isLetter() }
+            val value = wordNumbers[cleaned] ?: continue
+            if (value in 1..12) { hourRaw = value; break }
+        }
+        if (hourRaw == null) return null
+        var minute = 0
+        when {
+            tokens.any { it.startsWith("sawa") } -> minute = 15
+            tokens.any { it.startsWith("saade") || it.startsWith("sade") || it == "half" } -> minute = 30
+            tokens.any { it.startsWith("paune") || it.startsWith("pone") } -> {
+                minute = 45
+                hourRaw = if (hourRaw == 1) 12 else hourRaw - 1
+            }
+        }
+        if (minute == 0) {
+            val marked = lower.contains("baje") || lower.contains("bajay") || lower.contains("am") ||
+                lower.contains("pm") || lower.contains("oclock") || meridiemHint(lower) != null
+            if (!marked) return null
+        }
+        val hint = meridiemHint(lower)
+        val hour = when {
+            (hint == "pm" || lower.contains(" pm")) && hourRaw < 12 -> hourRaw + 12
+            (hint == "am" || lower.contains(" am")) && hourRaw == 12 -> 0
+            else -> hourRaw % 24
+        }
+        return hour to minute
+    }
+
+    private fun isAlarmCancel(lower: String): Boolean {
+        val mentionsAlarm = alarmWords.any { lower.contains(it) }
+        val cancels = listOf("stop", "cancel", "band", "rok", "khatam", "off", "delete", "remove", "hata").any { lower.contains(it) }
+        return mentionsAlarm && cancels
+    }
+
+    private fun isAlarmList(lower: String): Boolean {
+        val mentionsAlarm = alarmWords.any { lower.contains(it) }
+        val asks = listOf("dikhao", "batao", "list", "show", "kaun se", "kitne", "mere", "my alarms", "all alarm").any { lower.contains(it) }
+        val cancels = listOf("stop", "cancel", "band", "off", "delete", "remove").any { lower.contains(it) }
+        return mentionsAlarm && asks && !cancels
     }
 
     private fun isTimerCancel(lower: String): Boolean {
@@ -89,6 +175,9 @@ object NativeIntentParser {
             if (mins >= 1 && action.seconds % 60 == 0) "start a $mins minute timer" else "start a ${action.seconds} second timer"
         }
         NativeAction.CancelTimer -> "stop the timer"
+        is NativeAction.Alarm -> "set an alarm for %d:%02d".format(action.hour, action.minute)
+        is NativeAction.CancelAlarm -> "turn off the alarm"
+        NativeAction.ListAlarms -> "show my alarms"
         is NativeAction.Share -> "share this on WhatsApp"
     }
 }
