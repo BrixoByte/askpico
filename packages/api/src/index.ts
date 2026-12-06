@@ -83,6 +83,8 @@ export * from './protection';
 export * from './imports';
 /* Memory */
 export * from './memory';
+export * from './feedback';
+export { createPasswordChangeController } from './auth/passwordChange';
 /* Model Specs */
 export * from './modelSpecs';
 /* Agents */
