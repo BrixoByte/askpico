@@ -480,6 +480,15 @@ class VoiceController(
             return
         }
         streamJob = scope.launch {
+            // English-brain pipeline (owner decision): Urdu input is translated to English so
+            // the model reasons in its strongest language; replies are translated back for
+            // speech. Translation failure never blocks the turn — original text is used.
+            val urduMode = speakLanguage.startsWith("ur")
+            val text = if (urduMode) {
+                com.askpico.pico.voice.PicoTranslator.toEnglish(text) ?: text
+            } else {
+                text
+            }
             sentencer.flush()
             var speakableBuffered = StringBuilder()
             var firstSpoken = false
@@ -491,9 +500,14 @@ class VoiceController(
                             speakableBuffered.append(event.text)
                             val sentences = sentencer.feed(event.text)
                             sentences.forEach { sentence ->
-                                val clean = SpeakableText.clean(sentence)
+                                val clean0 = SpeakableText.clean(sentence)
+                                val clean = if (urduMode && clean0.isNotEmpty()) {
+                                    com.askpico.pico.voice.PicoTranslator.toUrdu(clean0) ?: clean0
+                                } else {
+                                    clean0
+                                }
                                 if (clean.isNotEmpty()) {
-                                    val lang = SpeakableText.languageFor(clean)
+                                    val lang = if (urduMode) "ur" else SpeakableText.languageFor(clean)
                                     val id = tts?.speak(clean, lang)
                                     if (id == null && lang.startsWith("ur") && !urduVoiceMissingShown) {
                                         // Urdu voice missing: text reply only + setup card (spec 5.4).
