@@ -81,11 +81,25 @@ object NativeIntentParser {
     /** Returns (hour24, minute) for digit and word-number clock times, or null. */
     private fun parseAlarmTime(lower: String): Pair<Int, Int>? {
         val matches = timeRegex.findAll(lower).filter { it.value.isNotBlank() && !durationRegex.containsMatchIn(it.value) }.toList()
-        for (match in matches) {
+        for ((index, match) in matches.withIndex()) {
             val hourRaw = match.groupValues[1].toIntOrNull() ?: continue
             if (hourRaw == 0 || hourRaw > 24) continue
-            val minute = match.groupValues[2].toIntOrNull() ?: 0
+            var minute = match.groupValues[2].toIntOrNull() ?: 0
             if (minute > 59) continue
+            if (match.groupValues[2].isBlank() && index + 1 < matches.size) {
+                // "10 11" / "5 7 pm": speech rarely keeps the colon — a small trailing
+                // number right after the hour is the minutes. Guard against durations
+                // like "5 minute baad" by skipping values glued to a time unit.
+                val next = matches[index + 1]
+                val minuteCandidate = next.groupValues[1].toIntOrNull()
+                val afterNext = lower.substring((lower.indexOf(next.value) + next.value.length).coerceAtMost(lower.length)).take(12)
+                val gluedToUnit = afterNext.trimStart().startsWith("minute") || afterNext.trimStart().startsWith("min") ||
+                    afterNext.trimStart().startsWith("hour") || afterNext.trimStart().startsWith("second") ||
+                    afterNext.trimStart().startsWith("منٹ") || afterNext.trimStart().startsWith("گھنٹ")
+                if (minuteCandidate != null && minuteCandidate in 0..59 && !gluedToUnit) {
+                    minute = minuteCandidate
+                }
+            }
             val meridiem = match.groupValues[3]
             val hint = if (meridiem == "am" || meridiem == "pm") meridiem else meridiemHint(lower)
             val hour = when {
@@ -97,13 +111,15 @@ object NativeIntentParser {
         }
         val tokens = lower.split(Regex("\\s+"))
         var hourRaw: Int? = null
+        val wordMatches = mutableListOf<Int>()
         for (token in tokens) {
             val cleaned = token.filter { it.isLetter() }
             val value = wordNumbers[cleaned] ?: continue
-            if (value in 1..12) { hourRaw = value; break }
+            if (value in 1..12) wordMatches.add(value)
         }
+        if (wordMatches.isNotEmpty()) hourRaw = wordMatches.first()
         if (hourRaw == null) return null
-        var minute = 0
+        var minute = wordMatches.drop(1).firstOrNull { it in 0..59 } ?: 0
         when {
             tokens.any { it.startsWith("sawa") } -> minute = 15
             tokens.any { it.startsWith("saade") || it.startsWith("sade") || it == "half" } -> minute = 30
