@@ -22,6 +22,7 @@ class SttEngine(
     private val context: Context,
     private val listener: Listener,
 ) {
+    private val offlineUnavailable = java.util.Collections.synchronizedSet(mutableSetOf<String>())
     interface Listener {
         fun onReady()
         fun onPartial(text: String)
@@ -69,7 +70,8 @@ class SttEngine(
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
             SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
 
-    fun start(languageTag: String, preferOffline: Boolean = true) {
+    fun start(languageTag: String, preferOfflineRequested: Boolean = true) {
+        val preferOffline = if (offlineUnavailable.contains(languageTag)) false else preferOfflineRequested
         val replacingSession = recognizer != null || pendingStart != null
         destroy()
         val session = ++generation
@@ -125,7 +127,8 @@ class SttEngine(
                     error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
                 if (preferOffline && missingLanguage) {
                     Log.w(TAG, "offline language unavailable error=$error session=$session; retrying network")
-                    start(languageTag, preferOffline = false)
+                    offlineUnavailable.add(languageTag)
+                    start(languageTag, preferOfflineRequested = false)
                     return
                 }
                 Log.w(TAG, "recognizer error=$error session=$session")

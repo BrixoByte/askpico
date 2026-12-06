@@ -225,7 +225,7 @@ class VoiceController(
         // extras and endpoint-cuts every short pause, while the network path honors them,
         // which means far fewer mid-hold segment restarts and fewer clipped words.
         sessionStartedAtMs = System.currentTimeMillis()
-        engine.start(speakLanguage, preferOffline = speakLanguage.startsWith("ur"))
+        engine.start(speakLanguage, preferOfflineRequested = speakLanguage.startsWith("ur"))
     }
 
     /**
@@ -489,6 +489,8 @@ class VoiceController(
             } else {
                 text
             }
+            val turnStartMs = System.currentTimeMillis()
+            android.util.Log.i("PicoLatency", "turn start")
             sentencer.flush()
             var speakableBuffered = StringBuilder()
             var firstSpoken = false
@@ -508,6 +510,7 @@ class VoiceController(
                                 }
                                 if (clean.isNotEmpty()) {
                                     val lang = if (urduMode) "ur" else SpeakableText.languageFor(clean)
+                                    if (!firstSpoken) android.util.Log.i("PicoLatency", "first reply speech after ms=" + (System.currentTimeMillis() - turnStartMs))
                                     val id = tts?.speak(clean, lang)
                                     if (id == null && lang.startsWith("ur") && !urduVoiceMissingShown) {
                                         // Urdu voice missing: text reply only + setup card (spec 5.4).
