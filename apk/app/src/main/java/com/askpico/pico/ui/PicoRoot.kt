@@ -117,11 +117,7 @@ fun PicoRoot() {
                     composable(Route.AUTH) { AuthScreen() }
                     composable(Route.ONBOARDING) { OnboardingScreen() }
                     composable(Route.HOME) {
-                        HomeScreen(
-                            onProfileClick = {
-                                nav.navigate(Route.PROFILE) { launchSingleTop = true }
-                            },
-                        )
+                        HomeScreen()
                     }
                     composable(Route.CHAT) {
                         ChatScreen(

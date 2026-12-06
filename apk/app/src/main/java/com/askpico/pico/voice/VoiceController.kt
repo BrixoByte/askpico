@@ -1,11 +1,13 @@
 package com.askpico.pico.voice
 
 import android.content.Context
+import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import com.askpico.pico.data.AppLanguage
 import com.askpico.pico.data.ChatRepository
 import com.askpico.pico.data.StreamEvent
+import com.askpico.pico.tools.TimeDateTool
 import com.askpico.pico.tools.ToolKeywords
 import com.askpico.pico.tools.NativeAction
 import com.askpico.pico.tools.NativeIntentParser
@@ -65,6 +67,48 @@ class VoiceController(
     private var thinkingWatch: Runnable? = null
     private var streamJob: Job? = null
     private var finalTranscript: String? = null
+
+    /** Push-to-talk accumulation: recognition segments finalized mid-hold join here;
+     *  the turn is sent only when the thumb releases (or real silence ends the hold). */
+    private val transcript = StringBuilder()
+
+    /** The recognizer's start/stop beeps have no official off switch. Where they play is
+     *  device-specific: most recognizers use the music stream, but this device's speech
+     *  service emits them as USAGE_NOTIFICATION_EVENT, which lands on the notification
+     *  stream. Listening never overlaps TTS (push-to-talk), so both streams stay silent
+     *  for the hold and the user's volumes are restored after. */
+    private val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+    private var volumeBeforeHold: Map<Int, Int>? = null
+
+    /** Consecutive recognizer network failures in one hold; a successful segment resets it. */
+    private var networkErrorsInARow = 0
+    private var sessionStartedAtMs = 0L
+    private var backoffRestart: Runnable? = null
+
+    /** Absolute start of the current hold: caps the total turn length regardless of speech. */
+    private var holdStartedAtMs = 0L
+
+    private companion object {
+        const val MAX_HOLD_MS = 60_000L
+    }
+
+    private fun muteRecognitionBeeps() {
+        if (volumeBeforeHold != null) return
+        val saved = mutableMapOf<Int, Int>()
+        intArrayOf(AudioManager.STREAM_MUSIC, AudioManager.STREAM_NOTIFICATION).forEach { stream ->
+            saved[stream] = audio.getStreamVolume(stream)
+            runCatching { audio.setStreamVolume(stream, 0, 0) }
+        }
+        volumeBeforeHold = saved
+    }
+
+    private fun restoreVolume() {
+        val saved = volumeBeforeHold ?: return
+        volumeBeforeHold = null
+        saved.forEach { (stream, volume) ->
+            runCatching { audio.setStreamVolume(stream, volume, 0) }
+        }
+    }
     private var lastVoiceReadyCheck: TtsEngine.VoiceStatus? = null
     private val sentencer = Sentencer()
 
@@ -108,11 +152,18 @@ class VoiceController(
         }
         val effects = machine.onHoldStart(System.currentTimeMillis(), voiceReady = voiceReady, micGranted = micGranted)
         finalTranscript = null
+        transcript.setLength(0)
+        networkErrorsInARow = 0
+        holdStartedAtMs = System.currentTimeMillis()
+        // Mute before recognition starts: the start beep plays the moment listening opens,
+        // so silencing afterwards is already too late.
+        if (effects.contains(VoiceStateMachine.Effect.StartRecognition)) muteRecognitionBeeps()
         apply(effects)
         if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) scheduleSilenceWatch()
     }
 
     fun onRelease() {
+        cancelBackoffRestart()
         silenceWatch?.let { handler.removeCallbacks(it) }
         val effects = machine.onRelease()
         machine.armThinking(System.currentTimeMillis())
@@ -123,13 +174,16 @@ class VoiceController(
     /** Tap the mascot while speaking: interrupt within one transition (spec 5.2). */
     fun onInterrupt() {
         cancelThinkingWatch()
+        restoreVolume()
         apply(machine.onInterrupt())
     }
 
     fun onAppBackground() {
+        cancelBackoffRestart()
         silenceWatch?.let { handler.removeCallbacks(it) }
         streamJob?.cancel()
         stt?.cancel()
+        restoreVolume()
         apply(machine.onAppBackground())
     }
 
@@ -138,10 +192,12 @@ class VoiceController(
     }
 
     fun destroy() {
+        cancelBackoffRestart()
         silenceWatch?.let { handler.removeCallbacks(it) }
         streamJob?.cancel()
         stt?.destroy()
         stt = null
+        restoreVolume()
         tts?.shutdown()
         tts = null
     }
@@ -154,26 +210,76 @@ class VoiceController(
             apply(machine.onError(VoiceStateMachine.ErrorReason.RECOGNIZER_FAILED))
             return
         }
-        // On-device first; when only network recognition exists and we're offline the OS errors out,
-        // mapped to NO_INTERNET below.
-        engine.start(speakLanguage)
+        // Offline-first only for Urdu (network Urdu returns empty hypotheses on this device).
+        // English uses network recognition: the offline recognizer ignores the silence-length
+        // extras and endpoint-cuts every short pause, while the network path honors them,
+        // which means far fewer mid-hold segment restarts and fewer clipped words.
+        sessionStartedAtMs = System.currentTimeMillis()
+        engine.start(speakLanguage, preferOffline = speakLanguage.startsWith("ur"))
+    }
+
+    /**
+     * Google's network recognizer throttles rapid successive sessions: a session that dies
+     * within ~1.5 s of starting was rejected by the service, not by real silence or a real
+     * network failure. Restarting instantly then storms the service and makes throttling
+     * worse, so fast deaths restart after a short backoff instead.
+     */
+    private fun restartRecognition() {
+        if (machine.snapshot.state != VoiceStateMachine.State.LISTENING) return
+        val fastDeath = System.currentTimeMillis() - sessionStartedAtMs < 1500
+        if (!fastDeath) {
+            startRecognition()
+            return
+        }
+        backoffRestart?.let { handler.removeCallbacks(it) }
+        val runnable = Runnable {
+            if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) startRecognition()
+        }
+        backoffRestart = runnable
+        handler.postDelayed(runnable, 700)
+    }
+
+    private fun cancelBackoffRestart() {
+        backoffRestart?.let { handler.removeCallbacks(it) }
+        backoffRestart = null
+    }
+
+    /** True when the dying session was real listening, not an instant service rejection. */
+    private fun sessionWasReal(): Boolean = System.currentTimeMillis() - sessionStartedAtMs >= 1500
+
+    private fun appendTranscript(text: String) {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return
+        if (transcript.isNotEmpty()) transcript.append(' ')
+        transcript.append(trimmed)
     }
 
     private val recognitionListener = object : SttEngine.Listener {
         override fun onReady() = Unit
         override fun onPartial(text: String) {
-            _ui.value = _ui.value.copy(partialTranscript = text)
-            // Speech resets the silence window.
+            networkErrorsInARow = 0
+            machine.onSpeechActivity(System.currentTimeMillis())
+            val prefix = transcript.toString()
+            _ui.value = _ui.value.copy(partialTranscript = if (prefix.isEmpty()) text else "$prefix $text")
             scheduleSilenceWatch()
         }
         override fun onFinal(text: String) {
+            networkErrorsInARow = 0
             val normalized = VoiceTextNormalizer.normalize(text)
-            finalTranscript = normalized
-            _ui.value = _ui.value.copy(partialTranscript = normalized)
-            apply(machine.onFinalTranscript())
+            appendTranscript(normalized)
+            val full = transcript.toString()
+            _ui.value = _ui.value.copy(partialTranscript = full)
+            if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) {
+                // Push-to-talk: a pause finalized this segment but the thumb is still down —
+                // keep listening instead of ending the turn. Release alone ends it.
+                startRecognition()
+                return
+            }
+            if (machine.snapshot.state != VoiceStateMachine.State.THINKING) return
+            finalTranscript = full
             machine.armThinking(System.currentTimeMillis())
             scheduleThinkingWatch()
-            sendTurn(normalized)
+            sendTurn(full)
         }
         override fun onAmplitude(rms: Float) {
             if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) {
@@ -190,14 +296,57 @@ class VoiceController(
                     apply(machine.onError(VoiceStateMachine.ErrorReason.MIC_DENIED))
                 android.speech.SpeechRecognizer.ERROR_NETWORK,
                 android.speech.SpeechRecognizer.ERROR_NETWORK_TIMEOUT,
-                android.speech.SpeechRecognizer.ERROR_SERVER ->
-                    apply(machine.onError(VoiceStateMachine.ErrorReason.NO_INTERNET))
+                android.speech.SpeechRecognizer.ERROR_SERVER -> {
+                    when (machine.snapshot.state) {
+                        VoiceStateMachine.State.LISTENING -> {
+                            // Network recognition flaps even on healthy internet. An instant
+                            // death is service throttling, not connectivity: back off and retry
+                            // without counting it. Only failures of real listening sessions count.
+                            if (!sessionWasReal()) {
+                                restartRecognition()
+                            } else {
+                                networkErrorsInARow += 1
+                                if (networkErrorsInARow < 3) {
+                                    startRecognition()
+                                } else {
+                                    apply(machine.onError(VoiceStateMachine.ErrorReason.NO_INTERNET))
+                                }
+                            }
+                        }
+                        VoiceStateMachine.State.THINKING -> {
+                            val full = transcript.toString()
+                            if (full.isNotBlank()) {
+                                machine.armThinking(System.currentTimeMillis())
+                                scheduleThinkingWatch()
+                                sendTurn(full)
+                            } else {
+                                apply(machine.onError(VoiceStateMachine.ErrorReason.NO_INTERNET))
+                            }
+                        }
+                        else -> Unit
+                    }
+                }
                 android.speech.SpeechRecognizer.ERROR_NO_MATCH,
                 android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
-                    if (machine.snapshot.state == VoiceStateMachine.State.THINKING) {
-                        apply(machine.onError(VoiceStateMachine.ErrorReason.UNKNOWN))
-                    } else {
-                        apply(machine.onRecognizerError(System.currentTimeMillis()))
+                    when (machine.snapshot.state) {
+                        VoiceStateMachine.State.THINKING -> {
+                            // Released but the last segment had no speech: send whatever
+                            // accumulated earlier instead of failing the turn.
+                            val full = transcript.toString()
+                            if (full.isNotBlank()) {
+                                machine.armThinking(System.currentTimeMillis())
+                                scheduleThinkingWatch()
+                                sendTurn(full)
+                            } else {
+                                apply(machine.onError(VoiceStateMachine.ErrorReason.UNKNOWN))
+                            }
+                        }
+                        VoiceStateMachine.State.LISTENING -> {
+                            // Continuous push-to-talk: a quiet segment while the user pauses is
+                            // normal, not a failure. Keep listening; the silence watch bounds it.
+                            restartRecognition()
+                        }
+                        else -> Unit
                     }
                 }
                 android.speech.SpeechRecognizer.ERROR_CLIENT -> Unit // our own cancel; stay quiet
@@ -212,10 +361,28 @@ class VoiceController(
         }
     }
 
+    /** Records a tool-answered turn in the transcript and speaks it — no backend involved. */
+    private fun answerLocally(userText: String, result: String, label: String) {
+        streamJob = scope.launch {
+            val conversation = chat.ensureConversation(activeConversationId, result.take(24), chatLanguage)
+            activeConversationId = conversation.id
+            val now = System.currentTimeMillis()
+            val time = SimpleDateFormat("h:mm a", Locale.US).format(Date(now))
+            chat.appendLocalMessage(conversation.id, com.askpico.pico.data.Message(fromUser = true, text = userText, time = time, createdAt = now, fromVoice = true))
+            chat.appendLocalMessage(
+                conversation.id,
+                com.askpico.pico.data.Message(fromUser = false, text = result, time = time, createdAt = now, toolLabel = label),
+            )
+            speakLocalResult(result)
+        }
+    }
+
     // --- Turn pipeline: stream reply, speak sentences as they complete ---
 
     private fun sendTurn(text: String) {
         silenceWatch?.let { handler.removeCallbacks(it) }
+        // Results are in: no more beeps can play, and TTS needs the volume back shortly.
+        restoreVolume()
         streamJob?.cancel()
         // Offline tools first (spec 3.8): QR / convert / compress match on the phone.
         when (ToolKeywords.match(text)) {
@@ -252,6 +419,51 @@ class VoiceController(
             }
             ToolKeywords.Tool.NONE -> Unit
         }
+        // Language enforcement (owner request): the selected voice language is the only reply
+        // language. The other supported language gets a switch instruction in the selected
+        // language; anything Pico cannot speak gets a polite refusal. Both answers are local,
+        // so they are instant, free, and always in the right language themselves.
+        val urduSelected = speakLanguage.startsWith("ur")
+        when (com.askpico.pico.tools.LanguageGuard.check(text, urduSelected)) {
+            com.askpico.pico.tools.LanguageGuard.Verdict.OTHER_SUPPORTED -> {
+                android.util.Log.i("PicoLang", "other supported language detected")
+                answerLocally(text, com.askpico.pico.tools.LanguageGuard.switchInstruction(urduSelected), "language")
+                return
+            }
+            com.askpico.pico.tools.LanguageGuard.Verdict.UNSUPPORTED -> {
+                android.util.Log.i("PicoLang", "unsupported language detected")
+                answerLocally(text, com.askpico.pico.tools.LanguageGuard.unsupportedMessage(urduSelected), "language")
+                return
+            }
+            com.askpico.pico.tools.LanguageGuard.Verdict.MATCH -> Unit
+        }
+        // Clock questions (what time / day / date) never reach the model: the phone answers
+        // from its own clock, exactly as specific as the question.
+        val clockParts = TimeDateTool.match(text)
+        if (clockParts == null && TimeDateTool.hasClockToken(text)) {
+            // Near miss: a clock word was present but other content blocked the local answer.
+            // Logging the residue (never the full transcript) shows exactly which spelling
+            // variant or extra word needs handling, without exposing what the user said.
+            android.util.Log.i("PicoClock", "clock near-miss residue=" + TimeDateTool.residue(text).joinToString("|"))
+        }
+        clockParts?.let { parts ->
+            android.util.Log.i("PicoClock", "clock intercept parts=$parts")
+            streamJob = scope.launch {
+                val urdu = speakLanguage.startsWith("ur")
+                val result = TimeDateTool.answer(parts, urdu = urdu)
+                val conversation = chat.ensureConversation(activeConversationId, "Clock: " + text.take(24), chatLanguage)
+                activeConversationId = conversation.id
+                val now = System.currentTimeMillis()
+                val time = SimpleDateFormat("h:mm a", Locale.US).format(Date(now))
+                chat.appendLocalMessage(conversation.id, com.askpico.pico.data.Message(fromUser = true, text = text, time = time, createdAt = now, fromVoice = true))
+                chat.appendLocalMessage(
+                    conversation.id,
+                    com.askpico.pico.data.Message(fromUser = false, text = result, time = time, createdAt = now, toolLabel = "clock"),
+                )
+                speakLocalResult(result)
+            }
+            return
+        }
         // Native mini-features (spec 7/M30): clock actions launch directly; sensitive actions confirm first.
         NativeIntentParser.parse(text)?.let { action ->
             streamJob = scope.launch { proposeNativeAction(action, text) }
@@ -262,7 +474,7 @@ class VoiceController(
             var speakableBuffered = StringBuilder()
             var firstSpoken = false
             var urduVoiceMissingShown = false
-            chat.streamTurn(activeConversationId, text, voice = true, newChat = activeConversationId == null)
+            chat.streamTurn(activeConversationId, text, voice = true, newChat = activeConversationId == null, voiceLanguage = speakLanguage)
                 .collect { event ->
                     when (event) {
                         is StreamEvent.TextDelta -> {
@@ -514,9 +726,20 @@ class VoiceController(
     private fun scheduleSilenceWatch() {
         silenceWatch?.let { handler.removeCallbacks(it) }
         val runnable = Runnable {
-            if (machine.silenceExpired(System.currentTimeMillis())) {
-                stt?.cancel()
-                apply(machine.onSilenceTimeout())
+            val now = System.currentTimeMillis()
+            // One turn is at most 60 s of holding, however continuous the speech is:
+            // longer holds are almost always a pocket press or a forgotten thumb.
+            if (now - holdStartedAtMs >= MAX_HOLD_MS && machine.snapshot.state == VoiceStateMachine.State.LISTENING) {
+                onRelease()
+            } else if (machine.silenceExpired(now)) {
+                if (transcript.isNotBlank()) {
+                    // The user said something and then went quiet: end the turn like a release
+                    // rather than dropping their words.
+                    onRelease()
+                } else {
+                    stt?.cancel()
+                    apply(machine.onSilenceTimeout())
+                }
             } else if (machine.snapshot.state == VoiceStateMachine.State.LISTENING) {
                 scheduleSilenceWatch()
             }
@@ -531,7 +754,24 @@ class VoiceController(
         effects.forEach { effect ->
             when (effect) {
                 VoiceStateMachine.Effect.StartRecognition -> startRecognition()
-                VoiceStateMachine.Effect.StopRecognitionAndSend -> stt?.stop()
+                VoiceStateMachine.Effect.StopRecognitionAndSend -> {
+                    val moreComing = stt?.stop() == true
+                    if (!moreComing) {
+                        // Released while the recognizer was between segments: nothing further
+                        // will arrive, so the accumulated transcript is the whole turn. Sending
+                        // it here is the difference between a slightly shorter transcript and
+                        // the turn hanging until the thinking timeout with no reply at all.
+                        handler.post {
+                            val full = transcript.toString()
+                            if (full.isNotBlank()) {
+                                scheduleThinkingWatch()
+                                sendTurn(full)
+                            } else {
+                                apply(machine.onInterrupt())
+                            }
+                        }
+                    }
+                }
                 VoiceStateMachine.Effect.CancelQuietly -> {
                     stt?.cancel()
                     streamJob?.cancel()
@@ -543,6 +783,13 @@ class VoiceController(
                 VoiceStateMachine.Effect.ShowSetupCard -> Unit // ui state carries NEEDS_SETUP
                 is VoiceStateMachine.Effect.ShowError -> _ui.value = _ui.value.copy(error = effect.reason)
             }
+        }
+        // Only LISTENING and THINKING can still produce recognizer beeps (results in flight);
+        // every other state means recognition is over and the user's volume comes back.
+        if (machine.snapshot.state != VoiceStateMachine.State.LISTENING &&
+            machine.snapshot.state != VoiceStateMachine.State.THINKING
+        ) {
+            restoreVolume()
         }
         val errorReason = if (machine.snapshot.state == VoiceStateMachine.State.ERROR) _ui.value.error else null
         _ui.value = _ui.value.copy(state = machine.snapshot.state, error = errorReason).let {

@@ -38,6 +38,9 @@ class SttEngine(
     private var pendingStart: Runnable? = null
     private var endOfSpeech = false
 
+    /** True while a session can still deliver a terminal result or error. */
+    private var sessionOpen = false
+
     val available: Boolean
         get() = SpeechRecognizer.isRecognitionAvailable(context)
 
@@ -97,6 +100,7 @@ class SttEngine(
                     Log.w(TAG, "stale recognizer error=$error session=$session ignored")
                     return
                 }
+                sessionOpen = false
                 val missingLanguage = error == SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED ||
                     error == SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE
                 if (preferOffline && missingLanguage) {
@@ -109,6 +113,7 @@ class SttEngine(
             }
             override fun onResults(results: Bundle?) {
                 if (!active()) return
+                sessionOpen = false
                 val text = results?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
                 if (!text.isNullOrBlank()) {
                     Log.i(TAG, "result session=$session length=${text.length}")
@@ -130,33 +135,48 @@ class SttEngine(
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, languageTag)
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            // Push-to-talk: the turn ends on thumb release, not on a short pause. Stretch the
+            // silence windows so natural mid-sentence pauses don't finalize the segment early.
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 3500L)
+            putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 3500L)
             if (preferOffline) {
                 putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             }
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
         }
         runCatching { rec.startListening(intent) }
+            .onSuccess { sessionOpen = true }
             .onFailure {
                 Log.w(TAG, "startListening failed")
                 listener.onError(SpeechRecognizer.ERROR_CLIENT)
             }
     }
 
-    fun stop() {
-        pendingStart?.let {
-            handler.removeCallbacks(it)
+    /**
+     * Finalizes recognition. Returns true when a terminal result or error is still expected
+     * from the live session — false when nothing more will arrive, either because no session
+     * is live or because a pending restart was cancelled before it ever opened.
+     */
+    fun stop(): Boolean {
+        val pending = pendingStart
+        if (pending != null) {
+            handler.removeCallbacks(pending)
             pendingStart = null
             generation++
+            return false
         }
+        if (!sessionOpen) return false
         if (!endOfSpeech) {
             runCatching { recognizer?.stopListening() }
         }
+        return true
     }
 
     fun cancel() {
         generation++
         pendingStart?.let { handler.removeCallbacks(it) }
         pendingStart = null
+        sessionOpen = false
         runCatching { recognizer?.cancel() }
     }
 
@@ -164,6 +184,7 @@ class SttEngine(
         generation++
         pendingStart?.let { handler.removeCallbacks(it) }
         pendingStart = null
+        sessionOpen = false
         runCatching { recognizer?.cancel() }
         runCatching { recognizer?.destroy() }
         recognizer = null

@@ -7,13 +7,13 @@ package com.askpico.pico.voice
  * Rules implemented here:
  * - one session at a time (a new hold cancels the current one),
  * - release ends listening and sends the turn,
- * - 6 s of silence while holding cancels quietly,
+ * - 10 s of silence while holding ends the turn,
  * - at most 2 automatic restarts of recognition, no loops,
  * - interrupting while Speaking returns to Idle within one transition.
  */
 class VoiceStateMachine(
     private val maxRestarts: Int = 2,
-    private val silenceTimeoutMs: Long = 6_000L,
+    private val silenceTimeoutMs: Long = 10_000L,
     private val thinkingTimeoutMs: Long = 12_000L,
 ) {
     enum class State { IDLE, NEEDS_SETUP, READY, LISTENING, THINKING, SPEAKING, ERROR }
@@ -72,11 +72,20 @@ class VoiceStateMachine(
         }
     }
 
+    /** Recognized speech while holding resets the silence window: the anchor is the last
+     *  moment the user was heard, not the original hold start, so long continuous speech
+     *  is never cut off. */
+    fun onSpeechActivity(nowMs: Long) {
+        if (snapshot.state == State.LISTENING) {
+            snapshot = snapshot.copy(heldSinceMs = nowMs)
+        }
+    }
+
     /** True when the silence window elapsed while holding with no speech. */
     fun silenceExpired(nowMs: Long): Boolean =
         snapshot.state == State.LISTENING && nowMs - snapshot.heldSinceMs >= silenceTimeoutMs
 
-    /** 6 s of silence while holding cancels quietly (no error UI, no send). */
+    /** 10 s of silence while holding ends the turn (no error UI, no send). */
     fun onSilenceTimeout(): List<Effect> {
         if (snapshot.state != State.LISTENING) return emptyList()
         snapshot = snapshot.copy(state = State.IDLE)

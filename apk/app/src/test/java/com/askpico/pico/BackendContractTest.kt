@@ -251,6 +251,29 @@ assertEquals("conv-1", seenBody["arg"]!!.jsonObject["conversationId"]?.jsonPrimi
     }
 
     @Test
+    fun `generation prefers the openrouter claude haiku model over the agents endpoint`() = runTest {
+        server.enqueue(jsonResponse(200, "{}"))
+        server.enqueue(jsonResponse(200, """{"agents":{"type":"agents","order":1},"OpenRouter":{"type":"custom","order":2}}"""))
+        server.enqueue(jsonResponse(200, """{"OpenRouter":["model-1","anthropic/claude-haiku-5.5"]}"""))
+        server.enqueue(jsonResponse(200, """{"streamId":"conv-1","conversationId":"conv-1","generationCreatedAt":1234,"responseMessageId":"resp-pre","status":"started","generationProtocolVersion":2}"""))
+        server.enqueue(MockResponse().setResponseCode(200).setHeader("Content-Type", "text/event-stream").setBody("""
+            event: message
+            data: {"final":true,"terminalStatus":"complete","conversation":{"conversationId":"conv-1"},"responseMessage":{"messageId":"resp-1","conversationId":"conv-1","text":"Hi"},"generationProtocolVersion":2}
+
+        """.trimIndent()))
+        val client = GenerationClient(baseUrl, http)
+
+        client.stream(null, "hi", voice = true).toList()
+
+        server.takeRequest()
+        server.takeRequest()
+        server.takeRequest()
+        val payload = json.parseToJsonElement(server.takeRequest().body.readUtf8()).jsonObject
+        assertEquals("OpenRouter", payload["endpoint"]?.jsonPrimitive?.content)
+        assertEquals("anthropic/claude-haiku-5.5", payload["model"]?.jsonPrimitive?.content)
+    }
+
+    @Test
     fun `non json start reply is a server error not a network error`() = runTest {
         server.enqueue(jsonResponse(200, "{}"))
         server.enqueue(jsonResponse(200, """{"OpenRouter":{"type":"custom","userProvide":false}}"""))
@@ -308,6 +331,7 @@ assertEquals("conv-1", seenBody["arg"]!!.jsonObject["conversationId"]?.jsonPrimi
         assertEquals("new", payload["conversationId"]?.jsonPrimitive?.content)
         assertEquals("00000000-0000-0000-0000-000000000000", payload["parentMessageId"]?.jsonPrimitive?.content)
         assertEquals("voice", payload["requestType"]?.jsonPrimitive?.content)
+        assertTrue(payload["promptPrefix"]?.jsonPrimitive?.content.orEmpty().contains("voice assistant"))
         assertEquals(2, payload["generationProtocolVersion"]?.jsonPrimitive?.content?.toInt())
         val messageId = payload["messageId"]?.jsonPrimitive?.content.orEmpty()
         assertTrue(messageId.isNotBlank())
@@ -349,6 +373,7 @@ assertEquals("conv-1", seenBody["arg"]!!.jsonObject["conversationId"]?.jsonPrimi
         assertEquals("conv-1", payload["conversationId"]?.jsonPrimitive?.content)
         assertEquals("m2", payload["parentMessageId"]?.jsonPrimitive?.content)
         assertFalse(payload.containsKey("requestType"))
+        assertFalse(payload.containsKey("promptPrefix"))
     }
 
 

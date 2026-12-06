@@ -62,6 +62,7 @@ import com.askpico.pico.ui.voice.MascotGlow
 import com.askpico.pico.tools.ImageCompressTool
 import com.askpico.pico.ui.voice.VoiceSetupSheet
 import com.askpico.pico.data.AppLanguage
+import com.askpico.pico.data.AppThemeOption
 import com.askpico.pico.data.MockRepository
 import com.askpico.pico.ui.designsystem.PicoIconButton
 import com.askpico.pico.ui.designsystem.Mascot
@@ -71,6 +72,7 @@ import com.askpico.pico.ui.designsystem.PicoSheet
 import com.askpico.pico.ui.theme.AppDimens
 import com.askpico.pico.ui.theme.AppTypography
 import com.askpico.pico.ui.theme.PicoTheme
+import androidx.compose.foundation.isSystemInDarkTheme
 import java.util.Calendar
 import com.askpico.pico.ui.designsystem.PicoColors
 
@@ -84,7 +86,7 @@ fun greetingFor(hour: Int): String = when (hour) {
 
 /** Home: large centered mascot, hold-anywhere voice gesture, and floating-navigation-safe overlay controls. */
 @Composable
-fun HomeScreen(onProfileClick: () -> Unit = { }) {
+fun HomeScreen() {
     val session by MockRepository.session.collectAsState()
     val context = LocalContext.current
     val voice = remember { AppContainer.instance.voiceController }
@@ -293,7 +295,15 @@ fun HomeScreen(onProfileClick: () -> Unit = { }) {
                 )
             }
             Spacer(Modifier.weight(1f))
-            PicoIconButton(PicoIcons.PersonOutline, stringResource(R.string.profile), onClick = onProfileClick)
+            // Direct dark/light toggle (owner request): the profile tab stays in the bottom bar.
+            val systemDark = isSystemInDarkTheme()
+            val darkActive = homeSettings.theme == AppThemeOption.DARK ||
+                homeSettings.theme == AppThemeOption.SYSTEM && systemDark
+            PicoIconButton(
+                if (darkActive) PicoIcons.LightMode else PicoIcons.DarkMode,
+                stringResource(if (darkActive) R.string.theme_light else R.string.theme_dark),
+                onClick = { settingsViewModel.setTheme(if (darkActive) AppThemeOption.LIGHT else AppThemeOption.DARK) },
+            )
         }
     }
 

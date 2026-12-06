@@ -38,17 +38,45 @@ class VoiceStateMachineTest {
     fun `silence timeout cancels quietly`() {
         val m = machine()
         m.onHoldStart(1_000L, voiceReady = true, micGranted = true)
-        assertTrue(m.silenceExpired(7_500L))
+        assertTrue(m.silenceExpired(11_500L))
         val effects = m.onSilenceTimeout()
         assertEquals(VoiceStateMachine.State.IDLE, m.snapshot.state)
         assertTrue(effects.contains(VoiceStateMachine.Effect.CancelQuietly))
     }
 
     @Test
-    fun `silence does not expire before six seconds`() {
+    fun `silence does not expire before ten seconds`() {
         val m = machine()
         m.onHoldStart(1_000L, voiceReady = true, micGranted = true)
-        assertTrue(!m.silenceExpired(6_999L))
+        assertTrue(!m.silenceExpired(10_999L))
+        assertTrue(m.silenceExpired(11_001L))
+    }
+
+    @Test
+    fun `speech activity resets the silence window`() {
+        val m = machine()
+        m.onHoldStart(0L, voiceReady = true, micGranted = true)
+        m.onSpeechActivity(5_000L)
+        assertTrue(!m.silenceExpired(14_999L))
+        assertTrue(m.silenceExpired(15_001L))
+    }
+
+    @Test
+    fun `speech activity outside listening is a no-op`() {
+        val m = machine()
+        m.onSpeechActivity(5_000L)
+        assertTrue(!m.silenceExpired(100_000L))
+    }
+
+    @Test
+    fun `continuous speech past ten seconds never expires`() {
+        val m = machine()
+        m.onHoldStart(0L, voiceReady = true, micGranted = true)
+        // Partials arrive every second while the user talks through a long hold.
+        for (t in 1_000L..9_000L step 1_000L) {
+            m.onSpeechActivity(t)
+            assertTrue(!m.silenceExpired(t + 500L))
+        }
     }
 
     @Test
