@@ -61,7 +61,7 @@ import com.askpico.pico.ui.theme.picoSettingsRowMinHeight
 import com.askpico.pico.ui.theme.PicoTheme
 import com.askpico.pico.ui.designsystem.PicoColors
 
-private enum class SettingsPanel { LANGUAGE, VOICE_LANGUAGE, DISPLAY_LANGUAGE, THEME, VOICE, PERMISSIONS, ALARMS }
+private enum class SettingsPanel { LANGUAGE, VOICE_LANGUAGE, DISPLAY_LANGUAGE, THEME, VOICE, PERMISSIONS }
 
 @Composable
 private fun themeLabel(theme: AppThemeOption): String = when (theme) {
@@ -138,14 +138,6 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             }
             PicoGroupCard {
                 PicoListRow(
-                    PicoIcons.Notifications,
-                    "Alarms",
-                    onClick = { panel = SettingsPanel.ALARMS },
-                    showDivider = false,
-                )
-            }
-            PicoGroupCard {
-                PicoListRow(
                     PicoIcons.Lock,
                     stringResource(R.string.permissions),
                     onClick = { panel = SettingsPanel.PERMISSIONS },
@@ -209,7 +201,6 @@ fun SettingsSheet(onDismiss: () -> Unit) {
             },
             onDismiss = { panel = null },
         )
-        SettingsPanel.ALARMS -> AlarmsSheet(onDismiss = { panel = null })
         SettingsPanel.PERMISSIONS -> PermissionsSheet(onDismiss = { panel = null })
         null -> Unit
     }
