@@ -34,8 +34,8 @@ if [ "${VOICE_PIPELINE:-true}" != "false" ] && [ -d /srv/voice ]; then
 NODE_PORT="${PORT:-3080}"
 export CHAT_BACKEND_URL="${CHAT_BACKEND_URL:-http://127.0.0.1:$NODE_PORT}"
 while true; do
-  /srv/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port "${VOICE_INTERNAL_PORT:-8189}" --workers 1 >>/app/logs/voice.log 2>&1
-  echo "voice-service exited code=$? — restarting in 2s" >>/app/logs/voice.log
+  /srv/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port "${VOICE_INTERNAL_PORT:-8189}" --workers 1 2>&1 | tee -a /app/logs/voice.log
+  echo "voice-service exited code=$? — restarting in 2s" | tee -a /app/logs/voice.log
   sleep 2
 done
 LOOP
