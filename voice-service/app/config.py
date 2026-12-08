@@ -103,7 +103,7 @@ class VoiceConfig:
     stt_max_seconds: int = field(default_factory=lambda: _int("STT_MAX_SECONDS", 60))
 
     # Encoding: "ogg-opus" (default, compact) or "pcm16" fallback.
-    audio_encoding: str = field(default_factory=lambda: os.environ.get("AUDIO_ENCODING", "ogg-opus"))
+    audio_encoding: str = field(default_factory=lambda: os.environ.get("AUDIO_ENCODING", "pcm16"))
     opus_bitrate: int = field(default_factory=lambda: _int("OPUS_BITRATE", 24000))
 
     # Pipeline behavior.
