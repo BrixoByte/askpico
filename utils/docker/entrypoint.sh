@@ -29,8 +29,12 @@ if [ "${VOICE_PIPELINE:-true}" != "false" ] && [ -d /srv/voice ]; then
   chown -R node:node /srv/voice || true
   cat > /usr/local/bin/pico-voice-loop <<'LOOP'
 #!/bin/sh
+# The node backend listens on Railway's $PORT (or 3080 locally); the voice
+# pipeline reaches it over loopback for internal generation calls.
+NODE_PORT="${PORT:-3080}"
+export CHAT_BACKEND_URL="${CHAT_BACKEND_URL:-http://127.0.0.1:$NODE_PORT}"
 while true; do
-  /srv/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port "${VOICE_INTERNAL_PORT:-8080}" --workers 1 >>/app/logs/voice.log 2>&1
+  /srv/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port "${VOICE_INTERNAL_PORT:-8189}" --workers 1 >>/app/logs/voice.log 2>&1
   echo "voice-service exited code=$? — restarting in 2s" >>/app/logs/voice.log
   sleep 2
 done

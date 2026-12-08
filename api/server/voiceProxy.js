@@ -9,7 +9,7 @@
  */
 const net = require('net');
 
-const VOICE_PORT = parseInt(process.env.VOICE_INTERNAL_PORT || '8080', 10);
+const VOICE_PORT = parseInt(process.env.VOICE_INTERNAL_PORT || '8189', 10);
 const VOICE_ENABLED = process.env.VOICE_PIPELINE !== 'false';
 
 function attachVoiceProxy(server, logger) {
