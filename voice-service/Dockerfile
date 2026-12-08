@@ -31,7 +31,7 @@ RUN sh fetch-models.sh
 
 ENV PORT=8080 \
     MODEL_THREADS=1 \
-    AUDIO_ENCODING=ogg-opus \
+    AUDIO_ENCODING=pcm16 \
     URDU_MODEL_TEMPORARY=true
 
 EXPOSE 8080

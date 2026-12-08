@@ -111,6 +111,6 @@ ENV HOST=0.0.0.0 \
     IDLE_UNLOAD_SECONDS=1200 \
     MAX_CONCURRENT_TURNS=12 \
     MODEL_THREADS=3 \
-    AUDIO_ENCODING=ogg-opus \
+    AUDIO_ENCODING=pcm16 \
     URDU_MODEL_TEMPORARY=true     STT_ENABLED=true     WHISPER_MODEL_SIZE=small     WHISPER_CACHE_DIR=/srv/voice/models/whisper     WHISPER_THREADS=2
 CMD ["npm", "run", "backend"]
