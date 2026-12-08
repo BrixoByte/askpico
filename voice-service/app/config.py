@@ -43,6 +43,9 @@ class VoiceConfig:
     # Auth — the existing Pico backend JWT (NOT Supabase; the repo has no
     # Supabase. Deviation from the brief, documented in the report).
     jwt_secret: str = field(default_factory=lambda: os.environ.get("JWT_SECRET", ""))
+    # DEV-ONLY escape hatch for LAN smoke tests where the production signing secret is
+    # unavailable. Never set on staging/production; health reports it loudly.
+    auth_disabled: bool = field(default_factory=lambda: _bool("VOICE_AUTH_DISABLED", False))
     jwt_issuer: str = field(default_factory=lambda: os.environ.get("JWT_ISSUER", ""))
 
     # Chat backend the voice service proxies the LLM stream through.

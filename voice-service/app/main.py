@@ -100,6 +100,7 @@ async def health() -> JSONResponse:
             "model_status": {lang: eng.status().value for lang, eng in engines.items()},
             "urdu_model_temporary": config.urdu_model_temporary,
             "encoding": config.audio_encoding,
+            "auth_disabled": config.auth_disabled,
         }
     )
 
@@ -126,7 +127,16 @@ async def voice_ws(ws: WebSocket) -> None:
         return
 
     token = str(request.get("token", ""))
-    auth = verify_hs256_jwt(token, config.jwt_secret)
+    if config.auth_disabled:
+        # Dev-only LAN testing: identity is a fixed dev user. The upstream chat backend
+        # still validates the real token, so end-to-end auth is still exercised.
+        class _DevAuth:
+            ok = True
+            user_id = "dev-local"
+
+        auth = _DevAuth()
+    else:
+        auth = verify_hs256_jwt(token, config.jwt_secret)
     if not auth.ok:
         await send(ev.error(seq.next(), auth.error))
         await ws.close()
