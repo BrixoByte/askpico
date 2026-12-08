@@ -13,6 +13,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import sys
 
 import httpx
@@ -30,6 +31,15 @@ from app.tts.base import ModelStatus
 from app.tts.kokoro_en import KokoroEnglishEngine
 from app.tts.mms_ur import MmsUrduEngine
 from app.stt.whisper_stt import WhisperStt
+
+# Mirrors GenerationClient.timeQuestion on the phone: the phone clock is only injected
+# into the prompt when the transcript is actually a time/date question.
+TIME_QUESTION = re.compile(
+    r"(?i)\b(time|date|day|days|today|tomorrow|yesterday|week|weekday|month|year|clock|tarikh|din|waqt|baje|aaj|kal|hafta)\b"
+    r"|وقت|تاریخ|دن|بجے|آج|کل"
+)
+PROMPT_ANCHOR = "Your answers are spoken aloud. "
+
 
 class _JsonFormatter(logging.Formatter):
     """Whole-record JSON: every ``extra`` field survives, so failure codes like
@@ -361,8 +371,11 @@ async def voice_ws(ws: WebSocket) -> None:
         # client round-trip. The app ships "__TRANSCRIPT__" placeholders.
         payload["text"] = transcript
         prefix = payload.get("promptPrefix")
-        if isinstance(prefix, str) and "__TRANSCRIPT__" in prefix:
-            payload["promptPrefix"] = prefix.replace("__TRANSCRIPT__", transcript)
+        clock = stt_cfg.get("clock")
+        if isinstance(prefix, str) and isinstance(clock, str) and clock and TIME_QUESTION.search(transcript):
+            # The phone clock is injected only for time questions, decided on the real transcript.
+            prefix = prefix.replace(PROMPT_ANCHOR, PROMPT_ANCHOR + clock, 1)
+            payload["promptPrefix"] = prefix
 
     orchestrator = TurnOrchestrator(config, engines, quota, http_client)
     turn = asyncio.create_task(orchestrator.run(send, payload, token, auth.user_id))
