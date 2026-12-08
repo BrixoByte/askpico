@@ -155,33 +155,52 @@ class TurnOrchestrator:
             )
             return True
 
-        async def drain_feed(delta: str) -> None:
-            for sentence in sentencer.feed(delta):
+        # Pipelined synthesis: sentence extraction never blocks on TTS. The LLM
+        # stream is consumed at network speed while a serial worker synthesizes
+        # completed sentences in order, so generation of sentence N+1 overlaps
+        # synthesis/playback of sentence N instead of queuing behind it. Without
+        # this, per-sentence latency was gen+synth serialized, which produced the
+        # audible gap between every pair of sentences.
+        sentence_queue: asyncio.Queue = asyncio.Queue()
+
+        async def synth_worker() -> None:
+            while True:
+                sentence = await sentence_queue.get()
+                if sentence is None:
+                    return
                 await handle_sentence(sentence)
 
+        worker = asyncio.create_task(synth_worker())
         try:
-            async for kind, value in stream_chat(
-                self._http, self._config.chat_backend_url, payload, bearer_token, timeout=self._config.max_turn_seconds + 30
-            ):
-                if kind == "delta":
-                    await send(ev.text_delta(seq.next(), value))
-                    await drain_feed(value)
-                elif kind == "final":
-                    conv_id, msg_id = _extract_final_ids(value)
-                    if conv_id:
-                        await send(ev.final(seq.next(), conv_id, msg_id))
-                elif kind == "error":
-                    upstream_error = value
-                    break
-                if time.monotonic() - started > self._config.max_turn_seconds:
-                    upstream_error = "TURN_TOO_LONG"
-                    break
-        except asyncio.CancelledError:
-            log.info("turn_cancelled", extra={**request_log, "segments": stats.segments})
-            raise
+            try:
+                async for kind, value in stream_chat(
+                    self._http, self._config.chat_backend_url, payload, bearer_token, timeout=self._config.max_turn_seconds + 30
+                ):
+                    if kind == "delta":
+                        await send(ev.text_delta(seq.next(), value))
+                        for sentence in sentencer.feed(value):
+                            sentence_queue.put_nowait(sentence)
+                    elif kind == "final":
+                        conv_id, msg_id = _extract_final_ids(value)
+                        if conv_id:
+                            await send(ev.final(seq.next(), conv_id, msg_id))
+                    elif kind == "error":
+                        upstream_error = value
+                        break
+                    if time.monotonic() - started > self._config.max_turn_seconds:
+                        upstream_error = "TURN_TOO_LONG"
+                        break
+            except asyncio.CancelledError:
+                log.info("turn_cancelled", extra={**request_log, "segments": stats.segments})
+                raise
 
-        for sentence in sentencer.flush():
-            await handle_sentence(sentence)
+            for sentence in sentencer.flush():
+                sentence_queue.put_nowait(sentence)
+            sentence_queue.put_nowait(None)
+            await worker
+        finally:
+            if not worker.done():
+                worker.cancel()
 
         self._quota.charge(user_id, usage_ms / 1000)
 
