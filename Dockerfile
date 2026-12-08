@@ -7,7 +7,7 @@ FROM docker.io/library/node:24.22.3-bookworm-slim AS node
 RUN apt-get update \
     && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
-       bash su-exec curl ca-certificates \
+       bash gosu curl ca-certificates \
        python3 python3-venv python3-pip \
        libsndfile1 \
        libjemalloc2 \
