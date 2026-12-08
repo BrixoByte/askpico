@@ -38,12 +38,13 @@ for noisy in ("httpx", "httpcore", "uvicorn.access"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
-def _json_safe_extra(record: logging.LogRecord) -> None:
+def _json_safe_extra(record: logging.LogRecord) -> bool:
     for key in ("request_id", "lang", "temporary_model"):
         if not hasattr(record, key):
             setattr(record, key, "-")
-logging.getLogger("voice").addFilter(_json_safe_extra)
-logging.getLogger().addFilter(_json_safe_extra)
+    return True
+for _handler in logging.getLogger().handlers:
+    _handler.addFilter(_json_safe_extra)
 
 config = load_config()
 app = FastAPI(title="pico-voice-tts", version="0.1.0")
