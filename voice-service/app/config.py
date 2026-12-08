@@ -93,6 +93,15 @@ class VoiceConfig:
     english_voice: str = field(default_factory=lambda: os.environ.get("ENGLISH_VOICE", "af_heart"))
     model_threads: int = field(default_factory=lambda: _int("MODEL_THREADS", 1))
 
+    # Server-side STT (faster-whisper). Streams in from the phone during the hold;
+    # lazy-loaded and idle-unloaded like the TTS models — RAM is a paid resource.
+    stt_enabled: bool = field(default_factory=lambda: _bool("STT_ENABLED", True))
+    whisper_model_size: str = field(default_factory=lambda: os.environ.get("WHISPER_MODEL_SIZE", "small"))
+    whisper_cache_dir: str = field(default_factory=lambda: os.environ.get("WHISPER_CACHE_DIR", "models/whisper"))
+    whisper_threads: int = field(default_factory=lambda: _int("WHISPER_THREADS", 2))
+    whisper_beam: int = field(default_factory=lambda: _int("WHISPER_BEAM", 5))
+    stt_max_seconds: int = field(default_factory=lambda: _int("STT_MAX_SECONDS", 60))
+
     # Encoding: "ogg-opus" (default, compact) or "pcm16" fallback.
     audio_encoding: str = field(default_factory=lambda: os.environ.get("AUDIO_ENCODING", "ogg-opus"))
     opus_bitrate: int = field(default_factory=lambda: _int("OPUS_BITRATE", 24000))

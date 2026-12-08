@@ -29,6 +29,7 @@ from app.lifecycle import LazyEngine
 from app.tts.base import ModelStatus
 from app.tts.kokoro_en import KokoroEnglishEngine
 from app.tts.mms_ur import MmsUrduEngine
+from app.stt.whisper_stt import WhisperStt
 
 class _JsonFormatter(logging.Formatter):
     """Whole-record JSON: every ``extra`` field survives, so failure codes like
@@ -68,6 +69,7 @@ config = load_config()
 app = FastAPI(title="pico-voice-tts", version="0.1.0")
 
 engines = {}
+stt_engine: WhisperStt | None = None
 quota_store = MemoryUsageStore()
 quota = Quota(quota_store, config.quota_audio_seconds_per_day, enabled=config.quota_enabled)
 limiter = RateLimiter(config.rate_limit_turns_per_minute)
@@ -90,8 +92,10 @@ def build_engines() -> dict:
 
 @app.on_event("startup")
 async def startup() -> None:
-    global engines, http_client
+    global engines, http_client, stt_engine
     http_client = httpx.AsyncClient()
+    if config.stt_enabled:
+        stt_engine = WhisperStt(config.whisper_model_size, config.whisper_cache_dir, config.whisper_threads, config.whisper_beam)
     raw = await asyncio.to_thread(build_engines)
     engines = {lang: LazyEngine(eng, lang) for lang, eng in raw.items()}
     if config.lazy_models:
@@ -122,6 +126,14 @@ async def _idle_reaper() -> None:
                     "idle_unload_failed",
                     extra={"request_id": "-", "lang": eng.lang, "temporary_model": "-"},
                 )
+        if stt_engine is not None:
+            try:
+                await stt_engine.unload_if_idle(config.idle_unload_seconds)
+            except Exception:
+                logging.getLogger("voice").warning(
+                    "stt_idle_unload_failed",
+                    extra={"request_id": "-", "lang": "-", "temporary_model": "-"},
+                )
 
 
 @app.on_event("shutdown")
@@ -139,6 +151,7 @@ async def health() -> JSONResponse:
             "urdu_model_temporary": config.urdu_model_temporary,
             "encoding": config.audio_encoding,
             "auth_disabled": config.auth_disabled,
+            "stt": {"enabled": config.stt_enabled, "loaded": bool(stt_engine and stt_engine.loaded), "model": config.whisper_model_size},
         }
     )
 
@@ -155,6 +168,115 @@ async def warm(request_body: dict | None = None) -> JSONResponse:
     for eng in engines.values():
         asyncio.create_task(eng.ensure_loaded())
     return JSONResponse({"ok": True})
+
+
+
+async def _stt_session(ws: WebSocket, send, seq: ev.Sequencer, stt_cfg: dict) -> str | None:
+    """Streaming-STT phase of a voice session: binary PCM16 frames arrive while the
+    user holds the mic; partial transcripts stream back; on ``stt_end`` the final
+    decode runs and the transcript is returned for direct injection into the LLM
+    turn (no client round-trip). Returns None when no turn should follow."""
+    lang_raw = str(stt_cfg.get("lang", "") or "")[:8]
+    lang = lang_raw if lang_raw in ("ur", "en") else None
+    sample_rate = 16000  # fixed contract: the app captures 16 kHz mono pcm16
+    max_bytes = 2 * sample_rate * config.stt_max_seconds
+    buf = bytearray()
+
+    await send({"type": "stt_ready", "seq": seq.next()})
+
+    stop_partials = asyncio.Event()
+    decode_lock = asyncio.Lock()
+    state = {"decoded_len": 0}
+
+    async def partials() -> None:
+        while not stop_partials.is_set():
+            await asyncio.sleep(1.6)
+            if stop_partials.is_set():
+                return
+            if len(buf) - state["decoded_len"] < int(32000 * 1.2):  # need >= ~1.2 s of new audio
+                continue
+            if decode_lock.locked():
+                continue  # a slower device decode is still running; freshness beats cadence
+            snapshot = bytes(buf)
+            async with decode_lock:
+                state["decoded_len"] = len(buf)
+                try:
+                    text, ms = await stt_engine.decode(snapshot, sample_rate, lang, final=False)
+                except Exception:
+                    logging.getLogger("voice").warning(
+                        "stt_partial_failed",
+                        extra={"request_id": "-", "lang": lang or "-", "temporary_model": "-"},
+                    )
+                    continue
+            if text and not stop_partials.is_set():
+                try:
+                    await send({"type": "stt_partial", "seq": seq.next(), "text": text, "decode_ms": round(ms, 1)})
+                except Exception:
+                    return
+
+    partial_task = asyncio.create_task(partials())
+    ended = False
+    while True:
+        try:
+            msg = await ws.receive()
+        except WebSocketDisconnect:
+            break
+        except Exception:
+            break
+        if msg.get("type") == "websocket.disconnect":
+            break
+        data = msg.get("bytes")
+        if data:
+            if len(buf) < max_bytes:
+                buf.extend(data)
+                if len(buf) >= max_bytes:
+                    ended = True  # length cap reached: treat as release
+                    break
+        elif msg.get("text"):
+            try:
+                frame = json.loads(msg["text"])
+            except json.JSONDecodeError:
+                continue
+            if frame.get("type") == "stt_end":
+                ended = True
+                break
+
+    stop_partials.set()
+    partial_task.cancel()
+    try:
+        await partial_task
+    except asyncio.CancelledError:
+        pass
+
+    if not ended or not buf:
+        return None  # disconnected mid-hold or silence: no generation should follow
+
+    try:
+        text, ms = await stt_engine.decode(bytes(buf), sample_rate, lang, final=True)
+    except Exception:
+        logging.getLogger("voice").exception(
+            "stt_final_failed",
+            extra={"request_id": "-", "lang": lang or "-", "temporary_model": "-"},
+        )
+        await send(ev.error(seq.next(), "STT_FAILED"))
+        return None
+
+    logging.getLogger("voice").info(
+        "stt_final",
+        extra={
+            "request_id": "-",
+            "lang": lang or "-",
+            "temporary_model": "-",
+            "audio_ms": len(buf) // 32,
+            "decode_ms": round(ms, 1),
+            "chars": len(text),
+        },
+    )
+    if not text:
+        await send(ev.error(seq.next(), "NO_SPEECH"))
+        return None
+    await send({"type": "stt_final", "seq": seq.next(), "text": text, "decode_ms": round(ms, 1)})
+    return text
 
 
 @app.websocket("/v1/voice")
@@ -219,6 +341,28 @@ async def voice_ws(ws: WebSocket) -> None:
         await send(ev.error(seq.next(), "BAD_REQUEST"))
         await ws.close()
         return
+
+    stt_cfg = request.get("stt")
+    if isinstance(stt_cfg, dict):
+        if stt_engine is None:
+            await send(ev.error(seq.next(), "STT_DISABLED"))
+            await ws.close()
+            active_turns -= 1
+            return
+        transcript = await _stt_session(ws, send, seq, stt_cfg)
+        if transcript is None:
+            active_turns -= 1
+            try:
+                await ws.close()
+            except Exception:
+                pass
+            return
+        # Direct injection: the transcript becomes the user message without a
+        # client round-trip. The app ships "__TRANSCRIPT__" placeholders.
+        payload["text"] = transcript
+        prefix = payload.get("promptPrefix")
+        if isinstance(prefix, str) and "__TRANSCRIPT__" in prefix:
+            payload["promptPrefix"] = prefix.replace("__TRANSCRIPT__", transcript)
 
     orchestrator = TurnOrchestrator(config, engines, quota, http_client)
     turn = asyncio.create_task(orchestrator.run(send, payload, token, auth.user_id))

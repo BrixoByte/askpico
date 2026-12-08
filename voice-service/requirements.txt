@@ -14,6 +14,7 @@
 #   spacy — MIT (English tokenization for misaki)
 #   num2words — LGPL-2.1 (number expansion inside misaki; library use only)
 #   psutil — BSD-3-Clause (benchmark RAM probe only)
+#   faster-whisper — MIT (server-side STT; ctranslate2 MIT, tokenizers Apache-2.0)
 #   pytest / pytest-asyncio — MIT (dev only)
 # NO espeak-ng anywhere (GPL-3.0, owner legal review open).
 # NO Google/system TTS.
@@ -29,3 +30,4 @@ misaki>=0.9
 spacy>=3.8,<3.9
 num2words>=0.5
 psutil>=6.0
+faster-whisper>=1.1
