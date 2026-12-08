@@ -21,4 +21,22 @@ chown node:node /app/api/logs /app/logs
 chown node:node /app/uploads /app/uploads/images /app/uploads/temp
 chmod 1777 /app/data
 
+# Voice pipeline (merged monolith): python TTS service runs as a sibling process
+# on loopback only. A crash of the voice service must never take down chat, so it
+# runs under a tiny restart loop in the background, completely detached from the
+# node process. Set VOICE_PIPELINE=false to disable entirely.
+if [ "${VOICE_PIPELINE:-true}" != "false" ] && [ -d /srv/voice ]; then
+  chown -R node:node /srv/voice || true
+  cat > /usr/local/bin/pico-voice-loop <<'LOOP'
+#!/bin/sh
+while true; do
+  /srv/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port "${VOICE_INTERNAL_PORT:-8080}" --workers 1 >>/app/logs/voice.log 2>&1
+  echo "voice-service exited code=$? — restarting in 2s" >>/app/logs/voice.log
+  sleep 2
+done
+LOOP
+  chmod 755 /usr/local/bin/pico-voice-loop
+  (cd /srv/voice && su-exec node /usr/local/bin/pico-voice-loop &) 
+fi
+
 exec su-exec node "$@"

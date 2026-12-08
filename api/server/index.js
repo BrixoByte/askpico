@@ -569,7 +569,12 @@ const startServer = async () => {
     enqueue: enqueueAgentTrigger,
     isReady: isAgentTriggerServiceReady,
   });
+  app.post('/v1/voice/warm', express.json({ limit: '4kb' }), (req, res) =>
+    require('./voiceProxy').voiceHttpProxy(req, res),
+  );
+
   const server = app.listen(port, host, async (err) => {
+    require('./voiceProxy').attachVoiceProxy(server, logger);
     if (err) {
       logger.error('Failed to start server:', err);
       process.exit(1);

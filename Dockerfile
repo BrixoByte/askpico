@@ -1,19 +1,25 @@
-# v0.8.9
+# v0.8.9 — merged monolith: Node backend + python voice pipeline in one service.
+# Debian base (not alpine): onnxruntime ships no musl wheels, and the voice
+# pipeline is a hard requirement of this image.
 
-# Base node image
-FROM docker.io/library/node:24.22.3-alpine AS node
+FROM docker.io/library/node:24.22.3-bookworm-slim AS node
 
-RUN apk upgrade --no-cache
-RUN apk add --no-cache bash jemalloc su-exec
-RUN apk add --no-cache python3 py3-pip uv
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends \
+       bash su-exec curl ca-certificates \
+       python3 python3-venv python3-pip \
+       libsndfile1 \
+       libjemalloc2 \
+    && rm -rf /var/lib/apt/lists/*
 
-# Set environment variable to use jemalloc
-ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
+# jemalloc for the node process
+ENV LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libjemalloc.so.2
 # Disable dependency installation analytics before any npm lifecycle scripts run.
 ENV SCARF_ANALYTICS=false
 
-# Add `uv` for extended MCP support
-COPY --from=ghcr.io/astral-sh/uv:0.9.5-python3.12-alpine /usr/local/bin/uv /usr/local/bin/uvx /bin/
+# uv for extended MCP support
+COPY --from=ghcr.io/astral-sh/uv:0.9.5-python3.12-bookworm-slim /usr/local/bin/uv /usr/local/bin/uvx /bin/
 RUN uv --version
 
 # Set configurable max-old-space-size with default
@@ -36,9 +42,7 @@ COPY --chown=node:node vendor/code ./vendor/code
 COPY --chown=node:node packages/chat/package.json ./packages/chat/package.json
 
 RUN \
-    # Allow mounting of these files, which have no default
     touch .env ; \
-    # Create directories for the volumes to inherit the correct permissions
     mkdir -p /app/logs /app/uploads /app/skill /app/data ; \
     chmod 1777 /app/data ; \
     npm config set fetch-retry-maxtimeout 600000 ; \
@@ -60,16 +64,26 @@ COPY --chown=node:node . .
 
 ARG VITE_MCP_SANDBOX_URL=
 RUN \
-    # React client build with configurable memory
     NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}" npm run frontend && \
     npm prune --omit=dev --no-audit --no-fund && \
     npm cache clean --force
 
+# ---- voice pipeline: python venv + models baked at build time ----
+# Models never go through git (size + the Urdu MMS CC-BY-NC license); they are
+# downloaded inside the image build. Testing/beta images only.
+USER root
+RUN python3 -m venv /srv/venv \
+    && /srv/venv/bin/pip install --no-cache-dir --upgrade pip \
+    && /srv/venv/bin/pip install --no-cache-dir -r /app/voice-service/requirements.txt \
+    && /srv/venv/bin/python -m spacy download en_core_web_sm \
+    && mkdir -p /srv/voice \
+    && cp -r /app/voice-service/app /srv/voice/app \
+    && cp /app/voice-service/fetch-models.sh /srv/voice/ \
+    && cd /srv/voice \
+    && sh fetch-models.sh \
+    && chown -R node:node /srv
+
 # Optional build metadata surfaced in Settings -> About for support triage.
-# Declared here (after the heavy install/build steps) so that commit/date
-# changing on every CI run does not bust the cache for dependency install
-# and frontend build layers. When unset, the backend falls back to local
-# git resolution (if .git is present), and finally to empty values.
 ARG BUILD_COMMIT=
 ARG BUILD_BRANCH=
 ARG BUILD_DATE=
@@ -85,12 +99,14 @@ RUN rm -rf /app/client/public/images && \
     chmod 755 /usr/local/bin/pico-entrypoint
 ENTRYPOINT ["/usr/local/bin/pico-entrypoint"]
 EXPOSE 3080
-ENV HOST=0.0.0.0
+ENV HOST=0.0.0.0 \
+    VOICE_PIPELINE=true \
+    CHAT_BACKEND_URL=http://127.0.0.1:3080 \
+    VOICE_INTERNAL_PORT=8080 \
+    LAZY_MODELS=true \
+    IDLE_UNLOAD_SECONDS=1200 \
+    MAX_CONCURRENT_TURNS=12 \
+    MODEL_THREADS=3 \
+    AUDIO_ENCODING=ogg-opus \
+    URDU_MODEL_TEMPORARY=true
 CMD ["npm", "run", "backend"]
-
-# Optional: for client with nginx routing
-# FROM nginx:stable-alpine AS nginx-client
-# WORKDIR /usr/share/nginx/html
-# COPY --from=node /app/client/dist /usr/share/nginx/html
-# COPY client/nginx.conf /etc/nginx/conf.d/default.conf
-# ENTRYPOINT ["nginx", "-g", "daemon off;"]

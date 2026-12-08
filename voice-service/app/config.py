@@ -1,0 +1,112 @@
+"""Service configuration. Everything is env-driven; no secrets in the repo.
+
+Model paths, thread counts, provider selection and quota values are config
+values per the owner spec. Secrets (JWT secret, Mongo URI) arrive only via
+environment variables and are never logged.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+
+
+def _int(name: str, default: int) -> int:
+    raw = os.environ.get(name)
+    if raw is None or raw.strip() == "":
+        return default
+    try:
+        return int(raw)
+    except ValueError:
+        return default
+
+
+def _float(name: str, default: float) -> float:
+    raw = os.environ.get(name)
+    if raw is None or raw.strip() == "":
+        return default
+    try:
+        return float(raw)
+    except ValueError:
+        return default
+
+
+def _bool(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None:
+        return default
+    return raw.strip().lower() in ("1", "true", "yes", "on")
+
+
+@dataclass
+class VoiceConfig:
+    # Auth — the existing Pico backend JWT (NOT Supabase; the repo has no
+    # Supabase. Deviation from the brief, documented in the report).
+    jwt_secret: str = field(default_factory=lambda: os.environ.get("JWT_SECRET", ""))
+    # DEV-ONLY escape hatch for LAN smoke tests where the production signing secret is
+    # unavailable. Never set on staging/production; health reports it loudly.
+    auth_disabled: bool = field(default_factory=lambda: _bool("VOICE_AUTH_DISABLED", False))
+    lazy_models: bool = field(default_factory=lambda: _bool("LAZY_MODELS", True))
+    idle_unload_seconds: float = field(default_factory=lambda: float(os.environ.get("IDLE_UNLOAD_SECONDS", "1200")))
+    max_concurrent_turns: int = field(default_factory=lambda: int(os.environ.get("MAX_CONCURRENT_TURNS", "12")))
+    # In the merged monolith the python process sits next to the Node backend:
+    # generation never leaves the container.
+    llm_base_url: str = field(default_factory=lambda: os.environ.get("LLM_BASE_URL", ""))
+    jwt_issuer: str = field(default_factory=lambda: os.environ.get("JWT_ISSUER", ""))
+
+    # Chat backend the voice service proxies the LLM stream through.
+    chat_backend_url: str = field(
+        default_factory=lambda: os.environ.get("CHAT_BACKEND_URL", "http://127.0.0.1:3080")
+    )
+    chat_agents_path: str = field(
+        default_factory=lambda: os.environ.get("CHAT_AGENTS_PATH", "/api/agents/chat")
+    )
+
+    # Quota / rate limit.
+    mongo_uri: str = field(default_factory=lambda: os.environ.get("VOICE_MONGO_URI", ""))
+    quota_audio_seconds_per_day: int = field(
+        default_factory=lambda: _int("QUOTA_AUDIO_SECONDS_PER_DAY", 600)
+    )
+    rate_limit_turns_per_minute: int = field(
+        default_factory=lambda: _int("RATE_LIMIT_TURNS_PER_MINUTE", 10)
+    )
+    quota_enabled: bool = field(default_factory=lambda: _bool("QUOTA_ENABLED", True))
+
+    # Models. The Urdu model is TEMPORARY until the owner's trained Pico voice
+    # exists; the flag is surfaced in config, health, and every Urdu log line.
+    urdu_model_temporary: bool = field(default_factory=lambda: _bool("URDU_MODEL_TEMPORARY", True))
+    urdu_model_path: str = field(
+        default_factory=lambda: os.environ.get("URDU_MODEL_PATH", "models/mms-tts-urd/model.onnx")
+    )
+    urdu_vocab_path: str = field(
+        default_factory=lambda: os.environ.get("URDU_VOCAB_PATH", "models/mms-tts-urd/vocab.json")
+    )
+    english_model_path: str = field(
+        default_factory=lambda: os.environ.get("ENGLISH_MODEL_PATH", "models/kokoro/kokoro-v1.0.fp16.onnx")
+    )
+    english_voices_path: str = field(
+        default_factory=lambda: os.environ.get("ENGLISH_VOICES_PATH", "models/kokoro/voices-v1.0.bin")
+    )
+    english_vocab_path: str = field(
+        default_factory=lambda: os.environ.get("ENGLISH_VOCAB_PATH", "models/kokoro/tokenizer.json")
+    )
+    english_voice: str = field(default_factory=lambda: os.environ.get("ENGLISH_VOICE", "af_heart"))
+    model_threads: int = field(default_factory=lambda: _int("MODEL_THREADS", 1))
+
+    # Encoding: "ogg-opus" (default, compact) or "pcm16" fallback.
+    audio_encoding: str = field(default_factory=lambda: os.environ.get("AUDIO_ENCODING", "ogg-opus"))
+    opus_bitrate: int = field(default_factory=lambda: _int("OPUS_BITRATE", 24000))
+
+    # Pipeline behavior.
+    synthesis_timeout_seconds: float = field(
+        default_factory=lambda: _float("SYNTHESIS_TIMEOUT_SECONDS", 15.0)
+    )
+    sentence_pause_ms: int = field(default_factory=lambda: _int("SENTENCE_PAUSE_MS", 350))
+    question_pause_ms: int = field(default_factory=lambda: _int("QUESTION_PAUSE_MS", 400))
+    max_turn_seconds: int = field(default_factory=lambda: _int("MAX_TURN_SECONDS", 120))
+
+    port: int = field(default_factory=lambda: _int("PORT", 8080))
+
+
+def load_config() -> VoiceConfig:
+    return VoiceConfig()
