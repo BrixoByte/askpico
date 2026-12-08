@@ -31,6 +31,10 @@ def _headers(token: str, accept: str = "application/json") -> dict:
         "Accept": accept,
         PROTOCOL_HEADER: str(PROTOCOL_VERSION),
         LEGACY_PROTOCOL_HEADER: str(PROTOCOL_VERSION),
+        # The backend's uaParser middleware rejects non-browser User-Agents unless
+        # the native-client header is present (api/server/middleware/uaParser.js).
+        "X-Pico-Client": "android",
+        "User-Agent": "pico-voice-service/1.0",
     }
 
 
