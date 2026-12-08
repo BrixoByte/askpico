@@ -30,21 +30,39 @@ from app.tts.base import ModelStatus
 from app.tts.kokoro_en import KokoroEnglishEngine
 from app.tts.mms_ur import MmsUrduEngine
 
-logging.basicConfig(
-    level=logging.INFO,
-    format='{"time":"%(asctime)s","level":"%(levelname)s","msg":"%(message)s","request_id":"%(request_id)s","lang":"%(lang)s","temporary_model":"%(temporary_model)s"}',
-)
+class _JsonFormatter(logging.Formatter):
+    """Whole-record JSON: every ``extra`` field survives, so failure codes like
+    the turn-end reason are never silently dropped by a fixed format string."""
+
+    _STD = {
+        "name", "msg", "args", "levelname", "levelno", "pathname", "filename",
+        "module", "exc_info", "exc_text", "stack_info", "lineno", "funcName",
+        "created", "msecs", "relativeCreated", "thread", "threadName",
+        "processName", "process", "message", "asctime", "taskName",
+    }
+
+    def format(self, record: logging.LogRecord) -> str:
+        out = {
+            "time": self.formatTime(record),
+            "level": record.levelname,
+            "msg": record.getMessage(),
+        }
+        for key, value in record.__dict__.items():
+            if key in self._STD:
+                continue
+            out[key] = value
+        for key in ("request_id", "lang", "temporary_model"):
+            out.setdefault(key, "-")
+        if record.exc_info:
+            out["exc"] = self.formatException(record.exc_info)
+        return json.dumps(out, ensure_ascii=False, default=str)
+
+
+logging.basicConfig(level=logging.INFO)
+for _handler in logging.getLogger().handlers:
+    _handler.setFormatter(_JsonFormatter())
 for noisy in ("httpx", "httpcore", "uvicorn.access"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
-
-
-def _json_safe_extra(record: logging.LogRecord) -> bool:
-    for key in ("request_id", "lang", "temporary_model"):
-        if not hasattr(record, key):
-            setattr(record, key, "-")
-    return True
-for _handler in logging.getLogger().handlers:
-    _handler.addFilter(_json_safe_extra)
 
 config = load_config()
 app = FastAPI(title="pico-voice-tts", version="0.1.0")

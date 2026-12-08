@@ -52,6 +52,10 @@ class LazyEngine:
             started = time.monotonic()
             await asyncio.to_thread(self._engine.load)
             self._loaded = self._engine.status() == ModelStatus.AVAILABLE
+            # A fresh load counts as use: otherwise _last_used stays 0.0 for a
+            # warm-pinged but never-synthesized model and the reaper unloads it
+            # at the first tick, since monotonic() - 0 always exceeds idle_seconds.
+            self._last_used = time.monotonic()
             log.info(
                 "model_lazy_load",
                 extra={
