@@ -36,7 +36,7 @@ while true; do
 done
 LOOP
   chmod 755 /usr/local/bin/pico-voice-loop
-  (cd /srv/voice && su-exec node /usr/local/bin/pico-voice-loop &) 
+  (cd /srv/voice && gosu node /usr/local/bin/pico-voice-loop &) 
 fi
 
-exec su-exec node "$@"
+exec gosu node "$@"
