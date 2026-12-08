@@ -1,0 +1,31 @@
+# Pico voice TTS service dependencies.
+# License audit (name — version floor — license):
+#   fastapi — MIT
+#   uvicorn[standard] — BSD-3-Clause
+#   onnxruntime — MIT
+#   numpy — BSD-3-Clause
+#   soundfile — BSD-3-Clause (libsndfile: LGPL-2.1, dynamically linked, no espeak)
+#   httpx — BSD-3-Clause
+#   pymongo — Apache-2.0
+#   misaki — Apache-2.0 (G2P for Kokoro; used WITHOUT espeak fallback).
+#     Installed as base + spacy + num2words ONLY: the [en] extra drags in
+#     torch (~2.5 GB) via spacy-curated-transformers, which trf=False never
+#     uses — verified by synthesis without torch installed.
+#   spacy — MIT (English tokenization for misaki)
+#   num2words — LGPL-2.1 (number expansion inside misaki; library use only)
+#   psutil — BSD-3-Clause (benchmark RAM probe only)
+#   pytest / pytest-asyncio — MIT (dev only)
+# NO espeak-ng anywhere (GPL-3.0, owner legal review open).
+# NO Google/system TTS.
+
+fastapi>=0.115
+uvicorn[standard]>=0.30
+onnxruntime>=1.20
+numpy>=2.0
+soundfile>=0.13
+httpx>=0.27
+pymongo>=4.8
+misaki>=0.9
+spacy>=3.8,<3.9
+num2words>=0.5
+psutil>=6.0

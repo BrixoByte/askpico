@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.wav
+listening_clips/
+benchmark_result.json
+test_*.wav
