@@ -31,6 +31,20 @@ from app.tts.encode import encode
 log = logging.getLogger("voice.turn")
 
 
+def _extract_final_ids(final_json: str) -> tuple[str, str]:
+    import json as _json
+
+    try:
+        obj = _json.loads(final_json)
+    except (ValueError, TypeError):
+        return "", ""
+    if not isinstance(obj, dict):
+        return "", ""
+    conv = obj.get("conversationId") or obj.get("conversation_id") or ""
+    msg = obj.get("messageId") or obj.get("message_id") or ""
+    return str(conv), str(msg)
+
+
 @dataclass
 class TurnStats:
     audio_ms: int = 0
@@ -131,7 +145,7 @@ class TurnOrchestrator:
                 usage_ms += result.duration_ms
                 if stats.first_audio_ms is None:
                     stats.first_audio_ms = (time.monotonic() - started) * 1000
-                await send(ev.audio(seq.next(), lang, wire, result.duration_ms))
+                await send(ev.audio(seq.next(), lang, wire, result.duration_ms, result.sample_rate, self._config.audio_encoding))
 
             pending_pause_ms = pause_after(
                 sentence, self._config.sentence_pause_ms, self._config.question_pause_ms
@@ -150,7 +164,9 @@ class TurnOrchestrator:
                     await send(ev.text_delta(seq.next(), value))
                     await drain_feed(value)
                 elif kind == "final":
-                    pass  # metadata is not needed by the voice client
+                    conv_id, msg_id = _extract_final_ids(value)
+                    if conv_id:
+                        await send(ev.final(seq.next(), conv_id, msg_id))
                 elif kind == "error":
                     upstream_error = value
                     break

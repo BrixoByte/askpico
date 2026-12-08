@@ -98,12 +98,18 @@ def test_clip_event_carries_no_audio():
 
 
 def test_audio_event_shape():
-    event = ev.audio(2, "en", b"opus-bytes", 1500)
+    event = ev.audio(2, "en", b"opus-bytes", 1500, 24000, "ogg-opus")
     assert event["type"] == "audio"
     assert event["lang"] == "en"
     assert event["durationMs"] == 1500
     assert event["encoding"] == "ogg-opus"
+    assert event["sampleRate"] == 24000
     assert base64.b64decode(event["data"]) == b"opus-bytes"
+
+
+def test_final_event_shape():
+    event = ev.final(9, "conv1", "msg1")
+    assert event == {"type": "final", "seq": 9, "conversationId": "conv1", "messageId": "msg1"}
 
 
 def test_sequencer_monotonic():

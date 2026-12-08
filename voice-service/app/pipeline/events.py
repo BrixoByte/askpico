@@ -38,15 +38,22 @@ def text_delta(seq: int, delta: str) -> dict:
     return {"type": "text_delta", "seq": seq, "delta": delta}
 
 
-def audio(seq: int, lang: str, opus_bytes: bytes, duration_ms: int) -> dict:
+def audio(seq: int, lang: str, payload: bytes, duration_ms: int, sample_rate: int, encoding: str) -> dict:
     return {
         "type": "audio",
         "seq": seq,
         "lang": lang,
         "durationMs": duration_ms,
-        "encoding": "ogg-opus",
-        "data": base64.b64encode(opus_bytes).decode("ascii"),
+        "sampleRate": sample_rate,
+        "encoding": encoding,
+        "data": base64.b64encode(payload).decode("ascii"),
     }
+
+
+def final(seq: int, conversation_id: str, message_id: str) -> dict:
+    """Sanitized upstream metadata the app needs to attach the transcript to
+    the server-persisted conversation. Nothing else is relayed."""
+    return {"type": "final", "seq": seq, "conversationId": conversation_id, "messageId": message_id}
 
 
 def clip(seq: int, name: str) -> dict:
