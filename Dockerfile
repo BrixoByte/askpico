@@ -64,7 +64,11 @@ COPY --chown=node:node . .
 
 ARG VITE_MCP_SANDBOX_URL=
 RUN \
-    NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}" npm run frontend && \
+    NODE_OPTIONS="--max-old-space-size=${NODE_MAX_OLD_SPACE_SIZE}" npm run build:data-provider && \
+    npm run build:data-schemas && \
+    npm run build:api && \
+    npm run build:client-package && \
+    npm run build:chat && \
     npm prune --omit=dev --no-audit --no-fund && \
     npm cache clean --force
 
@@ -100,6 +104,7 @@ RUN rm -rf /app/client/public/images && \
 ENTRYPOINT ["/usr/local/bin/pico-entrypoint"]
 EXPOSE 3080
 ENV HOST=0.0.0.0 \
+    SERVE_FRONTEND=false \
     VOICE_PIPELINE=true \
     CHAT_BACKEND_URL=http://127.0.0.1:3080 \
     VOICE_INTERNAL_PORT=8080 \
