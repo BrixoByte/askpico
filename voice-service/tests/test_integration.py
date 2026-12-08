@@ -21,16 +21,27 @@ from app.tts.base import ModelStatus, SynthResult
 
 
 def sse_body(deltas, final=True):
+    import json as _json
+
     parts = []
     for d in deltas:
-        parts.append(f'data: {{"delta": {{"content": "{d}"}}}}\n\n')
+        frame = _json.dumps({"event": "on_message_delta", "data": {"delta": {"content": d}}})
+        parts.append(f"data: {frame}\n\n")
     if final:
-        parts.append('data: {"final": true, "conversationId": "c1"}\n\n')
+        parts.append(
+            'data: {"final": true, "responseMessage": {"conversationId": "c1", "messageId": "m1"}, '
+            '"conversation": {"conversationId": "c1"}}\n\n'
+        )
     return "".join(parts).encode()
 
 
 def fake_client(body: bytes) -> httpx.AsyncClient:
     def handler(request):
+        if request.method == "POST":
+            return httpx.Response(
+                200,
+                json={"streamId": "s1", "generationCreatedAt": 1, "status": "started", "conversationId": "c1"},
+            )
         return httpx.Response(200, content=body, headers={"content-type": "text/event-stream"})
 
     return httpx.AsyncClient(transport=httpx.MockTransport(handler))
@@ -80,7 +91,7 @@ async def run_turn(deltas, engines, config=None):
     client = fake_client(sse_body(deltas))
     quota = Quota(MemoryUsageStore(), 600, enabled=False)
     orch = TurnOrchestrator(config, engines, quota, client)
-    stats = await orch.run(send, {}, "token", "user1")
+    stats = await orch.run(send, {"endpoint": "OpenRouter"}, "token", "user1")
     await client.aclose()
     return collected, stats
 
@@ -176,7 +187,7 @@ async def test_upstream_error_ends_turn():
     config = make_config()
     quota = Quota(MemoryUsageStore(), 600, enabled=False)
     orch = TurnOrchestrator(config, {"en": FakeEngine("en"), "ur": FakeEngine("ur")}, quota, client)
-    await orch.run(send, {}, "token", "user1")
+    await orch.run(send, {"endpoint": "OpenRouter"}, "token", "user1")
     await client.aclose()
 
     end = [e for e in collected if e["type"] == "turn_end"]

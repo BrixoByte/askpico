@@ -85,8 +85,6 @@ class TurnOrchestrator:
         usage_ms = 0
         upstream_error = ""
 
-        url = self._config.chat_backend_url.rstrip("/") + self._config.chat_agents_path
-
         async def handle_sentence(sentence: str) -> bool:
             """Process one complete sentence. Returns False if the turn must end."""
             nonlocal pending_pause_ms, usage_ms
@@ -158,7 +156,7 @@ class TurnOrchestrator:
 
         try:
             async for kind, value in stream_chat(
-                self._http, url, payload, bearer_token, timeout=self._config.max_turn_seconds + 30
+                self._http, self._config.chat_backend_url, payload, bearer_token, timeout=self._config.max_turn_seconds + 30
             ):
                 if kind == "delta":
                     await send(ev.text_delta(seq.next(), value))
