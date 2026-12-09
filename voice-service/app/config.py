@@ -72,15 +72,7 @@ class VoiceConfig:
     )
     quota_enabled: bool = field(default_factory=lambda: _bool("QUOTA_ENABLED", True))
 
-    # Models. The Urdu model is TEMPORARY until the owner's trained Pico voice
-    # exists; the flag is surfaced in config, health, and every Urdu log line.
-    urdu_model_temporary: bool = field(default_factory=lambda: _bool("URDU_MODEL_TEMPORARY", True))
-    urdu_model_path: str = field(
-        default_factory=lambda: os.environ.get("URDU_MODEL_PATH", "models/mms-tts-urd/model.onnx")
-    )
-    urdu_vocab_path: str = field(
-        default_factory=lambda: os.environ.get("URDU_VOCAB_PATH", "models/mms-tts-urd/vocab.json")
-    )
+    # Models. English-only pipeline — Kokoro is the single TTS engine.
     english_model_path: str = field(
         default_factory=lambda: os.environ.get("ENGLISH_MODEL_PATH", "models/kokoro/kokoro-v1.0.fp16.onnx")
     )

@@ -2,18 +2,18 @@
 they arrive. Pure and unit tested — no I/O.
 
 Rules:
-- Sentence terminals: . ! ? and Urdu ؟ ؛ ۔ plus newline paragraph breaks.
+- Sentence terminals: . ! ? plus newline paragraph breaks.
 - A terminal only counts when followed by whitespace/end (avoids decimals
   like 3.5 and abbreviations splitting mid-token in the common case).
 - Overlong sentences (over MAX_CHARS) are split at natural pause points
-  (comma, semicolon, Urdu comma،) so prosody stays natural.
+  (comma, semicolon) so prosody stays natural.
 - flush() at stream end emits whatever remains.
 """
 
 from __future__ import annotations
 
-TERMINALS = frozenset(".!?\u061F\u061B\u06D4")  # . ! ? ؟ ؛ ۔ 
-NATURAL_PAUSES = frozenset(",;:\u060C")  # , ; : ،
+TERMINALS = frozenset(".!?")
+NATURAL_PAUSES = frozenset(",;:")
 MAX_CHARS = 220
 MIN_TERMINAL_TAIL = 1
 

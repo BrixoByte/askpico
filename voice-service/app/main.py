@@ -29,7 +29,6 @@ from app.ratelimit import RateLimiter
 from app.lifecycle import LazyEngine
 from app.tts.base import ModelStatus
 from app.tts.kokoro_en import KokoroEnglishEngine
-from app.tts.mms_ur import MmsUrduEngine
 from app.stt.whisper_stt import WhisperStt
 
 # Mirrors GenerationClient.timeQuestion on the phone: the phone clock is only injected
@@ -62,7 +61,7 @@ class _JsonFormatter(logging.Formatter):
             if key in self._STD:
                 continue
             out[key] = value
-        for key in ("request_id", "lang", "temporary_model"):
+        for key in ("request_id", "lang"):
             out.setdefault(key, "-")
         if record.exc_info:
             out["exc"] = self.formatException(record.exc_info)
@@ -96,7 +95,6 @@ def build_engines() -> dict:
             voice=config.english_voice,
             threads=config.model_threads,
         ),
-        "ur": MmsUrduEngine(config.urdu_model_path, config.urdu_vocab_path, threads=config.model_threads),
     }
 
 
@@ -114,14 +112,14 @@ async def startup() -> None:
         asyncio.create_task(_idle_reaper())
         logging.getLogger("voice").info(
             "lazy_models_enabled",
-            extra={"request_id": "startup", "lang": "-", "temporary_model": "-"},
+            extra={"request_id": "startup", "lang": "-"},
         )
     else:
         await asyncio.gather(*(eng.ensure_loaded() for eng in engines.values()))
         statuses = {lang: eng.status().value for lang, eng in engines.items()}
         logging.getLogger("voice").info(
             "models_loaded",
-            extra={"request_id": "startup", "lang": json.dumps(statuses), "temporary_model": config.urdu_model_temporary},
+            extra={"request_id": "startup", "lang": json.dumps(statuses)},
         )
 
 
@@ -134,7 +132,7 @@ async def _idle_reaper() -> None:
             except Exception:
                 logging.getLogger("voice").warning(
                     "idle_unload_failed",
-                    extra={"request_id": "-", "lang": eng.lang, "temporary_model": "-"},
+                    extra={"request_id": "-", "lang": eng.lang},
                 )
         if stt_engine is not None:
             try:
@@ -142,7 +140,7 @@ async def _idle_reaper() -> None:
             except Exception:
                 logging.getLogger("voice").warning(
                     "stt_idle_unload_failed",
-                    extra={"request_id": "-", "lang": "-", "temporary_model": "-"},
+                    extra={"request_id": "-", "lang": "-"},
                 )
 
 
@@ -158,7 +156,6 @@ async def health() -> JSONResponse:
         {
             "ok": True,
             "model_status": {lang: (eng.status().value if eng.loaded else "unloaded") for lang, eng in engines.items()},
-            "urdu_model_temporary": config.urdu_model_temporary,
             "encoding": config.audio_encoding,
             "auth_disabled": config.auth_disabled,
             "stt": {"enabled": config.stt_enabled, "loaded": bool(stt_engine and stt_engine.loaded), "model": config.whisper_model_size},
@@ -215,7 +212,7 @@ async def _stt_session(ws: WebSocket, send, seq: ev.Sequencer, stt_cfg: dict) ->
                 except Exception:
                     logging.getLogger("voice").warning(
                         "stt_partial_failed",
-                        extra={"request_id": "-", "lang": lang or "-", "temporary_model": "-"},
+                        extra={"request_id": "-", "lang": lang or "-"},
                     )
                     continue
             if text and not stop_partials.is_set():
@@ -266,7 +263,7 @@ async def _stt_session(ws: WebSocket, send, seq: ev.Sequencer, stt_cfg: dict) ->
     except Exception:
         logging.getLogger("voice").exception(
             "stt_final_failed",
-            extra={"request_id": "-", "lang": lang or "-", "temporary_model": "-"},
+            extra={"request_id": "-", "lang": lang or "-"},
         )
         await send(ev.error(seq.next(), "STT_FAILED"))
         return None
@@ -276,7 +273,6 @@ async def _stt_session(ws: WebSocket, send, seq: ev.Sequencer, stt_cfg: dict) ->
         extra={
             "request_id": "-",
             "lang": lang or "-",
-            "temporary_model": "-",
             "audio_ms": len(buf) // 32,
             "decode_ms": round(ms, 1),
             "chars": len(text),
@@ -402,7 +398,7 @@ async def voice_ws(ws: WebSocket) -> None:
             await turn
         except Exception:
             logging.getLogger("voice").exception(
-                "turn_crashed", extra={"request_id": "-", "lang": "-", "temporary_model": "-"}
+                "turn_crashed", extra={"request_id": "-", "lang": "-"}
             )
             try:
                 await send(ev.error(seq.next(), "INTERNAL"))

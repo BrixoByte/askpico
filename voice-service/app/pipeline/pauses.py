@@ -6,7 +6,7 @@ and language-specific tuning is expected after listening tests.
 
 from __future__ import annotations
 
-QUESTION_TERMINALS = frozenset("?\u061F")  # ? ؟
+QUESTION_TERMINALS = frozenset("?")
 
 
 def pause_after(sentence: str, sentence_pause_ms: int, question_pause_ms: int) -> int:

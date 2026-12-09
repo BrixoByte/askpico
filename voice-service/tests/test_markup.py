@@ -44,11 +44,6 @@ def test_point_tags_become_clips():
     assert clips == ["breath", "laugh", "sigh"]
 
 
-def test_urdu_aliases_map_to_canonical():
-    segs = parse_markup("بہت اچھا [hansi] ٹھیک ہے [sans] done")
-    clips = [s.clip for s in segs if s.kind == SegKind.CLIP]
-    assert clips == ["laugh", "breath"]
-
 
 def test_pause_tag_value():
     segs = parse_markup("wait [pause:600] done")

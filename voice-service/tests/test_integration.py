@@ -105,10 +105,10 @@ async def run_turn(deltas, engines, config=None):
 async def test_mixed_turn_event_order():
     deltas = [
         "Hello there. ",
-        "آپ کیسے ہیں؟ ",
-        "[hansi] That is funny. ",
+        "How are you? ",
+        "[laugh] That is funny. ",
     ]
-    engines = {"en": FakeEngine("en"), "ur": FakeEngine("ur")}
+    engines = {"en": FakeEngine("en")}
     collected, stats = await run_turn(deltas, engines)
 
     seqs = [e["seq"] for e in collected]
@@ -118,15 +118,13 @@ async def test_mixed_turn_event_order():
     types = [e["type"] for e in collected]
     assert types[0] == "turn_start"
     assert types[-1] == "turn_end"
-    assert "clip" in types, "hansi must produce a clip event"
+    assert "clip" in types, "laugh must produce a clip event"
 
     audio_events = [e for e in collected if e["type"] == "audio"]
-    langs = [e["lang"] for e in audio_events]
-    assert "en" in langs and "ur" in langs, "both languages must synthesize"
+    assert all(e["lang"] == "en" for e in audio_events), "english-only pipeline"
 
-    # Urdu sentence routes to the Urdu engine, English to English.
-    assert any("کیسے" in c for c in engines["ur"].calls)
     assert any("Hello" in c for c in engines["en"].calls)
+    assert any("How are you" in c for c in engines["en"].calls)
 
     # Silence events between sentences.
     assert any(e["type"] == "silence" for e in collected)
@@ -142,7 +140,7 @@ async def test_mixed_turn_event_order():
 @pytest.mark.asyncio
 async def test_model_missing_produces_failure_event_and_continues():
     deltas = ["First sentence. ", "Second sentence. "]
-    engines = {"en": FakeEngine("en", status=ModelStatus.MISSING), "ur": FakeEngine("ur")}
+    engines = {"en": FakeEngine("en", status=ModelStatus.MISSING)}
     collected, stats = await run_turn(deltas, engines)
 
     failures = [e for e in collected if e["type"] == "segment_failure"]
@@ -156,7 +154,7 @@ async def test_model_missing_produces_failure_event_and_continues():
 @pytest.mark.asyncio
 async def test_synthesis_error_produces_failure_event_with_text():
     deltas = ["This will fail. "]
-    engines = {"en": FakeEngine("en", fail=RuntimeError("boom")), "ur": FakeEngine("ur")}
+    engines = {"en": FakeEngine("en", fail=RuntimeError("boom"))}
     collected, stats = await run_turn(deltas, engines)
 
     failures = [e for e in collected if e["type"] == "segment_failure"]
@@ -169,7 +167,7 @@ async def test_synthesis_error_produces_failure_event_with_text():
 @pytest.mark.asyncio
 async def test_synthesis_timeout_produces_timeout_event():
     deltas = ["Too slow. "]
-    engines = {"en": FakeEngine("en", delay=5.0), "ur": FakeEngine("ur")}
+    engines = {"en": FakeEngine("en", delay=5.0)}
     config = make_config(synthesis_timeout_seconds=0.3)
     collected, stats = await run_turn(deltas, engines, config=config)
 
@@ -191,7 +189,7 @@ async def test_upstream_error_ends_turn():
 
     config = make_config()
     quota = Quota(MemoryUsageStore(), 600, enabled=False)
-    orch = TurnOrchestrator(config, {"en": FakeEngine("en"), "ur": FakeEngine("ur")}, quota, client)
+    orch = TurnOrchestrator(config, {"en": FakeEngine("en")}, quota, client)
     await orch.run(send, {"endpoint": "OpenRouter"}, "token", "user1")
     await client.aclose()
 
@@ -217,7 +215,7 @@ async def test_client_cancel_stops_turn():
 
     config = make_config()
     quota = Quota(MemoryUsageStore(), 600, enabled=False)
-    orch = TurnOrchestrator(config, {"en": FakeEngine("en"), "ur": FakeEngine("ur")}, quota, client)
+    orch = TurnOrchestrator(config, {"en": FakeEngine("en")}, quota, client)
     task = asyncio.create_task(orch.run(send, {}, "token", "user1"))
     await asyncio.sleep(0.2)
     task.cancel()

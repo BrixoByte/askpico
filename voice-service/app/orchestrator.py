@@ -20,7 +20,6 @@ from app.config import VoiceConfig
 from app.llm_client import stream_chat
 from app.lifecycle import ModelUnavailable
 from app.pipeline import events as ev
-from app.pipeline.langroute import route_language
 from app.pipeline.markup import SegKind, parse_markup
 from app.pipeline.normalize import normalize_text
 from app.pipeline.pauses import pause_after
@@ -101,7 +100,7 @@ class TurnOrchestrator:
                     await send(ev.silence(seq.next(), segment.pause_ms))
                     continue
 
-                lang = route_language(segment.text)
+                lang = "en"
                 text = normalize_text(segment.text, lang)
                 if not text:
                     continue
@@ -129,7 +128,7 @@ class TurnOrchestrator:
                     stats.failures += 1
                     log.info(
                         "synthesis_timeout",
-                        extra={"request_id": turn_id, "lang": lang, "temporary_model": self._temp_flag(lang)},
+                        extra={"request_id": turn_id, "lang": lang},
                     )
                     await send(ev.segment_failure(seq.next(), "SYNTHESIS_TIMEOUT", text, lang))
                     continue
@@ -137,7 +136,7 @@ class TurnOrchestrator:
                     stats.failures += 1
                     log.exception(
                         "synthesis_error",
-                        extra={"request_id": turn_id, "lang": lang, "temporary_model": self._temp_flag(lang)},
+                        extra={"request_id": turn_id, "lang": lang},
                     )
                     await send(ev.segment_failure(seq.next(), "SYNTHESIS_ERROR", text, lang))
                     continue
@@ -220,7 +219,3 @@ class TurnOrchestrator:
         )
         return stats
 
-    def _temp_flag(self, lang: str) -> bool:
-        # Every Urdu log line carries the temporary-model flag while the
-        # owner's trained Pico voice does not exist yet.
-        return bool(lang == "ur" and self._config.urdu_model_temporary)

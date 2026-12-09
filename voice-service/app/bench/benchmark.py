@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..",
 import numpy as np
 import soundfile as sf
 
-from app.bench.sentences import EN_SENTENCES, UR_SENTENCES
+from app.bench.sentences import EN_SENTENCES
 
 LICENSES = {
     "kokoro-82m-fp16": {
@@ -27,12 +27,6 @@ LICENSES = {
         "espeak_required": False,
         "commercial_use": True,
         "notes": "phonemization via misaki (Apache-2.0), no espeak anywhere",
-    },
-    "mms-tts-urd-script_arabic": {
-        "license": "CC-BY-NC-4.0",
-        "espeak_required": False,
-        "commercial_use": False,
-        "notes": "TEMPORARY testing stand-in only; production use blocked until owner's trained Pico voice",
     },
 }
 
@@ -102,7 +96,6 @@ def main() -> None:
 
     from app.config import load_config
     from app.tts.kokoro_en import KokoroEnglishEngine
-    from app.tts.mms_ur import MmsUrduEngine
 
     config = load_config()
     results = {
@@ -124,11 +117,6 @@ def main() -> None:
         bench_engine("kokoro-82m-fp16", en, EN_SENTENCES, "listening_clips/en", args.clips)
     )
     del en
-
-    ur = MmsUrduEngine(config.urdu_model_path, config.urdu_vocab_path, threads=args.threads)
-    results["models"].append(
-        bench_engine("mms-tts-urd-script_arabic", ur, UR_SENTENCES, "listening_clips/ur", args.clips)
-    )
 
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(results, fh, indent=2, ensure_ascii=False)

@@ -31,10 +31,6 @@ def test_terminal_at_buffer_end_waits_for_more():
     assert out == ["Hello."]
 
 
-def test_urdu_terminators():
-    out = collect(["کیا حال ہے؟ ", "سب ٹھیک ہے۔ "])
-    assert out == ["کیا حال ہے؟", "سب ٹھیک ہے۔"]
-
 
 def test_decimal_not_split():
     out = collect(["The price is 3.5 dollars today."])

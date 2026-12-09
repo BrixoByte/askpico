@@ -1,9 +1,7 @@
 # Pico voice TTS service — standalone Railway service image.
 # CPU only. No espeak-ng, no system TTS, no GPU anything.
 #
-# Model files are NOT baked into the image: they download at first start
-# into a mounted volume (or bake them here later once licenses are final —
-# the Urdu MMS model is CC-BY-NC and must never ship to production users).
+# Model files download at image build time (Kokoro, Apache-2.0 — commercial OK).
 
 FROM python:3.12-slim
 
@@ -25,14 +23,12 @@ RUN pip install --no-cache-dir -r requirements.txt \
 COPY app ./app
 COPY tests ./tests
 COPY fetch-models.sh .
-# Models download at image build time (never committed to git). The Urdu
-# MMS model is CC-BY-NC — staging/testing images only.
+# Models download at image build time (never committed to git).
 RUN sh fetch-models.sh
 
 ENV PORT=8080 \
     MODEL_THREADS=1 \
-    AUDIO_ENCODING=pcm16 \
-    URDU_MODEL_TEMPORARY=true
+    AUDIO_ENCODING=pcm16
 
 EXPOSE 8080
 

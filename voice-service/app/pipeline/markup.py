@@ -27,13 +27,6 @@ PAIRED_TAGS = frozenset({"whisper", "excited", "sad", "soft", "serious"})
 # Point tags trigger at an exact position. Values are canonical clip names.
 POINT_TAGS = frozenset({"breath", "sigh", "laugh"})
 
-# Urdu aliases the LLM may emit; they map to the canonical clip name.
-TAG_ALIASES = {
-    "hansi": "laugh",
-    "sans": "breath",
-    "saans": "breath",
-}
-
 PAUSE_RE = re.compile(r"^pause:(\d{1,4})$")
 TAG_RE = re.compile(r"\[(/?)([^\[\]/]*?)\]")
 
@@ -75,7 +68,7 @@ def parse_markup(raw: str, on_unknown: Callable[[str], None] | None = None) -> l
 
         if not closing:
             pause_match = PAUSE_RE.match(body)
-            canonical = TAG_ALIASES.get(body, body)
+            canonical = body
             if body in PAIRED_TAGS:
                 # A new paired tag auto-closes the previous open one.
                 flush_text(match.start())

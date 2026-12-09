@@ -84,12 +84,12 @@ def test_rate_limiter():
 
 
 def test_failure_event_shape():
-    event = ev.segment_failure(7, "SYNTHESIS_TIMEOUT", "visible text", "ur")
+    event = ev.segment_failure(7, "SYNTHESIS_TIMEOUT", "visible text", "en")
     assert event["type"] == "segment_failure"
     assert event["seq"] == 7
     assert event["code"] == "SYNTHESIS_TIMEOUT"
     assert event["text"] == "visible text"
-    assert event["lang"] == "ur"
+    assert event["lang"] == "en"
 
 
 def test_clip_event_carries_no_audio():

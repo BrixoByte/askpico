@@ -73,7 +73,7 @@ RUN \
     npm cache clean --force
 
 # ---- voice pipeline: python venv + models baked at build time ----
-# Models never go through git (size + the Urdu MMS CC-BY-NC license); they are
+# Models never go through git (size); they are
 # downloaded inside the image build. Testing/beta images only.
 USER root
 RUN python3 -m venv /srv/venv \
@@ -112,5 +112,5 @@ ENV HOST=0.0.0.0 \
     MAX_CONCURRENT_TURNS=12 \
     MODEL_THREADS=3 \
     AUDIO_ENCODING=pcm16 \
-    URDU_MODEL_TEMPORARY=true     STT_ENABLED=true     WHISPER_MODEL_SIZE=small     WHISPER_CACHE_DIR=/srv/voice/models/whisper     WHISPER_THREADS=2
+STT_ENABLED=true     WHISPER_MODEL_SIZE=small     WHISPER_CACHE_DIR=/srv/voice/models/whisper     WHISPER_THREADS=2
 CMD ["npm", "run", "backend"]
