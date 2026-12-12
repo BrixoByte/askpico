@@ -102,7 +102,9 @@ class TurnOrchestrator:
         }
 
         user_text = payload.get("text") if isinstance(payload.get("text"), str) else ""
-        if task_pending and is_affirmative(user_text):
+        if not self._config.task_intent_enabled:
+            label = CHAT
+        elif task_pending and is_affirmative(user_text):
             label = "task_confirmed"
             payload = {**payload, "promptPrefix": f"{payload.get('promptPrefix') or ''} {TASK_CONFIRMED_NOTE}".strip()}
         else:

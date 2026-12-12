@@ -100,7 +100,8 @@ def test_clean_sentence_passes_unchanged():
 def test_task_intent_speaks_confirmation_without_calling_llm():
     engine = RecordingEngine()
     posted = []
-    events = asyncio.run(run_turn([], engine, payload_text="create a pdf of my notes", posted=posted))
+    cfg = config(task_intent_enabled=True)
+    events = asyncio.run(run_turn([], engine, payload_text="create a pdf of my notes", cfg=cfg, posted=posted))
     assert posted == []
     assert engine.calls == [TASK_CONFIRM_LINE]
     intent = next(e for e in events if e["type"] == "intent")
@@ -153,3 +154,11 @@ def test_logs_never_contain_transcript_or_answer_text(caplog):
         blob = record.getMessage() + " " + " ".join(str(v) for v in record.__dict__.values())
         assert secret_answer not in blob
         assert secret_question not in blob
+
+
+def test_task_intent_off_keeps_every_turn_a_chat_turn():
+    engine = RecordingEngine()
+    posted = []
+    events = asyncio.run(run_turn(["Here it is. "], engine, payload_text="create a pdf of my notes", posted=posted))
+    assert len(posted) == 1
+    assert next(e for e in events if e["type"] == "intent")["label"] == "chat"

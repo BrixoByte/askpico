@@ -129,6 +129,8 @@ class VoiceConfig:
 
     # Per-turn diagnostics (timings and counts only). Off in production.
     voice_diag_log: bool = field(default_factory=lambda: _bool("VOICE_DIAG_LOG", False))
+    # Task intent (confirm-then-act). Off: every turn is a chat turn, as before.
+    task_intent_enabled: bool = field(default_factory=lambda: _bool("TASK_INTENT_ENABLED", False))
 
     port: int = field(default_factory=lambda: _int("PORT", 8080))
 
