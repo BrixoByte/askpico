@@ -51,6 +51,16 @@ STYLE_SPEEDS: dict[str, float] = {
 SPEED_MIN = 0.85
 SPEED_MAX = 1.15
 
+# Gemini TTS: markup style -> natural-language delivery direction (speech_metadata style).
+STYLE_DIRECTIONS: dict[str, str] = {
+    "normal": "warm, relaxed and conversational, like a friend on a phone call",
+    "whisper": "soft, quiet and intimate, speaking low",
+    "excited": "bright, upbeat and happy, with real enthusiasm",
+    "sad": "gentle, slow and sympathetic",
+    "soft": "calm, caring and reassuring",
+    "serious": "calm, clear and serious, with careful emphasis",
+}
+
 
 def clamp_speed(value: float) -> float:
     return max(SPEED_MIN, min(SPEED_MAX, value))
@@ -117,6 +127,14 @@ class VoiceConfig:
         default_factory=lambda: os.environ.get("ENGLISH_VOCAB_PATH", "models/kokoro/tokenizer.json")
     )
     english_voice: str = field(default_factory=lambda: os.environ.get("ENGLISH_VOICE", "af_heart"))
+    # Speech engine: "kokoro" (local, default) or "gemini" (Gemini TTS, falls back to Kokoro on any error).
+    tts_engine: str = field(default_factory=lambda: os.environ.get("TTS_ENGINE", "kokoro"))
+    gemini_tts_model: str = field(default_factory=lambda: os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-lite-tts"))
+    gemini_tts_voice: str = field(default_factory=lambda: os.environ.get("GEMINI_TTS_VOICE", "Kore"))
+    # Secret: read from the environment only, sent only in the request header, never logged.
+    gemini_api_key: str = field(default_factory=lambda: os.environ.get("GEMINI_API_KEY", ""))
+    gemini_timeout_seconds: float = field(default_factory=lambda: _float("GEMINI_TIMEOUT_SECONDS", 6.0))
+    gemini_group_chars: int = field(default_factory=lambda: _int("GEMINI_GROUP_CHARS", 300))
     model_threads: int = field(default_factory=lambda: _int("MODEL_THREADS", 2))
 
     # Server-side STT (faster-whisper). Dead for the English-only device path; off by

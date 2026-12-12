@@ -32,7 +32,7 @@ class RecordingEngine:
     def status(self):
         return ModelStatus.AVAILABLE
 
-    def synthesize(self, text, speed=None):
+    def synthesize(self, text, speed=None, style="normal"):
         self.calls.append(text)
         return SynthResult(pcm16=b"\x00\x01" * 2400, sample_rate=24000, duration_ms=100)
 
@@ -224,3 +224,19 @@ def test_long_sentence_is_never_grouped():
     q.put("This second sentence is long enough that it should never be merged into a group.")
     assert take_group("Tiny start.", q) == "Tiny start. Tiny one."
     assert q.peek().startswith("This second sentence")
+
+
+class StyleRecorder(RecordingEngine):
+    def __init__(self):
+        super().__init__()
+        self.styles = []
+
+    def synthesize(self, text, speed=None, style="normal"):
+        self.styles.append(style)
+        return super().synthesize(text, speed, style)
+
+
+def test_markup_style_reaches_the_engine():
+    engine = StyleRecorder()
+    asyncio.run(run_turn(["[excited]Great news[/excited]. "], engine))
+    assert engine.styles == ["excited"]

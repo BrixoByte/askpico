@@ -53,13 +53,13 @@ class SpeedEngine:
     def status(self):
         return ModelStatus.AVAILABLE
 
-    def synthesize(self, text, speed=None):
+    def synthesize(self, text, speed=None, style="normal"):
         self.calls.append((text, speed))
         return SynthResult(pcm16=b"\x00\x01" * 2400, sample_rate=24000, duration_ms=100)
 
 
 class TextOnlyEngine(SpeedEngine):
-    def synthesize(self, text):
+    def synthesize(self, text, speed=None, style="normal"):
         self.calls.append((text, None))
         return SynthResult(pcm16=b"\x00\x01" * 2400, sample_rate=24000, duration_ms=100)
 

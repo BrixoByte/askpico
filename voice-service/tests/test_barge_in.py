@@ -57,7 +57,7 @@ class SlowEngine:
     def status(self) -> ModelStatus:
         return ModelStatus.AVAILABLE
 
-    def synthesize(self, text: str, speed=None) -> SynthResult:
+    def synthesize(self, text: str, speed=None, style="normal") -> SynthResult:
         self.calls += 1
         time.sleep(self.delay)
         return SynthResult(pcm16=b"\x00\x01" * 2400, sample_rate=24000, duration_ms=100)

@@ -30,6 +30,8 @@ from app.quota import MemoryUsageStore, Quota
 from app.ratelimit import RateLimiter
 from app.lifecycle import LazyEngine
 from app.tts.base import ModelStatus
+from app.tts.fallback import FallbackTts
+from app.tts.gemini_tts import GeminiTtsEngine
 from app.tts.kokoro_en import KokoroEnglishEngine
 from app.stt.policy import build_stt_engine, stt_language
 from app.stt.whisper_stt import WhisperStt
@@ -90,15 +92,22 @@ http_client: httpx.AsyncClient | None = None
 
 
 def build_engines() -> dict:
-    return {
-        "en": KokoroEnglishEngine(
-            config.english_model_path,
-            config.english_voices_path,
-            config.english_vocab_path,
-            voice=config.english_voice,
-            threads=config.model_threads,
-        ),
-    }
+    kokoro = KokoroEnglishEngine(
+        config.english_model_path,
+        config.english_voices_path,
+        config.english_vocab_path,
+        voice=config.english_voice,
+        threads=config.model_threads,
+    )
+    if config.tts_engine != "gemini":
+        return {"en": kokoro}
+    gemini = GeminiTtsEngine(
+        config.gemini_api_key,
+        config.gemini_tts_model,
+        config.gemini_tts_voice,
+        config.gemini_timeout_seconds,
+    )
+    return {"en": FallbackTts(gemini, kokoro)}
 
 
 @app.on_event("startup")

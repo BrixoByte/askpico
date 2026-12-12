@@ -107,7 +107,7 @@ class KokoroEnglishEngine:
         self._g2p = None
         self._status = ModelStatus.MISSING
 
-    def synthesize(self, text: str, speed: float | None = None) -> SynthResult:
+    def synthesize(self, text: str, speed: float | None = None, style: str = "normal") -> SynthResult:
         if self._session is None or self._g2p is None or self._voice is None:
             raise RuntimeError("model not loaded")
         phonemes, _tokens = self._g2p(LEAD_IN + text)

@@ -42,15 +42,22 @@ GROUP_MAX_CHARS = 40
 _END = object()
 
 
-def is_short(sentence: object) -> bool:
-    return isinstance(sentence, str) and len(sentence) < GROUP_MAX_CHARS
+GEMINI_GROUP_SENTENCES = 3
 
 
-def take_group(first: str, queue: SentenceQueue) -> str:
-    """Joins sentences that are already queued behind ``first`` (at most two, each under
-    GROUP_MAX_CHARS). Never waits for new text, so the first audio is not delayed."""
+def take_group(
+    first: str,
+    queue: SentenceQueue,
+    max_sentences: int = GROUP_MAX_SENTENCES,
+    max_chars: int = GROUP_MAX_CHARS,
+) -> str:
+    """Joins sentences already queued behind ``first``, up to max_sentences and max_chars in total.
+    Never waits for new text, so the first audio of a turn is not delayed."""
     group = [first]
-    while len(group) < GROUP_MAX_SENTENCES and is_short(group[-1]) and is_short(queue.peek()):
+    while len(group) < max_sentences:
+        nxt = queue.peek()
+        if not isinstance(nxt, str) or len(" ".join([*group, nxt])) > max_chars:
+            break
         group.append(queue.pop())
     return " ".join(group)
 
@@ -91,6 +98,11 @@ class TurnOrchestrator:
         self._engines = engines
         self._quota = quota
         self._http = http
+
+    def _group_limits(self) -> tuple[int, int]:
+        if self._config.tts_engine == "gemini":
+            return GEMINI_GROUP_SENTENCES, self._config.gemini_group_chars
+        return GROUP_MAX_SENTENCES, GROUP_MAX_CHARS
 
     async def run(
         self,
@@ -150,7 +162,7 @@ class TurnOrchestrator:
 
                 lang = "en"
                 text = normalize_text(segment.text, lang)
-                if not text:
+                if not any(ch.isalnum() for ch in text):
                     continue
 
                 if pending_pause_ms:
@@ -165,7 +177,7 @@ class TurnOrchestrator:
 
                 try:
                     result = await asyncio.wait_for(
-                        engine.synthesize(text, style_speed(segment.style, self._config.style_prosody)),
+                        engine.synthesize(text, style_speed(segment.style, self._config.style_prosody), segment.style),
                         timeout=self._config.synthesis_timeout_seconds,
                     )
                 except ModelUnavailable:
@@ -217,7 +229,7 @@ class TurnOrchestrator:
                 if sentence is _END:
                     return
                 if self._config.group_short_sentences and not first_in_turn:
-                    sentence = take_group(sentence, sentence_queue)
+                    sentence = take_group(sentence, sentence_queue, *self._group_limits())
                 first_in_turn = False
                 await handle_sentence(sentence)
 

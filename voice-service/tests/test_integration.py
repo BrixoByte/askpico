@@ -64,7 +64,7 @@ class FakeEngine:
     def status(self):
         return self._status
 
-    def synthesize(self, text, speed=None):
+    def synthesize(self, text, speed=None, style="normal"):
         self.calls.append(text)
         if self.fail:
             raise self.fail

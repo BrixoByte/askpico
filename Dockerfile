@@ -118,6 +118,7 @@ STT_SERVER_ENABLED=false \
     WARM_EXTEND_SECONDS=1200 \
     VOICE_DIAG_LOG=false \
     TASK_INTENT_ENABLED=false \
+    TTS_ENGINE=kokoro \
     WHISPER_MODEL_SIZE=small \
     WHISPER_CACHE_DIR=/srv/voice/models/whisper \
     WHISPER_THREADS=2
