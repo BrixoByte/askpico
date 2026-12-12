@@ -14,7 +14,7 @@ from app.tts.base import ModelStatus, SynthResult
 
 @pytest.mark.parametrize(
     "style,expected",
-    [("normal", None), ("whisper", 0.9), ("excited", 1.08), ("sad", 0.9), ("soft", 0.95), ("serious", 0.97)],
+    [("normal", 0.93), ("whisper", 0.9), ("excited", None), ("sad", 0.9), ("soft", 0.95), ("serious", 0.97)],
 )
 def test_each_style_maps_to_expected_speed(style, expected):
     assert style_speed(style) == expected

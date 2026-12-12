@@ -41,9 +41,9 @@ def _bool(name: str, default: bool) -> bool:
 # Voice-style prosody: the markup style of a text span becomes a Kokoro speed. One table, here.
 # Kokoro has no gain or pitch input, so whisper is expressed by speed only.
 STYLE_SPEEDS: dict[str, float] = {
-    "normal": 1.0,
+    "normal": 0.93,
     "whisper": 0.9,
-    "excited": 1.08,
+    "excited": 1.0,
     "sad": 0.9,
     "soft": 0.95,
     "serious": 0.97,
