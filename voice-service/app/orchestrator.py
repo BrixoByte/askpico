@@ -183,7 +183,7 @@ class TurnOrchestrator:
                 usage_ms += result.duration_ms
                 if stats.first_audio_ms is None:
                     stats.first_audio_ms = (time.monotonic() - started) * 1000
-                await send(ev.audio(seq.next(), lang, wire, result.duration_ms, result.sample_rate, self._config.audio_encoding))
+                await send(ev.audio(seq.next(), lang, wire, result.duration_ms, result.sample_rate, self._config.audio_encoding, segment.text.strip()))
 
             pending_pause_ms = pause_after(
                 sentence, self._config.sentence_pause_ms, self._config.question_pause_ms

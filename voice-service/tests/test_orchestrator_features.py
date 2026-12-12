@@ -162,3 +162,25 @@ def test_task_intent_off_keeps_every_turn_a_chat_turn():
     events = asyncio.run(run_turn(["Here it is. "], engine, payload_text="create a pdf of my notes", posted=posted))
     assert len(posted) == 1
     assert next(e for e in events if e["type"] == "intent")["label"] == "chat"
+
+
+def test_audio_event_carries_display_text_of_its_segment():
+    events = []
+
+    async def send(event):
+        events.append(event)
+
+    engine = RecordingEngine()
+    lazy = {"en": LazyEngine(engine, "en")}
+    asyncio.run(_run_with_send(send, lazy))
+    audio = [e for e in events if e["type"] == "audio"]
+    assert [a["text"] for a in audio] == ["Hello there.", "How are you?"]
+    assert all("[" not in a["text"] for a in audio)
+
+
+async def _run_with_send(send, lazy):
+    await lazy["en"].ensure_loaded()
+    client = client_for(["Hello there. ", "[excited]How are you?[/excited] "])
+    orch = TurnOrchestrator(config(), lazy, Quota(MemoryUsageStore(), 600, enabled=False), client)
+    await orch.run(send, {"endpoint": "OpenRouter", "text": "hi"}, "token", "user1")
+    await client.aclose()

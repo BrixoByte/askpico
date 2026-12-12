@@ -39,7 +39,9 @@ def text_delta(seq: int, delta: str) -> dict:
     return {"type": "text_delta", "seq": seq, "delta": delta}
 
 
-def audio(seq: int, lang: str, payload: bytes, duration_ms: int, sample_rate: int, encoding: str) -> dict:
+def audio(seq: int, lang: str, payload: bytes, duration_ms: int, sample_rate: int, encoding: str, text: str = "") -> dict:
+    """``text`` is the display text of this segment (tags removed, not normalized) so the phone
+    can reveal it while the audio plays. Additive field."""
     return {
         "type": "audio",
         "seq": seq,
@@ -48,6 +50,7 @@ def audio(seq: int, lang: str, payload: bytes, duration_ms: int, sample_rate: in
         "sampleRate": sample_rate,
         "encoding": encoding,
         "data": base64.b64encode(payload).decode("ascii"),
+        "text": text,
     }
 
 
