@@ -120,11 +120,12 @@ class VoiceConfig:
     warm_extend_seconds: float = field(default_factory=lambda: _float("WARM_EXTEND_SECONDS", 1200.0))
 
     # Expression layer (content answer -> spoken English). Off until reviewed.
-    expression_rewrite: bool = field(default_factory=lambda: _bool("EXPRESSION_REWRITE", False))
-    expression_timeout_ms: int = field(default_factory=lambda: _int("EXPRESSION_TIMEOUT_MS", 800))
-    expression_model: str = field(default_factory=lambda: os.environ.get("EXPRESSION_MODEL", ""))
-    expression_base_url: str = field(default_factory=lambda: os.environ.get("EXPRESSION_BASE_URL", ""))
-    expression_api_key: str = field(default_factory=lambda: os.environ.get("EXPRESSION_API_KEY", ""))
+    expression_rewrite: bool = field(default_factory=lambda: _bool("EXPRESSION_REWRITE", True))
+    expression_timeout_ms: int = field(default_factory=lambda: _int("EXPRESSION_TIMEOUT_MS", 2000))
+    expression_model: str = field(default_factory=lambda: os.environ.get("EXPRESSION_MODEL", "google/gemma-3-4b-it"))
+    expression_base_url: str = field(default_factory=lambda: os.environ.get("EXPRESSION_BASE_URL", "https://openrouter.ai/api/v1"))
+    # Same OpenRouter key the chat backend already uses; no new secret needed.
+    expression_api_key: str = field(default_factory=lambda: os.environ.get("EXPRESSION_API_KEY") or os.environ.get("OPENROUTER_KEY", ""))
     expression_prompt_path: str = field(
         default_factory=lambda: os.environ.get("EXPRESSION_PROMPT_PATH", "app/prompts/expression_rewrite.txt")
     )

@@ -140,7 +140,7 @@ def test_expression_flag_off_ignores_completer():
         raise AssertionError("expression model called while EXPRESSION_REWRITE is off")
 
     engine = RecordingEngine()
-    asyncio.run(run_turn(["Plain answer here. "], engine, expression=must_not_run))
+    asyncio.run(run_turn(["Plain answer here. "], engine, cfg=config(expression_rewrite=False), expression=must_not_run))
     assert engine.calls == ["Plain answer here."]
 
 

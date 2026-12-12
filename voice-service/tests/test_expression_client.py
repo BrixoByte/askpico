@@ -71,3 +71,18 @@ def test_provider_error_raises_so_rewrite_falls_back_to_raw():
             await client.aclose()
 
     assert asyncio.run(scenario()) == "raised"
+
+
+def test_expression_key_falls_back_to_openrouter_key(monkeypatch):
+    monkeypatch.delenv("EXPRESSION_API_KEY", raising=False)
+    monkeypatch.setenv("OPENROUTER_KEY", "or-key")
+    cfg = VoiceConfig()
+    assert cfg.expression_api_key == "or-key"
+    assert cfg.expression_base_url == "https://openrouter.ai/api/v1"
+    assert cfg.expression_timeout_ms == 2000
+
+
+def test_explicit_expression_key_wins_over_openrouter_key(monkeypatch):
+    monkeypatch.setenv("EXPRESSION_API_KEY", "own-key")
+    monkeypatch.setenv("OPENROUTER_KEY", "or-key")
+    assert VoiceConfig().expression_api_key == "own-key"
