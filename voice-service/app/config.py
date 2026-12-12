@@ -38,6 +38,32 @@ def _bool(name: str, default: bool) -> bool:
     return raw.strip().lower() in ("1", "true", "yes", "on")
 
 
+# Voice-style prosody: the markup style of a text span becomes a Kokoro speed. One table, here.
+# Kokoro has no gain or pitch input, so whisper is expressed by speed only.
+STYLE_SPEEDS: dict[str, float] = {
+    "normal": 1.0,
+    "whisper": 0.9,
+    "excited": 1.08,
+    "sad": 0.9,
+    "soft": 0.95,
+    "serious": 0.97,
+}
+SPEED_MIN = 0.85
+SPEED_MAX = 1.15
+
+
+def clamp_speed(value: float) -> float:
+    return max(SPEED_MIN, min(SPEED_MAX, value))
+
+
+def style_speed(style: str, enabled: bool = True) -> float | None:
+    """Kokoro speed for a markup style, or None to keep the engine default (no argument passed)."""
+    if not enabled or style not in STYLE_SPEEDS:
+        return None
+    speed = clamp_speed(STYLE_SPEEDS[style])
+    return None if speed == 1.0 else speed
+
+
 PREBUFFER_MIN_MS = 300
 PREBUFFER_MAX_MS = 500
 
@@ -110,8 +136,10 @@ class VoiceConfig:
     synthesis_timeout_seconds: float = field(
         default_factory=lambda: _float("SYNTHESIS_TIMEOUT_SECONDS", 15.0)
     )
-    sentence_pause_ms: int = field(default_factory=lambda: _int("SENTENCE_PAUSE_MS", 350))
-    question_pause_ms: int = field(default_factory=lambda: _int("QUESTION_PAUSE_MS", 400))
+    sentence_pause_ms: int = field(default_factory=lambda: _int("SENTENCE_PAUSE_MS", 300))
+    question_pause_ms: int = field(default_factory=lambda: _int("QUESTION_PAUSE_MS", 380))
+    pause_tag_max_ms: int = field(default_factory=lambda: _int("PAUSE_TAG_MAX_MS", 1000))
+    group_short_sentences: bool = field(default_factory=lambda: _bool("GROUP_SHORT_SENTENCES", True))
     max_turn_seconds: int = field(default_factory=lambda: _int("MAX_TURN_SECONDS", 120))
 
     # Playback prebuffer advertised to the phone in turn_start; clamped to 300-500 ms.
@@ -120,7 +148,7 @@ class VoiceConfig:
     warm_extend_seconds: float = field(default_factory=lambda: _float("WARM_EXTEND_SECONDS", 1200.0))
 
     # Expression layer (content answer -> spoken English). Off until reviewed.
-    expression_rewrite: bool = field(default_factory=lambda: _bool("EXPRESSION_REWRITE", True))
+    expression_rewrite: bool = field(default_factory=lambda: _bool("EXPRESSION_REWRITE", False))
     expression_timeout_ms: int = field(default_factory=lambda: _int("EXPRESSION_TIMEOUT_MS", 2000))
     expression_model: str = field(default_factory=lambda: os.environ.get("EXPRESSION_MODEL", "google/gemma-3-4b-it"))
     expression_base_url: str = field(default_factory=lambda: os.environ.get("EXPRESSION_BASE_URL", "https://openrouter.ai/api/v1"))
@@ -132,6 +160,7 @@ class VoiceConfig:
 
     # Per-turn diagnostics (timings and counts only). Off in production.
     voice_diag_log: bool = field(default_factory=lambda: _bool("VOICE_DIAG_LOG", False))
+    style_prosody: bool = field(default_factory=lambda: _bool("STYLE_PROSODY", True))
     # Task intent (confirm-then-act). Off: every turn is a chat turn, as before.
     task_intent_enabled: bool = field(default_factory=lambda: _bool("TASK_INTENT_ENABLED", False))
 

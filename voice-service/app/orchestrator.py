@@ -1,5 +1,5 @@
-"""Turn orchestrator: LLM stream -> [expression rewrite] -> sentencer -> safety filter ->
-markup -> normalize -> TTS -> encode -> events. One instance per websocket turn.
+"""Turn orchestrator: LLM stream -> sentencer -> safety filter -> synth worker (markup ->
+normalize -> TTS -> encode) -> events. One instance per websocket turn.
 
 Cancellation contract: dropping the asyncio task cancels the upstream LLM stream (httpx stream
 context closes) and any in-flight synthesis. Per-segment synthesis failure emits a
@@ -17,10 +17,10 @@ from dataclasses import dataclass
 
 import httpx
 
-from app.config import VoiceConfig
-from app.expression import ChunkBuffer, Completer, rewrite_chunk
+from app.config import VoiceConfig, style_speed
 from app.intent import CHAT, TASK, classify, is_affirmative
 from app.lifecycle import ModelUnavailable
+from app.llm_client import stream_chat
 from app.pipeline import events as ev
 from app.pipeline.markup import SegKind, parse_markup
 from app.pipeline.normalize import normalize_text
@@ -28,7 +28,7 @@ from app.pipeline.pauses import pause_after
 from app.pipeline.sentencer import Sentencer
 from app.quota import Quota
 from app.safety import screen
-from app.llm_client import stream_chat
+from app.sentence_queue import SentenceQueue
 from app.tts.base import TtsEngine
 from app.tts.encode import encode
 from app.turn_control import TurnControl
@@ -37,6 +37,22 @@ log = logging.getLogger("voice.turn")
 
 TASK_CONFIRM_LINE = "I can make that. Shall I start it?"
 TASK_CONFIRMED_NOTE = "The user has confirmed the task. Carry it out."
+GROUP_MAX_SENTENCES = 2
+GROUP_MAX_CHARS = 40
+_END = object()
+
+
+def is_short(sentence: object) -> bool:
+    return isinstance(sentence, str) and len(sentence) < GROUP_MAX_CHARS
+
+
+def take_group(first: str, queue: SentenceQueue) -> str:
+    """Joins sentences that are already queued behind ``first`` (at most two, each under
+    GROUP_MAX_CHARS). Never waits for new text, so the first audio is not delayed."""
+    group = [first]
+    while len(group) < GROUP_MAX_SENTENCES and is_short(group[-1]) and is_short(queue.peek()):
+        group.append(queue.pop())
+    return " ".join(group)
 
 
 def _extract_final_ids(final_json: str) -> tuple[str, str]:
@@ -60,7 +76,6 @@ class TurnStats:
     failures: int = 0
     sentences: int = 0
     filter_blocks: int = 0
-    expression_timeouts: int = 0
     first_audio_ms: float | None = None
 
 
@@ -71,13 +86,11 @@ class TurnOrchestrator:
         engines: dict[str, TtsEngine],
         quota: Quota,
         http: httpx.AsyncClient,
-        expression: Completer | None = None,
     ) -> None:
         self._config = config
         self._engines = engines
         self._quota = quota
         self._http = http
-        self._expression = expression if config.expression_rewrite else None
 
     async def run(
         self,
@@ -115,14 +128,13 @@ class TurnOrchestrator:
         await send(ev.intent(seq.next(), label))
 
         sentencer = Sentencer()
-        chunks = ChunkBuffer()
         pending_pause_ms = 0
         usage_ms = 0
         upstream_error = ""
-        sentence_queue: asyncio.Queue = asyncio.Queue()
+        sentence_queue = SentenceQueue()
 
         async def handle_sentence(sentence: str) -> bool:
-            """Process one complete sentence. Returns False if the turn must end."""
+            """Process one complete sentence (or one short group). Returns False if the turn must end."""
             nonlocal pending_pause_ms, usage_ms
 
             def log_unknown(tag: str) -> None:
@@ -133,7 +145,7 @@ class TurnOrchestrator:
                     await send(ev.clip(seq.next(), segment.clip))
                     continue
                 if segment.kind == SegKind.PAUSE:
-                    await send(ev.silence(seq.next(), segment.pause_ms))
+                    await send(ev.silence(seq.next(), min(segment.pause_ms, self._config.pause_tag_max_ms)))
                     continue
 
                 lang = "en"
@@ -153,7 +165,7 @@ class TurnOrchestrator:
 
                 try:
                     result = await asyncio.wait_for(
-                        engine.synthesize(text),
+                        engine.synthesize(text, style_speed(segment.style, self._config.style_prosody)),
                         timeout=self._config.synthesis_timeout_seconds,
                     )
                 except ModelUnavailable:
@@ -196,31 +208,17 @@ class TurnOrchestrator:
                 stats.filter_blocks += 1
                 log.info("safety_block", extra={"request_id": turn_id})
             stats.sentences += 1
-            sentence_queue.put_nowait(verdict.text)
-
-        async def enqueue_rewritten(chunk: str) -> None:
-            if self._expression is None:
-                for sentence in _split(chunk):
-                    enqueue(sentence)
-                return
-            result = await rewrite_chunk(chunk, self._expression, _expression_prompt(self._config), self._config.expression_timeout_ms)
-            if result.status == "timeout":
-                stats.expression_timeouts += 1
-                log.info("expression_timeout", extra={"request_id": turn_id})
-            for sentence in _split(result.text):
-                enqueue(sentence)
-
-        def _split(text: str) -> list[str]:
-            splitter = Sentencer()
-            out = splitter.feed(text)
-            tail = splitter.flush()
-            return out + tail
+            sentence_queue.put(verdict.text)
 
         async def synth_worker() -> None:
+            first_in_turn = True
             while True:
                 sentence = await sentence_queue.get()
-                if sentence is None:
+                if sentence is _END:
                     return
+                if self._config.group_short_sentences and not first_in_turn:
+                    sentence = take_group(sentence, sentence_queue)
+                first_in_turn = False
                 await handle_sentence(sentence)
 
         async def produce() -> None:
@@ -231,12 +229,7 @@ class TurnOrchestrator:
                 if kind == "delta":
                     await send(ev.text_delta(seq.next(), value))
                     for sentence in sentencer.feed(value):
-                        if self._expression is None:
-                            enqueue(sentence)
-                            continue
-                        ready = chunks.add(sentence)
-                        if ready is not None:
-                            await enqueue_rewritten(ready)
+                        enqueue(sentence)
                 elif kind == "final":
                     conv_id, msg_id = _extract_final_ids(value)
                     if conv_id:
@@ -251,21 +244,13 @@ class TurnOrchestrator:
         async def finish() -> None:
             await producer
             for sentence in sentencer.flush():
-                if self._expression is None:
-                    enqueue(sentence)
-                else:
-                    ready = chunks.add(sentence)
-                    if ready is not None:
-                        await enqueue_rewritten(ready)
-            rest = chunks.flush()
-            if rest is not None:
-                await enqueue_rewritten(rest)
-            sentence_queue.put_nowait(None)
+                enqueue(sentence)
+            sentence_queue.put(_END)
             await worker
 
         if label == TASK:
             # Task intent: no LLM call. Speak one confirmation line; the phone asks again on yes.
-            sentence_queue.put_nowait(TASK_CONFIRM_LINE)
+            sentence_queue.put(TASK_CONFIRM_LINE)
             producer = asyncio.create_task(asyncio.sleep(0))
         else:
             producer = asyncio.create_task(produce())
@@ -311,23 +296,8 @@ def _log_turn(request_log: dict, label: str, stats: TurnStats, reason: str, usag
             "segments": stats.segments,
             "failures": stats.failures,
             "filter_blocks": stats.filter_blocks,
-            "expression_timeouts": stats.expression_timeouts,
             "audio_ms": usage_ms,
             "first_audio_ms": round(stats.first_audio_ms or 0, 1),
             "reason": reason,
         },
     )
-
-
-_PROMPT_CACHE: dict[str, str] = {}
-
-
-def _expression_prompt(config: VoiceConfig) -> str:
-    path = config.expression_prompt_path
-    if path not in _PROMPT_CACHE:
-        from pathlib import Path
-
-        root = Path(__file__).resolve().parents[1]
-        candidate = Path(path) if Path(path).is_absolute() else root / path
-        _PROMPT_CACHE[path] = candidate.read_text(encoding="utf-8")
-    return _PROMPT_CACHE[path]

@@ -73,11 +73,14 @@ class LazyEngine:
                 },
             )
 
-    async def synthesize(self, text: str):
+    async def synthesize(self, text: str, speed: float | None = None):
         await self.ensure_loaded()
         if self._engine.status() != ModelStatus.AVAILABLE:
             raise ModelUnavailable(self.lang)
-        result = await asyncio.to_thread(self._engine.synthesize, text)
+        if speed is None:
+            result = await asyncio.to_thread(self._engine.synthesize, text)
+        else:
+            result = await asyncio.to_thread(self._engine.synthesize, text, speed)
         self._last_used = time.monotonic()
         return result
 

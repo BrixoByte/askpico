@@ -32,7 +32,7 @@ class RecordingEngine:
     def status(self):
         return ModelStatus.AVAILABLE
 
-    def synthesize(self, text):
+    def synthesize(self, text, speed=None):
         self.calls.append(text)
         return SynthResult(pcm16=b"\x00\x01" * 2400, sample_rate=24000, duration_ms=100)
 
@@ -66,7 +66,7 @@ def config(**overrides):
     return cfg
 
 
-async def run_turn(deltas, engine, payload_text="ask", cfg=None, expression=None, posted=None):
+async def run_turn(deltas, engine, payload_text="ask", cfg=None, posted=None):
     events = []
 
     async def send(event):
@@ -75,7 +75,7 @@ async def run_turn(deltas, engine, payload_text="ask", cfg=None, expression=None
     lazy = {"en": LazyEngine(engine, "en")}
     await lazy["en"].ensure_loaded()
     client = client_for(deltas, posted)
-    orch = TurnOrchestrator(cfg or config(), lazy, Quota(MemoryUsageStore(), 600, enabled=False), client, expression)
+    orch = TurnOrchestrator(cfg or config(), lazy, Quota(MemoryUsageStore(), 600, enabled=False), client)
     await orch.run(send, {"endpoint": "OpenRouter", "text": payload_text}, "token", "user1")
     await client.aclose()
     return events
@@ -107,41 +107,6 @@ def test_task_intent_speaks_confirmation_without_calling_llm():
     intent = next(e for e in events if e["type"] == "intent")
     assert intent["label"] == "task"
     assert events[-1]["type"] == "turn_end" and events[-1]["reason"] == "complete"
-
-
-def test_expression_rewrite_removes_markdown_before_synthesis():
-    async def model(prompt):
-        return "**Sure.** - Islamabad is the capital."
-
-    engine = RecordingEngine()
-    cfg = config(expression_rewrite=True)
-    asyncio.run(run_turn(["Sure. Islamabad is the capital. "], engine, cfg=cfg, expression=model))
-    assert engine.calls
-    assert all("*" not in c and "- " not in c for c in engine.calls)
-    assert any("Islamabad" in c for c in engine.calls)
-
-
-def test_expression_timeout_passes_raw_chunk_through(caplog):
-    caplog.set_level(logging.INFO, logger="voice.turn")
-
-    async def slow(prompt):
-        await asyncio.sleep(2.0)
-        return "late"
-
-    engine = RecordingEngine()
-    cfg = config(expression_rewrite=True, expression_timeout_ms=50)
-    asyncio.run(run_turn(["The capital is Islamabad. ", "It is in the north. "], engine, cfg=cfg, expression=slow))
-    assert "The capital is Islamabad." in engine.calls
-    assert any(r.getMessage() == "expression_timeout" for r in caplog.records)
-
-
-def test_expression_flag_off_ignores_completer():
-    async def must_not_run(prompt):
-        raise AssertionError("expression model called while EXPRESSION_REWRITE is off")
-
-    engine = RecordingEngine()
-    asyncio.run(run_turn(["Plain answer here. "], engine, cfg=config(expression_rewrite=False), expression=must_not_run))
-    assert engine.calls == ["Plain answer here."]
 
 
 def test_logs_never_contain_transcript_or_answer_text(caplog):
@@ -184,3 +149,78 @@ async def _run_with_send(send, lazy):
     orch = TurnOrchestrator(config(), lazy, Quota(MemoryUsageStore(), 600, enabled=False), client)
     await orch.run(send, {"endpoint": "OpenRouter", "text": "hi"}, "token", "user1")
     await client.aclose()
+
+
+def test_no_remote_expression_call_during_a_turn():
+    urls = []
+
+    def handler(request):
+        urls.append(request.url.path)
+        if request.method == "POST":
+            return httpx.Response(200, json={"streamId": "s1", "generationCreatedAt": 1, "status": "started"})
+        return httpx.Response(200, content=sse_body(["Plain answer here. "]), headers={"content-type": "text/event-stream"})
+
+    async def scenario():
+        events = []
+
+        async def send(event):
+            events.append(event)
+
+        engine = RecordingEngine()
+        lazy = {"en": LazyEngine(engine, "en")}
+        await lazy["en"].ensure_loaded()
+        client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        await TurnOrchestrator(config(), lazy, Quota(MemoryUsageStore(), 600, enabled=False), client).run(
+            send, {"endpoint": "OpenRouter", "text": "hi"}, "token", "user1"
+        )
+        await client.aclose()
+        return engine.calls
+
+    assert asyncio.run(scenario()) == ["Plain answer here."]
+    assert len(urls) == 2  # chat start + chat stream only
+
+
+def test_pause_tag_is_capped_at_one_second():
+    engine = RecordingEngine()
+    events = asyncio.run(run_turn(["First part. [pause:5000] Second part. "], engine))
+    silences = [e["durationMs"] for e in events if e["type"] == "silence"]
+    assert silences and max(silences) == 1000
+
+
+def test_pause_depends_on_sentence_ending():
+    from app.pipeline.pauses import pause_after
+
+    assert pause_after("Done.", 300, 380) == 300
+    assert pause_after("Really?", 300, 380) == 380
+    assert pause_after("Wow!", 300, 380) == 300
+
+
+def test_short_sentences_group_but_first_sentence_goes_alone():
+    engine = RecordingEngine()
+    asyncio.run(run_turn(["It is big. ", "Yes it is. ", "Okay. ", "Fine. "], engine))
+    assert engine.calls[0] == "It is big."
+    assert all(len(c) < 200 for c in engine.calls)
+    assert len(engine.calls) < 4
+
+
+def test_grouping_never_exceeds_two_members_or_forty_characters():
+    from app.orchestrator import take_group
+    from app.sentence_queue import SentenceQueue
+
+    q = SentenceQueue()
+    for s in ["Short one.", "Short two.", "Short three.", "A much longer sentence that is definitely over forty characters."]:
+        q.put(s)
+    group = take_group(q.pop(), q)
+    assert group == "Short one. Short two."
+    assert q.peek() == "Short three."
+
+
+def test_long_sentence_is_never_grouped():
+    from app.orchestrator import take_group
+    from app.sentence_queue import SentenceQueue
+
+    q = SentenceQueue()
+    q.put("Tiny one.")
+    q.put("This second sentence is long enough that it should never be merged into a group.")
+    assert take_group("Tiny start.", q) == "Tiny start. Tiny one."
+    assert q.peek().startswith("This second sentence")

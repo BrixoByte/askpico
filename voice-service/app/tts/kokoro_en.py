@@ -107,7 +107,7 @@ class KokoroEnglishEngine:
         self._g2p = None
         self._status = ModelStatus.MISSING
 
-    def synthesize(self, text: str) -> SynthResult:
+    def synthesize(self, text: str, speed: float | None = None) -> SynthResult:
         if self._session is None or self._g2p is None or self._voice is None:
             raise RuntimeError("model not loaded")
         phonemes, _tokens = self._g2p(LEAD_IN + text)
@@ -118,11 +118,12 @@ class KokoroEnglishEngine:
             raise ValueError("segment too long for style table")
         tokens = np.array([ids], dtype=np.int64)
         style = self._voice[len(ids)].astype(np.float32)
-        speed = np.array([self._speed], dtype=np.float32)
+        speed_value = self._speed if speed is None else speed
+        speed_input = np.array([speed_value], dtype=np.float32)
         with self._lock:
             audio = self._session.run(
                 ["audio"],
-                {"tokens": tokens, "style": style, "speed": speed},
+                {"tokens": tokens, "style": style, "speed": speed_input},
             )[0]
         pcm = np.clip(trim_lead_in(audio), -1.0, 1.0)
         pcm16 = (pcm * 32767.0).astype("<i2").tobytes()

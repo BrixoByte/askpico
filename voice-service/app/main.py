@@ -31,7 +31,6 @@ from app.ratelimit import RateLimiter
 from app.lifecycle import LazyEngine
 from app.tts.base import ModelStatus
 from app.tts.kokoro_en import KokoroEnglishEngine
-from app.expression_client import build_expression_completer
 from app.stt.policy import build_stt_engine, stt_language
 from app.stt.whisper_stt import WhisperStt
 
@@ -88,7 +87,6 @@ quota = Quota(quota_store, config.quota_audio_seconds_per_day, enabled=config.qu
 limiter = RateLimiter(config.rate_limit_turns_per_minute)
 active_turns = 0
 http_client: httpx.AsyncClient | None = None
-expression_completer = None
 
 
 def build_engines() -> dict:
@@ -105,9 +103,8 @@ def build_engines() -> dict:
 
 @app.on_event("startup")
 async def startup() -> None:
-    global engines, http_client, stt_engine, expression_completer
+    global engines, http_client, stt_engine
     http_client = httpx.AsyncClient()
-    expression_completer = build_expression_completer(config, http_client)
     stt_engine = build_stt_engine(config)
     raw = await asyncio.to_thread(build_engines)
     engines = {lang: LazyEngine(eng, lang) for lang, eng in raw.items()}
@@ -415,7 +412,7 @@ async def voice_ws(ws: WebSocket) -> None:
     for eng in engines.values():
         eng.touch(config.warm_extend_seconds)
     control = TurnControl()
-    orchestrator = TurnOrchestrator(config, engines, quota, http_client, expression_completer)
+    orchestrator = TurnOrchestrator(config, engines, quota, http_client)
     turn = asyncio.create_task(orchestrator.run(send, payload, token, auth.user_id, control, task_pending=bool(request.get("pendingTask"))))
     watcher = asyncio.create_task(_watch_turn(ws, control, turn))
 
