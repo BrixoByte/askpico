@@ -21,6 +21,17 @@ from app.tts.base import ModelStatus, SynthResult, duration_ms_of
 
 SAMPLE_RATE = 24000
 MAX_STYLE_INDEX = 509  # voices arrays are [510, 1, 256], indexed by token count
+# fp16 Kokoro garbles the first word when synthesis starts on the very first frame ("How" -> lost).
+# A lead-in fixes the onset; its silence is trimmed so the reply does not start late.
+LEAD_IN = "... "
+LEAD_PAD_SAMPLES = SAMPLE_RATE * 60 // 1000
+VOICED_THRESHOLD = 0.01
+
+
+def trim_lead_in(audio: np.ndarray) -> np.ndarray:
+    flat = np.ravel(audio)
+    voiced = np.flatnonzero(np.abs(flat) > VOICED_THRESHOLD)
+    return flat[max(0, voiced[0] - LEAD_PAD_SAMPLES):] if voiced.size else flat
 
 
 class KokoroEnglishEngine:
@@ -88,13 +99,18 @@ class KokoroEnglishEngine:
         return [self._vocab[ch] for ch in phonemes if ch in self._vocab]
 
     def unload(self) -> None:
+        # Drop every heavy reference, not just the ONNX session: the misaki/spacy
+        # G2P pipeline and the voice style tensor are the larger half of this
+        # engine's RSS, and keeping them alive made idle unload cosmetic.
         self._session = None
+        self._voice = None
+        self._g2p = None
         self._status = ModelStatus.MISSING
 
     def synthesize(self, text: str) -> SynthResult:
         if self._session is None or self._g2p is None or self._voice is None:
             raise RuntimeError("model not loaded")
-        phonemes, _tokens = self._g2p(text)
+        phonemes, _tokens = self._g2p(LEAD_IN + text)
         ids = self._tokenize(phonemes)
         if not ids:
             raise ValueError("no speakable phonemes")
@@ -108,7 +124,7 @@ class KokoroEnglishEngine:
                 ["audio"],
                 {"tokens": tokens, "style": style, "speed": speed},
             )[0]
-        pcm = np.clip(audio, -1.0, 1.0)
+        pcm = np.clip(trim_lead_in(audio), -1.0, 1.0)
         pcm16 = (pcm * 32767.0).astype("<i2").tobytes()
         return SynthResult(
             pcm16=pcm16,
