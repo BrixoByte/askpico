@@ -11,6 +11,7 @@ durations, RTF-ish timings and error codes only.
 from __future__ import annotations
 
 import asyncio
+import gc
 import json
 import logging
 import re
@@ -23,12 +24,14 @@ from fastapi.responses import JSONResponse
 from app.auth import verify_hs256_jwt
 from app.config import load_config
 from app.orchestrator import TurnOrchestrator
+from app.turn_control import TurnControl
 from app.pipeline import events as ev
 from app.quota import MemoryUsageStore, Quota
 from app.ratelimit import RateLimiter
 from app.lifecycle import LazyEngine
 from app.tts.base import ModelStatus
 from app.tts.kokoro_en import KokoroEnglishEngine
+from app.stt.policy import build_stt_engine, stt_language
 from app.stt.whisper_stt import WhisperStt
 
 # Mirrors GenerationClient.timeQuestion on the phone: the phone clock is only injected
@@ -102,8 +105,7 @@ def build_engines() -> dict:
 async def startup() -> None:
     global engines, http_client, stt_engine
     http_client = httpx.AsyncClient()
-    if config.stt_enabled:
-        stt_engine = WhisperStt(config.whisper_model_size, config.whisper_cache_dir, config.whisper_threads, config.whisper_beam)
+    stt_engine = build_stt_engine(config)
     raw = await asyncio.to_thread(build_engines)
     engines = {lang: LazyEngine(eng, lang) for lang, eng in raw.items()}
     if config.lazy_models:
@@ -142,6 +144,9 @@ async def _idle_reaper() -> None:
                     "stt_idle_unload_failed",
                     extra={"request_id": "-", "lang": "-"},
                 )
+        # Break reference cycles so dropped engines actually reach refcount zero;
+        # without this, cyclic garbage can keep model memory alive indefinitely.
+        gc.collect()
 
 
 @app.on_event("shutdown")
@@ -158,7 +163,7 @@ async def health() -> JSONResponse:
             "model_status": {lang: (eng.status().value if eng.loaded else "unloaded") for lang, eng in engines.items()},
             "encoding": config.audio_encoding,
             "auth_disabled": config.auth_disabled,
-            "stt": {"enabled": config.stt_enabled, "loaded": bool(stt_engine and stt_engine.loaded), "model": config.whisper_model_size},
+            "stt": {"enabled": config.stt_server_enabled, "loaded": bool(stt_engine and stt_engine.loaded), "model": config.whisper_model_size},
         }
     )
 
@@ -173,6 +178,7 @@ async def warm(request_body: dict | None = None) -> JSONResponse:
         if not auth.ok:
             return JSONResponse({"ok": False, "code": auth.error}, status_code=401)
     for eng in engines.values():
+        eng.touch(config.warm_extend_seconds)
         asyncio.create_task(eng.ensure_loaded())
     return JSONResponse({"ok": True})
 
@@ -183,8 +189,7 @@ async def _stt_session(ws: WebSocket, send, seq: ev.Sequencer, stt_cfg: dict) ->
     user holds the mic; partial transcripts stream back; on ``stt_end`` the final
     decode runs and the transcript is returned for direct injection into the LLM
     turn (no client round-trip). Returns None when no turn should follow."""
-    lang_raw = str(stt_cfg.get("lang", "") or "")[:8]
-    lang = lang_raw if lang_raw in ("ur", "en") else None
+    lang = stt_language(stt_cfg.get("lang"))
     sample_rate = 16000  # fixed contract: the app captures 16 kHz mono pcm16
     max_bytes = 2 * sample_rate * config.stt_max_seconds
     buf = bytearray()
@@ -285,6 +290,37 @@ async def _stt_session(ws: WebSocket, send, seq: ev.Sequencer, stt_cfg: dict) ->
     return text
 
 
+async def _watch_turn(ws: WebSocket, control: TurnControl, turn: asyncio.Task) -> None:
+    """Reads client frames while a turn runs. barge_in stops playback-side work with
+    turn_end "interrupted"; any disconnect cancels the turn (spec item 9)."""
+    while True:
+        try:
+            msg = await ws.receive()
+        except Exception:
+            break
+        if msg.get("type") == "websocket.disconnect":
+            break
+        text = msg.get("text")
+        if not text:
+            continue
+        try:
+            frame = json.loads(text)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(frame, dict):
+            continue
+        if frame.get("type") == "barge_in":
+            played = frame.get("playedMs")
+            control.barge_in(
+                str(frame.get("turnId", "")),
+                int(played) if isinstance(played, (int, float)) and not isinstance(played, bool) else None,
+            )
+        elif frame.get("type") == "stt_partial" and isinstance(frame.get("text"), str):
+            control.partial = frame["text"][:500]
+    control.disconnected = True
+    turn.cancel()
+
+
 @app.websocket("/v1/voice")
 async def voice_ws(ws: WebSocket) -> None:
     await ws.accept()
@@ -373,37 +409,28 @@ async def voice_ws(ws: WebSocket) -> None:
             prefix = prefix.replace(PROMPT_ANCHOR, PROMPT_ANCHOR + clock, 1)
             payload["promptPrefix"] = prefix
 
+    for eng in engines.values():
+        eng.touch(config.warm_extend_seconds)
+    control = TurnControl()
     orchestrator = TurnOrchestrator(config, engines, quota, http_client)
-    turn = asyncio.create_task(orchestrator.run(send, payload, token, auth.user_id))
+    turn = asyncio.create_task(orchestrator.run(send, payload, token, auth.user_id, control, task_pending=bool(request.get("pendingTask"))))
+    watcher = asyncio.create_task(_watch_turn(ws, control, turn))
 
-    disconnect = asyncio.create_task(ws.receive_text())
-    done, pending = await asyncio.wait({turn, disconnect}, return_when=asyncio.FIRST_COMPLETED)
-    active_turns -= 1
-
-    if disconnect in done:
-        # Client disconnected or sent a cancel: stop the LLM stream and any
-        # pending synthesis immediately (spec item 9).
-        turn.cancel()
+    try:
+        await turn
+    except asyncio.CancelledError:
+        pass
+    except Exception:
+        logging.getLogger("voice").exception(
+            "turn_crashed", extra={"request_id": "-", "lang": "-"}
+        )
         try:
-            await turn
-        except asyncio.CancelledError:
-            pass
-    else:
-        disconnect.cancel()
-        try:
-            await disconnect
-        except asyncio.CancelledError:
-            pass
-        try:
-            await turn
+            await send(ev.error(seq.next(), "INTERNAL"))
         except Exception:
-            logging.getLogger("voice").exception(
-                "turn_crashed", extra={"request_id": "-", "lang": "-"}
-            )
-            try:
-                await send(ev.error(seq.next(), "INTERNAL"))
-            except Exception:
-                pass
+            pass
+    finally:
+        active_turns -= 1
+        watcher.cancel()
 
     try:
         await ws.close()

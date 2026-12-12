@@ -1,7 +1,7 @@
 # Pico voice TTS service
 
-Server-side voice pipeline for Pico: LLM text in, Urdu + English speech out,
-streamed to the Android app. Runs as its own Railway service, separate from
+Server-side voice pipeline for Pico: LLM text in, English speech out,
+streamed to the Android app. Runs in the monolith container (see Dockerfile), separate from
 the chat backend. CPU only.
 
 **Status: staging/test only. Never deploy to production.** Branch:
@@ -15,22 +15,17 @@ the chat backend. CPU only.
 2. **Sentencer** (`app/pipeline/sentencer.py`) — emits complete sentences as
    they arrive; long sentences split at natural pauses.
 3. **Markup parse** (`app/pipeline/markup.py`) — TEXT/TAG split. Fixed tag
-   set: paired `whisper excited sad soft serious`; point `breath sigh laugh`
-   plus Urdu aliases `sans saans→breath, hansi→laugh`; `[pause:N]`. Unknown or
-   malformed tags are stripped and logged by name only.
+   set: paired `whisper excited sad soft serious`; point `breath sigh laugh`;
+   `[pause:N]`. Unknown or malformed tags are stripped and logged by name only.
 4. **Normalize** (`app/pipeline/normalize.py`) — TEXT segments only: markdown,
    emoji, links, numbers, currency, dates, times, symbols, acronyms.
-   Language-specific (Urdu numbers expand to Arabic-script words).
-5. **Language router** (`app/pipeline/langroute.py`) — pure: any Arabic-script
-   character → URDU, else ENGLISH. No Roman Urdu handling anywhere.
+   English only. Numbers, currency, percent, common abbreviations (e.g. -> for example).
+5. **Language** — English only. Urdu is removed; any `lang` in the request resolves to `en`.
 6. **TTS per segment** on CPU — models load once at startup and stay warm:
    - English: **Kokoro-82M fp16** (Apache-2.0) + misaki G2P (Apache-2.0,
      espeak fallback disabled)
-   - Urdu: **MMS-TTS urd-script_arabic** (CC-BY-NC-4.0) — **TEMPORARY** until
-     the owner's trained Pico voice exists. Flagged in config, health, and
-     every Urdu log line.
-7. **Encode** — Ogg/Opus 24 kbps (chosen: compact, Android-native decode;
-   16-bit PCM fallback via `AUDIO_ENCODING=pcm16`).
+7. **Encode** — 16-bit PCM by default (`AUDIO_ENCODING=pcm16`, deployed). Ogg/Opus 24 kbps
+   is available with `AUDIO_ENCODING=ogg-opus`.
 8. **Clip events** — hansi/sans/sigh emit a naming event only; the app plays
    its local clips. No clip audio crosses the network.
 9. **Cancel** — client disconnect cancels the upstream LLM stream and any
@@ -53,14 +48,19 @@ Server streams JSON text frames, each with a monotonic `seq`:
 
 | type | fields | meaning |
 |---|---|---|
-| `turn_start` | turnId, encoding | turn opened |
+| `turn_start` | turnId, encoding, prebufferMs | turn opened (prebufferMs: phone playback prebuffer, 300-500) |
+| `intent` | label (`chat`, `task`, `task_confirmed`) | additive: turn intent, never transcript text |
 | `text_delta` | delta | relayed LLM text for the transcript |
-| `audio` | lang, durationMs, encoding, data(base64 ogg-opus) | play me |
+| `audio` | lang, durationMs, sampleRate, encoding, data (base64 pcm16 or ogg-opus) | play me |
 | `silence` | durationMs | pause this long |
 | `clip` | name | play the app's local clip (breath/laugh/sigh) |
 | `segment_failure` | code, text, lang | show text, keep going |
 | `turn_end` | reason, usageAudioMs | turn over |
 | `error` | code | fatal: auth/quota/rate-limit/bad-request |
+
+Phone to server, during a turn (additive): `{"type":"barge_in","turnId":...,"playedMs":...}` stops the reply;
+the server answers `turn_end` with reason `interrupted` and `usageAudioMs` = audio actually played.
+`{"type":"stt_partial","text":...}` is accepted but not used for generation (measure first).
 
 ## Auth, quota, limits
 
@@ -79,8 +79,10 @@ Server streams JSON text frames, each with a monotonic `seq`:
 ## Config
 
 Everything is env-driven; no secrets in the repo. See `app/config.py` for the
-full list. Model paths, thread counts, encoding, quota, and the
-`URDU_MODEL_TEMPORARY` flag are all config values.
+full list. Relevant flags: `STT_SERVER_ENABLED` (default false; server STT is dead
+for the English device path), `PLAYBACK_PREBUFFER_MS` (default 400, clamped 300-500),
+`WARM_EXTEND_SECONDS` (default 1200), `EXPRESSION_REWRITE` (default false),
+`EXPRESSION_TIMEOUT_MS` (default 800), `VOICE_DIAG_LOG` (default false).
 
 ## Run locally
 
@@ -100,7 +102,7 @@ curl localhost:8080/health
   synthesis timeout, upstream error, client cancel).
 - `python -m app.bench.benchmark --clips` — RTF/load/RAM per model on the
   fixed 10-sentence sets; also writes the listening-test clips.
-- `LISTENING-TEST.md` — blind Urdu naturalness test for 5 native speakers.
+- `LISTENING-TEST.md` — historical Urdu listening test (Urdu is removed; kept for reference only).
   Gate: mean >= 3.5 and no clip rated 1 by more than one listener.
 
 ## Known limitations / open blockers
@@ -108,10 +110,16 @@ curl localhost:8080/health
 - **espeak-ng legal review** — this pipeline never installs or invokes
   espeak-ng (GPL-3.0). If a future model needs it, deployment to any
   user-serving environment is blocked until the owner closes the review.
-- **Urdu model license** — MMS-TTS is CC-BY-NC-4.0 (non-commercial). Testing
-  only; production requires the owner's trained Pico voice.
 - **torch excluded** — misaki is installed as base + spacy + num2words only;
   the `[en]` extra's torch dependency (~2.5 GB) is unused with `trf=False`
   and verified unnecessary by synthesis without torch installed.
 - English model fp16 measured RTF 0.26 on a 4-thread dev box; Railway 1-vCPU
   numbers come from the staging benchmark before any traffic decision.
+
+## Owner decision — model unload policy (2026-12-10)
+
+Unload is **idle-based only, never time-of-day based**. Models unload after
+`IDLE_UNLOAD_SECONDS` without requests and reload on demand — this is the
+intended design and must not change to a night/schedule-based policy, because
+users can arrive at any hour (including night) and the models must reload for
+them automatically. Do not add cron-based or clock-based unloading.

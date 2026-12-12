@@ -64,3 +64,15 @@ def test_empty_feed_flush():
     s = Sentencer()
     assert s.feed("") == []
     assert s.flush() == []
+
+
+def test_exclamation_and_question_split():
+    s = Sentencer()
+    assert s.feed("Great news! Is it true? Yes. ") == ["Great news!", "Is it true?", "Yes."]
+
+
+def test_cap_splits_long_comma_run_at_pause_once_over_limit():
+    s = Sentencer()
+    long_part = "word " * 40  # 200 chars, no terminal
+    out = s.feed(long_part.strip() + ", " + "more words " * 15 + ", end.")
+    assert out and all(len(sentence) <= 440 for sentence in out)

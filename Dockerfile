@@ -112,5 +112,12 @@ ENV HOST=0.0.0.0 \
     MAX_CONCURRENT_TURNS=12 \
     MODEL_THREADS=3 \
     AUDIO_ENCODING=pcm16 \
-STT_ENABLED=true     WHISPER_MODEL_SIZE=small     WHISPER_CACHE_DIR=/srv/voice/models/whisper     WHISPER_THREADS=2
+STT_SERVER_ENABLED=false \
+    EXPRESSION_REWRITE=false \
+    PLAYBACK_PREBUFFER_MS=400 \
+    WARM_EXTEND_SECONDS=1200 \
+    VOICE_DIAG_LOG=false \
+    WHISPER_MODEL_SIZE=small \
+    WHISPER_CACHE_DIR=/srv/voice/models/whisper \
+    WHISPER_THREADS=2
 CMD ["npm", "run", "backend"]

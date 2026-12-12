@@ -29,6 +29,13 @@ class LazyEngine:
         self._lock = asyncio.Lock()
         self._loaded = False
         self._last_used = 0.0
+        self._keep_until = 0.0
+
+    def touch(self, extend_seconds: float = 0.0) -> None:
+        """Marks use now. A warm ping or turn can also pin the model for extend_seconds."""
+        now = time.monotonic()
+        self._last_used = now
+        self._keep_until = max(self._keep_until, now + extend_seconds)
 
     def status(self) -> ModelStatus:
         if not self._loaded:
@@ -74,11 +81,15 @@ class LazyEngine:
         self._last_used = time.monotonic()
         return result
 
+    def _idle_for(self, idle_seconds: float) -> bool:
+        now = time.monotonic()
+        return now - self._last_used < idle_seconds or now < self._keep_until
+
     async def unload_if_idle(self, idle_seconds: float) -> bool:
-        if not self._loaded or time.monotonic() - self._last_used < idle_seconds:
+        if not self._loaded or self._idle_for(idle_seconds):
             return False
         async with self._lock:
-            if not self._loaded or time.monotonic() - self._last_used < idle_seconds:
+            if not self._loaded or self._idle_for(idle_seconds):
                 return False
             unload = getattr(self._engine, "unload", None)
             if unload is None:

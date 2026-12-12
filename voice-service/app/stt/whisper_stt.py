@@ -80,7 +80,7 @@ class WhisperStt:
 
         def _run() -> str:
             kwargs = dict(
-                language=lang if lang in ("ur", "en") else None,
+                language="en",
                 beam_size=self._beam_final if final else 1,
                 vad_filter=final,  # partials decode raw; the final pass trims silence/noise
                 condition_on_previous_text=False,

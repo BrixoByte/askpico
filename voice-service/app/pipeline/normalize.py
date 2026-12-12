@@ -99,6 +99,10 @@ _EN_MONTHS = [
 
 SYMBOLS_EN = {"&": " and ", "+": " plus ", "=": " equals "}
 
+ABBREVIATIONS_EN = {"e.g.": "for example", "i.e.": "that is", "etc.": "et cetera", "vs.": "versus", "approx.": "approximately"}
+ABBREVIATIONS_RE = re.compile(r"\b(?:e\.g\.|i\.e\.|etc\.|vs\.|approx\.)")
+DOLLAR_RE = re.compile(r"\$\s*(\d[\d,]*(?:\.\d+)?)")
+
 ACRONYMS_EN = {
     "API": "A P I", "URL": "U R L", "NASA": "nasa", "SMS": "S M S",
     "PDF": "P D F", "USB": "U S B", "WiFi": "wifi", "AI": "A I",
@@ -138,10 +142,13 @@ def expand(text: str, lang: str) -> str:
             return f"{en_number(hour)} {meridiem}"
         return f"{en_number(hour)} {en_number(minute)} {meridiem}"
 
+    out = ABBREVIATIONS_RE.sub(lambda m: ABBREVIATIONS_EN[m.group(0)], out)
+    out = DOLLAR_RE.sub(lambda m: f"{_words(m.group(1), lang)} dollars", out)
     out = CURRENCY_RE.sub(currency_sub, out)
     out = ISO_DATE_RE.sub(date_sub, out)
     out = TIME_RE.sub(time_sub, out)
     out = PERCENT_RE.sub(percent_sub, out)
+    out = out.replace("%", " percent")
     out = NUMBER_RE.sub(lambda m: _words(m.group(1), lang), out)
 
     symbols = SYMBOLS_EN

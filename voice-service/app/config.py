@@ -38,6 +38,14 @@ def _bool(name: str, default: bool) -> bool:
     return raw.strip().lower() in ("1", "true", "yes", "on")
 
 
+PREBUFFER_MIN_MS = 300
+PREBUFFER_MAX_MS = 500
+
+
+def clamp_prebuffer_ms(value: int) -> int:
+    return max(PREBUFFER_MIN_MS, min(PREBUFFER_MAX_MS, value))
+
+
 @dataclass
 class VoiceConfig:
     # Auth — the existing Pico backend JWT (NOT Supabase; the repo has no
@@ -85,9 +93,9 @@ class VoiceConfig:
     english_voice: str = field(default_factory=lambda: os.environ.get("ENGLISH_VOICE", "af_heart"))
     model_threads: int = field(default_factory=lambda: _int("MODEL_THREADS", 2))
 
-    # Server-side STT (faster-whisper). Streams in from the phone during the hold;
-    # lazy-loaded and idle-unloaded like the TTS models — RAM is a paid resource.
-    stt_enabled: bool = field(default_factory=lambda: _bool("STT_ENABLED", True))
+    # Server-side STT (faster-whisper). Dead for the English-only device path; off by
+    # default so no whisper model is ever constructed unless explicitly enabled.
+    stt_server_enabled: bool = field(default_factory=lambda: _bool("STT_SERVER_ENABLED", False))
     whisper_model_size: str = field(default_factory=lambda: os.environ.get("WHISPER_MODEL_SIZE", "small"))
     whisper_cache_dir: str = field(default_factory=lambda: os.environ.get("WHISPER_CACHE_DIR", "models/whisper"))
     whisper_threads: int = field(default_factory=lambda: _int("WHISPER_THREADS", 4))
@@ -105,6 +113,22 @@ class VoiceConfig:
     sentence_pause_ms: int = field(default_factory=lambda: _int("SENTENCE_PAUSE_MS", 350))
     question_pause_ms: int = field(default_factory=lambda: _int("QUESTION_PAUSE_MS", 400))
     max_turn_seconds: int = field(default_factory=lambda: _int("MAX_TURN_SECONDS", 120))
+
+    # Playback prebuffer advertised to the phone in turn_start; clamped to 300-500 ms.
+    playback_prebuffer_ms: int = field(default_factory=lambda: clamp_prebuffer_ms(_int("PLAYBACK_PREBUFFER_MS", 400)))
+    # Keep models loaded this long after a warm ping or turn (on top of the idle timer).
+    warm_extend_seconds: float = field(default_factory=lambda: _float("WARM_EXTEND_SECONDS", 1200.0))
+
+    # Expression layer (content answer -> spoken English). Off until reviewed.
+    expression_rewrite: bool = field(default_factory=lambda: _bool("EXPRESSION_REWRITE", False))
+    expression_timeout_ms: int = field(default_factory=lambda: _int("EXPRESSION_TIMEOUT_MS", 800))
+    expression_model: str = field(default_factory=lambda: os.environ.get("EXPRESSION_MODEL", ""))
+    expression_prompt_path: str = field(
+        default_factory=lambda: os.environ.get("EXPRESSION_PROMPT_PATH", "app/prompts/expression_rewrite.txt")
+    )
+
+    # Per-turn diagnostics (timings and counts only). Off in production.
+    voice_diag_log: bool = field(default_factory=lambda: _bool("VOICE_DIAG_LOG", False))
 
     port: int = field(default_factory=lambda: _int("PORT", 8080))
 

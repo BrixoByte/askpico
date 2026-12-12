@@ -23,13 +23,14 @@ class Sequencer:
         return next(self._counter)
 
 
-def turn_start(seq: int, turn_id: str, sample_rate: int, encoding: str) -> dict:
+def turn_start(seq: int, turn_id: str, sample_rate: int, encoding: str, prebuffer_ms: int = 400) -> dict:
     return {
         "type": "turn_start",
         "seq": seq,
         "turnId": turn_id,
         "sampleRate": sample_rate,
         "encoding": encoding,
+        "prebufferMs": prebuffer_ms,
     }
 
 
@@ -84,3 +85,8 @@ def turn_end(seq: int, reason: str, usage_audio_ms: int) -> dict:
 def error(seq: int, code: str) -> dict:
     """Turn-level terminal error (auth, quota, rate limit, upstream)."""
     return {"type": "error", "seq": seq, "code": code}
+
+
+def intent(seq: int, label: str) -> dict:
+    """Additive: the turn's intent label ("chat", "task", "task_confirmed"). Never transcript text."""
+    return {"type": "intent", "seq": seq, "label": label}
